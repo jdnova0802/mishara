@@ -91,6 +91,7 @@ Do not schedule. Do not “finish the atlas” instead of Phase 1.
 - Cycles of Contention / Demographic Waves / Hegemonic/Systemic Cycles / Techno-Economic Waves
 - Global History Map
 - The Big Table
+- **Earth & Life** (sibling folder, not Maps/Branches): eight mechanism maps under `docs/study/earth-life/` — Earth system, rock/deep time, water, air/climate, life-as-machine, evolution, ecology, humans-in-the-system. Lookup only. **Not** Health Basics. **Not** Energy / Material. **Not** a fourth Deep. Never Thu–Sat.
 
 ### Methodology notes — keep short; never a Deep
 
