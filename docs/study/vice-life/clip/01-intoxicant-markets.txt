@@ -97,6 +97,16 @@ Dart / cig / analog — cigarette vs vape.
 Disposable / pod / juice — nicotine vape forms. FDA tobacco products.
 Dip / chew / snus / pouches — oral nicotine. Zyn-class pouches are the current shelf word; the molecule is still nic.
 Hookah / shisha — flavored tobacco water-pipe. Session smoking, not a cig, not a weed bong.
+
+PHARMA / CLUB (folk names, not a recipe)
+Lean / purple drank / dirty Sprite — folk names for codeine-promethazine mix in soda. Not a cocktail recipe. Not TTB alcohol. Health owns OD. DEA schedule talk.
+Percs — oxycodone folk. Pill class, not a drink.
+Xans / bars — alprazolam folk. Not “a chill.”
+Molly / E / rolls — MDMA folk. Club talk, not a supplement.
+Coke / blow / snow — cocaine folk. Recognition that the words exist. Not a buy list.
+Henny / Patty / Fireball — brand used as the category (cognac / tequila / cinnamon whisky). Same pattern as “a White Claw.” Liquid is this map; the flex is Positional.
+Four Loko / “a Loko” — caffeinated-alcohol folk type. FDA fought the caffeine mix. Still a labeled alcohol product.
+Boof — folk route-of-use joke/word. Recognition only. Not a method.
 ────────────────────────────────
 OPEN (LIVE)
 ────────────────────────────────
@@ -135,6 +145,9 @@ https://www.bea.gov/data/consumer-spending/main
 
 FDA cannabis / CBD (federal door; not a state menu)
 https://www.fda.gov/news-events/public-health-focus/fda-regulation-cannabis-and-cannabis-derived-products-including-cannabidiol-cbd
+
+DEA drug information (names/schedules; not a how-to)
+https://www.dea.gov/drug-information
 ────────────────────────────────
 OPEN
 ────────────────────────────────
