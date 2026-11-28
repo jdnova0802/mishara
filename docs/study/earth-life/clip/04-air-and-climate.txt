@@ -1,37 +1,37 @@
 Air and Climate Map — Plain English
-
-Reference lookup in Earth & Life. Not Earth System (the full coupled planet). Not Energy Map (who sells the fuel).
-
-Pull 28 Nov 2026, America/New_York.
-
-Do not mash: weather is not climate. Climate change is not weather. ENSO is not “global warming.” A greenhouse gas is not “pollution” as a smear word — name the gas and the radiative effect.
-
+────────────────────────────────
 WHAT THIS IS
-
+────────────────────────────────
 The atmosphere as a machine: composition, layers, circulation, water vapor, clouds. Climate = statistics of weather over decades plus the energy budget. Greenhouse gases change how longwave leaves. Natural modes (ENSO) move heat and rain around on years. Human-forced change is a trend on top of that noise.
 
-WHAT THIS IS NOT
+Not Earth System (the full coupled planet). Not Energy Map (who sells the fuel).
 
-- Not a forecast for Tuesday.
-- Not the carbon cycle as geology (Earth System / Rock). This map is radiative + atmospheric dynamics.
-- Not policy (Director / State).
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+Weather is not climate. Climate change is not weather. ENSO is not “global warming.” A greenhouse gas is not “pollution” as a smear word — name the gas and the radiative effect.
 
-HOW IT ACTUALLY WORKS
+Not a forecast for Tuesday.
+Not the carbon cycle as geology (Earth System / Rock). This map is radiative + atmospheric dynamics.
+Not policy (Director / State).
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Weather vs climate — weather: hours to weeks, one place. Climate: decades, a region or the globe. One cold week does not falsify a warming trend. One heat wave does not prove it. You need the record.
 
-Weather vs climate. Weather: hours to weeks, one place. Climate: decades, a region or the globe. One cold week does not falsify a warming trend. One heat wave does not prove it. You need the record.
+Greenhouse — incoming shortwave. Outgoing longwave. CO2, methane, nitrous oxide, water vapor, ozone. Water vapor is a feedback (warmer air holds more), not a primary human knob. Mauna Loa is the live CO2 series.
 
-Greenhouse. Incoming shortwave. Outgoing longwave. CO2, methane, nitrous oxide, water vapor, ozone. Water vapor is a feedback (warmer air holds more), not a primary human knob. Mauna Loa is the live CO2 series.
+Circulation — tropics vs poles. Heat wants to move poleward; the atmosphere and ocean do the moving.
 
-Circulation. Tropics vs poles. Heat wants to move poleward; the atmosphere and ocean do the moving.
+ENSO — El Niño / La Niña / Neutral. Tropical Pacific sloshes. It rearranges rain and temperature this year. NOAA’s ENSO pages update. Do not treat an El Niño year as the climate trend.
 
-ENSO. El Niño / La Niña / Neutral. Tropical Pacific sloshes. It rearranges rain and temperature this year. NOAA’s ENSO pages update. Do not treat an El Niño year as the climate trend.
+Assessments — IPCC AR6 is the global synthesis. NCA5 is the U.S. one. Climate.gov’s reports hub lists them. The hub stays; report editions increment.
 
-Assessments. IPCC AR6 is the global synthesis. NCA5 is the U.S. one. Climate.gov’s reports hub lists them. The hub stays; report editions increment.
-
-Failure that still looks like it worked. Reciting “CO2 traps heat” with no distinction between weather, ENSO, and the forced trend. Three machines.
-
+Failure that still looks like it worked — reciting “CO2 traps heat” with no distinction between weather, ENSO, and the forced trend. Three machines.
+────────────────────────────────
 OPEN (LIVE)
-
+────────────────────────────────
 NOAA Climate.gov
 https://www.climate.gov/
 
@@ -67,7 +67,7 @@ https://www.globalchange.gov/our-work/fifth-national-climate-assessment
 
 NOAA reports / assessments hub
 https://www.climate.gov/ghg/reports-science-assessments
-
+────────────────────────────────
 OPEN
-
+────────────────────────────────
 Exact current ENSO state — only the live NOAA page. Do not freeze Neutral/El Niño in this note.

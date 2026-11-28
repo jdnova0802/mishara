@@ -1,32 +1,37 @@
 Earth & Life — folder law
-
-Apple Notes sibling of Maps/Branches. Not a Deep. Not Basics. Not Director. Lookup only. Never Thursday–Saturday. Do not finish this folder instead of Phase 1.
+────────────────────────────────
+WHAT THIS DRAWER IS
+────────────────────────────────
+Apple Notes sibling of Maps/Branches. Lookup only. Never Thursday–Saturday. Do not finish this folder instead of Phase 1.
 
 Pull 28 Nov 2026, America/New_York.
 
 Maps/Branches holds institutions and career lanes (59 notes). This drawer holds the natural world as machines. Health/body stays Basic Biology/Health. Energy / Material / State stay Director. Shop stays Basics.
-
+────────────────────────────────
 HOW LINKS STAY LIVE
-
-Each map’s Open (live) list is agency roots that update in place (NOAA, NASA, USGS, ICS, IPCC, IPBES, NCBI). Prefer those over a dated blog.
+────────────────────────────────
+Each map’s OPEN (LIVE) list is agency roots that update in place (NOAA, NASA, USGS, ICS, IPCC, IPBES, NCBI). Prefer those over a dated blog.
 
 If a URL 404s: open the agency home, search the page title. Do not replace an agency page with a random explainer. Do not freeze a screenshot as the source.
 
-Some agency fronts (IPCC, IPBES, IUCN Red List, a few USGS pages) block bots (403) but still load in a browser. A 403 is not a dead link. A 404 is. climate.nasa.gov redirects to https://science.nasa.gov/climate-change/
+Some agency fronts (IPCC, IPBES, IUCN Red List) block bots (403) but still load in a browser. A 403 is not a dead link. A 404 is. climate.nasa.gov redirects to
+https://science.nasa.gov/climate-change/
 
 CO2, ENSO, Red List, ICS chart, and carbon budget move. Open the live page. Do not quote last year’s number from memory as if it were the map.
+────────────────────────────────
+THE EIGHT MAPS
+────────────────────────────────
+Do not mash. Climate is not weather. Evolution is not ecology. Rock time is not the water cycle. Two maps can share a planet while being different machines.
 
-THE EIGHT MAPS (one machine each)
-
-Do not mash. Climate is not weather. Evolution is not ecology. Rock time is not the water cycle.
-
-1. Earth System Map — Plain English
-2. Rock and Deep Time Map — Plain English
-3. Water Map — Plain English
-4. Air and Climate Map — Plain English
-5. Life as a Machine Map — Plain English
-6. Evolution Map — Plain English
-7. Ecology Map — Plain English
-8. Humans in the System Map — Plain English
-
-Decoder: mechanism-map decoder, twenty minutes. Not a course.
+Earth System Map — spheres, energy budget, coupled cycles
+Rock and Deep Time Map — plates, rock cycle, geologic time
+Water Map — pools and fluxes (hydrologic cycle, ocean, ice)
+Air and Climate Map — weather vs climate, greenhouse, ENSO
+Life as a Machine Map — cell → organism → biosphere
+Evolution Map — variation, selection, phylogeny
+Ecology Map — populations, niches, food webs
+Humans in the System Map — anthropogenic fluxes, not Health Basics
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+This is not a fourth Deep. This is not Health Basics. This is not Energy / Material. Visual style matches Political Economy Map on purpose. Each map stays one machine — do not collapse them into one PE-length catalog.

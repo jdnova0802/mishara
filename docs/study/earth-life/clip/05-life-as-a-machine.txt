@@ -1,36 +1,36 @@
 Life as a Machine Map — Plain English
-
-Reference lookup in Earth & Life. Not Basic Biology/Health (organs, infection, your body). Not Evolution (how lineages change). Not Ecology (who eats whom). This map is what a living system is.
-
-Pull 28 Nov 2026, America/New_York.
-
-Do not mash: a cell is not an organism. An organism is not a species. A species name is not a phylogeny. DNA is not “the person.”
-
+────────────────────────────────
 WHAT THIS IS
-
+────────────────────────────────
 Life as nested machines: molecule → cell → tissue/organ (animals/plants) → organism → population → community → biosphere. Energy and carbon and water pass through. NCBI Taxonomy is the live name-server for “what is this organism called.”
 
-WHAT THIS IS NOT
+Not Basic Biology/Health (organs, infection, your body). Not Evolution (how lineages change). Not Ecology (who eats whom). This map is what a living system is.
 
-- Not Health Basics (symptoms, diet, meds).
-- Not Evolution (change of heritable frequencies).
-- Not Ecology (interactions and energy flow among organisms).
-- Not “nature” as a vibe.
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+A cell is not an organism. An organism is not a species. A species name is not a phylogeny. DNA is not “the person.”
 
-HOW IT ACTUALLY WORKS
+Not Health Basics (symptoms, diet, meds).
+Not Evolution (change of heritable frequencies).
+Not Ecology (interactions and energy flow among organisms).
+Not “nature” as a vibe.
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Cell — membrane, metabolism, information (genome). Bacteria/archaea are cells without the animal-style nucleus package. Eukaryotes wrap DNA in a nucleus and (usually) run mitochondria.
 
-Cell. Membrane, metabolism, information (genome). Bacteria/archaea are cells without the animal-style nucleus package. Eukaryotes wrap DNA in a nucleus and (usually) run mitochondria.
+Energy — photosynthesis (light → chemical) vs respiration (chemical → work + heat). Plants still respire. Food is stored sunlight or stored chemical energy from someone else’s metabolism.
 
-Energy. Photosynthesis (light → chemical) vs respiration (chemical → work + heat). Plants still respire. Food is stored sunlight or stored chemical energy from someone else’s metabolism.
+Replication — copy the genome, split. Errors happen. That is the feedstock Evolution uses. This map stops at “it copies.” Evolution starts at “copies differ and some leave more copies.”
 
-Replication. Copy the genome, split. Errors happen. That is the feedstock Evolution uses. This map stops at “it copies.” Evolution starts at “copies differ and some leave more copies.”
+Names — NCBI Taxonomy is the live lookup. Common names lie. “Fish” is not a clade in the way people think.
 
-Names. NCBI Taxonomy is the live lookup. Common names lie. “Fish” is not a clade in the way people think.
-
-Failure that still looks like it worked. Memorizing organelle names and thinking you have biology. You have a vocabulary list. The machine is energy + copy + nested scale.
-
+Failure that still looks like it worked — memorizing organelle names and thinking you have biology. You have a vocabulary list. The machine is energy + copy + nested scale.
+────────────────────────────────
 OPEN (LIVE)
-
+────────────────────────────────
 NCBI Taxonomy (legacy path redirects)
 https://www.ncbi.nlm.nih.gov/taxonomy
 
@@ -45,7 +45,7 @@ https://science.nasa.gov/earth/
 
 NASA carbon cycle (life as a carbon pump)
 https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/
-
+────────────────────────────────
 OPEN
-
+────────────────────────────────
 How life started — not settled. This map does not require an origin story to use cells.

@@ -37,7 +37,7 @@ Do not mash. Climate is not weather. Evolution is not ecology. Rock time is not 
 | `ECOLOGY_MAP.md` | Populations, niches, food webs |
 | `HUMANS_IN_THE_SYSTEM_MAP.md` | Anthropogenic fluxes — not Health Basics |
 
-**Clipboard copy:** `docs/study/earth-life/clip/*.txt` — first line is the Note title. Paste each file into a new Note in the Apple Notes folder **Earth & Life**. House rule for every future map: `docs/study/CLIP_PRESENT.md`.
+**Clipboard copy:** `docs/study/earth-life/clip/*.txt` — first line is the Note title. Visual = Political Economy Map (`────` + ALL-CAPS sections). Paste each file into a new Note in the Apple Notes folder **Earth & Life**. House rule: `docs/study/CLIP_PRESENT.md`.
 
 ---
 
