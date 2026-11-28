@@ -1,0 +1,90 @@
+Attention Markets Map — Plain English
+────────────────────────────────
+WHAT THIS IS
+────────────────────────────────
+The sell of eyes and ears: ads, feeds, screens, influencer format, native content that is still an ad. FTC owns deception and “who is paying for this.” FCC owns broadcast/telecom consumer complaints (not the whole internet). The product is attention; the bill is often someone else’s (advertiser), which is why the feed is free to you and expensive to your time.
+
+Not Content Creation — Director Literacy (how you publish). Not Positional Goods (the drop announced in the feed). Not Intoxicants (the cigarette discount at the counter — FTC tobacco reports live on that map). Not extremist-discourse notes (voice rules for X).
+
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+Ad is not content. Engagement is not truth. A follower count is not demand. Dark pattern is not “UX.” Broadcast is not the open web (FCC vs FTC split).
+
+Not a growth-hacking course. Not how to run ads for Gate. Not a list of every platform.
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Inventory — publishers/platforms sell slots (time, pixels, interrupting the scroll). Advertisers buy hoped-for behavior. You are the inventory if the product is free.
+
+Format deception — an ad dressed as a review, a news blurb, a friend’s post. FTC: if reasonable people miss that it is an ad, that is the issue even when the product claim is true.
+
+Endorsement — paid or gifted praise. FTC endorsement guides: disclose the connection. A #ad that no one can see is not a disclosure.
+
+Failure that still looks like it worked — “I don’t look at ads.” The price-discount cigarette, the sponsored listing, the native slot. The machine does not need your conscious click.
+────────────────────────────────
+JARGON
+────────────────────────────────
+Inventory — the slots. Not the product being sold in the slot.
+CPM / CPC — cost per thousand impressions / per click. How the slot is priced. Not “brand value.”
+Native advertising — paid slot styled as content. FTC deceptive-format policy. Do not mash with journalism.
+Dark pattern — interface that steers a yes you did not mean. Not “bad taste.”
+Engagement — platform metric (time, clicks, shares). Not demand in BEA PCE. Not truth.
+Retargeting — following you across sites with the same pitch. Attention residue, not fate.
+Made-for-advertising page — site that exists to host ads, not to inform. Inventory farming.
+Broadcast vs digital — FCC complaint door for over-the-air ads; FTC for most commercial deception. Do not mash the agencies.
+────────────────────────────────
+SLANG
+────────────────────────────────
+Recognition only. Not a growth course. Not how to run ads.
+
+The algorithm — folk name for ranking. Not a person. Not truth.
+Doomscroll — time spent in the inventory. Your hours are the product.
+Ragebait / engagement bait — content built to farm the metric. Not news.
+Clickbait — headline that sells the click, not the page. Made-for-advertising’s cousin.
+Native / sponsored / #ad — folk labels for paid slots. If you cannot see it is an ad, FTC’s format issue.
+Shill — someone selling while pretending not to. Endorsement without the disclose.
+Astroturf — fake grassroots. Attention as politics. Discourse maps own the voice rules; this map owns the paid slot.
+Haul / unboxing / GRWM — formats that are often ads in a bedroom. Disclose or it is native.
+Thirst trap — attention via sex-signal. Inventory, not romance.
+For you / FYP — the feed that claims it is yours. Inventory targeting.
+Reply guy / quote-tweet dunk — engagement as status inside the feed. Not Positional Goods’ logo.
+Shadowban — folk word for “my posts died.” Platforms rarely confirm. Do not treat it as a statute.
+Clout — attention-as-status. Not a logo (that’s Positional). Not a CPI good.
+Ratio — replies dunk the post. Folk engagement weapon.
+Stan / stan Twitter — identity-as-inventory. Discourse maps own the voice; this map owns the metric.
+Parasocial — one-way intimacy with a creator. The product is the feeling; the bill is ads.
+Influencer / creator — person-as-slot. FTC endorsement if paid.
+Mid-roll / pre-roll / unskippable — where the ad sits in the video. Inventory, not content.
+Pixel / cookies / tracking — how the slot follows you. Retargeting’s guts. Not “the algorithm” as a ghost.
+SEO / SEM — search as a slot vs paid search. Attention wholesale.
+Grass / touch grass — folk insult that you live in the feed. Not Estate’s lawn.
+L + ratio + you fell off — stacked dunk slang. Engagement, not news.
+────────────────────────────────
+OPEN (LIVE)
+────────────────────────────────
+FTC home (loads in browser; bots often 404)
+https://www.ftc.gov/
+
+FTC advertising and marketing guidance
+https://www.ftc.gov/business-guidance/advertising-marketing
+
+FTC consumer site
+https://consumer.ftc.gov/
+
+FCC consumers (may 403 bots)
+https://www.fcc.gov/consumers
+
+FCC broadcast advertising complaints
+https://www.fcc.gov/consumers/guides/complaints-about-broadcast-advertising
+
+BEA consumer spending (PCE — where “recreation / media” show in accounts)
+https://www.bea.gov/data/consumer-spending/main
+
+BLS CEX (entertainment / reading line items)
+https://www.bls.gov/cex/
+────────────────────────────────
+OPEN
+────────────────────────────────
+Exact current platform ad-revenue figures are company filings, not an FTC series. If you need a number, name the filer and the 10-K. Do not freeze a blog’s “hours of screen time” as the map.

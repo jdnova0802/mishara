@@ -1,0 +1,88 @@
+Positional Goods Map — Plain English
+────────────────────────────────
+WHAT THIS IS
+────────────────────────────────
+Goods whose job is rank. A logo, a house-in-that-zip, a bag that photographs. Veblen: price up, demand from the status-seeker can go up. The machine is scarcity-as-story + trademark + counterfeit + display. USPTO is the name-server for marks. CBP IPR is the border counterfeit door. FTC is deception (the claim), not “taste.”
+
+Not Intoxicants (a $400 bottle is still ethanol on that map; here it is a signal). Not Estate & Durables (the house as mortgage vs the house as display — this map is the display code; that map is the durable spend). Not The Firm (who owns LVMH). Not Class Map (mobility). Not a shopping list.
+
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+Brand is not product. Trademark is not quality. Counterfeit is not “the same bag cheaper.” Heritage-story is not a GSSP.
+
+Do not catalog every maison. Type-examples only: a watch, a bag, a car badge, a spirit label — enough to see the signal. If you are collecting SKUs, you left the map.
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Positional / Veblen — the object tells other people where you sit. If everyone can get it, the signal dies. Artificial scarcity (limited drops) is the pump.
+
+Trademark — the legal hook on the name/logo. USPTO search is the live register. A famous mark is a property, not a vibe.
+
+Counterfeit — copies that steal the mark. CBP IPR. A fake is a trademark problem, not “almost luxury.”
+
+Failure that still looks like it worked — reciting brand names as if that were fluency. Name-recognition here means: you can say what the signal is, who polices the mark, and what happens when the drop is unlimited.
+────────────────────────────────
+JARGON
+────────────────────────────────
+Veblen good — demand can rise with price because price is the signal. Not “expensive therefore good.”
+Positional good — value depends on others having less of it. A view, a degree from that school, that zip. Hirsch.
+Conspicuous consumption — display spend. Veblen 1899. Not “shopping.”
+Logo vs quiet — loud mark vs stealth wealth. Two display strategies, same machine.
+Heritage / provenance story — marketing time-depth. Not ICS deep time. Not a GSSP.
+Trademark / trade dress — legal name and look. USPTO. Not a patent (that’s a different machine).
+Counterfeit vs knockoff-in-speech — fake mark vs “inspired by.” CBP cares about the mark at the border.
+Drop / scarcity drip — timed supply. Attention map owns the feed that announces it; this map owns why scarcity is the product.
+Aspirational vs accessible — the ladder inside one brand (couture / ready-to-wear / perfume). Do not mash the $30 bottle with the runway.
+────────────────────────────────
+SLANG
+────────────────────────────────
+Recognition only. Not a shopping list. Not “which flex to buy.”
+
+Flex — display of rank. The verb of conspicuous consumption.
+Drip — the outfit-as-signal. Same machine as logo vs quiet.
+Grail — the object you are supposed to want and not easily get. Scarcity story.
+Hype — demand from the drop, not from use. Attention map owns the feed; this map owns why the object is the rank.
+Resell / aftermarket — second price after the drop. If the aftermarket is the point, the retail price was never the product.
+Dupe — lookalike without the mark (or skating it). Not the same as a counterfeit that steals the trademark. CBP cares about the mark.
+Quiet luxury / stealth / old-money — rank without a loud logo. Opposite of loud flex. Same positional machine.
+Loud / logo’d — the mark is the outfit. Same machine, other strategy.
+Waitlist / allocation — “you cannot just buy it.” Scarcity drip with manners.
+Beige / quiet-luxury beige — a color-as-class code. Not a GSSP.
+New money — insult that the signal is too loud or too new. Class Map owns mobility; this map owns the display code.
+Inspired-by — speech for knockoff that claims it is not a fake. Still not the mark.
+Cop / copped — bought the drop. W / L — got it / missed it. Hype-machine scorekeeping, not USPTO.
+Hypebeast / hype — person or look built from drops. Attention owns the feed.
+Collab — two marks on one object. Trademark still USPTO.
+Streetwear — drip from drops and collabs, not a suit. Same positional machine.
+Deadstock / DS — never worn, box still matters. Aftermarket talk.
+1:1 / replica — counterfeit-scene talk for “looks identical.” CBP still calls it fake if it steals the mark. Not a shopping aisle.
+Ice / icy / rocks — jewelry as flex. Not whiskey rocks. Not geology.
+Cuban / tennis / AP / Patek-as-type — chain and watch names used as categories. Type-example, not a SKU list.
+Grill — dental gold/jewels as display. Same machine as ice.
+Fit check / drip check — the display ritual. Attention if it’s a video; this map if it’s the object.
+────────────────────────────────
+OPEN (LIVE)
+────────────────────────────────
+USPTO trademarks
+https://www.uspto.gov/trademarks
+
+CBP intellectual property rights (may 403 bots)
+https://www.cbp.gov/trade/priority-issues/ipr
+
+FTC (deception / advertising; fronts often 404 bots, loads in browser)
+https://www.ftc.gov/
+
+FTC advertising and marketing guidance
+https://www.ftc.gov/business-guidance/advertising-marketing
+
+BEA consumer spending (PCE — where “goods” show up in the accounts)
+https://www.bea.gov/data/consumer-spending/main
+
+BLS CPI (price series, not a taste score; may 403 bots)
+https://www.bls.gov/cpi/
+────────────────────────────────
+OPEN
+────────────────────────────────
+No U.S. agency publishes “the luxury index” as law. If you need a number, say which private index and that it is not TTB/FDA. Do not freeze a brand ranking in this note.

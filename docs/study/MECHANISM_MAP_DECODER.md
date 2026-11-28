@@ -4,7 +4,7 @@ A **do-list**. You pick one map. You run six checks. You write pass or fail on e
 
 This is **not** How to Learn (that’s for a cycle: who did what to whom). This is **not** a Deep. **Do not** spend Thursday–Saturday hours “studying the decoder.” Run it when you finish a map, edit a map, or a live case hits a map.
 
-**Use this on:** AI / Technical Map, Political Economy Map, Perception / Control Map, the eight **Earth & Life** maps (`docs/study/earth-life/`), and any other Maps/Branches note written like those (what it is, what it is not, how it runs, how it fails). In the repo, the Deep example is `docs/study/PERCEPTION_CONTROL_MAP.md`. Earth & Life is **reference**, not a Deep — still the same genre.
+**Use this on:** AI / Technical Map, Political Economy Map, Perception / Control Map, the eight **Earth & Life** maps (`docs/study/earth-life/`), the four **Vice / Consumer Life** maps (`docs/study/vice-life/`), and any other Maps/Branches note written like those (what it is, what it is not, how it runs, how it fails). In the repo, the Deep example is `docs/study/PERCEPTION_CONTROL_MAP.md`. Earth & Life and Vice / Consumer Life are **reference**, not Deeps — still the same genre.
 
 **Do not use this on:**
 

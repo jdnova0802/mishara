@@ -1,0 +1,95 @@
+Estate & Durables Map — Plain English
+────────────────────────────────
+WHAT THIS IS
+────────────────────────────────
+House, car, land as household consumption and display — the big objects you live in / drive / sit on. Shelter is the largest U.S. consumer slice in CPI/CEX. FHFA HPI is the live house-price series. Census housing is the stock. CFPB is the mortgage-consumer door. HUD is the housing-policy hub. NHTSA is vehicle safety, not the badge.
+
+Not Owner Map (title, equity stack, who the residual claimant is). Not Positional Goods (the zip as a logo — that signal lives there; the mortgage and the structure live here). Not Personal Finance (how to pay the bill). Not Material Map (who owns the mine).
+
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+Use is not display. Rent is not own. Price is not payment. A car payment is not the sticker. Land is not the building.
+
+“Estate” here means household durable/shelter spend, not probate. Death/transfer is Money Chain / Owner Map / Law.
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Shelter as a flow — rent or owner-equivalent. CPI “shelter” is not “I bought a house this month.” CEX is what households report spending. BEA PCE is the national accounts version. Open the live table. Do not tattoo 2022.
+
+House price vs housing cost — FHFA HPI (purchase-price index) is not your PITI. CFPB is the door for mortgage rules and complaints. HUD is programs/policy, not your listing app.
+
+Cars — a durable that depreciates in the driveway and signals on the road. NHTSA is crash/safety. The badge-as-rank is Positional Goods. Do not mash.
+
+Failure that still looks like it worked — calling a 30-year mortgage “buying a house” with no price, rate, tax, or insurance. You named a feeling. You missed the machine.
+────────────────────────────────
+JARGON
+────────────────────────────────
+PITI — principal, interest, taxes, insurance. The monthly owner-cost bundle. Not the list price.
+Owner-equivalent rent — CPI’s way of putting owners into “shelter.” Not a check you write.
+HPI — house price index (FHFA). Repeat-sales on purchase prices. Not rents. Not your Zestimate.
+LTV — loan-to-value. Leverage on the house. Owner Map cares who holds the residual; this map cares the payment can sink you.
+Escrow — the servicer holding tax/insurance. Not “the government.”
+Imputed rent — national-accounts: what owners would pay if they rented their own house. BEA. Not cash.
+Durable good — lasts years (car, appliance). Opposite of a drink. Still consumption, not equity.
+Sticker vs transaction — MSRP/list vs what cleared. NHTSA does not set the price.
+Primary residence vs second home / land bank — use vs display vs speculation. Three jobs. Do not mash.
+────────────────────────────────
+SLANG
+────────────────────────────────
+Recognition only. Not a realtor script. Not Owner Map.
+
+House-poor — the payment ate the rest of life. PITI won.
+Underwater / upside-down — owe more than it sells for. House or car. LTV > 100% in folk talk.
+Starter home — first buy as a ladder rung. Often a story, not a size.
+McMansion — big, new, status-loud house that the quiet-luxury crowd insults. Positional code on a durable.
+Fixer / dump / cosmetic — condition grades in ads. Not FHFA HPI.
+Comps — comparable sales. Folk appraisal. Census/FHFA are the official series.
+Bidding war / cash offer — heat in the room. Not the HPI print.
+House-hacking — live in it and rent the rest. Use + cash-flow story. Still this map’s durable, not Owner Map’s cap table.
+Car note — the payment. Not the sticker.
+Upside-down on the car — same as underwater, wheels.
+Lemon — the durable is a lemon. Warranty/lemon-law talk. NHTSA is safety, not the nickname.
+Zestimate-class — listing-app guess. Not FHFA. Not a close.
+Flip — buy, cosmetic, sell. Folk verb. Not FHFA HPI.
+FHA / conventional / VA — loan-program talk. CFPB/HUD are the doors. Not “the rate.”
+ARM / fixed — rate can move vs it cannot. Payment machine, not the badge on the mailbox.
+Points / origination — prepaid interest / lender fee. Folk “buying the rate down.”
+Earnest money — deposit to show you’re serious. Not the down payment.
+Closing / close — the day title moves. Owner Map owns the stack; this map owns the circus and the check.
+HOA — rules + dues on the durable. Not the mortgage.
+Pre-approval vs pre-qual — lender letter vs napkin math. CFPB-land. Not a flex.
+Turnkey vs gut reno — condition marketing. Cousin of fixer/cosmetic.
+Garage-kept / extra clean — car-ad folk. Not NHTSA.
+Miles / k — odometer as the car’s “comps.”
+────────────────────────────────
+OPEN (LIVE)
+────────────────────────────────
+HUD
+https://www.hud.gov/
+
+FHFA House Price Index
+https://www.fhfa.gov/data/hpi
+
+Census housing
+https://www.census.gov/topics/housing.html
+
+CFPB (mortgage consumer)
+https://www.consumerfinance.gov/
+
+BEA consumer spending (PCE)
+https://www.bea.gov/data/consumer-spending/main
+
+BLS CPI
+https://www.bls.gov/cpi/
+
+BLS Consumer Expenditure Survey
+https://www.bls.gov/cex/
+
+NHTSA (vehicle safety; may 403 bots)
+https://www.nhtsa.gov/
+────────────────────────────────
+OPEN
+────────────────────────────────
+Exact current HPI print and shelter CPI — read FHFA/BLS the day you need them. Do not freeze last year’s “typical payment” in this note.

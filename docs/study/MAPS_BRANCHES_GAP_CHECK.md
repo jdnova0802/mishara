@@ -20,7 +20,7 @@ No fourth Deep. Computer networking is **not** Director. Palantir-style fusion i
 
 **Basics (read-once):** home, personal finance/credit, biology/health, digital security hygiene, data/SQL, electrical/mechanical, laptop-as-tool.
 
-**Reference library:** atlases, cycles, peoples, religion-as-institution, war/alliance *as lookup*, standards, class, trade, socionomics, chokepoints, history, the Big Table. **Sibling folder (not one of the 59):** Earth & Life (`docs/study/earth-life/`) — natural-world mechanism maps; never scheduled; not Health Basics.
+**Reference library:** atlases, cycles, peoples, religion-as-institution, war/alliance *as lookup*, standards, class, trade, socionomics, chokepoints, history, the Big Table. **Sibling folders (not of the 59):** Earth & Life (`docs/study/earth-life/`) — natural-world machines. Vice / Consumer Life (`docs/study/vice-life/`) — intoxicants, positional goods, estate/durables, attention; never scheduled; not Health; not Owner Map.
 
 **Methodology notes:** how to learn, mechanism-map decoder, fluency map, X lineup, the Morning, sādhana, Nisaba study foundation, standing priority list. These never compete with Deep hours.
 
@@ -90,6 +90,7 @@ Covered-by-another-title is marked **holds**. Ops/week-scoped is marked **retire
 | Global History Map | **Holds** |
 | The Big Table | **Holds** synthesis table |
 | Earth & Life (sibling folder) | **Holds** as lookup (`docs/study/earth-life/`). Eight maps. Not a 60th Maps/Branches note. Not a Deep. |
+| Vice / Consumer Life (sibling folder) | **Holds** as lookup (`docs/study/vice-life/`). Four maps. Not a mashed “consumerism” Note. Not Health. Not Owner Map. |
 
 ### Methodology / ops (do not steal Deep hours)
 
