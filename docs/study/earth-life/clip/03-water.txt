@@ -37,6 +37,8 @@ Evapotranspiration (ET) — evaporation + plant transpiration as one flux to air
 Salinity — dissolved salt. Ocean is saline; most usable fresh is ice or groundwater.
 Thermohaline circulation — density-driven ocean conveyor (temperature + salt). AMOC is one Atlantic piece. Do not freeze a “collapse” headline as the map.
 Residence time — how long water sits in a pool (days in air, thousands of years in deep groundwater / ice).
+Ocean acidification — dissolved CO2 lowers seawater pH. Chemistry, not “dirty ocean,” not weather. NOAA PMEL is the live door.
+Sea level — land ice in the ocean raises it. Floating sea ice does not (same mass already in the ocean). Warming water also expands (steric). Do not mash those.
 ────────────────────────────────
 OPEN (LIVE)
 ────────────────────────────────
@@ -60,6 +62,9 @@ https://www.usgs.gov/glossary/glossary-water-cycle-terms
 
 USGS aquifers and groundwater
 https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater
+
+NOAA ocean acidification (PMEL)
+https://www.pmel.noaa.gov/co2/story/Ocean+Acidification
 ────────────────────────────────
 OPEN
 ────────────────────────────────

@@ -35,6 +35,8 @@ LULUCF — land use, land-use change, and forestry. A carbon-budget line, not �
 Radiative forcing (human) — extra W/m² from GHGs, aerosols, land albedo. Same machine as Air & Climate; this map names the human knobs.
 Attribution — share of a trend/event that is human-forced. NCA5/IPCC, not a vibe.
 Overshoot — passing a temperature or budget target then trying to come back. A scenario term, not a measurement sitting in this note.
+CO2 vs CH4 vs N2O — different gases, different lifetimes, different forcings. Do not say “emissions” as one knob.
+Ocean acidification — the ocean sink for carbon has a chemistry cost (pH). Same carbon flux as Earth System / Water; this map names the human source. NOAA PMEL.
 ────────────────────────────────
 OPEN (LIVE)
 ────────────────────────────────
@@ -70,6 +72,9 @@ https://www.climate.gov/
 
 NCA5 glossary
 https://doi.org/10.7930/NCA5.2023.A5
+
+NOAA ocean acidification (PMEL)
+https://www.pmel.noaa.gov/co2/story/Ocean+Acidification
 ────────────────────────────────
 OPEN
 ────────────────────────────────

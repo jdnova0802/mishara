@@ -39,6 +39,7 @@ Proxy — paleoclimate stand-in (ice cores, tree rings, sediments). Not a thermo
 SSP / RCP — IPCC scenario families for future emissions. A scenario is not a forecast. Hub: ipcc.ch
 Tropopause / stratosphere — weather lives mostly below the tropopause. Ozone layer is stratosphere. Do not mash smog with the ozone hole.
 Jet stream — fast upper-air current. A wavy week is weather, not the climate trend.
+Milankovitch cycles — slow changes in Earth’s orbit/tilt/wobble that pace ice ages. Not weather. Not CO2. NASA explainer (live).
 ────────────────────────────────
 OPEN (LIVE)
 ────────────────────────────────
@@ -86,6 +87,9 @@ https://www.climate.gov/maps-data/climate-data-primer/predicting-climate/climate
 
 NCA5 glossary
 https://doi.org/10.7930/NCA5.2023.A5
+
+Milankovitch (NASA)
+https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/
 ────────────────────────────────
 OPEN
 ────────────────────────────────

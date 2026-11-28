@@ -37,6 +37,7 @@ Clade — an ancestor plus all its descendants. “Fish” in common talk is not
 Speciation — lineage split. Allopatric = split by geography. One new species is not “progress.”
 Bottleneck / founder effect — drift from a crash or a small colonizing group. Not selection.
 Sexual selection — differential mating success. A subset of selection, not a separate planet.
+HGT (horizontal gene transfer) — genes moving sideways, especially in microbes. It complicates a tree. It does not replace descent.
 ────────────────────────────────
 OPEN (LIVE)
 ────────────────────────────────
