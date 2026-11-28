@@ -1,0 +1,61 @@
+Evolution Map — Plain English
+────────────────────────────────
+WHAT THIS IS
+────────────────────────────────
+Change in heritable variation in populations over generations. Variation arises (mutation, recombination). Selection, drift, migration, and non-random mating change frequencies. Common descent is the tree. Berkeley Understanding Evolution is the live teaching site that agencies and universities still point at.
+
+Not Ecology. Not Life-as-machine (the parts). Not Health.
+
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+Natural selection is not mutation. Mutation is not adaptation. A phylogeny is not a ladder. “Survival of the fittest” is not the mechanism.
+
+Not ecology (this year’s food web).
+Not “progress toward humans.”
+Not individual willpower or Lamarck-as-meme.
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Population, not the hero organism — evolution is a population statistic.
+
+Four forces — mutation (new variants). Selection (some variants leave more offspring in this environment). Drift (luck, strong in small populations). Gene flow (migrants). You can have evolution with no selection (drift). You can have selection that does not produce a “better” animal — only more copies in this niche.
+
+Phylogeny — nested relatedness. NCBI Taxonomy + trees. A crocodile is closer to a bird than to a lizard in the way the tree actually runs — common names hide that.
+
+Time — couples to Rock / deep time. Fossils are samples, not a complete movie.
+
+Failure that still looks like it worked — “They evolved to…” as if the species wanted it. The machine is differential reproduction, not intention.
+────────────────────────────────
+JARGON
+────────────────────────────────
+Fitness — relative success at leaving copies in this environment. Not gym-fit. Not moral worth.
+Adaptation vs acclimation — heritable change across generations vs one body adjusting this season. Do not mash.
+Homology vs analogy — same trait from common ancestry vs same-looking trait from separate paths (convergence). Wings of bats and bees are analogy.
+Clade — an ancestor plus all its descendants. “Fish” in common talk is not a clade.
+Speciation — lineage split. Allopatric = split by geography. One new species is not “progress.”
+Bottleneck / founder effect — drift from a crash or a small colonizing group. Not selection.
+Sexual selection — differential mating success. A subset of selection, not a separate planet.
+HGT (horizontal gene transfer) — genes moving sideways, especially in microbes. It complicates a tree. It does not replace descent.
+────────────────────────────────
+OPEN (LIVE)
+────────────────────────────────
+Understanding Evolution (UC Berkeley, live teaching)
+https://evolution.berkeley.edu/
+
+Understanding Evolution 101
+https://evolution.berkeley.edu/evolution-101/
+
+NCBI Taxonomy
+https://www.ncbi.nlm.nih.gov/taxonomy
+
+NCBI Datasets Taxonomy
+https://www.ncbi.nlm.nih.gov/datasets/taxonomy/
+
+ICS chart (the clock evolution sits on)
+https://stratigraphy.org/chart
+────────────────────────────────
+OPEN
+────────────────────────────────
+Exact tempos and many fossil gaps — expected. Absence of a fossil is not a completed disproof of common descent; it is a sampling hole. Name it as a hole.

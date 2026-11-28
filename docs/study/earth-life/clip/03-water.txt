@@ -1,0 +1,71 @@
+Water Map — Plain English
+────────────────────────────────
+WHAT THIS IS
+────────────────────────────────
+The hydrologic cycle: storage + movement. Sun and gravity drive it. Humans move it. USGS/NOAA both say the school-poster “circle” is too simple. You need pools and fluxes, including ice and the ground.
+
+Not Air & Climate (though they couple). Not Health (drink/hygiene is Basics).
+
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+A pool (where water sits) is not a flux (how it moves). Salt water is not fresh. Ice is not “the ocean.” Groundwater is not a river.
+
+Not weather forecasting.
+Not a utility company (Director / The Firm if a case hits it).
+Not “the climate” as a whole (Air & Climate). Water is one machine inside it.
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Pools — ocean holds almost all water (~97% salt). Fresh is a rounding error: ice, groundwater, then lakes/rivers/atmosphere. Most of the fresh you can actually use is underground or locked in ice — not the river you can see.
+
+Fluxes — evaporation, transpiration (leaves), condensation, precipitation, runoff, infiltration, percolation, sublimation (ice → vapor). Plants are a pump, not decoration.
+
+Ocean — heat and carbon warehouse. Surface vs deep. Currents move heat. A surface temperature map is not the whole ocean.
+
+Ice — cryosphere: ice sheets, glaciers, sea ice (sea ice is frozen ocean; melting sea ice does not raise sea level the way land ice does). Do not mash those.
+
+Failure that still looks like it worked — drawing evaporation → cloud → rain and stopping. You skipped groundwater, ice, and human withdrawals. NOAA’s page is explicit: humans are in the modern cycle.
+────────────────────────────────
+JARGON
+────────────────────────────────
+Pool vs flux — storage vs movement. USGS Water Science School uses both on purpose.
+Watershed / drainage basin — land that drains to one outlet. Not the same as an aquifer.
+Aquifer — rock/sediment that can yield useful groundwater. Water table — top of the saturated zone. Recharge — water added to the aquifer.
+Evapotranspiration (ET) — evaporation + plant transpiration as one flux to air.
+Salinity — dissolved salt. Ocean is saline; most usable fresh is ice or groundwater.
+Thermohaline circulation — density-driven ocean conveyor (temperature + salt). AMOC is one Atlantic piece. Do not freeze a “collapse” headline as the map.
+Residence time — how long water sits in a pool (days in air, thousands of years in deep groundwater / ice).
+Ocean acidification — dissolved CO2 lowers seawater pH. Chemistry, not “dirty ocean,” not weather. NOAA PMEL is the live door.
+Sea level — land ice in the ocean raises it. Floating sea ice does not (same mass already in the ocean). Warming water also expands (steric). Do not mash those.
+────────────────────────────────
+OPEN (LIVE)
+────────────────────────────────
+NOAA water cycle
+https://www.noaa.gov/education/resource-collections/freshwater/water-cycle
+
+USGS water cycle (Water Science School — pools and fluxes, humans in the cycle)
+https://www.usgs.gov/water-science-school/water-cycle
+
+USGS interactive water-cycle viz
+https://labs.waterdata.usgs.gov/visualizations/water-cycle/index.html
+
+NOAA Climate.gov (water/climate coupling)
+https://www.climate.gov/
+
+NASA Earth (water + energy observations)
+https://science.nasa.gov/earth/
+
+USGS glossary of water-cycle terms
+https://www.usgs.gov/glossary/glossary-water-cycle-terms
+
+USGS aquifers and groundwater
+https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater
+
+NOAA ocean acidification (PMEL)
+https://www.pmel.noaa.gov/co2/story/Ocean+Acidification
+────────────────────────────────
+OPEN
+────────────────────────────────
+Exact freshwater volumes by pool — read USGS the day you need them. Do not tattoo a textbook pie chart into this note.

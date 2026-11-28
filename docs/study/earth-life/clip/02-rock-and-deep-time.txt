@@ -1,0 +1,73 @@
+Rock and Deep Time Map — Plain English
+────────────────────────────────
+WHAT THIS IS
+────────────────────────────────
+The lithosphere is broken into plates. They move. At boundaries, crust is made, destroyed, or slid. Rocks cycle: melt → igneous, break/transport → sedimentary, cook/squeeze → metamorphic. Time is not a list of dinosaur names. It is the ICS chart: boundaries defined by GSSPs (golden spikes) plus numerical ages that get revised.
+
+This map is plates + rock cycle + the clock. Not Energy / Material (who owns the rock). Not Earth System (the coupled planet).
+
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+A period is not a rock. Chronostratigraphy (the layer) is not geochronology (the time). A volcano is not an earthquake. A hotspot is not a plate boundary.
+
+Not mining as a company (Material Map).
+Not “the Flood” or a YouTube timescale.
+Not climate (Air & Climate) even though volcanism and weathering couple to carbon on long times.
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Plates — divergent (new crust, ridges), convergent (trenches, mountains, arcs), transform (slide). Earthquakes cluster on boundaries. Volcanoes cluster on subduction and hotspots. USGS This Dynamic Earth is the primer; earthquake.usgs.gov is the live map.
+
+Rock cycle — heat, pressure, water, time. A granite is not a basalt. A limestone records a sea. If you cannot say what process made this rock, you are collecting pretty names.
+
+Deep time — ICS chart is the clock. USGS Geolex timescales page lists USGS / GSA / ICS together so you do not mix unnamed “ages.” Numerical ages on the chart move when dating improves. Phanerozoic units are defined by GSSPs, not by the number.
+
+Failure that still looks like it worked — reciting “Jurassic” while using a 1990s age as if ICS had frozen it. Open the live chart.
+────────────────────────────────
+JARGON
+────────────────────────────────
+Lithosphere — rigid plates. Asthenosphere — weaker mantle they ride on. Do not mash crust with plate.
+GSSP — Global Boundary Stratotype Section and Point (“golden spike”). Defines a time-unit’s base in rock. Live list: stratigraphy.org/gssps
+Relative dating — order (superposition, fossils). Absolute / radiometric dating — a number on that order. Mix them and you fake precision.
+Unconformity — missing time in the rock record. A gap is not a completed disproof.
+Holocene — current ICS epoch (since ~11,700 years). Anthropocene is proposed, not ratified. Do not stamp it on the chart.
+Magnitude vs intensity — earthquake size at the source vs shaking at a place. USGS live map is events, not “the plate.”
+Wilson cycle — ocean basins open and close over geologic time. One cycle is not “the rock cycle.”
+────────────────────────────────
+OPEN (LIVE)
+────────────────────────────────
+ICS chart hub (always the current edition)
+https://stratigraphy.org/chart
+
+ICS chart PDF as of this pull (June 2026)
+https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf
+
+ICS home
+https://stratigraphy.org/
+
+USGS / GSA / ICS timescales hub
+https://ngmdb.usgs.gov/Geolex/stratres/timescales
+
+USGS geologic time explainer
+https://pubs.usgs.gov/gip/geotime/divisions.html
+
+USGS 2026 fact sheet (divisions of geologic time)
+https://pubs.usgs.gov/publication/fs20263023
+
+USGS This Dynamic Earth (plates primer)
+https://pubs.usgs.gov/gip/dynamic/dynamic.html
+
+USGS home (search “geology education” if a subpage 404s)
+https://www.usgs.gov/
+
+Live earthquakes
+https://earthquake.usgs.gov/
+
+ICS GSSPs (golden spikes, live)
+https://stratigraphy.org/gssps/
+────────────────────────────────
+OPEN
+────────────────────────────────
+What drives the plates (mantle convection details) — USGS still lists it as an open question. Do not fake a complete motor.

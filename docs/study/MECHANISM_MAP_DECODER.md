@@ -4,7 +4,7 @@ A **do-list**. You pick one map. You run six checks. You write pass or fail on e
 
 This is **not** How to Learn (that’s for a cycle: who did what to whom). This is **not** a Deep. **Do not** spend Thursday–Saturday hours “studying the decoder.” Run it when you finish a map, edit a map, or a live case hits a map.
 
-**Use this on:** AI / Technical Map, Political Economy Map, Perception / Control Map, and any other Maps/Branches note written like those (what it is, what it is not, how it runs, how it fails). In the repo, the example is `docs/study/PERCEPTION_CONTROL_MAP.md`.
+**Use this on:** AI / Technical Map, Political Economy Map, Perception / Control Map, the eight **Earth & Life** maps (`docs/study/earth-life/`), and any other Maps/Branches note written like those (what it is, what it is not, how it runs, how it fails). In the repo, the Deep example is `docs/study/PERCEPTION_CONTROL_MAP.md`. Earth & Life is **reference**, not a Deep — still the same genre.
 
 **Do not use this on:**
 
@@ -13,11 +13,11 @@ This is **not** How to Learn (that’s for a cycle: who did what to whom). This 
 - The homework lists (`HOME_LEARNABLE_CURRICULUM.md`, `PHASE3_PERCEPTION_CONTROL.md`)
 - The Morning, X lineup, standing priority list
 
-If the heading names don’t match, that’s fine. Same job, different title:
+If the heading names don’t match, that’s fine. Same job, different title. Apple Notes visual = Political Economy Map (`────` + ALL-CAPS), not GitHub `##`:
 
-- “How a Case Runs” = “How it actually works” (and “How it actually fails” is part of the run)
-- “What This Is NOT” = “What this is not”
-- “Best Free Starters” = any real URLs the map tells you to open
+- “HOW IT RUNS” / “How a Case Runs” = “How it actually works” (failure is part of the run)
+- “BOUNDARY NOTE” / “What This Is NOT” = “What this is not”
+- “OPEN (LIVE)” / “Best Free Starters” = live URLs
 - “Open problems” = “OPEN”
 
 No heading and no paragraph that does that job = empty. Empty = fail.

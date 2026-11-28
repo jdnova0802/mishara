@@ -1,0 +1,96 @@
+Air and Climate Map — Plain English
+────────────────────────────────
+WHAT THIS IS
+────────────────────────────────
+The atmosphere as a machine: composition, layers, circulation, water vapor, clouds. Climate = statistics of weather over decades plus the energy budget. Greenhouse gases change how longwave leaves. Natural modes (ENSO) move heat and rain around on years. Human-forced change is a trend on top of that noise.
+
+Not Earth System (the full coupled planet). Not Energy Map (who sells the fuel).
+
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+Weather is not climate. Climate change is not weather. ENSO is not “global warming.” A greenhouse gas is not “pollution” as a smear word — name the gas and the radiative effect.
+
+Not a forecast for Tuesday.
+Not the carbon cycle as geology (Earth System / Rock). This map is radiative + atmospheric dynamics.
+Not policy (Director / State).
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Weather vs climate — weather: hours to weeks, one place. Climate: decades, a region or the globe. One cold week does not falsify a warming trend. One heat wave does not prove it. You need the record.
+
+Greenhouse — incoming shortwave. Outgoing longwave. CO2, methane, nitrous oxide, water vapor, ozone. Water vapor is a feedback (warmer air holds more), not a primary human knob. Mauna Loa is the live CO2 series.
+
+Circulation — tropics vs poles. Heat wants to move poleward; the atmosphere and ocean do the moving.
+
+ENSO — El Niño / La Niña / Neutral. Tropical Pacific sloshes. It rearranges rain and temperature this year. NOAA’s ENSO pages update. Do not treat an El Niño year as the climate trend.
+
+Assessments — IPCC AR6 is the global synthesis. NCA5 is the U.S. one. Climate.gov’s reports hub lists them. The hub stays; report editions increment.
+
+Failure that still looks like it worked — reciting “CO2 traps heat” with no distinction between weather, ENSO, and the forced trend. Three machines.
+────────────────────────────────
+JARGON
+────────────────────────────────
+Forcing vs feedback — external push (CO2, sun, volcano) vs the system answering (water vapor, ice-albedo). Do not mash.
+ppm — parts per million mixing ratio. Mauna Loa is the live CO2 series, not a frozen textbook number.
+Attribution — which share of an event or trend is human-forced. One storm is not an attribution study.
+Proxy — paleoclimate stand-in (ice cores, tree rings, sediments). Not a thermometer. Not “made up.”
+SSP / RCP — IPCC scenario families for future emissions. A scenario is not a forecast. Hub: ipcc.ch
+Tropopause / stratosphere — weather lives mostly below the tropopause. Ozone layer is stratosphere. Do not mash smog with the ozone hole.
+Jet stream — fast upper-air current. A wavy week is weather, not the climate trend.
+Milankovitch cycles — slow changes in Earth’s orbit/tilt/wobble that pace ice ages. Not weather. Not CO2. NASA explainer (live).
+────────────────────────────────
+OPEN (LIVE)
+────────────────────────────────
+NOAA Climate.gov
+https://www.climate.gov/
+
+Climate system
+https://www.climate.gov/climate-and-energy-topics/climate-system
+
+ENSO (Climate.gov — live state)
+https://www.climate.gov/enso
+
+NOAA El Niño explainer
+https://www.noaa.gov/understanding-el-nino
+
+Mauna Loa CO2
+https://gml.noaa.gov/ccgg/trends/
+
+Mauna Loa CO2 (observatory)
+https://gml.noaa.gov/ccgg/trends/mlo.html
+
+NASA climate
+https://science.nasa.gov/climate-change/
+
+IPCC AR6
+https://www.ipcc.ch/assessment-report/ar6/
+
+IPCC home (next reports land here)
+https://www.ipcc.ch/
+
+NCA5 report
+https://nca2023.globalchange.gov/
+
+NCA5 program page
+https://www.globalchange.gov/our-work/fifth-national-climate-assessment
+
+NOAA reports / assessments hub
+https://www.climate.gov/ghg/reports-science-assessments
+
+NOAA Climate.gov key definitions
+https://www.climate.gov/teaching/climate/key-definitions-and-literature-cited
+
+NOAA climate forcing primer
+https://www.climate.gov/maps-data/climate-data-primer/predicting-climate/climate-forcing
+
+NCA5 glossary
+https://doi.org/10.7930/NCA5.2023.A5
+
+Milankovitch (NASA)
+https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/
+────────────────────────────────
+OPEN
+────────────────────────────────
+Exact current ENSO state — only the live NOAA page. Do not freeze Neutral/El Niño in this note.

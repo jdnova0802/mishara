@@ -1,0 +1,62 @@
+Life as a Machine Map — Plain English
+────────────────────────────────
+WHAT THIS IS
+────────────────────────────────
+Life as nested machines: molecule → cell → tissue/organ (animals/plants) → organism → population → community → biosphere. Energy and carbon and water pass through. NCBI Taxonomy is the live name-server for “what is this organism called.”
+
+Not Basic Biology/Health (organs, infection, your body). Not Evolution (how lineages change). Not Ecology (who eats whom). This map is what a living system is.
+
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+A cell is not an organism. An organism is not a species. A species name is not a phylogeny. DNA is not “the person.”
+
+Not Health Basics (symptoms, diet, meds).
+Not Evolution (change of heritable frequencies).
+Not Ecology (interactions and energy flow among organisms).
+Not “nature” as a vibe.
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Cell — membrane, metabolism, information (genome). Bacteria/archaea are cells without the animal-style nucleus package. Eukaryotes wrap DNA in a nucleus and (usually) run mitochondria.
+
+Energy — photosynthesis (light → chemical) vs respiration (chemical → work + heat). Plants still respire. Food is stored sunlight or stored chemical energy from someone else’s metabolism.
+
+Replication — copy the genome, split. Errors happen. That is the feedstock Evolution uses. This map stops at “it copies.” Evolution starts at “copies differ and some leave more copies.”
+
+Names — NCBI Taxonomy is the live lookup. Common names lie. “Fish” is not a clade in the way people think.
+
+Failure that still looks like it worked — memorizing organelle names and thinking you have biology. You have a vocabulary list. The machine is energy + copy + nested scale.
+────────────────────────────────
+JARGON
+────────────────────────────────
+Prokaryote vs eukaryote — no nucleus package vs nucleus (and usually mitochondria). Bacteria/archaea vs plants/animals/fungi/protists.
+Autotroph vs heterotroph — makes its own chemical energy (photosynthesis/chemosynthesis) vs eats someone else’s. Plants still respire.
+Metabolism — chemistry that keeps the cell far from equilibrium. Not “having a pulse.”
+Genome vs gene — the whole heritable text vs one functional stretch. DNA is not “the person.”
+Virus — genome that hijacks a cell. No standalone metabolism. Do not mash with bacteria.
+Taxonomy vs phylogeny — the name-server (NCBI) vs the tree of relatedness. Common names lie.
+LUCA — last universal common ancestor. A node on a tree, not a fossil in a jar. Origin-of-life is still OPEN.
+Endosymbiosis — mitochondria (and chloroplasts) came from bacteria living inside a host. Eukaryote is a nested machine, not a bag of named parts.
+────────────────────────────────
+OPEN (LIVE)
+────────────────────────────────
+NCBI Taxonomy (legacy path redirects)
+https://www.ncbi.nlm.nih.gov/taxonomy
+
+NCBI Datasets Taxonomy (canonical live names)
+https://www.ncbi.nlm.nih.gov/datasets/taxonomy/
+
+NCBI home
+https://www.ncbi.nlm.nih.gov/
+
+NASA Earth (biosphere as an Earth sphere)
+https://science.nasa.gov/earth/
+
+NASA carbon cycle (life as a carbon pump)
+https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/
+────────────────────────────────
+OPEN
+────────────────────────────────
+How life started — not settled. This map does not require an origin story to use cells.

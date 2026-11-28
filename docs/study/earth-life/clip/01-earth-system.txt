@@ -1,0 +1,99 @@
+Earth System Map — Plain English
+────────────────────────────────
+WHAT THIS IS
+────────────────────────────────
+Earth as coupled reservoirs. Energy from the Sun (plus a little from inside the planet) hits the system. It is absorbed, reflected, stored, and radiated. Matter moves among atmosphere, ocean, ice, land, and life.
+
+If you cannot name energy in → stored/moved → energy out plus one mass cycle (carbon or water), you do not have the subject.
+
+Reference lookup in Earth & Life. Not a Deep. Not Energy / Material (Director). Not Perception / Control.
+
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+The energy budget is not the carbon cycle. The carbon cycle is not climate policy. A sphere (air, water, rock, ice, life) is not the whole planet.
+
+Not weather (hours-to-weeks — Air & Climate).
+Not “the environment” as a moral. This is machines.
+Not Health Basics.
+Not Energy Map / Material Map (who sells fuel, who owns the rock).
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Spheres — atmosphere, hydrosphere (liquid water), cryosphere (ice), lithosphere (rock), biosphere (life). They exchange energy and mass at their boundaries. A drought is a water-budget failure that then hits life and land temperature. It is not a separate planet.
+
+Energy budget — incoming shortwave from the Sun. Some reflected (albedo: ice, clouds, deserts). The rest absorbed. Earth emits longwave (infrared) to space. Greenhouse gases slow that escape. The imbalance (more in than out) is what NOAA/NASA are measuring when they say the system is accumulating heat — mostly in the ocean.
+
+Fast carbon — plants, soils, surface ocean, air — years to millennia.
+Slow carbon — rocks, buried carbon — millions of years.
+Humans move slow carbon into the fast pool by burning fossil carbon. NASA’s carbon-cycle explainer is the picture; Mauna Loa is the live number.
+
+Failure that still looks like it worked — a closed textbook cycle diagram with arrows that sum to zero. Real budgets have imbalance. If you only remember the pretty circle, you missed the subject.
+────────────────────────────────
+JARGON
+────────────────────────────────
+Reservoir / pool — where mass or energy sits. Flux — how it moves. Do not mash.
+Albedo — fraction of sunlight a surface reflects. Ice/cloud high; ocean/forest low. NCA5 glossary.
+Shortwave vs longwave — Sun in (visible/near-IR). Earth out (thermal IR). Greenhouse acts on the out.
+Radiative forcing — extra in-minus-out at the top of the atmosphere from an external driver (CO2, sun, volcano), W/m². NOAA Climate.gov.
+Feedback — a change that then changes the energy budget again (ice-albedo, water vapor). Not a forcing.
+Source vs sink — a reservoir that adds carbon to air vs one that takes it out. A forest can be either.
+Residence time — how long a typical molecule stays in a pool. Air CO2 is years-to-centuries in the fast pool; rock carbon is geologic.
+Anthropocene — proposed human-forced epoch. ICS has not ratified it as a formal unit. Do not treat the word as a golden spike.
+Nitrogen / phosphorus cycles — other mass cycles. Do not mash with carbon. Life is often limited by N or P, not by “the carbon cycle” as a slogan.
+Soil / pedosphere — a reservoir (carbon, water, organisms), not a fifth religion and not Health Basics.
+────────────────────────────────
+OPEN (LIVE)
+────────────────────────────────
+NASA Earth (hub)
+https://science.nasa.gov/earth/
+
+NASA climate (live hub; climate.nasa.gov redirects here)
+https://science.nasa.gov/climate-change/
+
+Carbon cycle (NASA Earth Observatory)
+https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/
+
+NOAA Climate.gov climate system
+https://www.climate.gov/climate-and-energy-topics/climate-system
+
+NOAA Climate.gov
+https://www.climate.gov/
+
+Mauna Loa CO2 (live series)
+https://gml.noaa.gov/ccgg/trends/
+
+Mauna Loa CO2 (observatory)
+https://gml.noaa.gov/ccgg/trends/mlo.html
+
+NOAA CO2 explainer
+https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide
+
+Global Carbon Project (annual budget)
+https://www.globalcarbonproject.org/
+
+IPCC AR6 (assessment hub)
+https://www.ipcc.ch/assessment-report/ar6/
+
+IPCC home (next reports land here)
+https://www.ipcc.ch/
+
+NCA5 report
+https://nca2023.globalchange.gov/
+
+NCA5 program page (USGCRP; next NCA linked from here)
+https://www.globalchange.gov/our-work/fifth-national-climate-assessment
+
+NCA5 glossary (albedo, forcing, feedback)
+https://doi.org/10.7930/NCA5.2023.A5
+
+NOAA Climate.gov key definitions (pulls NCA5 glossary)
+https://www.climate.gov/teaching/climate/key-definitions-and-literature-cited
+
+NOAA climate forcing primer
+https://www.climate.gov/maps-data/climate-data-primer/predicting-climate/climate-forcing
+────────────────────────────────
+OPEN
+────────────────────────────────
+Exact current Earth energy imbalance in W/m² — read from NASA/NOAA the day you need it. Do not freeze a number in this note.
