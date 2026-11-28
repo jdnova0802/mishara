@@ -40,22 +40,63 @@ Harmful use vs dependence — population language (WHO/NIAAA) vs clinical diagno
 ────────────────────────────────
 SLANG
 ────────────────────────────────
-Recognition only. Not a pour guide. Not how to score anything illegal.
+Recognition — what you hear at the store, the bar, the party. Not a pour guide. Not a menu. Not how to obtain anything illegal. Strain lists and SKU lists are Positional if the name is the flex; liquid/plant is this map.
 
-Well vs call vs top-shelf — house pour vs named brand vs the expensive bottle. Price ladder, not taste science.
-Neat / rocks / neat-with-a-back — straight / on ice / with a side. How it is served, not ABV.
-Session — drink you can keep having. Opposite of a one-and-done shot. Not NIAAA “binge.”
-Craft / macro — small-batch story vs industrial volume. Story is Positional if the logo is the point; liquid is this map.
-House pour / well drink — cheapest default at the bar. Three-tier still sits behind it.
-Last call — bar closing the till. Not TTB.
-Buzzed / faded / blackout — folk intoxication rungs. NIAAA “binge/heavy” is the surveillance word. Health owns the ER.
-Hair of the dog — drink to blunt a hangover. Folk, not medicine.
-Dry January / sober-curious — timed abstinence as identity. Attention map owns the hashtag; this map owns the liquid.
-Pack / carton / loosie — 20s / 200s / single stick. Street unit vs excise unit. Loosies are often illegal retail — recognition, not a method.
-Dart / cig / analog — cigarette vs vape (“analog” = the burned one). Combustible vs ENDS.
-Disposable / pod / juice — vape form factors. FDA still calls them tobacco products.
-Dip / chew / snus — oral nicotine. Not a cig. Not ENDS.
-Nic — nicotine as the product people name. The molecule, not the brand.
+STORE / PARTY UNITS
+Party pail — tub of iced beers/seltzers (sometimes mixed brands) sold as one party unit. Bulk retail, not a tasting flight. Not TTB jargon; liquor-store talk.
+30-rack / 24 / 12 / 6 — case counts. The cardboard is the unit, not ABV.
+Tallboy — 16–24 oz can. Not a 12 oz.
+Forty / 40 — large cheap malt-liquor bottle. Street unit, not a craft flight.
+Handle — 1.75 L spirits bottle. Fifth — 750 ml. Pint / half-pint / shooter — smaller. Size talk, not quality.
+Keg / pony keg / sixth-barrel — party tap. Deposit + tap is the store machine.
+Beer ball / party ball — one-use plastic keg. Cousin of the pail.
+Ice luge / jungle juice / punch — bulk party mix where the recipe is the point and the ABV is unknown. Not a labeled TTB product.
+Hard seltzer / “a White Claw” — flavored alcohol-water as a type. Brand used as the category. Positional if the can is the identity.
+Natty / lite / “a beer-beer” — macro pale lager as default. Craft/IPA is the other tribe.
+IPA / pale / stout — beer-style talk. Pale ale is not a party pail. Style ≠ tax class.
+Pregame / tailgate / afters — when the drinking is scheduled around the event. Attention owns the invite; this map owns the liquid.
+Shotgun / funnel / beer pong / flip cup — speed and games. Folk use, not NIAAA.
+BYOB / corkage — you bring it / restaurant charges to open it.
+Happy hour / two-for-one / ladies’ night — promo pricing. Same machine as cigarette retailer discounts: cheaper units at the till.
+Bottle service / table minimum / VIP — nightclub positional alcohol. The bottle is this map; the rope is Positional + Attention.
+Well vs call vs top-shelf — house pour vs named brand vs expensive bottle.
+Neat / rocks / with a back — straight / ice / side.
+Last call / last round — till is closing.
+Buzzed / faded / blackout / faded-blacked — folk rungs. NIAAA “binge/heavy” is the official word. Health owns the ER.
+Hair of the dog — morning drink for the hangover. Folk, not medicine.
+Day drinking — daylight as the flex. Time-of-day, not ABV.
+Dry January / sober-curious / California sober — timed or partial abstinence as identity. “California sober” often means weed-not-booze — two intoxicants, do not mash.
+
+WEED / CANNABIS (folk talk)
+Weed / bud / flower / green / herb — the plant as smoked/vaped flower. Not the FDA pathway name.
+Joint / j / pinner / fatty — rolled flower. Size talk.
+Blunt / dutchie — cigar-wrap or blunt-wrap around flower. Tobacco wrap = nicotine + cannabis. Do not mash with a cig.
+Spliff — flower + tobacco in one roll. Two intoxicants.
+Bowl / piece / bong / bubbler — glass/water pipe. Object, not the plant.
+Papers / wraps / hemp wrap — the rolling skin.
+Cart / disposable (weed) — oil vape. Do not mash with nicotine ENDS/disposable. Same shape, different molecule, different FDA story.
+Dab / wax / shatter / rosin / concentrate — high-potency extract talk. Recognition of the form, not a recipe.
+Edible / gummy / brownie — swallowed, delayed onset. Not a joint.
+Indica / sativa / hybrid — budtender shop talk. Often marketing, not botany. Do not treat as ICS.
+Strain name — brand-story on a plant. SKU if you collect names; this map only needs “names are the menu.”
+Mid / mids / brick vs fire / gas / loud / exotic / zaza — folk quality ladder. Not a lab COA.
+Indoor / outdoor / greenhouse — grow-story as quality talk. Not a how-to.
+Nugs vs shake / trim — flower vs leftover. Shop grades.
+Kief / keef / keef — powder off the flower. Not “the strain.”
+Eighth / eighth-oz / slice / zip / O / QP — street and counter weight talk (3.5 g / oz / quarter-pound). Units people say. Not a buy list. Legal rec shops use grams on the ticket.
+Roach — what’s left of the joint. Not a new product.
+High / stoned / baked / couch-lock / couchlocked / fried — folk intoxication rungs for cannabis. Not NIAAA binge.
+Munchies — appetite after. Folk, not a clinical term.
+Delta-8 / THCA flower / “legal hemp” — gray-market label games around federal hemp. FDA/Farm Bill fight. Not “the same as rec shop flower.” Do not treat as a loophole tutorial.
+Medical vs rec — card market vs adult-use shelf. State split. Federal still not TTB-simple.
+Plug — folk word for a seller. Recognition that the word exists. This map does not teach how to find one.
+
+NICOTINE (keep with smokes)
+Pack / carton / loosie — 20s / 200s / single stick. Loosies often illegal retail — recognition, not a method.
+Dart / cig / analog — cigarette vs vape.
+Disposable / pod / juice — nicotine vape forms. FDA tobacco products.
+Dip / chew / snus / pouches — oral nicotine. Zyn-class pouches are the current shelf word; the molecule is still nic.
+Hookah / shisha — flavored tobacco water-pipe. Session smoking, not a cig, not a weed bong.
 ────────────────────────────────
 OPEN (LIVE)
 ────────────────────────────────
@@ -91,6 +132,9 @@ https://www.bls.gov/cex/
 
 BEA consumer spending (PCE)
 https://www.bea.gov/data/consumer-spending/main
+
+FDA cannabis / CBD (federal door; not a state menu)
+https://www.fda.gov/news-events/public-health-focus/fda-regulation-cannabis-and-cannabis-derived-products-including-cannabidiol-cbd
 ────────────────────────────────
 OPEN
 ────────────────────────────────
