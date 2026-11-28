@@ -26,6 +26,16 @@ Deep time — ICS chart is the clock. USGS Geolex timescales page lists USGS / G
 
 Failure that still looks like it worked — reciting “Jurassic” while using a 1990s age as if ICS had frozen it. Open the live chart.
 ────────────────────────────────
+JARGON
+────────────────────────────────
+Lithosphere — rigid plates. Asthenosphere — weaker mantle they ride on. Do not mash crust with plate.
+GSSP — Global Boundary Stratotype Section and Point (“golden spike”). Defines a time-unit’s base in rock. Live list: stratigraphy.org/gssps
+Relative dating — order (superposition, fossils). Absolute / radiometric dating — a number on that order. Mix them and you fake precision.
+Unconformity — missing time in the rock record. A gap is not a completed disproof.
+Holocene — current ICS epoch (since ~11,700 years). Anthropocene is proposed, not ratified. Do not stamp it on the chart.
+Magnitude vs intensity — earthquake size at the source vs shaking at a place. USGS live map is events, not “the plate.”
+Wilson cycle — ocean basins open and close over geologic time. One cycle is not “the rock cycle.”
+────────────────────────────────
 OPEN (LIVE)
 ────────────────────────────────
 ICS chart hub (always the current edition)
@@ -54,6 +64,9 @@ https://www.usgs.gov/
 
 Live earthquakes
 https://earthquake.usgs.gov/
+
+ICS GSSPs (golden spikes, live)
+https://stratigraphy.org/gssps/
 ────────────────────────────────
 OPEN
 ────────────────────────────────

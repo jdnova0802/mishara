@@ -28,6 +28,16 @@ Ice — cryosphere: ice sheets, glaciers, sea ice (sea ice is frozen ocean; melt
 
 Failure that still looks like it worked — drawing evaporation → cloud → rain and stopping. You skipped groundwater, ice, and human withdrawals. NOAA’s page is explicit: humans are in the modern cycle.
 ────────────────────────────────
+JARGON
+────────────────────────────────
+Pool vs flux — storage vs movement. USGS Water Science School uses both on purpose.
+Watershed / drainage basin — land that drains to one outlet. Not the same as an aquifer.
+Aquifer — rock/sediment that can yield useful groundwater. Water table — top of the saturated zone. Recharge — water added to the aquifer.
+Evapotranspiration (ET) — evaporation + plant transpiration as one flux to air.
+Salinity — dissolved salt. Ocean is saline; most usable fresh is ice or groundwater.
+Thermohaline circulation — density-driven ocean conveyor (temperature + salt). AMOC is one Atlantic piece. Do not freeze a “collapse” headline as the map.
+Residence time — how long water sits in a pool (days in air, thousands of years in deep groundwater / ice).
+────────────────────────────────
 OPEN (LIVE)
 ────────────────────────────────
 NOAA water cycle
@@ -44,6 +54,12 @@ https://www.climate.gov/
 
 NASA Earth (water + energy observations)
 https://science.nasa.gov/earth/
+
+USGS glossary of water-cycle terms
+https://www.usgs.gov/glossary/glossary-water-cycle-terms
+
+USGS aquifers and groundwater
+https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater
 ────────────────────────────────
 OPEN
 ────────────────────────────────

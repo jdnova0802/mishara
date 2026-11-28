@@ -20,6 +20,7 @@ Do this every time, including future maps:
 3. **Rule separators** are a line of `─` (box-drawing), then ALL-CAPS section name, then another line of `─`.
 4. **One Note per map** (plus a folder-law Note for a new drawer). Do not smash eight machines into one PE-length catalog.
 5. **Jobs that still have to exist** (decoder): what it is, what it is not / do not mash, how it runs, how it fails, live doors, OPEN. Names can match PE (`BOUNDARY NOTE` = do not mash; `OPEN (LIVE)` = starters).
+6. **JARGON** = mash-breakers as `Name — one-line job`, same grain as PE’s “Capitalism — …”. Not a vocab course. If the term is not used to un-mash two machines, leave it out.
 6. Same body in `clip/*.txt`. Git/PR is extra.
 
 Earth & Life clips: `docs/study/earth-life/clip/`

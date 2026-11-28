@@ -29,6 +29,16 @@ Names — NCBI Taxonomy is the live lookup. Common names lie. “Fish” is not 
 
 Failure that still looks like it worked — memorizing organelle names and thinking you have biology. You have a vocabulary list. The machine is energy + copy + nested scale.
 ────────────────────────────────
+JARGON
+────────────────────────────────
+Prokaryote vs eukaryote — no nucleus package vs nucleus (and usually mitochondria). Bacteria/archaea vs plants/animals/fungi/protists.
+Autotroph vs heterotroph — makes its own chemical energy (photosynthesis/chemosynthesis) vs eats someone else’s. Plants still respire.
+Metabolism — chemistry that keeps the cell far from equilibrium. Not “having a pulse.”
+Genome vs gene — the whole heritable text vs one functional stretch. DNA is not “the person.”
+Virus — genome that hijacks a cell. No standalone metabolism. Do not mash with bacteria.
+Taxonomy vs phylogeny — the name-server (NCBI) vs the tree of relatedness. Common names lie.
+LUCA — last universal common ancestor. A node on a tree, not a fossil in a jar. Origin-of-life is still OPEN.
+────────────────────────────────
 OPEN (LIVE)
 ────────────────────────────────
 NCBI Taxonomy (legacy path redirects)

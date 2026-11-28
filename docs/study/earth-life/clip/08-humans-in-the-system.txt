@@ -27,6 +27,15 @@ Climate overlay — same greenhouse machine as Air & Climate. This map only asks
 
 Failure that still looks like it worked — treating “humans” as a single knob. Fluxes differ by sector and place. NCA5 is regional on purpose.
 ────────────────────────────────
+JARGON
+────────────────────────────────
+Anthropogenic — human-caused flux or forcing. Not a sermon word. Name the flux.
+ppm — live air CO2 on Mauna Loa. Do not freeze last year’s number.
+LULUCF — land use, land-use change, and forestry. A carbon-budget line, not “pollution.”
+Radiative forcing (human) — extra W/m² from GHGs, aerosols, land albedo. Same machine as Air & Climate; this map names the human knobs.
+Attribution — share of a trend/event that is human-forced. NCA5/IPCC, not a vibe.
+Overshoot — passing a temperature or budget target then trying to come back. A scenario term, not a measurement sitting in this note.
+────────────────────────────────
 OPEN (LIVE)
 ────────────────────────────────
 Mauna Loa CO2
@@ -58,6 +67,9 @@ https://www.ipbes.net/
 
 NOAA Climate.gov
 https://www.climate.gov/
+
+NCA5 glossary
+https://doi.org/10.7930/NCA5.2023.A5
 ────────────────────────────────
 OPEN
 ────────────────────────────────

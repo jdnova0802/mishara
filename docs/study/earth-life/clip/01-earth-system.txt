@@ -31,6 +31,17 @@ Humans move slow carbon into the fast pool by burning fossil carbon. NASA’s ca
 
 Failure that still looks like it worked — a closed textbook cycle diagram with arrows that sum to zero. Real budgets have imbalance. If you only remember the pretty circle, you missed the subject.
 ────────────────────────────────
+JARGON
+────────────────────────────────
+Reservoir / pool — where mass or energy sits. Flux — how it moves. Do not mash.
+Albedo — fraction of sunlight a surface reflects. Ice/cloud high; ocean/forest low. NCA5 glossary.
+Shortwave vs longwave — Sun in (visible/near-IR). Earth out (thermal IR). Greenhouse acts on the out.
+Radiative forcing — extra in-minus-out at the top of the atmosphere from an external driver (CO2, sun, volcano), W/m². NOAA Climate.gov.
+Feedback — a change that then changes the energy budget again (ice-albedo, water vapor). Not a forcing.
+Source vs sink — a reservoir that adds carbon to air vs one that takes it out. A forest can be either.
+Residence time — how long a typical molecule stays in a pool. Air CO2 is years-to-centuries in the fast pool; rock carbon is geologic.
+Anthropocene — proposed human-forced epoch. ICS has not ratified it as a formal unit. Do not treat the word as a golden spike.
+────────────────────────────────
 OPEN (LIVE)
 ────────────────────────────────
 NASA Earth (hub)
@@ -71,6 +82,15 @@ https://nca2023.globalchange.gov/
 
 NCA5 program page (USGCRP; next NCA linked from here)
 https://www.globalchange.gov/our-work/fifth-national-climate-assessment
+
+NCA5 glossary (albedo, forcing, feedback)
+https://doi.org/10.7930/NCA5.2023.A5
+
+NOAA Climate.gov key definitions (pulls NCA5 glossary)
+https://www.climate.gov/teaching/climate/key-definitions-and-literature-cited
+
+NOAA climate forcing primer
+https://www.climate.gov/maps-data/climate-data-primer/predicting-climate/climate-forcing
 ────────────────────────────────
 OPEN
 ────────────────────────────────

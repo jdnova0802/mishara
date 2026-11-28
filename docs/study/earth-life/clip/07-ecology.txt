@@ -28,6 +28,17 @@ Carrying capacity / limiting factors — food, water, space, disease, predators.
 
 Failure that still looks like it worked — reciting “balance of nature.” Systems sit in ranges and then jump. IPBES is explicit that drivers (land use, exploitation, climate, pollution, invasives) are current.
 ────────────────────────────────
+JARGON
+────────────────────────────────
+Biome vs ecosystem — big climate-linked type (desert, tundra) vs a community plus its physical setting. Do not mash.
+Trophic level — step in the energy graph. NPP — net primary production (what producers actually add).
+Keystone — a species whose removal collapses structure out of proportion to its biomass. Not “any rare animal.”
+Trophic cascade — knock-on effects when a top consumer is added or removed.
+Succession — community change after disturbance. A phase, not a moral climb.
+Competitive exclusion — two species, same niche, one tends to win. Niche partitioning is how they coexist.
+Mutualism / parasitism / commensalism — both gain / one gains one loses / one gains one ~untouched. Food web edges, not vibes.
+Invasive — non-native plus demonstrated harm in this place. Not every introduced species.
+────────────────────────────────
 OPEN (LIVE)
 ────────────────────────────────
 IPBES (assessments, live hub)
