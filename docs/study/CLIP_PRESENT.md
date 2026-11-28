@@ -24,3 +24,5 @@ Do this every time, including future maps:
 6. Same body in `clip/*.txt`. Git/PR is extra.
 
 Earth & Life clips: `docs/study/earth-life/clip/`
+
+Vice / Consumer Life clips: `docs/study/vice-life/clip/`

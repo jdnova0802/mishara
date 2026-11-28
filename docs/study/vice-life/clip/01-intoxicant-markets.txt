@@ -1,0 +1,78 @@
+Intoxicant Markets Map — Plain English
+────────────────────────────────
+WHAT THIS IS
+────────────────────────────────
+Legal psychoactive consumer markets: alcohol (beer, wine, spirits) and tobacco/nicotine (combustibles, smokeless, e-cigarettes). The machine is tax + age gate + addiction-as-product + advertising limits. TTB taxes and labels alcohol. FDA authorizes tobacco products. CDC/NIAAA hold the health-surveillance numbers. FTC cigarette reports hold manufacturer ad/promo spend.
+
+Not Health Basics (your lungs, your liver as a body). Not Positional Goods (a bottle can also be a logo — the rank-signal job lives on that map). Not Attention Markets (the ad *channel* lives there; the product class lives here).
+
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+Drinks are not smoking. Combustibles are not vapes. Tax is not a warning label. A tasting note is not the market.
+
+Not a bar list. Not a cessation app. Not how to obtain anything illegal. Cannabis: state-legal vs federal still split — FDA/DEA talk; this map does not teach a grow. Underage markets are a crime, not a category to study how to serve.
+
+Wagering is a sister vice. Do not mash it into beer.
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Excise + age gate — the state takes a cut at production/import (TTB for alcohol/tobacco tax) and sets who may buy. Price is a control, not just a margin.
+
+Authorization — new tobacco products in the U.S. need FDA pathways (SE / PMTA / exemption). “On the shelf” is not “grandfathered forever.” Searchable Tobacco Products Database is the live list.
+
+Addiction as a design input — nicotine and ethanol are not accidental. CDC industry-spend pages summarize FTC reports: most cigarette “advertising” money is retailer price discounts, not magazine ads. The machine is cheap sticks at the counter.
+
+Failure that still looks like it worked — reciting “people choose to drink” with no tax, no age gate, no discount-to-retailer. You described a vibe. You missed the market.
+────────────────────────────────
+JARGON
+────────────────────────────────
+Excise — per-unit tax at production/import, not the sales tax at the register. TTB.
+ABV — alcohol by volume. Strength of the liquid, not the brand.
+Proof — U.S. spirits convention (about 2× ABV). Not a quality score.
+Three-tier (U.S. alcohol) — producer / distributor / retailer. Direct-to-consumer is the exception, not the default.
+Combustible vs ENDS — burned tobacco vs electronic nicotine delivery (e-cigarettes). FDA treats them as tobacco products. Do not mash.
+PMTA / SE — FDA premarket tobacco application / substantial equivalence. Pathways to legal U.S. marketing.
+MSA (Master Settlement) — 1998 state attorneys-general deal with major cigarette firms. History of the ad/promo cage. Not the FDA statute.
+Binge / heavy use — NIAAA surveillance categories. Not “party.” Not Health-Basics treatment plans.
+Harmful use vs dependence — population language (WHO/NIAAA) vs clinical diagnosis. Health map owns the clinic.
+────────────────────────────────
+OPEN (LIVE)
+────────────────────────────────
+TTB (alcohol and tobacco tax, labels)
+https://www.ttb.gov/
+
+TTB alcohol
+https://www.ttb.gov/alcohol
+
+FDA tobacco products (authorization + searchable database)
+https://www.fda.gov/tobacco-products
+
+CDC tobacco (industry spend, economic trends; may 403 bots)
+https://www.cdc.gov/tobacco/
+
+CDC alcohol
+https://www.cdc.gov/alcohol/
+
+NIAAA
+https://www.niaaa.nih.gov/
+
+NIAAA alcohol’s effects
+https://www.niaaa.nih.gov/alcohols-effects-health
+
+FTC Cigarette Report 2022 (dated edition; search.ftc.gov)
+https://search.ftc.gov/system/files/ftc_gov/pdf/2022-Cigarette-Report.pdf
+
+FTC cigarette data spreadsheet (live companion named in the report)
+https://www.ftc.gov/cigarettedata
+
+BLS Consumer Expenditure Survey (alcohol / tobacco line items; may 403 bots)
+https://www.bls.gov/cex/
+
+BEA consumer spending (PCE)
+https://www.bea.gov/data/consumer-spending/main
+────────────────────────────────
+OPEN
+────────────────────────────────
+Exact current cigarette ad/promo dollars and legal-cannabis federal status — read FDA/FTC/CDC the day you need them. Do not freeze 2022’s $8.01 billion as if it were this year.

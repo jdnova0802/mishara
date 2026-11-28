@@ -1,0 +1,67 @@
+Estate & Durables Map — Plain English
+────────────────────────────────
+WHAT THIS IS
+────────────────────────────────
+House, car, land as household consumption and display — the big objects you live in / drive / sit on. Shelter is the largest U.S. consumer slice in CPI/CEX. FHFA HPI is the live house-price series. Census housing is the stock. CFPB is the mortgage-consumer door. HUD is the housing-policy hub. NHTSA is vehicle safety, not the badge.
+
+Not Owner Map (title, equity stack, who the residual claimant is). Not Positional Goods (the zip as a logo — that signal lives there; the mortgage and the structure live here). Not Personal Finance (how to pay the bill). Not Material Map (who owns the mine).
+
+Pull 28 Nov 2026, America/New_York.
+────────────────────────────────
+BOUNDARY NOTE
+────────────────────────────────
+Use is not display. Rent is not own. Price is not payment. A car payment is not the sticker. Land is not the building.
+
+“Estate” here means household durable/shelter spend, not probate. Death/transfer is Money Chain / Owner Map / Law.
+────────────────────────────────
+HOW IT RUNS
+────────────────────────────────
+Shelter as a flow — rent or owner-equivalent. CPI “shelter” is not “I bought a house this month.” CEX is what households report spending. BEA PCE is the national accounts version. Open the live table. Do not tattoo 2022.
+
+House price vs housing cost — FHFA HPI (purchase-price index) is not your PITI. CFPB is the door for mortgage rules and complaints. HUD is programs/policy, not your listing app.
+
+Cars — a durable that depreciates in the driveway and signals on the road. NHTSA is crash/safety. The badge-as-rank is Positional Goods. Do not mash.
+
+Failure that still looks like it worked — calling a 30-year mortgage “buying a house” with no price, rate, tax, or insurance. You named a feeling. You missed the machine.
+────────────────────────────────
+JARGON
+────────────────────────────────
+PITI — principal, interest, taxes, insurance. The monthly owner-cost bundle. Not the list price.
+Owner-equivalent rent — CPI’s way of putting owners into “shelter.” Not a check you write.
+HPI — house price index (FHFA). Repeat-sales on purchase prices. Not rents. Not your Zestimate.
+LTV — loan-to-value. Leverage on the house. Owner Map cares who holds the residual; this map cares the payment can sink you.
+Escrow — the servicer holding tax/insurance. Not “the government.”
+Imputed rent — national-accounts: what owners would pay if they rented their own house. BEA. Not cash.
+Durable good — lasts years (car, appliance). Opposite of a drink. Still consumption, not equity.
+Sticker vs transaction — MSRP/list vs what cleared. NHTSA does not set the price.
+Primary residence vs second home / land bank — use vs display vs speculation. Three jobs. Do not mash.
+────────────────────────────────
+OPEN (LIVE)
+────────────────────────────────
+HUD
+https://www.hud.gov/
+
+FHFA House Price Index
+https://www.fhfa.gov/data/hpi
+
+Census housing
+https://www.census.gov/topics/housing.html
+
+CFPB (mortgage consumer)
+https://www.consumerfinance.gov/
+
+BEA consumer spending (PCE)
+https://www.bea.gov/data/consumer-spending/main
+
+BLS CPI
+https://www.bls.gov/cpi/
+
+BLS Consumer Expenditure Survey
+https://www.bls.gov/cex/
+
+NHTSA (vehicle safety; may 403 bots)
+https://www.nhtsa.gov/
+────────────────────────────────
+OPEN
+────────────────────────────────
+Exact current HPI print and shelter CPI — read FHFA/BLS the day you need them. Do not freeze last year’s “typical payment” in this note.
