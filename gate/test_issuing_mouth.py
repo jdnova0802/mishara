@@ -132,6 +132,18 @@ class IssuingMouthTests(unittest.TestCase):
         self.assertIn('name: "Ed25519"', text)
         self.assertIn("Signed in this browser", text)
         self.assertNotIn("word.textContent = approved ? \"GO\" : \"NEVER\"", text)
+        for reason in (
+            "invalid_signature",
+            "jwks_fetch_failed",
+            "key_not_found",
+            "malformed_receipt",
+        ):
+            self.assertIn(reason, text)
+        self.assertIn('invalid_signature: "UNSIGNED"', text)
+        self.assertIn('jwks_fetch_failed: "UNCHECKED"', text)
+        self.assertIn('key_not_found: "UNCHECKED"', text)
+        self.assertIn('malformed_receipt: "SHAPE"', text)
+        self.assertIn("gate-issuing-verify", text)
 
     def test_health_lists_issuing_mouth(self):
         h = self.client.get("/health")
