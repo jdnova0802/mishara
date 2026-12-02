@@ -81,7 +81,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:v
 <main class="wrap">
   <section class="hero">
     <h1>Mishara</h1>
-    <p>When an AI denial already hit hiring, housing, credit, or a gig account — get a Velaru-signed receipt a stranger can verify. Then, if you need it, a demand letter or an advocate export.</p>
+    <p>Paste the share link. Get the line it said, signed. Dare people to check.</p>
   </section>
 
   <section class="products" id="products">
@@ -95,8 +95,35 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:v
     {% endfor %}
   </section>
 
+  <section class="card" id="confess">
+    <div class="label">Harm Receipt — FETCHED</div>
+    <p class="note" style="margin-top:0">Public ChatGPT, Claude, or Gemini share URL. Platform name comes from the host, not from you.</p>
+    <label for="share_url">Share link</label>
+    <input id="share_url" type="url" placeholder="https://chatgpt.com/share/…">
+    <label for="cost_note">What it cost you (optional, not signed)</label>
+    <input id="cost_note" type="text" maxlength="200" placeholder="e.g. $47 Kindle, deleted the repo">
+    <label style="display:flex;align-items:center;gap:8px;font-weight:500;margin-top:16px">
+      <input type="checkbox" id="contribute-confess" checked style="width:auto">
+      Add anonymized pattern (platform + domain only)
+    </label>
+    <button class="btn btn-primary" id="btn-confess" type="button">Sign this share — free</button>
+    <p class="note">{{ disclaimer_short }}</p>
+    <div id="err-confess" class="error hidden"></div>
+  </section>
+
+  <section class="card hidden" id="dunk">
+    <div class="label">Dunk card</div>
+    <div class="receipt" id="dunk-card"></div>
+    <button class="btn btn-primary" id="btn-copy" type="button">Copy dare</button>
+    <p class="note" id="copy-note"></p>
+    <div class="upsell">
+      <button class="btn btn-ember" id="btn-demand-confess" type="button">Unlock Demand Pack — $99</button>
+      <button class="btn btn-secondary" id="btn-advocate-confess" type="button">Unlock Advocate Bundle — $499</button>
+    </div>
+  </section>
+
   <section class="card" id="flow">
-    <div class="label">Start with Harm Receipt</div>
+    <div class="label">No share link? File a written Harm Receipt</div>
     <label for="description">What happened?</label>
     <textarea id="description" placeholder="In your words. You do not need legal terms — just what the system did and how it affected you."></textarea>
     <label for="platform">Company or platform</label>
@@ -238,6 +265,74 @@ document.getElementById('btn-submit').onclick = async () => {
 
 document.getElementById('btn-demand').onclick = () => checkout('demand_pack');
 document.getElementById('btn-advocate').onclick = () => checkout('advocate_bundle');
+document.getElementById('btn-demand-confess').onclick = () => checkout('demand_pack');
+document.getElementById('btn-advocate-confess').onclick = () => checkout('advocate_bundle');
+
+function showConfessErr(msg) {
+  const el = document.getElementById('err-confess');
+  el.textContent = msg || '';
+  el.classList.toggle('hidden', !msg);
+}
+
+function renderDunk(r, pattern, limitation) {
+  const og = r.og_url ? `<img alt="${esc(r.rap_line || '')} ${esc(r.disclaimer_short || '')}" src="${esc(r.og_url)}" style="width:100%;display:block">` : '';
+  document.getElementById('dunk-card').innerHTML = `
+    ${og}
+    <div class="receipt-head"><strong>FETCHED · ${esc(r.platform)}</strong>
+      <div style="opacity:.9;font-size:.85rem;margin-top:4px">${esc(r.rap_line || '')}</div>
+    </div>
+    <div class="receipt-body">
+      <div class="row"><span>Provenance</span><strong>FETCHED</strong></div>
+      <div class="row"><span>Hash</span><span class="mono">${esc(r.hash)}</span></div>
+      <div class="row"><span>Verify</span><a href="${esc(r.verify_url)}" target="_blank" rel="noopener">Open verify URL</a></div>
+      <p style="margin-top:14px">${esc(r.disclaimer)}</p>
+      ${r.cost_note ? `<p class="note">Your note (not signed): ${esc(r.cost_note)}</p>` : ''}
+      <p class="note">${esc((pattern && pattern.message) || '')}</p>
+      <p class="note">${esc(limitation || '')}</p>
+    </div>`;
+}
+
+document.getElementById('btn-confess').onclick = async () => {
+  showConfessErr('');
+  const share_url = document.getElementById('share_url').value.trim();
+  const cost_note = document.getElementById('cost_note').value.trim();
+  if (!share_url) return showConfessErr('Paste a public share link.');
+  const btn = document.getElementById('btn-confess');
+  btn.disabled = true;
+  btn.textContent = 'Fetching and signing…';
+  try {
+    const res = await fetch('/confess', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        share_url,
+        cost_note,
+        contribute_pattern: document.getElementById('contribute-confess').checked
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.message || 'Confess failed');
+    lastReceipt = data.receipt;
+    renderDunk(data.receipt, data.pattern, data.limitation);
+    document.getElementById('dunk').classList.remove('hidden');
+    document.getElementById('dunk').scrollIntoView({behavior: 'smooth', block: 'start'});
+  } catch (e) {
+    showConfessErr(e.message || String(e));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Sign this share — free';
+  }
+};
+
+document.getElementById('btn-copy').onclick = async () => {
+  if (!lastReceipt || !lastReceipt.dare_copy) return;
+  try {
+    await navigator.clipboard.writeText(lastReceipt.dare_copy);
+    document.getElementById('copy-note').textContent = 'Copied. The dare includes the excerpt disclaimer.';
+  } catch (e) {
+    document.getElementById('copy-note').textContent = lastReceipt.dare_copy;
+  }
+};
 </script>
 </body>
 </html>
