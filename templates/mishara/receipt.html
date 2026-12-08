@@ -47,6 +47,10 @@ h1{font-family:'Fraunces',Georgia,serif;font-size:1.7rem;margin:24px 0 12px}
     <div class="row"><span>Hash</span><span class="mono">{{ receipt.hash }}</span></div>
     {% if receipt.rap_line %}<p style="margin-top:14px"><strong>{{ receipt.rap_line }}</strong></p>{% endif %}
     <p class="muted" style="margin-top:14px">{{ receipt.disclaimer or receipt.explanation }}</p>
+    {% if receipt.tool_log %}
+    <p class="muted" style="margin-top:14px">Tool log</p>
+    <pre class="mono" style="white-space:pre-wrap;margin-top:6px">{{ receipt.tool_log | tojson }}</pre>
+    {% endif %}
     {% if receipt.dare_copy %}
     <pre class="mono" style="white-space:pre-wrap;margin-top:14px">{{ receipt.dare_copy }}</pre>
     {% endif %}

@@ -60,7 +60,7 @@ Cutover checklist:
 | POST | `/confess` | Hook 1: fetch allowlisted share URL, sign via Velaru, return dunk card |
 | GET | `/receipt/<hash>/og.png` | FETCHED OG card |
 | GET | `/receipt/<hash>/dare.txt` | Dare clipboard (includes excerpt disclaimer) |
-| POST | `/submit` | Written Harm Receipt (no share URL) via Velaru |
+| POST | `/submit` | Written Harm Receipt (no share URL) via Velaru. Explanation may call one allowlisted tool (`lookup_pattern_count`); `receipt.tool_log` is stored on the receipt cache row. Unknown tools are denied. |
 | POST | `/checkout` | Demand Pack / Advocate Bundle |
 | GET/POST | `/unlock/<token>` | Paid fulfillment |
 | POST | `/demand-letter` | Requires paid unlock token |
