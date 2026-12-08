@@ -23,7 +23,9 @@ from datetime import datetime, timezone
 from typing import Any
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, render_template, request, url_for
+from flask import Flask, Response, jsonify, render_template, request, url_for
+
+import mishara_confess as confess
 
 load_dotenv()
 
@@ -44,8 +46,12 @@ PRODUCTS = {
         "name": "Harm Receipt",
         "price_cents": 0,
         "price_label": "Free",
-        "blurb": "Describe the denial. Get a Velaru-signed receipt and verify URL.",
-        "includes": ["Velaru-signed receipt", "Stranger verify URL", "Plain-English next step"],
+        "blurb": "Paste a public AI share link. Get a FETCHED dunk card a stranger can verify.",
+        "includes": [
+            "Velaru-signed FETCHED receipt",
+            "Stranger verify URL",
+            "Dare copy + excerpt disclaimer",
+        ],
     },
     "demand_pack": {
         "id": "demand_pack",
@@ -314,24 +320,144 @@ def velaru_health_ok() -> bool:
         return False
 
 
+ALLOWED_TOOL = "lookup_pattern_count"
+OPENAI_TOOLS = [
+    {
+        "type": "function",
+        "function": {
+            "name": ALLOWED_TOOL,
+            "description": (
+                "Count existing Mishara reports for a platform and harm domain. "
+                "Call this once before writing the explanation."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "platform": {"type": "string"},
+                    "domain": {
+                        "type": "string",
+                        "description": "Velaru domain such as tenant_screening",
+                    },
+                },
+                "required": ["platform", "domain"],
+            },
+        },
+    }
+]
+
+
+def lookup_pattern_count(platform: str, domain: str) -> dict[str, Any]:
+    """DB search the model is allowed to request. Runs in this process, not in the model."""
+    plat = normalize_platform(platform)
+    dom = (domain or "").strip()
+    with get_db() as conn:
+        row = conn.execute(
+            "SELECT count FROM patterns WHERE platform = ? AND domain = ?",
+            (plat, dom),
+        ).fetchone()
+    return {"ok": True, "platform": plat, "domain": dom, "count": int(row[0]) if row else 0}
+
+
+def run_model_tool(name: str, arguments: dict) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Execute one allowlisted tool. Unknown names are denied and not run."""
+    args = arguments if isinstance(arguments, dict) else {}
+    log: dict[str, Any] = {"name": name, "args": args}
+    if name != ALLOWED_TOOL:
+        log["denied"] = True
+        log["reason"] = "unknown_tool"
+        return {"ok": False, "error": "unknown_tool"}, log
+    result = lookup_pattern_count(
+        str(args.get("platform") or ""),
+        str(args.get("domain") or ""),
+    )
+    log["denied"] = False
+    log["result"] = result
+    return result, log
+
+
+def _parse_tool_arguments(raw: str | None) -> dict[str, Any]:
+    try:
+        parsed = json.loads(raw or "{}")
+    except json.JSONDecodeError:
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
+
+
 def openai_text(system_prompt: str, user_prompt: str, max_tokens: int = 900) -> str | None:
+    text, _log = openai_with_optional_tools(
+        system_prompt, user_prompt, max_tokens=max_tokens, use_tools=False
+    )
+    return text
+
+
+def openai_with_optional_tools(
+    system_prompt: str,
+    user_prompt: str,
+    *,
+    max_tokens: int = 900,
+    use_tools: bool = False,
+) -> tuple[str | None, list[dict[str, Any]]]:
     if not os.environ.get("OPENAI_API_KEY"):
-        return None
+        return None, []
+    log: list[dict[str, Any]] = []
     try:
         from openai import OpenAI
 
         client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
-        resp = client.chat.completions.create(
-            model=os.getenv("MISHARA_OPENAI_MODEL", "gpt-4o-mini"),
-            max_tokens=max_tokens,
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-        )
-        return (resp.choices[0].message.content or "").strip() or None
+        model = os.getenv("MISHARA_OPENAI_MODEL", "gpt-4o-mini")
+        messages: list[dict[str, Any]] = [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ]
+        kwargs: dict[str, Any] = {
+            "model": model,
+            "max_tokens": max_tokens,
+            "messages": messages,
+        }
+        if use_tools:
+            kwargs["tools"] = OPENAI_TOOLS
+        resp = client.chat.completions.create(**kwargs)
+        msg = resp.choices[0].message
+        tool_calls = getattr(msg, "tool_calls", None) or []
+        if use_tools and tool_calls:
+            messages.append(
+                {
+                    "role": "assistant",
+                    "content": msg.content,
+                    "tool_calls": [
+                        {
+                            "id": tc.id,
+                            "type": "function",
+                            "function": {
+                                "name": tc.function.name,
+                                "arguments": tc.function.arguments or "{}",
+                            },
+                        }
+                        for tc in tool_calls
+                    ],
+                }
+            )
+            for tc in tool_calls:
+                args = _parse_tool_arguments(tc.function.arguments)
+                result, entry = run_model_tool(tc.function.name, args)
+                log.append(entry)
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": tc.id,
+                        "content": json.dumps(result),
+                    }
+                )
+            resp = client.chat.completions.create(
+                model=model,
+                max_tokens=max_tokens,
+                messages=messages,
+            )
+            msg = resp.choices[0].message
+        text = (msg.content or "").strip() or None
+        return text, log
     except Exception:
-        return None
+        return None, log
 
 
 def fallback_explanation(classification: str, velaru_domain: str, reason: str = "") -> str:
@@ -350,18 +476,38 @@ def fallback_explanation(classification: str, velaru_domain: str, reason: str = 
     )
 
 
-def plain_english_explanation(classification: str, velaru_domain: str, description: str, reason: str = "") -> str:
+def explain_receipt(
+    classification: str,
+    velaru_domain: str,
+    description: str,
+    reason: str = "",
+    platform: str = "",
+) -> tuple[str, list[dict[str, Any]]]:
     system = (
         "You are Mishara's plain-English AI rights advisor for a harmed person. "
         "Explain in 2-3 sentences what the classification means. Be warm and concrete. "
         "Never say you cannot give legal advice — say 'Here is what you should know.' "
-        "End with one action they can take today."
+        "End with one action they can take today. "
+        "You may call lookup_pattern_count once to see how many similar reports already exist. "
+        "Do not invent a count. If the tool is denied, ignore it."
     )
     user = (
-        f"Domain: {velaru_domain}\nClassification: {classification}\nReason: {reason}\n"
-        f"Description summary: {description[:500]}"
+        f"Platform: {platform}\nDomain: {velaru_domain}\nClassification: {classification}\n"
+        f"Reason: {reason}\nDescription summary: {description[:500]}"
     )
-    return openai_text(system, user, max_tokens=320) or fallback_explanation(classification, velaru_domain, reason)
+    text, log = openai_with_optional_tools(
+        system, user, max_tokens=320, use_tools=True
+    )
+    if text:
+        return text, log
+    return fallback_explanation(classification, velaru_domain, reason), log
+
+
+def plain_english_explanation(
+    classification: str, velaru_domain: str, description: str, reason: str = ""
+) -> str:
+    text, _log = explain_receipt(classification, velaru_domain, description, reason)
+    return text
 
 
 def generate_demand_letter(
@@ -822,6 +968,8 @@ def index():
         velaru_verify=VELARU_VERIFY,
         velaru_base=VELARU_BASE,
         contact_email=CONTACT_EMAIL,
+        disclaimer_short=confess.DISCLAIMER_SHORT,
+        disclaimer_full=confess.DISCLAIMER_FULL,
     )
 
 
@@ -871,6 +1019,7 @@ def health():
             "status": "ok",
             "service": "mishara",
             "products": list(PRODUCTS.keys()),
+            "hook1": "confess",
             "velaru_reachable": velaru_health_ok(),
             "velaru_base": VELARU_BASE,
             "payments": PAYMENTS_MODE,
@@ -907,9 +1056,15 @@ def submit():
     except ValueError as e:
         return jsonify({"error": True, "message": str(e)}), 502
 
-    receipt["explanation"] = plain_english_explanation(
-        receipt["classification"], velaru_domain, description, receipt.get("reason") or ""
+    explanation, tool_log = explain_receipt(
+        receipt["classification"],
+        velaru_domain,
+        description,
+        receipt.get("reason") or "",
+        platform=platform,
     )
+    receipt["explanation"] = explanation
+    receipt["tool_log"] = tool_log
     receipt["rights"] = RIGHTS_BY_DOMAIN.get(velaru_domain, RIGHTS_BY_DOMAIN["companion"])
     receipt["help_links"] = HELP_RESOURCES.get(velaru_domain, HELP_RESOURCES["companion"])
     receipt["description_fingerprint"] = hashlib.sha256(description.encode("utf-8")).hexdigest()[:16]
@@ -939,6 +1094,126 @@ def submit():
             "receipt_page": url_for("receipt_page", receipt_hash=receipt["hash"]),
         }
     )
+
+
+def _mint_confess_receipt(
+    *,
+    share_url: str,
+    cost_note: str,
+    contribute_pattern: bool,
+) -> dict:
+    canonical, platform = confess.check_share_url(share_url)
+    html = confess.fetch_share(canonical).decode("utf-8", errors="replace")
+    turns = confess.parse_share_html(html)
+    if not turns:
+        raise confess.ConfessError(
+            "Could not read a conversation from that share. If the page needs a login, it is not public."
+        )
+    quote = confess.pick_quote(turns)
+    transcript = confess.canonical_transcript(canonical, platform, turns)
+    harm_type = confess.harm_type_for(quote, cost_note)
+    harm = HARM_TYPES[harm_type]
+    velaru_data, err = velaru_classify(transcript, harm["velaru_domain"])
+    if err:
+        raise RuntimeError(err)
+    receipt = extract_velaru_receipt(velaru_data, platform, harm_type, None)
+    receipt["provenance"] = confess.PROVENANCE_FETCHED
+    receipt["disclaimer"] = confess.DISCLAIMER_FULL
+    receipt["disclaimer_short"] = confess.DISCLAIMER_SHORT
+    receipt["quote"] = quote
+    receipt["rap_line"] = confess.rap_line(quote)
+    receipt["source_url"] = canonical
+    receipt["cost_note"] = cost_note
+    receipt["cost_note_signed"] = False
+    receipt["turn_count"] = len(turns)
+    receipt["transcript_sha256"] = hashlib.sha256(transcript.encode("utf-8")).hexdigest()
+    receipt["explanation"] = (
+        f"{confess.DISCLAIMER_FULL} Platform name is taken from the share host, not from you."
+    )
+    receipt["rights"] = RIGHTS_BY_DOMAIN.get(harm["velaru_domain"], RIGHTS_BY_DOMAIN["companion"])
+    receipt["help_links"] = HELP_RESOURCES.get(harm["velaru_domain"], HELP_RESOURCES["companion"])
+    billed = confess.looks_billed(quote, cost_note)
+    receipt["dare_copy"] = confess.dare_copy(
+        platform=platform, verify_url=receipt["verify_url"], billed=billed
+    )
+    receipt["og_url"] = url_for("confess_og", receipt_hash=receipt["hash"])
+    receipt["card_url"] = url_for("receipt_page", receipt_hash=receipt["hash"])
+    pattern_count = 0
+    pattern_level = "building"
+    pattern_message = ""
+    if contribute_pattern:
+        pattern_count = record_submission(
+            platform,
+            harm["velaru_domain"],
+            harm_type,
+            receipt["classification"],
+            receipt["hash"],
+            None,
+        )
+        pattern_level, pattern_message = pattern_status(pattern_count)
+    cache_receipt(receipt)
+    return {
+        "ok": True,
+        "product": PRODUCTS["harm_receipt"],
+        "receipt": receipt,
+        "pattern": {"count": pattern_count, "level": pattern_level, "message": pattern_message},
+        "upsells": [PRODUCTS["demand_pack"], PRODUCTS["advocate_bundle"]],
+        "receipt_page": receipt["card_url"],
+        "limitation": (
+            "FETCHED proves this public share was retrieved and signed. "
+            "It does not prove the thread is representative of normal usage. "
+            "Baited gotcha chats are a known cost of this mechanic."
+        ),
+    }
+
+
+@app.route("/confess", methods=["POST"])
+def confess_submit():
+    body = request.get_json(silent=True) or {}
+    share_url = (body.get("share_url") or body.get("url") or "").strip()
+    cost_note = (body.get("cost_note") or "").strip()[:200]
+    contribute_pattern = bool(body.get("contribute_pattern", True))
+    if body.get("platform"):
+        return jsonify(
+            {
+                "error": True,
+                "message": "Platform is taken from the share host. Do not send a platform name.",
+            }
+        ), 400
+    try:
+        payload = _mint_confess_receipt(
+            share_url=share_url,
+            cost_note=cost_note,
+            contribute_pattern=contribute_pattern,
+        )
+    except confess.ConfessError as e:
+        return jsonify({"error": True, "message": str(e)}), 400
+    except RuntimeError as e:
+        return jsonify({"error": True, "message": f"Could not generate receipt: {e}"}), 502
+    except ValueError as e:
+        return jsonify({"error": True, "message": str(e)}), 502
+    return jsonify(payload)
+
+
+@app.route("/receipt/<receipt_hash>/og.png")
+def confess_og(receipt_hash: str):
+    cached = load_receipt(receipt_hash)
+    if not cached or cached.get("provenance") != confess.PROVENANCE_FETCHED:
+        return jsonify({"error": True, "message": "No FETCHED card for that id."}), 404
+    png = confess.render_og_png(
+        platform=cached.get("platform") or "",
+        quote=cached.get("quote") or "",
+        hash_short=confess.short_hash(cached.get("hash")),
+    )
+    return Response(png, mimetype="image/png")
+
+
+@app.route("/receipt/<receipt_hash>/dare.txt")
+def confess_dare(receipt_hash: str):
+    cached = load_receipt(receipt_hash)
+    if not cached or not cached.get("dare_copy"):
+        return jsonify({"error": True, "message": "No dare copy for that id."}), 404
+    return Response(cached["dare_copy"], mimetype="text/plain; charset=utf-8")
 
 
 @app.route("/checkout", methods=["POST"])

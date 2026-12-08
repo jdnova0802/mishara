@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Receipt — Mishara</title>
+{% if receipt and receipt.provenance == 'FETCHED' %}
+<meta name="description" content="{{ receipt.disclaimer_short }}">
+<meta property="og:title" content="{{ receipt.rap_line }}">
+<meta property="og:description" content="{{ receipt.disclaimer_short }}">
+<meta property="og:image" content="{{ request.url_root.rstrip('/') }}/receipt/{{ receipt.hash }}/og.png">
+{% endif %}
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F3EEE4;--surface:#FFFDF9;--ink:#1A1714;--muted:#5C564E;--teal:#0A5C5F;--ember:#B85A2A;--line:#E2D9CC}
@@ -28,12 +34,26 @@ h1{font-family:'Fraunces',Georgia,serif;font-size:1.7rem;margin:24px 0 12px}
   <a class="brand" href="/">Mishara</a>
   <h1>Harm Receipt</h1>
   {% if receipt %}
+  {% if receipt.provenance == 'FETCHED' %}
+  <img alt="{{ receipt.rap_line }} {{ receipt.disclaimer_short }}" src="{{ url_for('confess_og', receipt_hash=receipt.hash) }}" style="width:100%;border-radius:12px;margin:12px 0">
+  {% endif %}
   <div class="card">
     <div class="row"><span>Platform</span><strong>{{ receipt.platform }}</strong></div>
+    {% if receipt.provenance %}
+    <div class="row"><span>Provenance</span><strong>{{ receipt.provenance }}</strong></div>
+    {% endif %}
     <div class="row"><span>Harm</span><strong>{{ receipt.harm_label }}</strong></div>
     <div class="row"><span>Classification</span><strong>{{ receipt.classification }}</strong></div>
     <div class="row"><span>Hash</span><span class="mono">{{ receipt.hash }}</span></div>
-    <p class="muted" style="margin-top:14px">{{ receipt.explanation }}</p>
+    {% if receipt.rap_line %}<p style="margin-top:14px"><strong>{{ receipt.rap_line }}</strong></p>{% endif %}
+    <p class="muted" style="margin-top:14px">{{ receipt.disclaimer or receipt.explanation }}</p>
+    {% if receipt.tool_log %}
+    <p class="muted" style="margin-top:14px">Tool log</p>
+    <pre class="mono" style="white-space:pre-wrap;margin-top:6px">{{ receipt.tool_log | tojson }}</pre>
+    {% endif %}
+    {% if receipt.dare_copy %}
+    <pre class="mono" style="white-space:pre-wrap;margin-top:14px">{{ receipt.dare_copy }}</pre>
+    {% endif %}
     <a class="btn" href="{{ receipt.verify_url }}" target="_blank" rel="noopener">Verify on Velaru</a>
   </div>
   <div class="upsell">

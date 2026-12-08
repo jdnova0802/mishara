@@ -8,7 +8,7 @@ Consumer door for Nisaba LLC — powered by Velaru. Not Gate. Not Erra.
 
 | SKU | Price | What you get |
 |-----|-------|--------------|
-| **Harm Receipt** | Free | Velaru-signed receipt + stranger verify URL + plain-English next step |
+| **Harm Receipt** | Free | FETCHED dunk card from a public share URL + stranger verify URL + dare copy |
 | **Demand Pack** | $99 | Receipt + FCRA/ECOA/hiring-tool rights map + demand letter (Exhibit A = receipt hash) |
 | **Advocate Bundle** | $499 | Demand Pack + anonymous pattern join/alert email + advocate export (JSON + TXT) |
 
@@ -55,15 +55,22 @@ Cutover checklist:
 
 | Method | Path | Notes |
 |--------|------|-------|
-| GET | `/` | Product surface + Harm Receipt flow |
+| GET | `/` | Product surface + FETCHED confess flow |
 | GET | `/products.json` | Machine-readable SKUs |
-| POST | `/submit` | Free Harm Receipt via Velaru |
+| POST | `/confess` | Hook 1: fetch allowlisted share URL, sign via Velaru, return dunk card |
+| GET | `/receipt/<hash>/og.png` | FETCHED OG card |
+| GET | `/receipt/<hash>/dare.txt` | Dare clipboard (includes excerpt disclaimer) |
+| POST | `/submit` | Written Harm Receipt (no share URL) via Velaru. Explanation may call one allowlisted tool (`lookup_pattern_count`); `receipt.tool_log` is stored on the receipt cache row. Unknown tools are denied. |
 | POST | `/checkout` | Demand Pack / Advocate Bundle |
 | GET/POST | `/unlock/<token>` | Paid fulfillment |
 | POST | `/demand-letter` | Requires paid unlock token |
 | GET | `/pattern` | Anonymous counts |
 | POST | `/join-pattern` | Advocate Bundle alerts (email hashed) |
 | GET | `/health` | Health |
+
+## Hook 1 decisions
+
+Locked in `docs/mishara/HOOK1.md`: keep named platforms (ChatGPT / Claude / Gemini from the **host**, never the submitter) with a permanent excerpt/fairness disclaimer on every card; baited gotcha chats are a known limitation of FETCHED, accepted at launch.
 
 ## Privacy
 
