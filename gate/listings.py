@@ -67,7 +67,7 @@ def listings_manifest(public_url: str, contact_email: str) -> dict:
                 "ui_bind": f"{public_url}/listings/guidewire-gosu-prebind.gs",
                 "renewal_auto_bind": f"{public_url}/listings/guidewire-renewal-prebind.gs",
                 "note": (
-                    "Qusar wedge: agents draft, Gate owns bind. "
+                    "Qusar wedge: agents draft; your bind mouth stays yours. "
                     "Paperwork. Not a production weld until a carrier bind-only path is live. "
                     "Gosu paste closes UI Bind and midnight renewal."
                 ),
@@ -675,7 +675,7 @@ def guidewire_packet(public_url: str, contact_email: str) -> dict:
         "integration_target": "Guidewire InsuranceSuite PolicyCenter — bind-only / bind-and-issue",
         "qusar": {
             "release": "Guidewire Qusar (Aug 2026) — Agentic Framework GA + MCP",
-            "wedge": "Qusar agents draft. Gate owns bind.",
+            "wedge": "Qusar agents draft. Your bind mouth stays yours.",
             "plate": f"{public_url}/for/qusar",
             "note": (
                 "Guidewire Policy Change agents still require human review before bind. "
@@ -684,7 +684,7 @@ def guidewire_packet(public_url: str, contact_email: str) -> dict:
             ),
         },
         "one_liner": (
-            "Qusar agents draft; Gate owns bind. "
+            "Qusar agents draft; Gate is the clearance receipt on bind-and-issue, not a Guidewire replacement. "
             "Agent cannot bind if the fuse is DEAD. ALLOW/BLOCK + stranger-verifiable restraint receipt."
         ),
         "problem": (
