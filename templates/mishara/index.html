@@ -3,8 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mishara — when an AI decision already hurt you</title>
-<meta name="description" content="Harm Receipt, Demand Pack, Advocate Bundle. Velaru-signed proof after an AI denial. Not Gate. The human door.">
+<title>Mishara — the AI already said no</title>
+<meta name="description" content="The AI already said no. Get a Harm Receipt a stranger can check. Free.">
+<meta property="og:title" content="The AI already said no.">
+<meta property="og:description" content="Get a Harm Receipt a stranger can check. Free.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The AI already said no.">
+<meta name="twitter:description" content="Get a Harm Receipt a stranger can check. Free.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -27,9 +33,15 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rg
 .brand span{display:block;font-family:'IBM Plex Sans',sans-serif;font-size:.68rem;font-weight:500;color:var(--muted);letter-spacing:.02em}
 nav a{margin-left:14px;font-size:.9rem;color:var(--muted);text-decoration:none;font-weight:500}
 nav a:hover{color:var(--teal)}
-.hero{padding:42px 0 18px}
-.hero h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(2rem,6vw,2.75rem);line-height:1.12;margin-bottom:14px}
-.hero p{color:var(--muted);font-size:1.05rem;max-width:38rem}
+.hero{padding:36px 0 8px}
+.hero h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(2rem,6vw,2.75rem);line-height:1.12;margin-bottom:12px}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:34rem}
+.later{margin-top:36px;padding-top:8px;border-top:1px solid var(--line)}
+.later summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:.92rem}
+.later .products{margin-top:14px}
+.explain{margin-top:14px;color:var(--muted);font-size:.92rem}
+.explain summary{cursor:pointer;font-weight:600;color:var(--teal)}
+.explain .body{margin-top:10px}
 .products{display:grid;gap:12px;margin:28px 0 8px}
 .product{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow)}
 .product h2{font-family:'Fraunces',Georgia,serif;font-size:1.2rem;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
@@ -71,7 +83,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:v
   <div class="nav">
     <a class="brand" href="/">Mishara<span>When the act already hurt someone</span></a>
     <nav>
-      <a href="#products">Products</a>
+      <a href="#flow">Start</a>
       <a href="/about">About</a>
       <a href="{{ velaru_verify }}" target="_blank" rel="noopener">Verify</a>
     </nav>
@@ -80,19 +92,8 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:v
 
 <main class="wrap">
   <section class="hero">
-    <h1>Mishara</h1>
-    <p>When an AI denial already hit hiring, housing, credit, or a gig account — get a Velaru-signed receipt a stranger can verify. Then, if you need it, a demand letter or an advocate export.</p>
-  </section>
-
-  <section class="products" id="products">
-    {% for key in ['harm_receipt','demand_pack','advocate_bundle'] %}
-    {% set p = products[key] %}
-    <article class="product">
-      <h2>{{ p.name }} <span class="price">{{ p.price_label }}</span></h2>
-      <p>{{ p.blurb }}</p>
-      <ul>{% for item in p.includes %}<li>{{ item }}</li>{% endfor %}</ul>
-    </article>
-    {% endfor %}
+    <h1>The AI already said no.</h1>
+    <p>Get a receipt a stranger can check. Free.</p>
   </section>
 
   <section class="card" id="flow">
@@ -117,19 +118,36 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:v
       Add anonymized pattern (platform + domain only)
     </label>
     <button class="btn btn-primary" id="btn-submit" type="button">Get Harm Receipt — free</button>
-    <p class="note">Powered by Velaru. Mishara does not sell Gate welds or Erra signal sprints.</p>
+    <p class="note">Free. Not legal advice.</p>
     <div id="err" class="error hidden"></div>
   </section>
 
   <section class="card hidden" id="result">
     <div class="label">Your Harm Receipt</div>
     <div class="receipt" id="receipt-card"></div>
-    <div class="upsell">
-      <button class="btn btn-ember" id="btn-demand" type="button">Unlock Demand Pack — $99</button>
-      <button class="btn btn-secondary" id="btn-advocate" type="button">Unlock Advocate Bundle — $499</button>
-    </div>
-    <p class="note" id="checkout-note"></p>
+    <details class="later" id="after-receipt">
+      <summary>Need a letter you can send?</summary>
+      <div class="upsell">
+        <button class="btn btn-ember" id="btn-demand" type="button">Unlock Demand Pack — $99</button>
+        <button class="btn btn-secondary" id="btn-advocate" type="button">Unlock Advocate Bundle — $499</button>
+      </div>
+      <p class="note" id="checkout-note"></p>
+    </details>
   </section>
+
+  <details class="later" id="products">
+    <summary>Need a letter later?</summary>
+    <section class="products">
+      {% for key in ['harm_receipt','demand_pack','advocate_bundle'] %}
+      {% set p = products[key] %}
+      <article class="product">
+        <h2>{{ p.name }} <span class="price">{{ p.price_label }}</span></h2>
+        <p>{{ p.blurb }}</p>
+        <ul>{% for item in p.includes %}<li>{{ item }}</li>{% endfor %}</ul>
+      </article>
+      {% endfor %}
+    </section>
+  </details>
 </main>
 
 <footer>
@@ -171,9 +189,13 @@ function renderReceipt(r, pattern) {
       <div class="row"><span>Classification</span><strong>${esc(r.classification)}</strong></div>
       <div class="row"><span>Hash</span><span class="mono">${esc(r.hash)}</span></div>
       <div class="row"><span>Verify</span><a href="${esc(r.verify_url)}" target="_blank" rel="noopener">Open verify URL</a></div>
-      <p style="margin-top:14px">${esc(r.explanation)}</p>
-      <p style="margin-top:12px;font-size:.88rem;color:var(--muted)">${esc((pattern && pattern.message) || '')}</p>
-      <ul style="margin-top:12px;padding-left:1.1rem">${(r.rights||[]).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <details class="explain"><summary>What this means</summary>
+        <div class="body">
+          <p>${esc(r.explanation)}</p>
+          <p style="margin-top:12px">${esc((pattern && pattern.message) || '')}</p>
+          <ul style="margin-top:12px;padding-left:1.1rem">${(r.rights||[]).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>
+      </details>
     </div>`;
 }
 

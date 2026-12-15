@@ -36,10 +36,13 @@ h1{font-family:'Fraunces',Georgia,serif;font-size:1.7rem;margin:24px 0 12px}
     <p class="muted" style="margin-top:14px">{{ receipt.explanation }}</p>
     <a class="btn" href="{{ receipt.verify_url }}" target="_blank" rel="noopener">Verify on Velaru</a>
   </div>
-  <div class="upsell">
-    <a class="btn-ember" href="/#flow">Upgrade to Demand Pack — {{ products.demand_pack.price_label }}</a>
-    <a class="btn-secondary" href="/#flow">Advocate Bundle — {{ products.advocate_bundle.price_label }}</a>
-  </div>
+  <details class="upsell">
+    <summary style="cursor:pointer;font-weight:600;color:var(--muted)">Need a letter you can send?</summary>
+    <div style="display:grid;gap:10px;margin-top:12px">
+      <a class="btn-ember" href="/#flow">Unlock Demand Pack — {{ products.demand_pack.price_label }}</a>
+      <a class="btn-secondary" href="/#flow">Advocate Bundle — {{ products.advocate_bundle.price_label }}</a>
+    </div>
+  </details>
   {% else %}
   <div class="card">
     <p>Receipt <code>{{ receipt_hash[:20] }}…</code> is not in this Mishara cache.</p>

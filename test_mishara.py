@@ -56,6 +56,20 @@ class MisharaProductsTest(unittest.TestCase):
         self.assertIn("Demand Pack", text)
         self.assertIn("Advocate Bundle", text)
 
+    def test_home_leads_with_receipt_not_price(self):
+        text = self.c.get("/").get_data(as_text=True)
+        punch = text.find("The AI already said no.")
+        cta = text.find("Get Harm Receipt")
+        price = text.find("$99")
+        flow = text.find('id="flow"')
+        products = text.find('id="products"')
+        self.assertNotEqual(punch, -1)
+        self.assertLess(punch, price)
+        self.assertLess(cta, price)
+        self.assertLess(flow, products)
+        self.assertNotIn("Gate welds", text)
+        self.assertIn("Get a receipt a stranger can check", text)
+
     def _submit(self):
         with mock.patch.object(app, "velaru_classify", return_value=(FAKE_VELARU, None)):
             with mock.patch.object(
