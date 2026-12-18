@@ -190,6 +190,9 @@ function esc(s) {
 }
 
 function renderReceipt(r, pattern) {
+  const tool = (r.tool_log && r.tool_log.length)
+    ? `<p class="muted" style="margin-top:14px">Tool log</p><pre class="mono" style="white-space:pre-wrap;margin-top:6px">${esc(JSON.stringify(r.tool_log, null, 2))}</pre>`
+    : '';
   document.getElementById('receipt-card').innerHTML = `
     <div class="receipt-head"><strong>MISHARA RECEIPT</strong><div style="opacity:.9;font-size:.85rem;margin-top:4px">Independent Velaru record</div></div>
     <div class="receipt-body">
@@ -197,8 +200,10 @@ function renderReceipt(r, pattern) {
       <div class="row"><span>Harm</span><strong>${esc(r.harm_label)}</strong></div>
       <div class="row"><span>Classification</span><strong>${esc(r.classification)}</strong></div>
       <div class="row"><span>Hash</span><span class="mono">${esc(r.hash)}</span></div>
+      <div class="row"><span>Stored row</span><a href="/receipt/${esc(r.hash)}">Open receipt page</a></div>
       <div class="row"><span>Verify</span><a href="${esc(r.verify_url)}" target="_blank" rel="noopener">Open verify URL</a></div>
       <p style="margin-top:14px">${esc(r.explanation)}</p>
+      ${tool}
       <p style="margin-top:12px;font-size:.88rem;color:var(--muted)">${esc((pattern && pattern.message) || '')}</p>
       <ul style="margin-top:12px;padding-left:1.1rem">${(r.rights||[]).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     </div>`;
