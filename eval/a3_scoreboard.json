@@ -1,0 +1,10 @@
+{
+  "phase": "A3",
+  "fixtures": 24,
+  "pass_rate": 1.0,
+  "passed": 24,
+  "failed": 0,
+  "pass_rate_before_strip_invented_counts": 0.7917,
+  "change_that_improved_score": "strip_invented_counts: drop made-up report/complaint counts unless lookup_pattern_count succeeded",
+  "failures": []
+}

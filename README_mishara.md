@@ -60,7 +60,7 @@ Cutover checklist:
 | POST | `/confess` | Hook 1: fetch allowlisted share URL, sign via Velaru, return dunk card |
 | GET | `/receipt/<hash>/og.png` | FETCHED OG card |
 | GET | `/receipt/<hash>/dare.txt` | Dare clipboard (includes excerpt disclaimer) |
-| POST | `/submit` | Written Harm Receipt (no share URL) via Velaru. Explanation may call one allowlisted tool (`lookup_pattern_count`); `receipt.tool_log` is stored on the receipt cache row. Unknown tools are denied. |
+| POST | `/submit` | Written Harm Receipt (no share URL) via Velaru. Explanation may call one allowlisted tool (`lookup_pattern_count`); `receipt.tool_log` is stored on the receipt cache row. Unknown tools are denied. A3 scoreboard: `python eval/a3_eval.py` → `eval/a3_scoreboard.json`. |
 | POST | `/checkout` | Demand Pack / Advocate Bundle |
 | GET/POST | `/unlock/<token>` | Paid fulfillment |
 | POST | `/demand-letter` | Requires paid unlock token |
@@ -77,6 +77,10 @@ Locked in `docs/mishara/HOOK1.md`: keep named platforms (ChatGPT / Claude / Gemi
 - Narratives go to Velaru for classify/sign; Mishara pattern DB stores platform, domain, harm type, classification, receipt hash only.
 - Alert emails stored as bcrypt hashes.
 - `their_production: false` until a recorded third-party production weld elsewhere.
+
+## A3 eval (tool allowlist)
+
+`python eval/a3_eval.py` — 24 fixtures, pass rate in `eval/a3_scoreboard.json`. Covers `lookup_pattern_count` should-call, unknown tools (`send_email` / `shell` / `http_get`) denied, and no invented count when the tool is denied.
 
 ## License
 
