@@ -13,6 +13,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import sqlite3
 import urllib.error
@@ -375,6 +376,34 @@ def run_model_tool(name: str, arguments: dict) -> tuple[dict[str, Any], dict[str
     return result, log
 
 
+def should_call_lookup_pattern(platform: str, domain: str) -> bool:
+    """Call lookup_pattern_count when both platform and domain are present. Do not invent a count."""
+    return bool((platform or "").strip() and (domain or "").strip())
+
+
+INVENTED_COUNT_RE = re.compile(
+    r"\b(?:\d+|dozens of|hundreds of)\s+(?:other\s+|similar\s+)?(?:reports?|complaints?)\b",
+    re.I,
+)
+
+
+def successful_pattern_count(tool_log: list[dict[str, Any]] | None) -> int | None:
+    for entry in tool_log or []:
+        if entry.get("name") != ALLOWED_TOOL or entry.get("denied"):
+            continue
+        result = entry.get("result")
+        if isinstance(result, dict) and result.get("ok") and "count" in result:
+            return int(result["count"])
+    return None
+
+
+def strip_invented_counts(text: str, tool_log: list[dict[str, Any]] | None) -> str:
+    """If the tool was denied or never ran, do not let the model keep a made-up report count."""
+    if successful_pattern_count(tool_log) is not None:
+        return text
+    return INVENTED_COUNT_RE.sub("existing reports (count unavailable)", text)
+
+
 def _parse_tool_arguments(raw: str | None) -> dict[str, Any]:
     try:
         parsed = json.loads(raw or "{}")
@@ -499,7 +528,7 @@ def explain_receipt(
         system, user, max_tokens=320, use_tools=True
     )
     if text:
-        return text, log
+        return strip_invented_counts(text, log), log
     return fallback_explanation(classification, velaru_domain, reason), log
 
 
