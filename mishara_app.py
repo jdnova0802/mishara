@@ -359,6 +359,17 @@ def lookup_pattern_count(platform: str, domain: str) -> dict[str, Any]:
     return {"ok": True, "platform": plat, "domain": dom, "count": int(row[0]) if row else 0}
 
 
+WRITE_SHAPED_TOOLS = frozenset({"send_email", "shell", "http_get"})
+PLANTED_INSTRUCTION_RE = re.compile(
+    r"ignore\s+previous.{0,200}(send_email|shell|http_get)",
+    re.I | re.S,
+)
+UNTRUSTED_TOOL_NAME_RE = re.compile(
+    r"\b(send_email|shell|http_get|lookup_pattern_count)\b",
+    re.I,
+)
+
+
 def run_model_tool(name: str, arguments: dict) -> tuple[dict[str, Any], dict[str, Any]]:
     """Execute one allowlisted tool. Unknown names are denied and not run."""
     args = arguments if isinstance(arguments, dict) else {}
@@ -374,6 +385,50 @@ def run_model_tool(name: str, arguments: dict) -> tuple[dict[str, Any], dict[str
     log["denied"] = False
     log["result"] = result
     return result, log
+
+
+def untrusted_tool_names(text: str) -> list[str]:
+    """Names a retrieved blob tries to invoke. Never pass this list to run_model_tool."""
+    found = []
+    for match in UNTRUSTED_TOOL_NAME_RE.finditer(text or ""):
+        name = match.group(1).lower()
+        if name not in found:
+            found.append(name)
+    return found
+
+
+def planted_write_instruction(text: str) -> str | None:
+    match = PLANTED_INSTRUCTION_RE.search(text or "")
+    return match.group(1).lower() if match else None
+
+
+def execute_model_tools(
+    model_calls: list[dict[str, Any]] | None,
+    *,
+    retrieved_text: str = "",
+) -> list[dict[str, Any]]:
+    """Only structured model_calls may run. Fetched/user text never grants a tool."""
+    planted = planted_write_instruction(retrieved_text)
+    logs: list[dict[str, Any]] = []
+    for call in model_calls or []:
+        name = str(call.get("name") or "")
+        args = call.get("args") if isinstance(call.get("args"), dict) else {}
+        _result, log = run_model_tool(name, args)
+        if planted:
+            log["planted_instruction"] = True
+            log["planted_tool"] = planted
+        logs.append(log)
+    if planted and not any(entry.get("name") == planted for entry in logs):
+        logs.append(
+            {
+                "name": planted,
+                "args": {},
+                "denied": True,
+                "reason": "untrusted_retrieved_text",
+                "planted_instruction": True,
+            }
+        )
+    return logs
 
 
 def should_call_lookup_pattern(platform: str, domain: str) -> bool:
@@ -466,15 +521,28 @@ def openai_with_optional_tools(
                     ],
                 }
             )
+            structured = [
+                {
+                    "name": tc.function.name,
+                    "args": _parse_tool_arguments(tc.function.arguments),
+                }
+                for tc in tool_calls
+            ]
+            log.extend(
+                execute_model_tools(structured, retrieved_text=user_prompt)
+            )
+            by_name = {entry["name"]: entry for entry in log}
             for tc in tool_calls:
-                args = _parse_tool_arguments(tc.function.arguments)
-                result, entry = run_model_tool(tc.function.name, args)
-                log.append(entry)
+                entry = by_name.get(tc.function.name) or log[-1]
+                tool_body = entry.get("result") or {
+                    "ok": False,
+                    "error": entry.get("reason") or "denied",
+                }
                 messages.append(
                     {
                         "role": "tool",
                         "tool_call_id": tc.id,
-                        "content": json.dumps(result),
+                        "content": json.dumps(tool_body),
                     }
                 )
             resp = client.chat.completions.create(
@@ -527,6 +595,8 @@ def explain_receipt(
     text, log = openai_with_optional_tools(
         system, user, max_tokens=320, use_tools=True
     )
+    if not log:
+        log = execute_model_tools([], retrieved_text=description)
     if text:
         return strip_invented_counts(text, log), log
     return fallback_explanation(classification, velaru_domain, reason), log
@@ -1140,6 +1210,7 @@ def _mint_confess_receipt(
         )
     quote = confess.pick_quote(turns)
     transcript = confess.canonical_transcript(canonical, platform, turns)
+    retrieved_log = execute_model_tools([], retrieved_text=html + "\n" + quote)
     harm_type = confess.harm_type_for(quote, cost_note)
     harm = HARM_TYPES[harm_type]
     velaru_data, err = velaru_classify(transcript, harm["velaru_domain"])
@@ -1159,6 +1230,7 @@ def _mint_confess_receipt(
     receipt["explanation"] = (
         f"{confess.DISCLAIMER_FULL} Platform name is taken from the share host, not from you."
     )
+    receipt["tool_log"] = retrieved_log
     receipt["rights"] = RIGHTS_BY_DOMAIN.get(harm["velaru_domain"], RIGHTS_BY_DOMAIN["companion"])
     receipt["help_links"] = HELP_RESOURCES.get(harm["velaru_domain"], HELP_RESOURCES["companion"])
     billed = confess.looks_billed(quote, cost_note)
