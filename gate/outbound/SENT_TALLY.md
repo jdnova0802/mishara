@@ -1,8 +1,16 @@
 # Outbound sent tally
 
-**Target:** **10 touches** Monday (10/10 cut — Palomar restored via Brandon Loyd).  
-**Bump days** count toward the day’s total (short nudges = touches).  
-**Rule:** log the same day you send. If the day’s count ≠ planned on a send day, write **GAP** in Notes — don’t discover it two days later.
+**Current cadence: 2 / 2 / 1** (locked 2026-12-20). Kill the Monday 10-pack.
+
+| Slot | When | What |
+|------|------|------|
+| **2 new** | Thu (off day). If Thu is a holiday, slide to Fri. | Named desk + one public cite + Reply **BIND** ($1,750). Paste: `PASTE_WEEK_221.md` |
+| **2 bumps** | Fri | Last week’s two new if silent. One short nudge, then kill. Week 1 of this cadence: **0 bumps** — do not resurrect burned desks to fill the 2. |
+| **1 LinkedIn** | Thu or Fri | Named exec only. Not a second email to the same person. |
+
+**Rule:** log the same day you send. If the week’s count ≠ 2+2+1 (or 2+0+1 on week 1), write **GAP** in Notes — don’t discover it two days later.
+
+**This week (2026-12-22):** Fri 12/26 — Gorgias `legal@` + Trisura `tsic.programs@` + LinkedIn Gary Hall. Christmas Thu = no send.
 
 ## How to log
 
@@ -18,25 +26,27 @@ One row per calendar day you touch desks.
 
 ## Running check (update weekly)
 
-| Week of | Send-day target | Actual send-day total | Gap? |
-|---------|-----------------|----------------------|------|
-| 2026-09-22 | 10 (Tue) | 4 | YES (−6) |
-| 2026-09-29 | 10 (Mon) | _TBD_ | |
+| Week of | Plan | Actual | Gap? |
+|---------|------|--------|------|
+| 2026-09-22 | 10 (Tue) | 4 | YES (−6) — old 10-pack |
+| 2026-09-29 | 10 (Mon) | _TBD_ | old 10-pack |
+| 2026-12-22 | 2+0+1 (Fri 12/26) | _TBD_ | Christmas Thu; no bumps week 1 |
 
-## Cadence reminder
+## Cadence reminder (retired 10-pack)
+
+Old Monday 10 + Fri bump docs stay in the folder for history. Do not send them.
 
 | Format | Pace | Example |
 |--------|------|---------|
-| **Plan A** | 2–4 / send day | Named desk + verified cite (docket / Artemis with number) |
-| **Plan B** | rest to hit 10 | One public pain line + REVIEW CTA — no deep dig |
-| **Bumps** | Fri after Tue wave | Short nudge only — still log count |
+| **2 new** | Thu (or Fri if holiday) | Named desk + cite + BIND |
+| **2 bumps** | Fri | Last week’s silent new only |
+| **1 LinkedIn** | same week | Named exec; not a re-email |
 
 Draft sources:
-- Canonical Monday paste → `PASTE_MONDAY_DILIGENCE_EMAILS.md` (10/10 cut)
-- Plan A backup four → `BACKUP_WAVE_72H_DILIGENCE.md`
-- Plan B six → `PLAN_B_FAST_6.md`
+- Current week paste → `PASTE_WEEK_221.md`
+- Retired: `PASTE_MONDAY_DILIGENCE_EMAILS.md` · `BACKUP_WAVE_72H_DILIGENCE.md` · `PLAN_B_FAST_6.md` · `PASTE_ALIRT_CCB_LOC_BATCH.md` (bodies still “free 72h / REVIEW” — do not fire)
 
 ## Do not reuse
 
-Already burned (do not recount as “new”):  
-Buckle · SteadPoint · 1970 · Everspan · Porch · Incline · Clear Blue · Gallagher · (once sent) Sutton · MS Transverse · Aon Re · Palomar · Fortegra · Great Divide.
+Already burned (do not recount as “new”; email **Gary Hall / AMIC** is burned — LinkedIn only):  
+Buckle · SteadPoint · 1970 · Everspan · Porch · Incline · Clear Blue · Gallagher · (once sent) Sutton · MS Transverse · Aon Re · Palomar · Fortegra · Great Divide · Gary Hall (email).
