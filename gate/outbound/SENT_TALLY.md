@@ -10,7 +10,7 @@
 
 **Rule:** log the same day you send. If the week’s count ≠ 2+2+1 (or 2+0+1 on week 1), write **GAP** in Notes — don’t discover it two days later.
 
-**This week (2026-12-22):** Fri 12/26 — Gorgias `legal@` + Trisura `tsic.programs@` + LinkedIn Gary Hall. Christmas Thu = no send.
+**This week (2026-12-21):** Sent Mon 12/21 ET — Gorgias `legal@` + Trisura `tsic.programs@` + LinkedIn Connect pending Gary Hall (`linkedin.com/in/gary-hall-7a132113`). No InMail on top. Week 1 bumps = 0.
 
 ## How to log
 
@@ -23,6 +23,7 @@ One row per calendar day you touch desks.
 | 2026-09-26 | Bump (Fri) | 0 | 0 | _TBD_ | _TBD_ | same four | Fill when sent |
 | 2026-09-29 | Send (Mon) | 4 | 6 | 0 | **planned 10** | Plan A 4 + Plan B 6 (named desks) | SEND — PASTE 10/10 · Fri bump 2026-10-03 |
 | 2026-10-03 | Bump (Fri) | 0 | 0 | _TBD_ | _TBD_ | silent desks from Mon | Short bump template in PASTE |
+| 2026-12-21 | Send (Mon) | 2 | 0 | 0 | **2 + LI** | Gorgias legal@, Trisura tsic.programs@, Gary Hall Connect | BIND $1,750. Connect pending — do not InMail. Week 1 no bumps. |
 
 ## Running check (update weekly)
 
@@ -30,7 +31,7 @@ One row per calendar day you touch desks.
 |---------|------|--------|------|
 | 2026-09-22 | 10 (Tue) | 4 | YES (−6) — old 10-pack |
 | 2026-09-29 | 10 (Mon) | _TBD_ | old 10-pack |
-| 2026-12-22 | 2+0+1 (Fri 12/26) | _TBD_ | Christmas Thu; no bumps week 1 |
+| 2026-12-22 | 2+0+1 (Mon 12/21) | 2 emails + Connect pending | no bumps week 1; no InMail |
 
 ## Cadence reminder (retired 10-pack)
 
