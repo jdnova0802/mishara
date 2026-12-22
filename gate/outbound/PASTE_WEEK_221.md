@@ -10,17 +10,19 @@ Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + 
 
 ---
 
-## Week of 2027-01-05
+## Week of 2026-12-28
 
-Thu 2027-01-01 is New Year’s. Do not send that week’s dead air (12/26–1/2). **Send Monday 2027-01-05 morning ET.**
+**Send Monday 2026-12-28 morning ET** — seven days after week 1. Do not wait for 2027-01-05.
+
+Thu 2026-12-25 was Christmas (already skipped). Thu 2027-01-01 is New Year’s — that is a later week, not this one.
 
 | Slot | When | Desk | Channel |
 |------|------|------|---------|
-| New 1 | Mon 2027-01-05 | Marcus Hill, Ag Workers | email `mhill@agworkers.com` |
-| New 2 | Mon 2027-01-05 | Joe Alberti, Concert Specialty | email `jalberti@concertgroup.com` |
-| Bump 1 | Mon 2027-01-05 | Gorgias legal | same thread, if silent |
-| Bump 2 | Mon 2027-01-05 | Trisura programs | same thread, if silent |
-| LinkedIn 1 | Mon 2027-01-05 | Jodi Emmert Baker, Root CLO | Connect **with note**. Do not also email `legal@joinroot.com`. |
+| New 1 | Mon 2026-12-28 | Marcus Hill, Ag Workers | email `mhill@agworkers.com` |
+| New 2 | Mon 2026-12-28 | Joe Alberti, Concert Specialty | email `jalberti@concertgroup.com` |
+| Bump 1 | Mon 2026-12-28 | Gorgias legal | same thread, if silent |
+| Bump 2 | Mon 2026-12-28 | Trisura programs | same thread, if silent |
+| LinkedIn 1 | Mon 2026-12-28 | Jodi Emmert Baker, Root CLO | Connect **with note**. Do not also email `legal@joinroot.com`. |
 
 If Gorgias or Trisura replied, bump only the silent one. Do not invent a third desk to fill the 2. Do not resurrect Buckle / Porch / Gallagher / Gary email.
 

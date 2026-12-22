@@ -12,7 +12,7 @@
 
 **This week (2026-12-21):** Sent Mon 12/21 ET — Gorgias `legal@` + Trisura `tsic.programs@` + LinkedIn Connect pending Gary Hall (`linkedin.com/in/gary-hall-7a132113`). No InMail on top. Week 1 bumps = 0.
 
-**Next send (week 2):** Mon **2027-01-05** morning ET — not 12/26–1/2. Paste: `PASTE_WEEK_221.md`. 2 new (Marcus Hill `mhill@` + Joe Alberti `jalberti@`) + 2 bumps (Gorgias + Trisura if silent) + LinkedIn Jodi Emmert Baker (Connect **with note**). Do not InMail Gary. Do not email Root. Do not guess `jradke@` / `mtoole@`.
+**Next send (week 2):** Mon **2026-12-28** morning ET (seven days after week 1). Paste: `PASTE_WEEK_221.md`. 2 new (Marcus Hill `mhill@` + Joe Alberti `jalberti@`) + 2 bumps (Gorgias + Trisura if silent) + LinkedIn Jodi Emmert Baker (Connect **with note**). Do not InMail Gary. Do not email Root. Do not guess `jradke@` / `mtoole@`. Do not wait until 2027-01-05.
 
 ## How to log
 
@@ -34,7 +34,7 @@ One row per calendar day you touch desks.
 | 2026-09-22 | 10 (Tue) | 4 | YES (−6) — old 10-pack |
 | 2026-09-29 | 10 (Mon) | _TBD_ | old 10-pack |
 | 2026-12-22 | 2+0+1 (Mon 12/21) | 2 emails + Connect pending | no bumps week 1; no InMail |
-| 2027-01-05 | 2+2+1 (Mon 1/5) | _not yet_ | holiday slide; named buyers + Gorgias/Trisura bumps if silent |
+| 2026-12-28 | 2+2+1 (Mon 12/28) | _not yet_ | seven days after week 1; named buyers + Gorgias/Trisura bumps if silent |
 
 ## Cadence reminder (retired 10-pack)
 
