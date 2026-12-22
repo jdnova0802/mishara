@@ -2,71 +2,75 @@
 
 Cadence lives in `SENT_TALLY.md`. This file is the paste pack for the current week only. Swap it next Sunday, don’t stack old weeks here.
 
-**CTA:** Reply **BIND**. Invoice Bind Room **$1,750** (Nisaba LLC). Not a free memo. Not REVIEW.  
+**CTA:** Reply **BIND**. Invoice Bind Room **$1,750** (Nisaba LLC). Not a free memo. Not REVIEW. Not “please acquire.” Weld / floor is the conversation after BIND.  
 **Live:** https://gate.velaru.xyz/bind-room  
 Log the same day in SENT_TALLY. If the week’s count ≠ 2+2+1 (or 2+0+1 on week 1), write **GAP**.
 
+Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + Gary Hall Connect pending. Do not re-send. Do not InMail Gary.
+
 ---
 
-## Week of 2026-12-22
+## Week of 2027-01-05
 
-Thu 25 is Christmas. Do not send Thursday.
+Thu 2027-01-01 is New Year’s. Do not send that week’s dead air (12/26–1/2). **Send Monday 2027-01-05 morning ET.**
 
 | Slot | When | Desk | Channel |
 |------|------|------|---------|
-| New 1 | Fri 2026-12-26 | Gorgias legal | email |
-| New 2 | Fri 2026-12-26 | Trisura Specialty programs | email |
-| Bump 1 | — | none | week 1 has no last-week silent desks |
-| Bump 2 | — | none | do not resurrect Buckle / Porch / Gallagher |
-| LinkedIn 1 | Fri 2026-12-26 | Gary Hall, Citadel Risk | LinkedIn only (email already burned) |
+| New 1 | Mon 2027-01-05 | Marcus Hill, Ag Workers | email `mhill@agworkers.com` |
+| New 2 | Mon 2027-01-05 | Joe Alberti, Concert Specialty | email `jalberti@concertgroup.com` |
+| Bump 1 | Mon 2027-01-05 | Gorgias legal | same thread, if silent |
+| Bump 2 | Mon 2027-01-05 | Trisura programs | same thread, if silent |
+| LinkedIn 1 | Mon 2027-01-05 | Jodi Emmert Baker, Root CLO | Connect **with note**. Do not also email `legal@joinroot.com`. |
 
-Week 2 bumps = Gorgias + Trisura if both silent. If one replies, bump only the silent one and do not invent a third desk to fill the 2.
+If Gorgias or Trisura replied, bump only the silent one. Do not invent a third desk to fill the 2. Do not resurrect Buckle / Porch / Gallagher / Gary email.
+
+Do not guess `jradke@` / `mtoole@`. Do not LinkedIn Marcus if you email him. Do not email Jodi if you Connect her.
 
 ---
 
-## NEW 1 — Gorgias
+## NEW 1 — Ag Workers (Marcus Hill)
 
-To: legal@gorgias.com  
-Cite: published on gorgias.com/legal/eu-privacy-notice and the DPA importer contacts. Do not guess a GC name.  
-Subject: Bind Room — AI Agent refund / cancel before the Shopify write
+To: mhill@agworkers.com  
+Cite: published on txagcouncil.org/ag-workers-mutual-insurance-company/ and agworkers.com/marcus-hill/ (Chairman). Do not guess `mtoole@`.  
+Subject: Bind Room — next Ag Workers bind vs CCB LOC treated as live
 
 Body:
 ```
-For Gorgias Legal
+For Marcus Hill — Chairman, Ag Workers Mutual Auto
 Nisaba LLC. One named fail-closed check, billed.
 
-Your docs (AI Agent Actions — Shopify): cancel on an unfulfilled order restocks and refunds the full amount paid; remove-item refunds that line. Those writes go to Shopify without a human ticket.
+ALIRT Insurance Research (9 Aug 2023, YE2022 Schedule F): Agricultural Workers Mutual Auto Insurance Company (NAIC 18430) — purported CCB LOC $8.736 million against $36.408 million surplus (24.0% of PHS).
 
-Bind Room is a $1,750 officer pack: where that Action is allowed to fire without a signed halt, and what receipt you keep. Invoice on BIND. Not a free memo.
+Bind Room is a $1,750 officer pack: on your public pages (plus anything you send), where the next placement still treats a CCB letter / purported LOC as live before issuer confirmation. Invoice on BIND. Not a free memo.
 
-Reply BIND, forward once if this should not sit on legal@, or ignore.
+Reply BIND, forward once if this should not sit with you, or ignore.
 https://gate.velaru.xyz/bind-room
 ```
 
 ---
 
-## NEW 2 — Trisura Specialty
+## NEW 2 — Concert Specialty (Joe Alberti)
 
-To: tsic.programs@trisura.com  
-Cite: still published on trisura.ca/fronting-us (“Contact: tsic.programs@trisura.com”). US page /fronting-us 404’d; do not invent a replacement mailbox.  
-Subject: Bind Room — next program bind vs collateral treated as live
+To: jalberti@concertgroup.com  
+Cite: still published on concertgroup.com Company Overview (Oct 2022 PDF, live): Joe Alberti, CUO, jalberti@concertgroup.com. If it bounces, write **GAP** — do not guess a replacement, do not fall back to a 10-pack.  
+Subject: Bind Room — next Concert program bind vs collateral treated as live
 
 Body:
 ```
-For Trisura Specialty — US programs / fronting desk
+For Joe Alberti — Chief Underwriting Officer, Concert Group
 Nisaba LLC. One named fail-closed check, billed.
 
-ALIRT (9 Aug 2023, YE2022 Schedule F): Trisura Specialty Insurance Company (NAIC 16188) — purported CCB LOC $72.172 million against $154.072 million surplus. Your 2024 AIF still names the Feb 2023 US-fronting recoverable write-down on one quota-share program.
+ALIRT Insurance Research (9 Aug 2023, YE2022 Schedule F): Concert Specialty Insurance Company (NAIC 17151) — purported CCB LOC $10.662 million against $57.544 million surplus (18.5% of PHS). Second table splits that row across Corinthian Re, Freedom Reinsurance Underwriters, and Osprey Re captives.
 
-Bind Room is a $1,750 officer pack: on the public fronting pages (plus anything you send), where the next program bind still treats reinsurance collateral as live before issuer confirmation. Invoice on BIND.
+Bind Room is a $1,750 officer pack: on your public program pages (plus anything you send), where the next bind still treats those letters as live before issuer confirmation. Invoice on BIND. Not a free memo.
 
-Reply BIND, forward once if this should not sit on programs@, or ignore.
+Reply BIND, forward once if this should not sit with you, or ignore.
 https://gate.velaru.xyz/bind-room
 ```
 
 ---
 
-## BUMPS (week 2+ only)
+## BUMPS (Gorgias + Trisura if silent)
 
 Same thread. Subject stays. One nudge. Then kill.
 
@@ -75,15 +79,19 @@ Following up once on Bind Room for [DESK] — $1,750, invoice on BIND. Reply BIN
 https://gate.velaru.xyz/bind-room
 ```
 
+Gorgias desk = Legal / Shopify Action. Trisura desk = US programs / fronting.
+
 ---
 
-## LINKEDIN 1 — Gary Hall
+## LINKEDIN 1 — Jodi Emmert Baker (Root)
 
-Search LinkedIn: **Gary Hall, President, Citadel Risk Services US**. Do not guess a URL. Do not paste the 304% ratio. Do not re-send the Nov 30 email.
+URL (do not guess another): https://www.linkedin.com/in/jodi-emmert-baker-b502414  
+Title check: Chief Legal Officer & Secretary, Root Inc. Columbus.  
+Do not paste ALIRT ratios in the note. Do not email `legal@joinroot.com` this week. Do not InMail Gary on top of pending Connect.
 
-Connection note (or InMail if already pending):
+Connection note:
 ```
-Gary — Demond Davis, Nisaba LLC. One billed Bind Room ($1,750) on the next AMIC bind path, not a free memo. Reply BIND here if the desk still wants it.
+Jodi — Demond Davis, Nisaba LLC. One billed Bind Room ($1,750) on where a CCB / Osprey letter is still treated as live before issuer confirm. Not a free memo. Reply BIND here if the desk wants it.
 ```
 
-If no profile, skip the LinkedIn slot and write **GAP** — do not email him again.
+If Connect is blocked and the only path is Premium InMail: skip the slot, write **GAP**, do not pay to stack a second channel.
