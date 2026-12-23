@@ -10,6 +10,8 @@ Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + 
 
 **ALIRT YE2022 CCB table is burned.** Do not recycle Home State, Old American, Ag Workers, Concert, Root, AMIC, Accelerant, Southlake, UAIC, or anyone else off that PDF as a “new” desk. Search Sent for the domain **and** last name before any To:.
 
+**Draft rule (money chain):** the body is one breath — this dollar is a bank claim (standby LOC); the book is the issuing bank + QUSFI / Schedule F; bind still treating it as live before an independent bank confirm is the fail. Do not name Vesttoo. Do not mix a QUSFI list-drop with a forged letter. Do not paste YE2022 ratios. Not a free memo.
+
 ---
 
 ## Week of 2026-12-28
@@ -33,16 +35,16 @@ This week is **2 new + 1 bump + 1 LI**. Do not invent a second bump to fake 2-2-
 
 To: erik.soria@ledgebrook.com  
 Cite: Ledgebrook’s own LinkedIn post launching Ledgebrook Re (`erik.soria@ledgebrook.com`, Chief Reinsurance Officer / Head of Strategy). Stonehaven officers on WV SOS #607960 (filed 24 Oct 2025): Gage Caligaris President/CEO, Anthony Segal-Knowles Treasurer. Stonehaven job still posted through mid-Dec 2026: Director of Credit & Collateral Risk — confirm LOCs **directly with issuing banks**, never counterparty paper; monitor issuing-bank eligibility; Schedule F / RBC. Search Sent for `ledgebrook.com` / Soria before send. If bounce, write **GAP** — do not guess `gage@`.  
-Subject: Bind Room — Stonehaven first binds vs LOC treated as live
+Subject: Bind Room — Stonehaven bind vs LOC book treated as live
 
 Body:
 ```
 For Erik Soria — Chief Reinsurance Officer, Ledgebrook / Stonehaven
 Nisaba LLC. One named fail-closed check, billed.
 
-Stonehaven Specialty is the hybrid front you are standing up (WV SOS #607960, 24 Oct 2025). Your Credit & Collateral Director seat is still being hired to confirm letters of credit with the issuing bank, not the counterparty, and to keep ineligible banks off the register (Schedule F / RBC). CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). First US binds into 1/1 2027 are the window where a letter still gets treated as live before that confirm.
+A standby LOC is a bank claim, not a PDF. The registrar is the issuing bank; QUSFI and Schedule F Part 4 are the books that say that bank still counts. Confirm has to come from the bank, not the counterparty. You are hiring that seat for Stonehaven. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). Model 786: the next evergreen cannot treat that issuer as qualified. First US binds into 1/1 2027 are where a letter still gets marked live before that confirm.
 
-Bind Room is a $1,750 officer pack: on your public pages (plus anything you send), where a bind still treats a collateral letter as a bank LOC before issuer confirmation. Invoice on BIND. Not a free memo.
+Bind Room is $1,750: name the bind where the chain is treated as live before the bank’s book says so. Invoice on BIND. Not a free memo.
 
 Reply BIND, forward once if this should not sit with you, or ignore.
 https://gate.velaru.xyz/bind-room
@@ -54,16 +56,16 @@ https://gate.velaru.xyz/bind-room
 
 To: pjewell@bhvn-ins.com  
 Cite: MGAA paper *The Hybrid Fronting Insurer: Delivering Capacity to MGAs* (mgaa.co.uk) lists `pjewell@bhvn-ins.com`. Company site: hybrid front, retain 10–20%, AM Best A- on Bridgehaven Specialty UK Ltd. Chair Erik Matson founded Transverse, sold to MS&AD. Search Sent for `bhvn-ins.com` / Jewell before send. If bounce, write **GAP** — do not fall back to `hello@`.  
-Subject: Bind Room — next Bridgehaven bind vs collateral treated as live
+Subject: Bind Room — Bridgehaven bind vs LOC book treated as live
 
 Body:
 ```
 For Paul Jewell — Chief Executive Officer, Bridgehaven Specialty UK
 Nisaba LLC. One named fail-closed check, billed.
 
-Bridgehaven is the UK hybrid front (AM Best A-, 10–20% retained). 1/1 2027 London security is the same control as US QUSFI: whether a letter of credit is treated as live before the issuing bank confirms, and whether that bank is still eligible. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). Your paper still has to decide that at bind, not after the treaty is already on the books.
+A standby LOC is a bank claim. The registrar is the issuing bank, not the MGA and not the reinsurer’s PDF. 1/1 London security is the same test as US QUSFI: is the bank still eligible, and did the confirm come from that bank. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). Your paper has to decide that at bind, not after the treaty is on the books.
 
-Bind Room is a $1,750 officer pack: on your public pages (plus anything you send), where the next MGA bind still treats a collateral letter as a bank LOC before issuer confirmation. Invoice on BIND. Not a free memo.
+Bind Room is $1,750: name the bind where the chain is treated as live before the bank’s book says so. Invoice on BIND. Not a free memo.
 
 Reply BIND, forward once if this should not sit with you, or ignore.
 https://gate.velaru.xyz/bind-room
@@ -92,7 +94,7 @@ Do not email `info@pinioninsurance.com`. Do not guess a personal Pinion inbox.
 
 Connection note:
 ```
-Neil — Demond Davis, Nisaba LLC. One billed Bind Room ($1,750) on where Pinion’s first US bind treats a collateral letter as live before issuer confirm. Not a free memo. Reply BIND here if the desk wants it.
+Neil — Demond Davis, Nisaba LLC. Bind Room $1,750: Pinion’s first US bind, where a bank claim (LOC) is treated as live before the issuing bank’s book confirms. Not a free memo. Reply BIND here if the desk wants it.
 ```
 
 If Connect is blocked and the only path is Premium InMail: skip the slot, write **GAP**, do not pay to stack a second channel.
