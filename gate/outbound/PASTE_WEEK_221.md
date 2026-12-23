@@ -6,7 +6,7 @@ Cadence lives in `SENT_TALLY.md`. This file is the paste pack for the current we
 **Live:** https://gate.velaru.xyz/bind-room  
 Log the same day in SENT_TALLY. If the week’s count ≠ 2+2+1 (or 2+0+1 on week 1), write **GAP**.
 
-Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + Gary Hall Connect pending. Do not re-send. Do not InMail Gary.
+Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + Gary Hall Connect pending. Do not re-send. Do not InMail Gary. **Do not bump Gorgias** — helpdesk SaaS, not a 1/1 collateral desk. Slot replaced by Home State (Jennifer Davis).
 
 ---
 
@@ -20,11 +20,11 @@ Thu 2026-12-25 was Christmas (already skipped). Thu 2027-01-01 is New Year’s �
 |------|------|------|---------|
 | New 1 | Mon 2026-12-28 | Marcus Hill, Ag Workers | email `mhill@agworkers.com` |
 | New 2 | Mon 2026-12-28 | Joe Alberti, Concert Specialty | email `jalberti@concertgroup.com` |
-| Bump 1 | Mon 2026-12-28 | Gorgias legal | same thread, if silent |
-| Bump 2 | Mon 2026-12-28 | Trisura programs | same thread, if silent |
+| New 3 (Gorgias replace) | Mon 2026-12-28 | Jennifer Davis, Home State | email `jendavis@homestate.net` |
+| Bump 1 | Mon 2026-12-28 | Trisura programs | same thread, if silent |
 | LinkedIn 1 | Mon 2026-12-28 | Jodi Emmert Baker, Root CLO | Connect **with note**. Do not also email `legal@joinroot.com`. |
 
-If Gorgias or Trisura replied, bump only the silent one. Do not invent a third desk to fill the 2. Do not resurrect Buckle / Porch / Gallagher / Gary email.
+This week is **3 new + 1 bump + 1 LI** because Gorgias bump is killed (wrong ICP). Do not invent a second bump to fake 2-2-1. If Trisura replied, skip the bump (then 3+0+1). Do not resurrect Buckle / Porch / Gallagher / Gary email. Do not bump Gorgias.
 
 Do not guess `jradke@` / `mtoole@`. Do not LinkedIn Marcus if you email him. Do not email Jodi if you Connect her.
 
@@ -72,16 +72,37 @@ https://gate.velaru.xyz/bind-room
 
 ---
 
-## BUMPS (Gorgias + Trisura if silent)
+## NEW 3 — Home State (Jennifer Davis) — Gorgias replacement
 
-Same thread. Subject stays. One nudge. Then kill.
+To: jendavis@homestate.net  
+Cite: published `jendavis@homestate.net` on Texas House Insurance Committee comments (6 Sep 2022 PDF). Still President as of TDI consent order **2026-10062** (affidavit 28 Jul 2026). Do not use `info@homestate.net`. If `jendavis@` bounces, write **GAP** — do not guess another mailbox. Do not pitch the TDI auto exam; BIND cite is ALIRT only.  
+Subject: Bind Room — next Home State bind vs CCB LOC treated as live
 
+Body:
 ```
-Following up once on Bind Room for [DESK] — $1,750, invoice on BIND. Reply BIND, forward once, or ignore.
+For Jennifer Davis — President, Home State County Mutual
+Nisaba LLC. One named fail-closed check, billed.
+
+ALIRT Insurance Research (9 Aug 2023, YE2022 Schedule F): Home State County Mutual Insurance Company (NAIC 29297) — purported CCB LOC $9.848 million against $9.472 million surplus (104.0% of PHS). ALIRT grouped this Texas county mutual with the Corinthian/Osprey Re CCB letters backing non-standard auto fronting.
+
+Bind Room is a $1,750 officer pack: on your public pages (plus anything you send), where the next MGA bind still treats a reinsurance LOC / collateral letter as live before issuer confirmation. Invoice on BIND. Not a free memo.
+
+Reply BIND, forward once if this should not sit with you, or ignore.
 https://gate.velaru.xyz/bind-room
 ```
 
-Gorgias desk = Legal / Shopify Action. Trisura desk = US programs / fronting.
+---
+
+## BUMP (Trisura only, if silent)
+
+Same thread. Subject stays. One nudge. Then kill. **Do not bump Gorgias.**
+
+```
+Following up once on Bind Room for Trisura US programs — $1,750, invoice on BIND. Reply BIND, forward once, or ignore.
+https://gate.velaru.xyz/bind-room
+```
+
+Trisura desk = US programs / fronting.
 
 ---
 
