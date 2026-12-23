@@ -15,6 +15,7 @@
   <p style="margin: 1rem 0; line-height: 1.5;">{{ finding.grandfather }}</p>
   <p style="margin: 1rem 0; line-height: 1.5;">{{ finding.claim_when_off_current_list }}</p>
   <p style="margin: 1rem 0; line-height: 1.5;">{{ finding.confirmer.statute }} {{ finding.confirmer.note }} Named confirmer ABAs are posted to <code>POST /v1/qusfi/check</code> as <code>confirmer_aba</code>.</p>
+  <p style="margin: 1rem 0; line-height: 1.5;">{{ finding.name_resolve.rule }} POST <code>issuer_name</code> or GET <code>/v1/qusfi?name=</code>.</p>
   <ul class="check-list">
     {% for item in finding.not %}
     <li>{{ item }}</li>

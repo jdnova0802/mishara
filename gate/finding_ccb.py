@@ -71,7 +71,14 @@ def _core() -> dict[str, Any]:
             "Not a statement that every CCB letter in force is already disallowed.",
             "Lloyd's Y5410 six-month confirm is Funds at Lloyd's. It is not Model 785 surplus credit.",
             "A blank confirmer is not BLOCK. Named confirmer ABAs are hashed against the same dated lists as the issuer (Model 786 §13).",
+            "A Schedule F or LOC bank name is not a score: it must uniquely match one hashed label or the check HALTs.",
         ],
+        "name_resolve": {
+            "field": "issuer_name",
+            "confirmer_field": "confirmer_name",
+            "not_a_score": True,
+            "rule": qusfi.NAME_RESOLVE,
+        },
         "scope": qusfi.SCOPE,
     }
 

@@ -46,6 +46,7 @@ class QusfiTests(unittest.TestCase):
         self.assertIn("not a general bank creditworthiness score", data["scope"].lower())
         self.assertFalse(data["confirmation"]["call_to_confirm_path"])
         self.assertTrue(data["confirmation"]["confirmer"]["blank_is_not_block"])
+        self.assertTrue(data["confirmation"]["name_resolve"]["not_a_score"])
         self.assertIn("/v1/qusfi/diff", data["urls"]["diff"])
         self.assertEqual(data["clocks"]["lloyds_six_month_confirm"]["bulletin"], "Y5410")
         self.assertIn("not naic", data["clocks"]["lloyds_six_month_confirm"]["scope"].lower())
@@ -164,6 +165,76 @@ class QusfiTests(unittest.TestCase):
         self.assertFalse(body["confirmer"]["named"])
         self.assertTrue(body["confirmer"]["blank_is_not_block"])
         self.assertIsNone(body["qualified_via"])
+
+    def test_schedule_f_name_uniquely_resolves_ccb(self):
+        r = self.client.get(
+            "/v1/qusfi?name=China%20Construction%20Bank%20Corporation,%20New%20York%20Branch"
+        )
+        self.assertEqual(r.status_code, 200)
+        data = r.get_json()
+        self.assertEqual(data["id"], "26014685")
+        self.assertEqual(data["name_resolve"]["match"], "unique")
+        self.assertTrue(data["name_resolve"]["not_a_score"])
+        self.assertFalse(data["current"]["on_list"])
+        self.assertTrue(data["prior"]["on_list"])
+        body = self.client.post(
+            "/v1/qusfi/check",
+            json={
+                "issuer_name": "China Construction Bank Corporation, New York Branch",
+                "confirmation_channel": "advised_mt760_via_own_bank",
+                "event": "renewal",
+            },
+        ).get_json()
+        self.assertEqual(body["word"], "HALT")
+        self.assertEqual(body["id"], "26014685")
+        self.assertIn("next evergreen/renewal cannot support surplus credit", body["reason"])
+
+    def test_ambiguous_bank_of_family_halts_without_a_score(self):
+        r = self.client.get("/v1/qusfi?name=Federal%20Home%20Loan%20Bank")
+        self.assertEqual(r.status_code, 400)
+        data = r.get_json()
+        self.assertEqual(data["name_resolve"]["match"], "ambiguous")
+        self.assertGreaterEqual(data["name_resolve"]["candidate_count"], 2)
+        self.assertNotIn("confidence", data)
+        self.assertNotIn("score", data)
+        body = self.client.post(
+            "/v1/qusfi/check",
+            json={
+                "issuer_name": "Federal Home Loan Bank",
+                "confirmation_channel": "advised_mt760_via_own_bank",
+                "event": "renewal",
+            },
+        ).get_json()
+        self.assertEqual(body["word"], "HALT")
+        self.assertIn("not a similarity score", body["reason"].lower())
+
+    def test_confirmer_name_qualifies_off_list_issuer(self):
+        body = self.client.post(
+            "/v1/qusfi/check",
+            json={
+                "issuer_name": "China Construction Bank",
+                "confirmer_name": "Bank of China New York Branch",
+                "confirmation_channel": "advised_mt760_via_own_bank",
+                "event": "renewal",
+            },
+        ).get_json()
+        self.assertEqual(body["word"], "CLEAR")
+        self.assertEqual(body["qualified_via"], "confirmer")
+        self.assertEqual(body["confirmer"]["id"], qusfi.BOC_NY_ABA)
+        self.assertTrue(body["confirmer_name_resolve"]["not_a_score"])
+
+    def test_name_aba_conflict_halts(self):
+        body = self.client.post(
+            "/v1/qusfi/check",
+            json={
+                "aba": qusfi.BOC_NY_ABA,
+                "issuer_name": "China Construction Bank",
+                "confirmation_channel": "advised_mt760_via_own_bank",
+                "event": "renewal",
+            },
+        ).get_json()
+        self.assertEqual(body["word"], "HALT")
+        self.assertTrue(body["name_resolve"]["conflict"])
 
     def test_mt760_renewal_halts_when_off_current_list(self):
         body = self.client.post(
