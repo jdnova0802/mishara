@@ -6,7 +6,7 @@ Cadence lives in `SENT_TALLY.md`. This file is the paste pack for the current we
 **Live:** https://gate.velaru.xyz/bind-room  
 Log the same day in SENT_TALLY. If the week’s count ≠ 2+2+1 (or 2+0+1 on week 1), write **GAP**.
 
-Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + Gary Hall Connect pending. Do not re-send. Do not InMail Gary. **Do not bump Gorgias** — helpdesk SaaS, not a 1/1 collateral desk. Slot replaced by Home State (Jennifer Davis).
+Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + Gary Hall Connect pending. Do not re-send. Do not InMail Gary. **Do not bump Gorgias.** **Do not email Home State / Jennifer Davis** — already a live thread (Nov 30 + Dec 4). Slot replaced by Old American (Andrew Kirkpatrick). Before any new To: search Sent for that domain and last name.
 
 ---
 
@@ -20,7 +20,7 @@ Thu 2026-12-25 was Christmas (already skipped). Thu 2027-01-01 is New Year’s �
 |------|------|------|---------|
 | New 1 | Mon 2026-12-28 | Marcus Hill, Ag Workers | email `mhill@agworkers.com` |
 | New 2 | Mon 2026-12-28 | Joe Alberti, Concert Specialty | email `jalberti@concertgroup.com` |
-| New 3 (Gorgias replace) | Mon 2026-12-28 | Jennifer Davis, Home State | email `jendavis@homestate.net` |
+| New 3 (Gorgias replace) | Mon 2026-12-28 | Andrew Kirkpatrick, Old American | email `andrew.kirkpatrick@oldam.com` |
 | Bump 1 | Mon 2026-12-28 | Trisura programs | same thread, if silent |
 | LinkedIn 1 | Mon 2026-12-28 | Jodi Emmert Baker, Root CLO | Connect **with note**. Do not also email `legal@joinroot.com`. |
 
@@ -33,7 +33,7 @@ Do not guess `jradke@` / `mtoole@`. Do not LinkedIn Marcus if you email him. Do 
 ## NEW 1 — Ag Workers (Marcus Hill)
 
 To: mhill@agworkers.com  
-Cite: published on txagcouncil.org/ag-workers-mutual-insurance-company/ and agworkers.com/marcus-hill/ (Chairman). Do not guess `mtoole@`.  
+Cite: published on txagcouncil.org/ag-workers-mutual-insurance-company/ and agworkers.com/marcus-hill/ (Chairman). Do not guess `mtoole@`. Search Sent for `agworkers.com` / Hill before send.  
 Subject: Bind Room — next Ag Workers bind vs CCB LOC treated as live
 
 Body:
@@ -54,7 +54,7 @@ https://gate.velaru.xyz/bind-room
 ## NEW 2 — Concert Specialty (Joe Alberti)
 
 To: jalberti@concertgroup.com  
-Cite: still published on concertgroup.com Company Overview (Oct 2022 PDF, live): Joe Alberti, CUO, jalberti@concertgroup.com. If it bounces, write **GAP** — do not guess a replacement, do not fall back to a 10-pack.  
+Cite: still published on concertgroup.com Company Overview (Oct 2022 PDF, live): Joe Alberti, CUO, jalberti@concertgroup.com. If it bounces, write **GAP** — do not guess a replacement, do not fall back to a 10-pack. Search Sent for `concertgroup.com` / Alberti before send.  
 Subject: Bind Room — next Concert program bind vs collateral treated as live
 
 Body:
@@ -72,20 +72,20 @@ https://gate.velaru.xyz/bind-room
 
 ---
 
-## NEW 3 — Home State (Jennifer Davis) — Gorgias replacement
+## NEW 3 — Old American (Andrew Kirkpatrick) — Gorgias replacement
 
-To: jendavis@homestate.net  
-Cite: published `jendavis@homestate.net` on Texas House Insurance Committee comments (6 Sep 2022 PDF). Still President as of TDI consent order **2026-10062** (affidavit 28 Jul 2026). Do not use `info@homestate.net`. If `jendavis@` bounces, write **GAP** — do not guess another mailbox. Do not pitch the TDI auto exam; BIND cite is ALIRT only.  
-Subject: Bind Room — next Home State bind vs CCB LOC treated as live
+To: andrew.kirkpatrick@oldam.com  
+Cite: published on APCIA Annual Meeting attendee book, Orlando 5–7 Oct 2025 (`andrew.kirkpatrick@oldam.com`). Still President. Do **not** use `info@oldam.com`. Do **not** email Home State / Davis. If this bounces, write **GAP** — do not guess `brent.mcgill@`. Search Sent for `oldam.com` / Kirkpatrick before send.  
+Subject: Bind Room — next Old American bind vs CCB LOC treated as live
 
 Body:
 ```
-For Jennifer Davis — President, Home State County Mutual
+For Andrew Kirkpatrick — President, Old American County Mutual
 Nisaba LLC. One named fail-closed check, billed.
 
-ALIRT Insurance Research (9 Aug 2023, YE2022 Schedule F): Home State County Mutual Insurance Company (NAIC 29297) — purported CCB LOC $9.848 million against $9.472 million surplus (104.0% of PHS). ALIRT grouped this Texas county mutual with the Corinthian/Osprey Re CCB letters backing non-standard auto fronting.
+ALIRT Insurance Research (9 Aug 2023, YE2022 Schedule F): Old American County Mutual Fire Insurance Company (NAIC 29378) — purported CCB LOC $4.831 million against $5.000 million surplus (96.6% of PHS). Same ALIRT Texas county-mutual cluster: CCB letters via Corinthian Group subsidiaries used as reinsurance collateral.
 
-Bind Room is a $1,750 officer pack: on your public pages (plus anything you send), where the next MGA bind still treats a reinsurance LOC / collateral letter as live before issuer confirmation. Invoice on BIND. Not a free memo.
+Bind Room is a $1,750 officer pack: on your public pages (plus anything you send), where the next program bind still treats a collateral letter as a bank LOC before issuer confirmation. Invoice on BIND. Not a free memo.
 
 Reply BIND, forward once if this should not sit with you, or ignore.
 https://gate.velaru.xyz/bind-room

@@ -12,7 +12,7 @@
 
 **This week (2026-12-21):** Sent Mon 12/21 ET — Gorgias `legal@` + Trisura `tsic.programs@` + LinkedIn Connect pending Gary Hall (`linkedin.com/in/gary-hall-7a132113`). No InMail on top. Week 1 bumps = 0.
 
-**Next send (week 2):** Mon **2026-12-28** morning ET (seven days after week 1). Paste: `PASTE_WEEK_221.md`. 3 new (Marcus Hill `mhill@` + Joe Alberti `jalberti@` + Jennifer Davis `jendavis@homestate.net`) + 1 bump (Trisura if silent) + LinkedIn Jodi Emmert Baker (Connect **with note**). **Do not bump Gorgias.** Do not InMail Gary. Do not email Root. Do not guess `jradke@` / `mtoole@`. Do not wait until 2027-01-05.
+**Next send (week 2):** Mon **2026-12-28** morning ET (seven days after week 1). Paste: `PASTE_WEEK_221.md`. 3 new (Marcus Hill `mhill@` + Joe Alberti `jalberti@` + Andrew Kirkpatrick `andrew.kirkpatrick@oldam.com`) + 1 bump (Trisura if silent) + LinkedIn Jodi Emmert Baker (Connect **with note**). **Do not bump Gorgias. Do not email Home State / Davis** (already a thread). Search Sent before any new To:. Do not InMail Gary. Do not email Root. Do not guess `jradke@` / `mtoole@`. Do not wait until 2027-01-05.
 
 ## How to log
 
@@ -34,7 +34,7 @@ One row per calendar day you touch desks.
 | 2026-09-22 | 10 (Tue) | 4 | YES (−6) — old 10-pack |
 | 2026-09-29 | 10 (Mon) | _TBD_ | old 10-pack |
 | 2026-12-22 | 2+0+1 (Mon 12/21) | 2 emails + Connect pending | no bumps week 1; no InMail |
-| 2026-12-28 | 3+1+1 (Mon 12/28) | _not yet_ | Gorgias bump killed (wrong ICP); replace = Home State Davis; Trisura bump if silent |
+| 2026-12-28 | 3+1+1 (Mon 12/28) | _not yet_ | Gorgias bump killed; Home State already emailed (Nov 30/Dec 4); replace = Old American Kirkpatrick; Trisura bump if silent |
 
 ## Cadence reminder (retired 10-pack)
 
@@ -53,4 +53,4 @@ Draft sources:
 ## Do not reuse
 
 Already burned (do not recount as “new”; email **Gary Hall / AMIC** is burned — LinkedIn only):  
-Buckle · SteadPoint · 1970 · Everspan · Porch · Incline · Clear Blue · Gallagher · (once sent) Sutton · MS Transverse · Aon Re · Palomar · Fortegra · Great Divide · Gary Hall (email) · Gorgias legal@ · Trisura tsic.programs@.
+Buckle · SteadPoint · 1970 · Everspan · Porch · Incline · Clear Blue · Gallagher · (once sent) Sutton · MS Transverse · Aon Re · Palomar · Fortegra · Great Divide · Gary Hall (email) · Gorgias legal@ · Trisura tsic.programs@ · **Home State / Jennifer Davis** (`jendavis@homestate.net` — thread Nov 30 + Dec 4 2026). Redpoint/McClellan = Incline cluster, treat as burned.
