@@ -10,6 +10,7 @@ from __future__ import annotations
 import calendar
 import json
 import os
+import re
 from datetime import date
 from typing import Any
 
@@ -68,6 +69,28 @@ SECTION_13 = (
 BLANK_CONFIRMER = (
     "A blank confirmer is not BLOCK. Model 786 §13 tests issuer or confirmer; "
     "an unnamed confirmer leaves the issuer-only check in place."
+)
+CLAIM_NAME = (
+    "Issuer name did not uniquely match one hashed QUSFI label. "
+    "Ambiguous or unmatched names are HALT. This is not a similarity score."
+)
+NAME_RESOLVE = (
+    "A Schedule F or LOC bank name is resolved only when it uniquely matches one "
+    "hashed label on the dated lists. Ambiguous or unmatched names are HALT. "
+    "This is not a similarity score and not a bank rating."
+)
+_NAME_SKIP = frozenset(
+    {
+        "THE",
+        "INC",
+        "LTD",
+        "LLC",
+        "CORP",
+        "CORPORATION",
+        "INCORPORATED",
+        "LIMITED",
+        "BRANCH",
+    }
 )
 NOT_A_CLAIM = (
     "Existing letters issued while the issuer was qualified are not automatically dead."
@@ -252,6 +275,103 @@ def normalize_id(raw: str) -> str:
     return text
 
 
+def _name_tokens(raw: str) -> list[str]:
+    parts = re.sub(r"[^A-Z0-9]+", " ", (raw or "").upper()).split()
+    return [p for p in parts if p not in _NAME_SKIP]
+
+
+def _name_norm(raw: str) -> str:
+    return " ".join(_name_tokens(raw))
+
+
+def _union_institutions() -> list[dict[str, Any]]:
+    seen: dict[str, dict[str, Any]] = {}
+    for row in load_lists()["lists"]:
+        for inst in row.get("institutions") or []:
+            ident = inst.get("id")
+            if ident and ident not in seen:
+                seen[ident] = inst
+    return list(seen.values())
+
+
+def resolve_name(raw: str | None) -> dict[str, Any]:
+    """Unique hashed-label match only. Ambiguous is HALT. Not a score."""
+    query = (raw or "").strip()
+    tokens = _name_tokens(query)
+    nq = " ".join(tokens)
+    out: dict[str, Any] = {
+        "query": query or None,
+        "normalized": nq or None,
+        "match": "skipped",
+        "not_a_score": True,
+        "id": None,
+        "candidates": [],
+        "rule": NAME_RESOLVE,
+    }
+    if not query:
+        return out
+    if len(nq) < 8 or not tokens:
+        out["match"] = "unmatched"
+        out["reason"] = CLAIM_NAME
+        return out
+    prefix: list[dict[str, Any]] = []
+    substr: list[dict[str, Any]] = []
+    for inst in _union_institutions():
+        label = str(inst.get("label") or "")
+        lt = _name_tokens(label)
+        nl = " ".join(lt)
+        if not nl:
+            continue
+        if tokens == lt[: len(tokens)] or lt == tokens[: len(lt)]:
+            prefix.append(inst)
+        if nq == nl or nq in nl or nl in nq:
+            substr.append(inst)
+    if len(prefix) == 1:
+        hits = prefix
+    elif len(substr) == 1:
+        hits = substr
+    elif len(prefix) > 1:
+        hits = prefix
+    else:
+        hits = substr
+    if len(hits) == 1:
+        inst = hits[0]
+        out["match"] = "unique"
+        out["id"] = inst["id"]
+        out["institution"] = inst
+        return out
+    out["match"] = "ambiguous" if hits else "unmatched"
+    out["candidates"] = [{"id": h["id"], "label": h["label"]} for h in hits[:12]]
+    out["candidate_count"] = len(hits)
+    out["reason"] = CLAIM_NAME
+    return out
+
+
+def _ident_from_body(body: dict[str, Any]) -> tuple[str, dict[str, Any] | None]:
+    ident = normalize_id(str(body.get("aba") or body.get("id") or ""))
+    name = str(body.get("issuer_name") or body.get("name") or "").strip()
+    resolved = resolve_name(name) if name else None
+    if ident and resolved and resolved.get("match") == "unique" and resolved.get("id") != ident:
+        return ident, {**resolved, "conflict": True, "reason": CLAIM_NAME}
+    if not ident and resolved and resolved.get("match") == "unique":
+        return str(resolved["id"]), resolved
+    return ident, resolved
+
+
+def _confirmer_from_body(body: dict[str, Any]) -> tuple[str, dict[str, Any] | None]:
+    raw = str(body.get("confirmer_aba") or "").strip()
+    if not raw and str(body.get("confirmer") or "").strip().replace("-", "").replace(" ", "").isdigit():
+        raw = str(body.get("confirmer") or "")
+    name = str(body.get("confirmer_name") or "").strip()
+    resolved = resolve_name(name) if name else None
+    ident = normalize_id(raw)
+    if ident and resolved and resolved.get("match") == "unique" and resolved.get("id") != ident:
+        return ident, {**resolved, "conflict": True, "reason": CLAIM_NAME}
+    if not ident and resolved and resolved.get("match") == "unique":
+        return str(resolved["id"]), resolved
+    return ident, resolved
+
+
 def _list_meta(as_of: str) -> dict[str, Any]:
     row = _list_by_as_of(as_of)
     return {
@@ -303,6 +423,12 @@ def head(public_url: str = "") -> dict[str, Any]:
                 "statute": SECTION_13,
                 "blank_is_not_block": True,
                 "note": BLANK_CONFIRMER,
+            },
+            "name_resolve": {
+                "field": "issuer_name",
+                "confirmer_field": "confirmer_name",
+                "not_a_score": True,
+                "rule": NAME_RESOLVE,
             },
         },
         "urls": {
@@ -396,15 +522,23 @@ def surplus_via(issuer_on_current: bool, confirmer: dict[str, Any]) -> str | Non
     return None
 
 
-def lookup(ident: str, confirmer: str | None = None) -> dict[str, Any]:
+def lookup(ident: str, confirmer: str | None = None, name: str | None = None) -> dict[str, Any]:
+    resolved = resolve_name(name) if name else None
     aba = normalize_id(ident)
+    if not aba and resolved and resolved.get("match") == "unique":
+        aba = str(resolved["id"])
     if not aba:
-        return {
+        err = {
             "spec": SPEC,
-            "error": "missing_id",
-            "hint": "GET /v1/qusfi?aba=26014685",
+            "error": "missing_id" if not name else (resolved or {}).get("match") or "unmatched",
+            "hint": "GET /v1/qusfi?aba=26014685 or GET /v1/qusfi?name=China%20Construction%20Bank",
             "scope": SCOPE,
+            "not_a_score": True,
         }
+        if resolved:
+            err["name_resolve"] = resolved
+            err["reason"] = resolved.get("reason") or CLAIM_NAME
+        return err
     current = _membership(CURRENT_AS_OF, aba)
     prior = _membership(PRIOR_AS_OF, aba)
     conf = confirmer_exhibit(confirmer)
@@ -420,6 +554,8 @@ def lookup(ident: str, confirmer: str | None = None) -> dict[str, Any]:
         "grandfather": GRANDFATHER,
         "their_production": False,
     }
+    if resolved:
+        body["name_resolve"] = resolved
     if via is None and not current["on_list"]:
         body["claim"] = CLAIM_NEITHER if conf.get("named") else CLAIM_OFF_LIST
         body["not_a_claim"] = NOT_A_CLAIM
@@ -451,10 +587,10 @@ def _apply_y5410(out: dict[str, Any]) -> dict[str, Any]:
 
 
 def check(body: dict[str, Any]) -> dict[str, Any]:
-    ident = normalize_id(str(body.get("aba") or body.get("id") or ""))
+    ident, issuer_resolved = _ident_from_body(body)
     channel = str(body.get("confirmation_channel") or "").strip().lower()
     event = str(body.get("event") or "").strip().lower()
-    confirmer_raw = str(body.get("confirmer_aba") or body.get("confirmer") or "")
+    confirmer_raw, confirmer_resolved = _confirmer_from_body(body)
     found = lookup(ident, confirmer=confirmer_raw) if ident else lookup("")
     confirmer = found.get("confirmer") if ident else confirmer_exhibit(confirmer_raw)
     via = found.get("qualified_via") if ident else None
@@ -466,6 +602,8 @@ def check(body: dict[str, Any]) -> dict[str, Any]:
         "prior": found.get("prior"),
         "confirmer": confirmer,
         "qualified_via": via,
+        "name_resolve": issuer_resolved,
+        "confirmer_name_resolve": confirmer_resolved,
         "grandfather": GRANDFATHER,
         "sources": {
             "artemis_corinthian_voice_email": ARTEMIS_CORINTHIAN,
@@ -475,6 +613,20 @@ def check(body: dict[str, Any]) -> dict[str, Any]:
         "clocks": clocks(),
         "lloyds_y5410": lloyds_confirm(body),
     }
+    if issuer_resolved and (
+        issuer_resolved.get("conflict")
+        or issuer_resolved.get("match") in {"ambiguous", "unmatched"}
+    ):
+        extra["claim"] = CLAIM_NAME
+        extra["not_a_score"] = True
+        return _halt(CLAIM_NAME, extra)
+    if confirmer_resolved and (
+        confirmer_resolved.get("conflict")
+        or confirmer_resolved.get("match") in {"ambiguous", "unmatched"}
+    ):
+        extra["claim"] = CLAIM_NAME
+        extra["not_a_score"] = True
+        return _halt(CLAIM_NAME, extra)
     if not ident:
         return _halt("Name the issuer ABA/LEI. Empty is not qualified.", extra)
     if not channel or channel in DEAD_CHANNELS or channel not in OWN_BANK_CHANNELS:

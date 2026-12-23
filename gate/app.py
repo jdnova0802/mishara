@@ -2789,7 +2789,8 @@ def qusfi_lookup():
     confirmer = (
         request.args.get("confirmer_aba") or request.args.get("confirmer") or ""
     ).strip()
-    body = _qusfi().lookup(ident, confirmer=confirmer or None)
+    name = (request.args.get("name") or request.args.get("issuer_name") or "").strip()
+    body = _qusfi().lookup(ident, confirmer=confirmer or None, name=name or None)
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
