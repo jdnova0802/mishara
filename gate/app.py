@@ -2786,7 +2786,10 @@ def finding_ccb_page():
 @app.route("/v1/qusfi")
 def qusfi_lookup():
     ident = (request.args.get("aba") or request.args.get("id") or "").strip()
-    body = _qusfi().lookup(ident)
+    confirmer = (
+        request.args.get("confirmer_aba") or request.args.get("confirmer") or ""
+    ).strip()
+    body = _qusfi().lookup(ident, confirmer=confirmer or None)
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
