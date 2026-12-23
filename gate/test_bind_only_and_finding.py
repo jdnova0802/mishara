@@ -171,6 +171,8 @@ class FindingTests(unittest.TestCase):
         self.assertFalse(body["current_on_list"])
         self.assertNotIn("their_production", body)
         self.assertIn("Model 786", body["grandfather"])
+        self.assertTrue(body["confirmer"]["blank_is_not_block"])
+        self.assertFalse(body["confirmer"]["named"])
         self.assertTrue(finding_ccb.verifies(body), body.get("signature"))
         flipped = dict(body)
         flipped["current_on_list"] = True
@@ -182,6 +184,8 @@ class FindingTests(unittest.TestCase):
         text = page.get_data(as_text=True)
         self.assertIn("Demond Davis", text)
         self.assertIn("China Construction Bank", text)
+        self.assertIn("blank confirmer is not BLOCK", text)
+        self.assertIn("confirmer_aba", text)
         self.assertIn("/.well-known/finding/ccb-svo.json", text)
         self.assertNotIn("Artemis", text)
         self.assertNotIn("Munich", text)

@@ -57,6 +57,18 @@ CLAIM_OFF_LIST = (
     "This issuer is off the current list, so the next evergreen/renewal cannot "
     "support surplus credit."
 )
+CLAIM_NEITHER = (
+    "Neither the issuer nor the named confirmer is on the current list, so the next "
+    "evergreen/renewal cannot support surplus credit."
+)
+SECTION_13 = (
+    "NAIC Model 786 §13 — a letter of credit is acceptable as security when it is "
+    "issued or confirmed by a qualified U.S. financial institution."
+)
+BLANK_CONFIRMER = (
+    "A blank confirmer is not BLOCK. Model 786 §13 tests issuer or confirmer; "
+    "an unnamed confirmer leaves the issuer-only check in place."
+)
 NOT_A_CLAIM = (
     "Existing letters issued while the issuer was qualified are not automatically dead."
 )
@@ -286,6 +298,12 @@ def head(public_url: str = "") -> dict[str, Any]:
             "phone_or_email_on_instrument": "HALT",
             "advised_mt760_via_own_bank": "required_channel_for_any_clear",
             "call_to_confirm_path": False,
+            "confirmer": {
+                "field": "confirmer_aba",
+                "statute": SECTION_13,
+                "blank_is_not_block": True,
+                "note": BLANK_CONFIRMER,
+            },
         },
         "urls": {
             "head": f"{base}/.well-known/qusfi.json" if base else "/.well-known/qusfi.json",
@@ -346,7 +364,39 @@ def diff(from_as_of: str | None = None, to_as_of: str | None = None) -> dict[str
     return body
 
 
-def lookup(ident: str) -> dict[str, Any]:
+def confirmer_exhibit(raw: str | None) -> dict[str, Any]:
+    """Hash a confirming-bank ABA against the same dated lists. Blank is not BLOCK."""
+    aba = normalize_id(raw or "")
+    if not aba:
+        return {
+            "named": False,
+            "id": None,
+            "blank_is_not_block": True,
+            "statute": SECTION_13,
+            "note": BLANK_CONFIRMER,
+        }
+    found = lookup(aba)
+    return {
+        "named": True,
+        "id": aba,
+        "blank_is_not_block": True,
+        "statute": SECTION_13,
+        "current": found.get("current"),
+        "prior": found.get("prior"),
+        "on_current_list": bool(found.get("current", {}).get("on_list")),
+        "on_prior_list": bool(found.get("prior", {}).get("on_list")),
+    }
+
+
+def surplus_via(issuer_on_current: bool, confirmer: dict[str, Any]) -> str | None:
+    if issuer_on_current:
+        return "issuer"
+    if confirmer.get("named") and confirmer.get("on_current_list"):
+        return "confirmer"
+    return None
+
+
+def lookup(ident: str, confirmer: str | None = None) -> dict[str, Any]:
     aba = normalize_id(ident)
     if not aba:
         return {
@@ -357,17 +407,21 @@ def lookup(ident: str) -> dict[str, Any]:
         }
     current = _membership(CURRENT_AS_OF, aba)
     prior = _membership(PRIOR_AS_OF, aba)
+    conf = confirmer_exhibit(confirmer)
+    via = surplus_via(bool(current["on_list"]), conf)
     body: dict[str, Any] = {
         "spec": SPEC,
         "id": aba,
         "current": current,
         "prior": prior,
+        "confirmer": conf,
+        "qualified_via": via,
         "scope": SCOPE,
         "grandfather": GRANDFATHER,
         "their_production": False,
     }
-    if not current["on_list"]:
-        body["claim"] = CLAIM_OFF_LIST
+    if via is None and not current["on_list"]:
+        body["claim"] = CLAIM_NEITHER if conf.get("named") else CLAIM_OFF_LIST
         body["not_a_claim"] = NOT_A_CLAIM
     return body
 
@@ -400,13 +454,18 @@ def check(body: dict[str, Any]) -> dict[str, Any]:
     ident = normalize_id(str(body.get("aba") or body.get("id") or ""))
     channel = str(body.get("confirmation_channel") or "").strip().lower()
     event = str(body.get("event") or "").strip().lower()
-    found = lookup(ident) if ident else lookup("")
+    confirmer_raw = str(body.get("confirmer_aba") or body.get("confirmer") or "")
+    found = lookup(ident, confirmer=confirmer_raw) if ident else lookup("")
+    confirmer = found.get("confirmer") if ident else confirmer_exhibit(confirmer_raw)
+    via = found.get("qualified_via") if ident else None
     extra = {
         "id": ident or None,
         "confirmation_channel": channel or None,
         "event": event or None,
         "current": found.get("current"),
         "prior": found.get("prior"),
+        "confirmer": confirmer,
+        "qualified_via": via,
         "grandfather": GRANDFATHER,
         "sources": {
             "artemis_corinthian_voice_email": ARTEMIS_CORINTHIAN,
@@ -427,13 +486,13 @@ def check(body: dict[str, Any]) -> dict[str, Any]:
             "still does not make an off-list issuer qualified for the next renewal.",
             extra,
         )
-    on_current = bool(found.get("current", {}).get("on_list"))
-    if not on_current and (not event or event in RENEWAL_EVENTS):
-        extra["claim"] = CLAIM_OFF_LIST
+    if via is None and (not event or event in RENEWAL_EVENTS):
+        claim = CLAIM_NEITHER if confirmer.get("named") else CLAIM_OFF_LIST
+        extra["claim"] = claim
         extra["not_a_claim"] = NOT_A_CLAIM
-        return _halt(CLAIM_OFF_LIST, extra)
-    if not on_current and event in {"existing", "grandfathered"}:
-        extra["claim"] = CLAIM_OFF_LIST
+        return _halt(claim, extra)
+    if via is None and event in {"existing", "grandfathered"}:
+        extra["claim"] = CLAIM_NEITHER if confirmer.get("named") else CLAIM_OFF_LIST
         extra["not_a_claim"] = NOT_A_CLAIM
         extra["word"] = "HOLD"
         extra["halt"] = False
@@ -448,11 +507,19 @@ def check(body: dict[str, Any]) -> dict[str, Any]:
         return _apply_y5410(extra)
     extra["word"] = "CLEAR"
     extra["halt"] = False
-    extra["reason"] = (
-        "Issuer is on the current QUSFI list and confirmation is advised MT760 via "
-        "the beneficiary's own bank. This is not a production weld and is not a "
-        "bank-quality score."
-    )
+    if via == "confirmer":
+        extra["reason"] = (
+            "Confirmer is on the current QUSFI list. Model 786 §13 treats a letter "
+            "confirmed by a qualified USFI as acceptable even when the issuer is not. "
+            "Confirmation is advised MT760 via the beneficiary's own bank. This is not "
+            "a production weld and is not a bank-quality score."
+        )
+    else:
+        extra["reason"] = (
+            "Issuer is on the current QUSFI list and confirmation is advised MT760 via "
+            "the beneficiary's own bank. This is not a production weld and is not a "
+            "bank-quality score."
+        )
     extra["spec"] = SPEC
     extra["scope"] = SCOPE
     extra["their_production"] = False

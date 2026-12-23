@@ -45,6 +45,7 @@ class QusfiTests(unittest.TestCase):
         )
         self.assertIn("not a general bank creditworthiness score", data["scope"].lower())
         self.assertFalse(data["confirmation"]["call_to_confirm_path"])
+        self.assertTrue(data["confirmation"]["confirmer"]["blank_is_not_block"])
         self.assertIn("/v1/qusfi/diff", data["urls"]["diff"])
         self.assertEqual(data["clocks"]["lloyds_six_month_confirm"]["bulletin"], "Y5410")
         self.assertIn("not naic", data["clocks"]["lloyds_six_month_confirm"]["scope"].lower())
@@ -86,6 +87,83 @@ class QusfiTests(unittest.TestCase):
             self.assertEqual(body["word"], "HALT", channel)
             self.assertTrue(body["halt"], channel)
             self.assertFalse(body["call_to_confirm_path"])
+
+    def test_blank_confirmer_is_not_block_on_lookup(self):
+        data = self.client.get("/v1/qusfi?aba=26014685").get_json()
+        self.assertFalse(data["confirmer"]["named"])
+        self.assertTrue(data["confirmer"]["blank_is_not_block"])
+        self.assertIsNone(data["qualified_via"])
+        self.assertEqual(
+            data["claim"],
+            "This issuer is off the current list, so the next evergreen/renewal cannot "
+            "support surplus credit.",
+        )
+
+    def test_named_confirmer_on_list_qualifies_off_list_issuer(self):
+        data = self.client.get(
+            f"/v1/qusfi?aba=26014685&confirmer_aba={qusfi.BOC_NY_ABA}"
+        ).get_json()
+        self.assertTrue(data["confirmer"]["named"])
+        self.assertTrue(data["confirmer"]["on_current_list"])
+        self.assertEqual(data["qualified_via"], "confirmer")
+        self.assertNotIn("claim", data)
+        body = self.client.post(
+            "/v1/qusfi/check",
+            json={
+                "aba": "26014685",
+                "confirmer_aba": qusfi.BOC_NY_ABA,
+                "confirmation_channel": "advised_mt760_via_own_bank",
+                "event": "renewal",
+            },
+        ).get_json()
+        self.assertEqual(body["word"], "CLEAR")
+        self.assertFalse(body["halt"])
+        self.assertEqual(body["qualified_via"], "confirmer")
+        self.assertIn("Model 786", body["reason"])
+
+    def test_named_confirmer_off_list_does_not_save_off_list_issuer(self):
+        body = self.client.post(
+            "/v1/qusfi/check",
+            json={
+                "aba": "26014685",
+                "confirmer_aba": "26014685",
+                "confirmation_channel": "advised_mt760_via_own_bank",
+                "event": "renewal",
+            },
+        ).get_json()
+        self.assertEqual(body["word"], "HALT")
+        self.assertTrue(body["confirmer"]["named"])
+        self.assertFalse(body["confirmer"]["on_current_list"])
+        self.assertIn("named confirmer", body["reason"])
+
+    def test_off_list_confirmer_does_not_block_on_list_issuer(self):
+        body = self.client.post(
+            "/v1/qusfi/check",
+            json={
+                "aba": qusfi.BOC_NY_ABA,
+                "confirmer_aba": "26014685",
+                "confirmation_channel": "advised_mt760_via_own_bank",
+                "event": "renewal",
+            },
+        ).get_json()
+        self.assertEqual(body["word"], "CLEAR")
+        self.assertEqual(body["qualified_via"], "issuer")
+        self.assertTrue(body["confirmer"]["named"])
+        self.assertFalse(body["confirmer"]["on_current_list"])
+
+    def test_blank_confirmer_renewal_still_halts_off_list_issuer(self):
+        body = self.client.post(
+            "/v1/qusfi/check",
+            json={
+                "aba": "26014685",
+                "confirmation_channel": "advised_mt760_via_own_bank",
+                "event": "renewal",
+            },
+        ).get_json()
+        self.assertEqual(body["word"], "HALT")
+        self.assertFalse(body["confirmer"]["named"])
+        self.assertTrue(body["confirmer"]["blank_is_not_block"])
+        self.assertIsNone(body["qualified_via"])
 
     def test_mt760_renewal_halts_when_off_current_list(self):
         body = self.client.post(

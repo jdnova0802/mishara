@@ -64,11 +64,13 @@ def _core() -> dict[str, Any]:
             "phone_or_email_on_instrument": "HALT",
             "advised_mt760_via_own_bank": "required_channel_for_any_clear",
         },
+        "confirmer": qusfi.confirmer_exhibit(None),
         "not": [
             "Not a fraud finding. The list footnote also removes institutions that did not pay the annual fee.",
             "Not a bank credit score.",
             "Not a statement that every CCB letter in force is already disallowed.",
             "Lloyd's Y5410 six-month confirm is Funds at Lloyd's. It is not Model 785 surplus credit.",
+            "A blank confirmer is not BLOCK. Named confirmer ABAs are hashed against the same dated lists as the issuer (Model 786 §13).",
         ],
         "scope": qusfi.SCOPE,
     }
