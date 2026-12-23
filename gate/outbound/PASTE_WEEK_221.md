@@ -6,44 +6,43 @@ Cadence lives in `SENT_TALLY.md`. This file is the paste pack for the current we
 **Live:** https://gate.velaru.xyz/bind-room  
 Log the same day in SENT_TALLY. If the week’s count ≠ 2+2+1 (or 2+0+1 on week 1), write **GAP**.
 
-Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + Gary Hall Connect pending. Do not re-send. Do not InMail Gary. **Do not bump Gorgias.** **Do not email Home State / Jennifer Davis** — already a live thread (Nov 30 + Dec 4). Slot replaced by Old American (Andrew Kirkpatrick). Before any new To: search Sent for that domain and last name.
+Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + Gary Hall Connect pending. Do not re-send. Do not InMail Gary. **Do not bump Gorgias.**
+
+**ALIRT YE2022 CCB table is burned.** Do not recycle Home State, Old American, Ag Workers, Concert, Root, AMIC, Accelerant, Southlake, UAIC, or anyone else off that PDF as a “new” desk. Search Sent for the domain **and** last name before any To:.
 
 ---
 
 ## Week of 2026-12-28
 
-**Send Monday 2026-12-28 morning ET** — seven days after week 1. Do not wait for 2027-01-05.
+**Send Monday 2026-12-28 morning ET** — seven days after week 1.
 
 Thu 2026-12-25 was Christmas (already skipped). Thu 2027-01-01 is New Year’s — that is a later week, not this one.
 
 | Slot | When | Desk | Channel |
 |------|------|------|---------|
-| New 1 | Mon 2026-12-28 | Marcus Hill, Ag Workers | email `mhill@agworkers.com` |
-| New 2 | Mon 2026-12-28 | Joe Alberti, Concert Specialty | email `jalberti@concertgroup.com` |
-| New 3 (Gorgias replace) | Mon 2026-12-28 | Andrew Kirkpatrick, Old American | email `andrew.kirkpatrick@oldam.com` |
+| New 1 | Mon 2026-12-28 | Erik Soria, Ledgebrook / Stonehaven | email `erik.soria@ledgebrook.com` |
+| New 2 | Mon 2026-12-28 | Paul Jewell, Bridgehaven UK | email `pjewell@bhvn-ins.com` |
 | Bump 1 | Mon 2026-12-28 | Trisura programs | same thread, if silent |
-| LinkedIn 1 | Mon 2026-12-28 | Jodi Emmert Baker, Root CLO | Connect **with note**. Do not also email `legal@joinroot.com`. |
+| LinkedIn 1 | Mon 2026-12-28 | Neil McConachie, Pinion | Connect **with note**. Do not also email `info@pinioninsurance.com`. |
 
-This week is **3 new + 1 bump + 1 LI** because Gorgias bump is killed (wrong ICP). Do not invent a second bump to fake 2-2-1. If Trisura replied, skip the bump (then 3+0+1). Do not resurrect Buckle / Porch / Gallagher / Gary email. Do not bump Gorgias.
-
-Do not guess `jradke@` / `mtoole@`. Do not LinkedIn Marcus if you email him. Do not email Jodi if you Connect her.
+This week is **2 new + 1 bump + 1 LI**. Do not invent a second bump to fake 2-2-1. If Trisura replied, skip the bump (then 2+0+1). Do not resurrect ALIRT names. Do not bump Gorgias. Do not email Gage Caligaris on top of Soria. Do not email `hello@bhvn-ins.com` on top of Jewell. Do not guess Hadron personal inboxes.
 
 ---
 
-## NEW 1 — Ag Workers (Marcus Hill)
+## NEW 1 — Ledgebrook / Stonehaven (Erik Soria)
 
-To: mhill@agworkers.com  
-Cite: published on txagcouncil.org/ag-workers-mutual-insurance-company/ and agworkers.com/marcus-hill/ (Chairman). Do not guess `mtoole@`. Search Sent for `agworkers.com` / Hill before send.  
-Subject: Bind Room — next Ag Workers bind vs CCB LOC treated as live
+To: erik.soria@ledgebrook.com  
+Cite: Ledgebrook’s own LinkedIn post launching Ledgebrook Re (`erik.soria@ledgebrook.com`, Chief Reinsurance Officer / Head of Strategy). Stonehaven officers on WV SOS #607960 (filed 24 Oct 2025): Gage Caligaris President/CEO, Anthony Segal-Knowles Treasurer. Stonehaven job still posted through mid-Dec 2026: Director of Credit & Collateral Risk — confirm LOCs **directly with issuing banks**, never counterparty paper; monitor issuing-bank eligibility; Schedule F / RBC. Search Sent for `ledgebrook.com` / Soria before send. If bounce, write **GAP** — do not guess `gage@`.  
+Subject: Bind Room — Stonehaven first binds vs LOC treated as live
 
 Body:
 ```
-For Marcus Hill — Chairman, Ag Workers Mutual Auto
+For Erik Soria — Chief Reinsurance Officer, Ledgebrook / Stonehaven
 Nisaba LLC. One named fail-closed check, billed.
 
-ALIRT Insurance Research (9 Aug 2023, YE2022 Schedule F): Agricultural Workers Mutual Auto Insurance Company (NAIC 18430) — purported CCB LOC $8.736 million against $36.408 million surplus (24.0% of PHS).
+Stonehaven Specialty is the hybrid front you are standing up (WV SOS #607960, 24 Oct 2025). Your Credit & Collateral Director seat is still being hired to confirm letters of credit with the issuing bank, not the counterparty, and to keep ineligible banks off the register (Schedule F / RBC). CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). First US binds into 1/1 2027 are the window where a letter still gets treated as live before that confirm.
 
-Bind Room is a $1,750 officer pack: on your public pages (plus anything you send), where the next placement still treats a CCB letter / purported LOC as live before issuer confirmation. Invoice on BIND. Not a free memo.
+Bind Room is a $1,750 officer pack: on your public pages (plus anything you send), where a bind still treats a collateral letter as a bank LOC before issuer confirmation. Invoice on BIND. Not a free memo.
 
 Reply BIND, forward once if this should not sit with you, or ignore.
 https://gate.velaru.xyz/bind-room
@@ -51,41 +50,20 @@ https://gate.velaru.xyz/bind-room
 
 ---
 
-## NEW 2 — Concert Specialty (Joe Alberti)
+## NEW 2 — Bridgehaven UK (Paul Jewell)
 
-To: jalberti@concertgroup.com  
-Cite: still published on concertgroup.com Company Overview (Oct 2022 PDF, live): Joe Alberti, CUO, jalberti@concertgroup.com. If it bounces, write **GAP** — do not guess a replacement, do not fall back to a 10-pack. Search Sent for `concertgroup.com` / Alberti before send.  
-Subject: Bind Room — next Concert program bind vs collateral treated as live
-
-Body:
-```
-For Joe Alberti — Chief Underwriting Officer, Concert Group
-Nisaba LLC. One named fail-closed check, billed.
-
-ALIRT Insurance Research (9 Aug 2023, YE2022 Schedule F): Concert Specialty Insurance Company (NAIC 17151) — purported CCB LOC $10.662 million against $57.544 million surplus (18.5% of PHS). Second table splits that row across Corinthian Re, Freedom Reinsurance Underwriters, and Osprey Re captives.
-
-Bind Room is a $1,750 officer pack: on your public program pages (plus anything you send), where the next bind still treats those letters as live before issuer confirmation. Invoice on BIND. Not a free memo.
-
-Reply BIND, forward once if this should not sit with you, or ignore.
-https://gate.velaru.xyz/bind-room
-```
-
----
-
-## NEW 3 — Old American (Andrew Kirkpatrick) — Gorgias replacement
-
-To: andrew.kirkpatrick@oldam.com  
-Cite: published on APCIA Annual Meeting attendee book, Orlando 5–7 Oct 2025 (`andrew.kirkpatrick@oldam.com`). Still President. Do **not** use `info@oldam.com`. Do **not** email Home State / Davis. If this bounces, write **GAP** — do not guess `brent.mcgill@`. Search Sent for `oldam.com` / Kirkpatrick before send.  
-Subject: Bind Room — next Old American bind vs CCB LOC treated as live
+To: pjewell@bhvn-ins.com  
+Cite: MGAA paper *The Hybrid Fronting Insurer: Delivering Capacity to MGAs* (mgaa.co.uk) lists `pjewell@bhvn-ins.com`. Company site: hybrid front, retain 10–20%, AM Best A- on Bridgehaven Specialty UK Ltd. Chair Erik Matson founded Transverse, sold to MS&AD. Search Sent for `bhvn-ins.com` / Jewell before send. If bounce, write **GAP** — do not fall back to `hello@`.  
+Subject: Bind Room — next Bridgehaven bind vs collateral treated as live
 
 Body:
 ```
-For Andrew Kirkpatrick — President, Old American County Mutual
+For Paul Jewell — Chief Executive Officer, Bridgehaven Specialty UK
 Nisaba LLC. One named fail-closed check, billed.
 
-ALIRT Insurance Research (9 Aug 2023, YE2022 Schedule F): Old American County Mutual Fire Insurance Company (NAIC 29378) — purported CCB LOC $4.831 million against $5.000 million surplus (96.6% of PHS). Same ALIRT Texas county-mutual cluster: CCB letters via Corinthian Group subsidiaries used as reinsurance collateral.
+Bridgehaven is the UK hybrid front (AM Best A-, 10–20% retained). 1/1 2027 London security is the same control as US QUSFI: whether a letter of credit is treated as live before the issuing bank confirms, and whether that bank is still eligible. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). Your paper still has to decide that at bind, not after the treaty is already on the books.
 
-Bind Room is a $1,750 officer pack: on your public pages (plus anything you send), where the next program bind still treats a collateral letter as a bank LOC before issuer confirmation. Invoice on BIND. Not a free memo.
+Bind Room is a $1,750 officer pack: on your public pages (plus anything you send), where the next MGA bind still treats a collateral letter as a bank LOC before issuer confirmation. Invoice on BIND. Not a free memo.
 
 Reply BIND, forward once if this should not sit with you, or ignore.
 https://gate.velaru.xyz/bind-room
@@ -106,15 +84,15 @@ Trisura desk = US programs / fronting.
 
 ---
 
-## LINKEDIN 1 — Jodi Emmert Baker (Root)
+## LINKEDIN 1 — Neil McConachie (Pinion)
 
-URL (do not guess another): https://www.linkedin.com/in/jodi-emmert-baker-b502414  
-Title check: Chief Legal Officer & Secretary, Root Inc. Columbus.  
-Do not paste ALIRT ratios in the note. Do not email `legal@joinroot.com` this week. Do not InMail Gary on top of pending Connect.
+URL (do not guess another): https://www.linkedin.com/in/neil-mcconachie-39596332a  
+Title check: Co-Founder & Group CEO, Pinion Insurance. London / Bermuda. US bind targeted Q2 2026 via identified shell (Barings up to $180m, 17 Feb 2026 press).  
+Do not email `info@pinioninsurance.com`. Do not guess a personal Pinion inbox.
 
 Connection note:
 ```
-Jodi — Demond Davis, Nisaba LLC. One billed Bind Room ($1,750) on where a CCB / Osprey letter is still treated as live before issuer confirm. Not a free memo. Reply BIND here if the desk wants it.
+Neil — Demond Davis, Nisaba LLC. One billed Bind Room ($1,750) on where Pinion’s first US bind treats a collateral letter as live before issuer confirm. Not a free memo. Reply BIND here if the desk wants it.
 ```
 
 If Connect is blocked and the only path is Premium InMail: skip the slot, write **GAP**, do not pay to stack a second channel.
