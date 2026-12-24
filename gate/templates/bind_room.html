@@ -1,17 +1,18 @@
 {% extends "base.html" %}
 {% block title %}Bind Room · $1,750{% endblock %}
 {% block meta %}
-<meta name="description" content="Your CGL will not cover the agent. $1,750 officer pack — halt before bind-and-issue with stranger-verifiable proof.">
+<meta name="description" content="Bind Room $1,750: name the bind where a standby LOC is treated as live before the issuing or confirming bank’s book says so.">
 {% endblock %}
 {% block content %}
 <div class="container section hero-stripe">
-  <p class="audience-tag">Bind Room · officer pack</p>
-  <h1>Your CGL will not cover the agent.</h1>
-  <p class="audience-sub">General liability excludes AI agent acts. If bind-and-issue runs without a governed halt, you are selling coverage you cannot pay. This pack is the assessment path: officer narrative + on-request verify appendix + public demo hop — <strong>not</strong> a rating model, not a wholesale partner desk.</p>
+  <p class="audience-tag">Bind Room · officer pack · $1,750</p>
+  <h1>Name the bind where the letter is treated as live before the bank’s book says so.</h1>
+  <p class="audience-sub">A standby LOC is a bank claim. The registrar is the issuing or confirming bank on the dated QUSFI list — unique hashed match, or HALT. Blank confirmer is not BLOCK. Confirm has to come from the bank, not the counterparty PDF. This pack is one named fail-closed check: officer narrative + appendix a stranger can open. Invoice on BIND. <strong>Not</strong> a free memo, not a rating model, not a wholesale partner desk.</p>
   <div class="install-price">{{ bind_room_price }} <span>officer pack · due now</span></div>
   <p style="color: var(--muted); margin: 0.5rem 0 1.5rem;">{{ bind_room_price }}, due now, buys the officer pack — the narrative, the appendix a stranger can open, and one public demo of the halt — as the deposit on the $3,500 assessment, and neither number installs the stop on a live system.</p>
 
   <div class="hero-actions" style="justify-content: flex-start; margin-bottom: 2rem;">
+    <a class="btn btn-ghost" href="{{ url_for('qusfi_page') }}">Check the bank first</a>
     {% if stripe_bind_room %}
     <form method="post" action="{{ url_for('bind_room_checkout') }}">
       <input type="email" name="email" placeholder="work email" required style="margin-right: 0.5rem; padding: 0.5rem;">
@@ -33,6 +34,7 @@
       <li>Cap: <strong>4 Bind Rooms/month</strong> (hands). Clearance hop + officer-pack JSON + verify URL scale without a partner desk.</li>
       <li>This is not Munich Re loss data — it is proof the halt fired before bind.</li>
       <li>Two-person rule: bind-and-issue still needs a second named human on the receipt. One underwriter click is not clearance.</li>
+      <li>If the bind is an agent on a PAS, CGL will not cover the act. That is a different mouth. This pack is the bank book at bind.</li>
     </ul>
   </div>
 
