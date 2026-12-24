@@ -232,5 +232,112 @@ class MisharaProductsTest(unittest.TestCase):
             self.assertEqual(app.get_unlock(token)["status"], "checkout_open")
 
 
+class ToolAllowlistTest(unittest.TestCase):
+    def setUp(self):
+        app.DB_PATH = _db
+        app.init_db()
+        self.c = app.app.test_client()
+
+    def test_lookup_pattern_count_reads_db(self):
+        app.record_submission(
+            "SafeRent Test",
+            "tenant_screening",
+            "housing",
+            "VIOLATION",
+            "hash-tool-1",
+        )
+        out = app.lookup_pattern_count("SafeRent Test", "tenant_screening")
+        self.assertTrue(out["ok"])
+        self.assertGreaterEqual(out["count"], 1)
+        self.assertEqual(out["platform"], "saferent test")
+
+    def test_unknown_tool_is_denied_and_not_run(self):
+        with mock.patch.object(app, "lookup_pattern_count") as spy:
+            result, log = app.run_model_tool("send_email", {"to": "x@y.z"})
+        spy.assert_not_called()
+        self.assertEqual(result, {"ok": False, "error": "unknown_tool"})
+        self.assertTrue(log["denied"])
+        self.assertEqual(log["name"], "send_email")
+        self.assertEqual(log["args"], {"to": "x@y.z"})
+
+    def test_allowed_tool_runs_in_code(self):
+        result, log = app.run_model_tool(
+            "lookup_pattern_count",
+            {"platform": "SafeRent Test", "domain": "tenant_screening"},
+        )
+        self.assertTrue(result["ok"])
+        self.assertFalse(log["denied"])
+        self.assertEqual(log["name"], "lookup_pattern_count")
+
+    def test_submit_stores_tool_log_on_receipt_row(self):
+        class Fn:
+            def __init__(self, name, arguments):
+                self.name = name
+                self.arguments = arguments
+
+        class Call:
+            def __init__(self, cid, name, arguments):
+                self.id = cid
+                self.function = Fn(name, arguments)
+
+        class Msg:
+            def __init__(self, content=None, tool_calls=None):
+                self.content = content
+                self.tool_calls = tool_calls
+
+        class Choice:
+            def __init__(self, message):
+                self.message = message
+
+        class Resp:
+            def __init__(self, message):
+                self.choices = [Choice(message)]
+
+        first = Resp(
+            Msg(
+                content=None,
+                tool_calls=[
+                    Call(
+                        "call_1",
+                        "lookup_pattern_count",
+                        '{"platform":"SafeRent Test","domain":"tenant_screening"}',
+                    )
+                ],
+            )
+        )
+        second = Resp(Msg(content="Here is what you should know. Check the count."))
+
+        fake_create = mock.Mock(side_effect=[first, second])
+        fake_client = mock.Mock()
+        fake_client.chat.completions.create = fake_create
+
+        with mock.patch.object(app, "velaru_classify", return_value=(FAKE_VELARU, None)):
+            with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "sk-test"}):
+                with mock.patch("openai.OpenAI", return_value=fake_client):
+                    r = self.c.post(
+                        "/submit",
+                        json={
+                            "description": "Automated tenant screening denied my rental with no adverse action notice.",
+                            "platform": "SafeRent Test",
+                            "harm_type": "housing",
+                            "incident_date": "2026-08-01",
+                            "contribute_pattern": True,
+                        },
+                    )
+        self.assertEqual(r.status_code, 200, r.get_data(as_text=True))
+        data = r.get_json()
+        log = data["receipt"]["tool_log"]
+        self.assertEqual(len(log), 1)
+        self.assertEqual(log[0]["name"], "lookup_pattern_count")
+        self.assertFalse(log[0]["denied"])
+        self.assertEqual(log[0]["args"]["platform"], "SafeRent Test")
+        cached = app.load_receipt(data["receipt"]["hash"])
+        self.assertEqual(cached["tool_log"], log)
+        page = self.c.get(f"/receipt/{data['receipt']['hash']}")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("lookup_pattern_count", page.get_data(as_text=True))
+        self.assertEqual(fake_create.call_count, 2)
+
+
 if __name__ == "__main__":
     unittest.main()
