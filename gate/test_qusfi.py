@@ -341,6 +341,12 @@ class QusfiTests(unittest.TestCase):
         self.assertNotIn("their_production", text)
         self.assertNotIn("Book Bind Room", text)
 
+    def test_qusfi_result_offers_bind_room(self):
+        text = self.client.get("/qusfi?q=26014685").get_data(as_text=True)
+        self.assertIn("OFF LIST", text)
+        self.assertIn("Book Bind Room · $1,750", text)
+        self.assertIn('href="/bind-room"', text)
+
     def test_diligence_keeps_grandfather_and_refuses_call_to_confirm(self):
         html = self.client.get("/diligence").get_data(as_text=True).lower()
         self.assertIn("next evergreen/renewal cannot support surplus credit", html)
