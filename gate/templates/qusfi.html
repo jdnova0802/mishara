@@ -14,13 +14,22 @@
     <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="China Construction Bank Corporation, New York Branch" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:0.9rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
     <label for="confirmer" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Confirmer — optional. Blank is not BLOCK.</label>
     <input id="confirmer" name="confirmer" value="{{ box.confirmer_q }}" autocomplete="off" placeholder="ABA or name if a US confirmer is named" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <p style="color: var(--muted); font-size: 0.85rem; margin: 0 0 0.5rem;">How did this arrive? Blank leaves the book word. A PDF is not delivery.</p>
+    <div style="margin-bottom: 1rem; font-size: 0.92rem; line-height: 1.7;">
+      <label style="display:block;"><input type="radio" name="channel" value="pdf" {% if box.channel == "pdf" %}checked{% endif %}> Counterparty PDF / email copy</label>
+      <label style="display:block;"><input type="radio" name="channel" value="phone" {% if box.channel == "phone" %}checked{% endif %}> Phone or email on the letterhead</label>
+      <label style="display:block;"><input type="radio" name="channel" value="mt799" {% if box.channel == "mt799" %}checked{% endif %}> MT799 / “PDF of a SWIFT”</label>
+      <label style="display:block;"><input type="radio" name="channel" value="advised_mt760_via_own_bank" {% if box.channel == "advised_mt760_via_own_bank" %}checked{% endif %}> MT760 advised by our own bank</label>
+    </div>
     <button type="submit" class="btn btn-primary">Check the book</button>
   </form>
 
   {% if box.ran and box.word %}
   <div class="card" style="margin: 1.25rem 0;">
     <p class="museum-flag">{{ box.word }}{% if box.result.qualified_via == "confirmer" %} via confirmer{% endif %} · list dated {{ box.current_as_of }}</p>
-    {% if box.result and box.result.claim %}
+    {% if box.result.channel and box.result.reason %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.reason }}</p>
+    {% elif box.result and box.result.claim %}
     <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim }}</p>
     {% elif box.result and box.result.reason %}
     <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.reason }}</p>
@@ -28,6 +37,12 @@
     <p style="margin: 0.75rem 0; line-height: 1.5;">Issuer is off the current list. Named confirmer is on it. Model 786 §13: issued <em>or</em> confirmed by a qualified USFI.</p>
     {% elif box.word == "ON LIST" %}
     <p style="margin: 0.75rem 0; line-height: 1.5;">Issuer is on the current hashed list. This is not a bank rating. Confirm still has to come from the bank, not the counterparty PDF.</p>
+    {% endif %}
+    {% if box.result.list_word %}
+    <p style="color: var(--muted); font-size: 0.9rem;">Book still: {{ box.result.list_word }} · a dead channel does not change the dated list.</p>
+    {% endif %}
+    {% if box.channel == "advised_mt760_via_own_bank" or box.channel == "mt760" %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">Channel is an MT760 advised through the beneficiary’s own bank. That is the allowed confirm. The book is still the dated list.</p>
     {% endif %}
     {% if box.result.current and box.result.current.institution %}
     <p style="color: var(--muted); font-size: 0.9rem;">Current label: {{ box.result.current.institution.label }} · ABA {{ box.result.id }}</p>

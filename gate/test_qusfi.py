@@ -457,6 +457,7 @@ class QusfiTests(unittest.TestCase):
         self.assertIn("Paste the bank on the letter", text)
         self.assertIn('name="q"', text)
         self.assertIn("no login", text.lower())
+        self.assertIn("How did this arrive", text)
         self.assertNotIn("their_production", text)
 
     def test_public_box_ccb_aba_is_off_list(self):
@@ -465,6 +466,26 @@ class QusfiTests(unittest.TestCase):
         self.assertIn("OFF LIST", text)
         self.assertIn("next evergreen", text.lower())
         self.assertIn("not automatically dead", text.lower())
+        self.assertIn("How did this arrive", text)
+        self.assertIn('name="channel"', text)
+
+    def test_public_box_pdf_channel_halts_without_killing_monday_aba(self):
+        monday = qusfi.public_box("26014685")
+        self.assertEqual(monday["word"], "OFF LIST")
+        pdf = self.client.get("/qusfi?q=26014685&channel=pdf").get_data(as_text=True)
+        self.assertIn("HALT", pdf)
+        self.assertIn("A PDF is not delivery", pdf)
+        self.assertIn("Vesttoo letters", pdf)
+        self.assertIn("Book still: OFF LIST", pdf)
+        self.assertIn("Book Bind Room · $1,750", pdf)
+        mt799 = self.client.get("/qusfi?q=26014685&channel=mt799").get_data(as_text=True)
+        self.assertIn("MT799 is free-format", mt799)
+        mt760 = self.client.get(
+            "/qusfi?q=26014685&channel=advised_mt760_via_own_bank"
+        ).get_data(as_text=True)
+        self.assertIn("OFF LIST", mt760)
+        self.assertNotIn("Vesttoo letters", mt760)
+        self.assertIn("MT760 advised", mt760)
 
     def test_public_box_unique_name_and_confirmer(self):
         off = self.client.get("/qusfi?q=China+Construction+Bank+Corporation").get_data(

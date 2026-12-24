@@ -2788,6 +2788,7 @@ def qusfi_page():
     box = _qusfi().public_box(
         request.args.get("q") or "",
         request.args.get("confirmer") or "",
+        request.args.get("channel") or "",
     )
     return render_template("qusfi.html", box=box)
 
