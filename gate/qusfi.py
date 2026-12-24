@@ -125,6 +125,32 @@ OWN_BANK_CHANNELS = frozenset(
         "swift_advised_own_bank",
     }
 )
+PDF_CHANNELS = frozenset(
+    {
+        "pdf",
+        "counterparty_pdf",
+        "email",
+        "courier",
+        "email_on_instrument",
+    }
+)
+MT799_CHANNELS = frozenset({"mt799", "mt759", "swift_pdf", "free_format"})
+CLAIM_CHANNEL_PDF = (
+    "A PDF is not delivery. Vesttoo letters were Word, letterhead, and a signature "
+    "saved as PDF. Confirm has to come as an MT760 advised through the beneficiary's "
+    "own bank."
+)
+CLAIM_CHANNEL_MT799 = (
+    "MT799 is free-format narrative. ICE NGX (15 Jul 2025) rejects MT799 for "
+    "collateral standby letters: issue is MT760, amend is MT767. A PDF of a SWIFT "
+    "is not an advised MT760."
+)
+CLAIM_CHANNEL_PHONE = (
+    "Phone, voice, or email-on-the-instrument confirmation is HALT. "
+    "Corinthian voice- and email-confirmed CCB letters; AIRROC describes a "
+    "fictitious employee and a spoofed bank phone. Only an MT760 advised "
+    "through the beneficiary's own bank is an allowed channel."
+)
 RENEWAL_EVENTS = frozenset(
     {
         "renewal",
@@ -537,14 +563,43 @@ def _field_to_aba(raw: str) -> tuple[str, dict[str, Any] | None]:
     return "", resolved
 
 
-def public_box(q: str = "", confirmer: str = "") -> dict[str, Any]:
+def _html_channel_claim(channel: str) -> str | None:
+    """Blank channel leaves the list word (Monday ABA paste). Dead channel is HALT."""
+    ch = (channel or "").strip().lower()
+    if not ch:
+        return None
+    if ch in OWN_BANK_CHANNELS:
+        return None
+    if ch in MT799_CHANNELS:
+        return CLAIM_CHANNEL_MT799
+    if ch in PDF_CHANNELS:
+        return CLAIM_CHANNEL_PDF
+    return CLAIM_CHANNEL_PHONE
+
+
+def _apply_html_channel(out: dict[str, Any]) -> dict[str, Any]:
+    claim = _html_channel_claim(str(out.get("channel") or ""))
+    if not claim or not out.get("ran"):
+        return out
+    result = out.get("result") if isinstance(out.get("result"), dict) else {}
+    result["list_word"] = out.get("word")
+    result["reason"] = claim
+    result["channel"] = out.get("channel")
+    out["result"] = result
+    out["word"] = "HALT"
+    return out
+
+
+def public_box(q: str = "", confirmer: str = "", channel: str = "") -> dict[str, Any]:
     """HTML mouth: paste a Schedule F / LOC bank. No login. Not a score."""
     q = (q or "").strip()
     confirmer = (confirmer or "").strip()
+    channel = (channel or "").strip().lower()
     out: dict[str, Any] = {
         "spec": SPEC,
         "q": q,
         "confirmer_q": confirmer,
+        "channel": channel,
         "ran": bool(q),
         "word": None,
         "result": None,
@@ -568,7 +623,7 @@ def public_box(q: str = "", confirmer: str = "") -> dict[str, Any]:
             "name_resolve": confirmer_resolved,
             "not_a_score": True,
         }
-        return out
+        return _apply_html_channel(out)
     if not ident:
         out["word"] = "HALT"
         out["result"] = {
@@ -577,7 +632,7 @@ def public_box(q: str = "", confirmer: str = "") -> dict[str, Any]:
             "name_resolve": issuer_resolved,
             "not_a_score": True,
         }
-        return out
+        return _apply_html_channel(out)
     found = lookup(ident, confirmer=conf_ident or None)
     if issuer_resolved:
         found["name_resolve"] = issuer_resolved
@@ -593,7 +648,7 @@ def public_box(q: str = "", confirmer: str = "") -> dict[str, Any]:
         out["word"] = "OFF LIST"
     else:
         out["word"] = "HALT"
-    return out
+    return _apply_html_channel(out)
 
 
 def lookup(ident: str, confirmer: str | None = None, name: str | None = None) -> dict[str, Any]:
