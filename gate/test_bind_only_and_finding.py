@@ -196,6 +196,7 @@ class FindingTests(unittest.TestCase):
         home_text = home.get_data(as_text=True)
         self.assertIn("Demond Davis", home_text)
         self.assertIn("/finding/ccb", home_text)
+        self.assertIn("/qusfi", home_text)
         self.assertIn("https://www.linkedin.com/company/velaru", home_text)
         self.assertIn("https://www.linkedin.com/in/demond-davis-0b513b2ab", home_text)
         security = self.client.get("/.well-known/security.txt")

@@ -333,8 +333,13 @@ class QusfiTests(unittest.TestCase):
         bad = self.client.get("/v1/qusfi/diff?from=1999-01-01")
         self.assertEqual(bad.status_code, 400)
 
-    def test_no_qusfi_html_pitch_page(self):
-        self.assertEqual(self.client.get("/qusfi").status_code, 404)
+    def test_qusfi_html_is_a_check_not_a_pitch(self):
+        text = self.client.get("/qusfi").get_data(as_text=True)
+        self.assertIn("Paste the bank on the letter", text)
+        self.assertNotIn("Stripe", text)
+        self.assertNotIn("vault", text.lower())
+        self.assertNotIn("their_production", text)
+        self.assertNotIn("Book Bind Room", text)
 
     def test_diligence_keeps_grandfather_and_refuses_call_to_confirm(self):
         html = self.client.get("/diligence").get_data(as_text=True).lower()
@@ -438,6 +443,47 @@ class QusfiTests(unittest.TestCase):
             commissioner_notice_within_30_days="yes",
         )
         self.assertEqual(noticed["result"], "ALLOW")
+
+    def test_public_box_empty_is_form_not_halt(self):
+        r = self.client.get("/qusfi")
+        self.assertEqual(r.status_code, 200)
+        text = r.get_data(as_text=True)
+        self.assertIn("Paste the bank on the letter", text)
+        self.assertIn('name="q"', text)
+        self.assertIn("no login", text.lower())
+        self.assertNotIn("their_production", text)
+
+    def test_public_box_ccb_aba_is_off_list(self):
+        r = self.client.get("/qusfi?q=26014685")
+        text = r.get_data(as_text=True)
+        self.assertIn("OFF LIST", text)
+        self.assertIn("next evergreen", text.lower())
+        self.assertIn("not automatically dead", text.lower())
+
+    def test_public_box_unique_name_and_confirmer(self):
+        off = self.client.get("/qusfi?q=China+Construction+Bank+Corporation").get_data(
+            as_text=True
+        )
+        self.assertIn("OFF LIST", off)
+        on = self.client.get(
+            f"/qusfi?q=26014685&confirmer={qusfi.BOC_NY_ABA}"
+        ).get_data(as_text=True)
+        self.assertIn("ON LIST", on)
+        self.assertIn("via confirmer", on.lower())
+        self.assertIn("Bank of China", on)
+
+    def test_public_box_ambiguous_name_halts(self):
+        r = self.client.get("/qusfi?q=Federal+Home+Loan+Bank")
+        text = r.get_data(as_text=True)
+        self.assertIn("HALT", text)
+        self.assertIn("not a similarity score", text.lower())
+        self.assertIn("Not a pick-list", text)
+
+    def test_head_lists_html_page(self):
+        data = self.client.get("/.well-known/qusfi.json").get_json()
+        self.assertTrue(data["urls"]["page"].endswith("/qusfi"))
+        sm = self.client.get("/sitemap.xml").get_data(as_text=True)
+        self.assertIn("/qusfi", sm)
 
 
 if __name__ == "__main__":

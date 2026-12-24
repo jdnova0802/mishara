@@ -434,6 +434,7 @@ def head(public_url: str = "") -> dict[str, Any]:
         "urls": {
             "head": f"{base}/.well-known/qusfi.json" if base else "/.well-known/qusfi.json",
             "lookup": f"{base}/v1/qusfi" if base else "/v1/qusfi",
+            "page": f"{base}/qusfi" if base else "/qusfi",
             "check": f"{base}/v1/qusfi/check" if base else "/v1/qusfi/check",
             "diff": f"{base}/v1/qusfi/diff" if base else "/v1/qusfi/diff",
             "watch": f"{base}/watch/qusfi.py" if base else "/watch/qusfi.py",
@@ -520,6 +521,79 @@ def surplus_via(issuer_on_current: bool, confirmer: dict[str, Any]) -> str | Non
     if confirmer.get("named") and confirmer.get("on_current_list"):
         return "confirmer"
     return None
+
+
+def _field_to_aba(raw: str) -> tuple[str, dict[str, Any] | None]:
+    """ABA digits or a unique hashed name. Ambiguous/unmatched name is not an ABA."""
+    text = (raw or "").strip()
+    compact = text.replace("-", "").replace(" ", "")
+    if compact.isdigit() and len(compact) >= 6:
+        return compact, None
+    if not text:
+        return "", None
+    resolved = resolve_name(text)
+    if resolved.get("match") == "unique" and resolved.get("id"):
+        return str(resolved["id"]), resolved
+    return "", resolved
+
+
+def public_box(q: str = "", confirmer: str = "") -> dict[str, Any]:
+    """HTML mouth: paste a Schedule F / LOC bank. No login. Not a score."""
+    q = (q or "").strip()
+    confirmer = (confirmer or "").strip()
+    out: dict[str, Any] = {
+        "spec": SPEC,
+        "q": q,
+        "confirmer_q": confirmer,
+        "ran": bool(q),
+        "word": None,
+        "result": None,
+        "scope": SCOPE,
+        "grandfather": GRANDFATHER,
+        "name_rule": NAME_RESOLVE,
+        "blank_confirmer": BLANK_CONFIRMER,
+        "current_as_of": CURRENT_AS_OF,
+        "prior_as_of": PRIOR_AS_OF,
+        "their_production": False,
+    }
+    if not q:
+        return out
+    ident, issuer_resolved = _field_to_aba(q)
+    conf_ident, confirmer_resolved = _field_to_aba(confirmer) if confirmer else ("", None)
+    if confirmer and not conf_ident:
+        out["word"] = "HALT"
+        out["result"] = {
+            "error": (confirmer_resolved or {}).get("match") or "unmatched",
+            "reason": CLAIM_NAME,
+            "name_resolve": confirmer_resolved,
+            "not_a_score": True,
+        }
+        return out
+    if not ident:
+        out["word"] = "HALT"
+        out["result"] = {
+            "error": (issuer_resolved or {}).get("match") or "unmatched",
+            "reason": CLAIM_NAME,
+            "name_resolve": issuer_resolved,
+            "not_a_score": True,
+        }
+        return out
+    found = lookup(ident, confirmer=conf_ident or None)
+    if issuer_resolved:
+        found["name_resolve"] = issuer_resolved
+    if confirmer_resolved:
+        found["confirmer_name_resolve"] = confirmer_resolved
+    out["result"] = found
+    via = found.get("qualified_via")
+    if via == "issuer":
+        out["word"] = "ON LIST"
+    elif via == "confirmer":
+        out["word"] = "ON LIST"
+    elif found.get("claim"):
+        out["word"] = "OFF LIST"
+    else:
+        out["word"] = "HALT"
+    return out
 
 
 def lookup(ident: str, confirmer: str | None = None, name: str | None = None) -> dict[str, Any]:

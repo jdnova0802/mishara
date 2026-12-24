@@ -2783,6 +2783,15 @@ def finding_ccb_page():
     return render_template("finding_ccb.html", finding=_finding_ccb().publish())
 
 
+@app.route("/qusfi")
+def qusfi_page():
+    box = _qusfi().public_box(
+        request.args.get("q") or "",
+        request.args.get("confirmer") or "",
+    )
+    return render_template("qusfi.html", box=box)
+
+
 @app.route("/v1/qusfi")
 def qusfi_lookup():
     ident = (request.args.get("aba") or request.args.get("id") or "").strip()
@@ -8448,6 +8457,7 @@ def sitemap():
         "/.well-known/fednow-prepush.json",
         "/.well-known/nacha-false-pretenses.json",
         "/finding/ccb",
+        "/qusfi",
         "/signature",
         "/.well-known/signature-audit.json",
         "/.well-known/finding/ccb-svo.json",
@@ -8562,7 +8572,7 @@ def llms_txt():
         f"- Trusted Contact Hold: {advertised_url()}/trusted-contact",
         f"- FedNow/RTP Pre-push (FPC May 15 2026): {advertised_url()}/fednow-prepush",
         f"- Nacha False Pretenses (Phase 1 Mar 20 2026 / Phase 2 practical Jun 22 2026): {advertised_url()}/nacha-false-pretenses",
-        f"- QUSFI lookup (Model 785 LOC issuers, not a bank score): {advertised_url()}/v1/qusfi?aba=26014685",
+        f"- QUSFI lookup (Model 785 LOC issuers, not a bank score): {advertised_url()}/qusfi",
         f"- CL7 AIS/ECDIS handoff Seal: {advertised_url()}/cl7-handoff",
         f"- Stair (occupied egress — we will not weld): {advertised_url()}/stair",
         f"- DSP Reject (§ 202.1104 14-day report): {advertised_url()}/dsp-reject",
