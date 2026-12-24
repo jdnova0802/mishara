@@ -3,14 +3,15 @@
 Cadence lives in `SENT_TALLY.md`. This file is the paste pack for the current week only. Swap it next Sunday, don’t stack old weeks here.
 
 **CTA:** Reply **BIND**. Invoice Bind Room **$1,750** (Nisaba LLC). Not a free memo. Not REVIEW. Not “please acquire.” Weld / floor is the conversation after BIND.  
-**Live:** https://gate.velaru.xyz/bind-room  
+**Live check (lead with this):** https://gate.velaru.xyz/qusfi — paste the bank on their 1/1 letter. No login. Needs PR #330 on main before Monday or the URL 404s.  
+**Bind Room:** https://gate.velaru.xyz/bind-room  
 Log the same day in SENT_TALLY.
 
 Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + Gary Hall Connect pending. Do not re-send. Do not InMail Gary. **Do not bump Gorgias.**
 
 **ALIRT YE2022 CCB table is burned.** Do not recycle Home State, Old American, Ag Workers, Concert, Root, AMIC, Accelerant, Southlake, UAIC, or anyone else off that PDF as a “new” desk. Search Sent for the domain **and** last name before any To:.
 
-**Draft rule (money chain):** the body is one breath — this dollar is a bank claim (standby LOC); the book is the issuing **or confirming** bank + QUSFI / Schedule F Part 4; a bank *name* on those books has to uniquely match a hashed label; bind still treating it as live before an independent bank confirm is the fail. Blank confirmer is not BLOCK. Do not name Vesttoo. Do not mix a QUSFI list-drop with a forged letter. Do not paste YE2022 ratios. Not a free memo.
+**Draft rule (money chain):** first URL is `https://gate.velaru.xyz/qusfi` (their bank, not CCB). Then one breath — this dollar is a bank claim (standby LOC); the book is the issuing **or confirming** bank + QUSFI / Schedule F Part 4; a bank *name* on those books has to uniquely match a hashed label; bind still treating it as live before an independent bank confirm is the fail. Blank confirmer is not BLOCK. Do not name Vesttoo. Do not mix a QUSFI list-drop with a forged letter. Do not paste YE2022 ratios. Not a free memo. Do not open with a Model 786 essay — Botminds already wrote that.
 
 ---
 
@@ -46,6 +47,7 @@ Body:
 For Erik Soria — Chief Reinsurance Officer, Ledgebrook / Stonehaven
 Nisaba LLC. One named fail-closed check, billed.
 
+Paste the issuing bank on Stonehaven’s 1/1 letter: https://gate.velaru.xyz/qusfi
 A standby LOC is a bank claim, not a PDF. The registrar is the issuing or confirming bank (Model 786 §13); QUSFI and Schedule F Part 4 are the books. A bank name on those books has to uniquely match a hashed label — ambiguous is not a score. Confirm has to come from the bank, not the counterparty. Blank confirmer is not BLOCK. You are hiring that seat for Stonehaven. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). Model 786: the next evergreen cannot treat that issuer as qualified unless a named confirmer still is. First US binds into 1/1 2027 are where a letter still gets marked live before that confirm.
 
 Bind Room is $1,750: name the bind where the chain is treated as live before the bank’s book says so. Invoice on BIND. Not a free memo.
@@ -67,6 +69,7 @@ Body:
 For Paul Jewell — Chief Executive Officer, Bridgehaven Specialty UK
 Nisaba LLC. One named fail-closed check, billed.
 
+Paste the bank on the 1/1 security schedule: https://gate.velaru.xyz/qusfi
 A standby LOC is a bank claim. The registrar is the issuing or confirming bank, not the MGA and not the reinsurer’s PDF. 1/1 London security is the same test as US QUSFI: is that bank still eligible, and did the confirm come from that bank. A name on the security schedule has to uniquely match the hashed list. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). Your paper has to decide that at bind, not after the treaty is on the books.
 
 Bind Room is $1,750: name the bind where the chain is treated as live before the bank’s book says so. Invoice on BIND. Not a free memo.
@@ -88,6 +91,7 @@ Body:
 For Sam Reeder — CEO, Hadron (please forward once if this should not sit with programs)
 Nisaba LLC. One named fail-closed check, billed.
 
+Paste the bank on the 1/1 letter: https://gate.velaru.xyz/qusfi
 A standby LOC is a bank claim. The registrar is the issuing or confirming bank (Model 786 §13); QUSFI and Schedule F Part 4 are the books. A bank name on those books has to uniquely match a hashed label. Confirm has to come from the bank, not the MGA and not the reinsurer’s PDF. Blank confirmer is not BLOCK. You said the pure pass-through front is under pressure. 1/1 2027 binds are where a letter still gets marked live before that confirm. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30).
 
 Bind Room is $1,750: name the bind where the chain is treated as live before the bank’s book says so. Invoice on BIND. Not a free memo.
@@ -109,6 +113,7 @@ Body:
 For Lisa Binnie — Falls Lake / James River specialty programs
 Nisaba LLC. One named fail-closed check, billed.
 
+Paste the bank on the 1/1 letter: https://gate.velaru.xyz/qusfi
 A standby LOC is a bank claim. The registrar is the issuing or confirming bank (Model 786 §13); QUSFI and Schedule F Part 4 are the books. A bank name on those books has to uniquely match a hashed label. Confirm has to come from the bank, not the program administrator and not the reinsurer’s PDF. Blank confirmer is not BLOCK. Participatory or pure front, the 1/1 2027 letter still has to clear that book before bind treats it as live. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30).
 
 Bind Room is $1,750: name the bind where the chain is treated as live before the bank’s book says so. Invoice on BIND. Not a free memo.
@@ -124,8 +129,7 @@ https://gate.velaru.xyz/bind-room
 Same thread. Subject stays. One nudge. Then kill. **Do not bump Gorgias.**
 
 ```
-Following up once on Bind Room for Trisura US programs — $1,750, invoice on BIND. Reply BIND, forward once, or ignore.
-https://gate.velaru.xyz/bind-room
+Following up once on Bind Room for Trisura US programs — $1,750, invoice on BIND. Paste the bank: https://gate.velaru.xyz/qusfi Reply BIND, forward once, or ignore.
 ```
 
 Trisura desk = US programs / fronting.
@@ -140,7 +144,7 @@ Do not email `info@pinioninsurance.com`. Do not guess a personal Pinion inbox.
 
 Connection note:
 ```
-Neil — Demond Davis, Nisaba LLC. Bind Room $1,750: Pinion’s first US bind, where a bank claim (LOC) is treated as live before the issuing or confirming bank’s book confirms. Not a free memo. Reply BIND here if the desk wants it.
+Neil — Demond Davis, Nisaba LLC. Paste the bank on Pinion’s first US letter: https://gate.velaru.xyz/qusfi Bind Room $1,750 if the desk wants a named check. Not a free memo. Reply BIND here.
 ```
 
 If Connect is blocked and the only path is Premium InMail: skip the slot, write **GAP**, do not pay to stack a second channel.
