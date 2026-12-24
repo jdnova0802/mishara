@@ -1,10 +1,10 @@
-# PASTE — 2 / 2 / 1 week
+# PASTE — week of 2026-12-28 (4 new, pull-forward)
 
 Cadence lives in `SENT_TALLY.md`. This file is the paste pack for the current week only. Swap it next Sunday, don’t stack old weeks here.
 
 **CTA:** Reply **BIND**. Invoice Bind Room **$1,750** (Nisaba LLC). Not a free memo. Not REVIEW. Not “please acquire.” Weld / floor is the conversation after BIND.  
 **Live:** https://gate.velaru.xyz/bind-room  
-Log the same day in SENT_TALLY. If the week’s count ≠ 2+2+1 (or 2+0+1 on week 1), write **GAP**.
+Log the same day in SENT_TALLY.
 
 Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + Gary Hall Connect pending. Do not re-send. Do not InMail Gary. **Do not bump Gorgias.**
 
@@ -16,7 +16,7 @@ Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + 
 
 ## Week of 2026-12-28
 
-**Send Monday 2026-12-28 morning ET** — seven days after week 1.
+**Send Monday 2026-12-28 morning ET** — seven days after week 1. **Four named desks this week**, not two. Do not wait for two binds before the other two.
 
 Thu 2026-12-25 was Christmas (already skipped). Thu 2027-01-01 is New Year’s — that is a later week, not this one.
 
@@ -24,10 +24,14 @@ Thu 2026-12-25 was Christmas (already skipped). Thu 2027-01-01 is New Year’s �
 |------|------|------|---------|
 | New 1 | Mon 2026-12-28 | Erik Soria, Ledgebrook / Stonehaven | email `erik.soria@ledgebrook.com` |
 | New 2 | Mon 2026-12-28 | Paul Jewell, Bridgehaven UK | email `pjewell@bhvn-ins.com` |
+| New 3 | Mon 2026-12-28 | Sam Reeder / Hadron programs | email `programs@hadroninsurance.com` (published). Do **not** guess a personal Reeder inbox. |
+| New 4 | Mon 2026-12-28 | Lisa Binnie, Falls Lake / James River | email `Lisa.Binnie@james-river-group.com` |
 | Bump 1 | Mon 2026-12-28 | Trisura programs | same thread, if silent |
 | LinkedIn 1 | Mon 2026-12-28 | Neil McConachie, Pinion | Connect **with note**. Do not also email `info@pinioninsurance.com`. |
 
-This week is **2 new + 1 bump + 1 LI**. Do not invent a second bump to fake 2-2-1. If Trisura replied, skip the bump (then 2+0+1). Do not resurrect ALIRT names. Do not bump Gorgias. Do not email Gage Caligaris on top of Soria. Do not email `hello@bhvn-ins.com` on top of Jewell. Do not guess Hadron personal inboxes.
+This week is **4 new + 1 bump + 1 LI**. If Trisura replied, skip the bump (then 4+0+1). Do not resurrect ALIRT names. Do not bump Gorgias. Do not email Gage Caligaris on top of Soria. Do not email `hello@bhvn-ins.com` on top of Jewell. Do not email `info@ledgebrook.com` / `uw@` / `hiring@` on top of Soria. Do not guess Hadron personal inboxes. Do not fall back to `contact@hadroninsurance.com`. Do not use Palomar `bloyd@` (burned).
+
+Standing 2-2-1 after this week unless a later paste says otherwise. Next week’s two bumps = first two silent of these four; the other silent wait one more week. Do not fire four bumps on 2027-01-02.
 
 ---
 
@@ -64,6 +68,48 @@ For Paul Jewell — Chief Executive Officer, Bridgehaven Specialty UK
 Nisaba LLC. One named fail-closed check, billed.
 
 A standby LOC is a bank claim. The registrar is the issuing or confirming bank, not the MGA and not the reinsurer’s PDF. 1/1 London security is the same test as US QUSFI: is that bank still eligible, and did the confirm come from that bank. A name on the security schedule has to uniquely match the hashed list. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). Your paper has to decide that at bind, not after the treaty is on the books.
+
+Bind Room is $1,750: name the bind where the chain is treated as live before the bank’s book says so. Invoice on BIND. Not a free memo.
+
+Reply BIND, forward once if this should not sit with you, or ignore.
+https://gate.velaru.xyz/bind-room
+```
+
+---
+
+## NEW 3 — Hadron (Sam Reeder via published programs@)
+
+To: programs@hadroninsurance.com  
+Cite: hadroninsurance.com/contact-us — “Submit a Program for Fronting Consideration: programs@hadroninsurance.com”. Do **not** guess `s.reeder@` or any other personal. Business Wire 4 Apr 2024: Sam Reeder Group CEO. The Insurer 13 May 2026: $1B 2026 target; Reeder on pure fronting under pressure. AM Best A- (hadroninsurance.com/about). Search Sent for `hadroninsurance.com` / Reeder before send. If bounce, write **GAP** — do not fall back to `contact@`.  
+Subject: Bind Room — Hadron bind vs LOC book treated as live
+
+Body:
+```
+For Sam Reeder — CEO, Hadron (please forward once if this should not sit with programs)
+Nisaba LLC. One named fail-closed check, billed.
+
+A standby LOC is a bank claim. The registrar is the issuing or confirming bank (Model 786 §13); QUSFI and Schedule F Part 4 are the books. A bank name on those books has to uniquely match a hashed label. Confirm has to come from the bank, not the MGA and not the reinsurer’s PDF. Blank confirmer is not BLOCK. You said the pure pass-through front is under pressure. 1/1 2027 binds are where a letter still gets marked live before that confirm. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30).
+
+Bind Room is $1,750: name the bind where the chain is treated as live before the bank’s book says so. Invoice on BIND. Not a free memo.
+
+Reply BIND, forward once, or ignore.
+https://gate.velaru.xyz/bind-room
+```
+
+---
+
+## NEW 4 — Falls Lake / James River (Lisa Binnie)
+
+To: Lisa.Binnie@james-river-group.com  
+Cite: jrvrgroup.com/falls-lake-insurance/special-programs/services — Lisa Binnie listed for new program submissions; `specialtyadmittedprograms@fallslakeins.com` is the other published box — use the named desk, not both. Falls Lake: pure financial front or participatory front up to 20%. Search Sent for `james-river-group.com` / `fallslakeins.com` / Binnie before send. If bounce, write **GAP** — do not also fire the specialtyadmittedprograms@ box the same day.  
+Subject: Bind Room — Falls Lake bind vs LOC book treated as live
+
+Body:
+```
+For Lisa Binnie — Falls Lake / James River specialty programs
+Nisaba LLC. One named fail-closed check, billed.
+
+A standby LOC is a bank claim. The registrar is the issuing or confirming bank (Model 786 §13); QUSFI and Schedule F Part 4 are the books. A bank name on those books has to uniquely match a hashed label. Confirm has to come from the bank, not the program administrator and not the reinsurer’s PDF. Blank confirmer is not BLOCK. Participatory or pure front, the 1/1 2027 letter still has to clear that book before bind treats it as live. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30).
 
 Bind Room is $1,750: name the bind where the chain is treated as live before the bank’s book says so. Invoice on BIND. Not a free memo.
 
