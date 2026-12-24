@@ -1646,7 +1646,7 @@ class OperatorInvoiceTests(unittest.TestCase):
         self.assertNotIn("/action-os", home)
         self.assertNotIn(">Action OS</a>", home)
         self.assertNotIn("scarcity is the DENY", home)
-        self.assertIn("Your CGL will not cover the agent", home)
+        self.assertIn("Give underwriting a halt they can show the examiner", home)
         self.assertNotIn("/science", home)
         self.assertIn("/trust", home)
         self.assertIn("Unsure means stop", home)
@@ -1983,7 +1983,7 @@ class OperatorInvoiceTests(unittest.TestCase):
             for phrase in banned:
                 self.assertNotIn(phrase, body, f"{path} still has banned phrase: {phrase}")
         home = self.client.get("/").get_data(as_text=True)
-        self.assertIn("Your CGL will not cover the agent", home)
+        self.assertIn("Give underwriting a halt they can show the examiner", home)
         self.assertIn("Bind Room", home)
         self.assertIn("Operator path", home)
         chrome = home.split("<footer>", 1)[0]

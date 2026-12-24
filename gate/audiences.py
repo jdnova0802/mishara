@@ -68,8 +68,8 @@ PLATES: dict[str, dict] = {
     "legal": {
         "emoji": "",
         "title": "Legal & GC",
-        "headline": "Prove the write could not run when you said it couldn't",
-        "subhead": "Independent verify — no login, no trust-me dashboard.",
+        "headline": "Show the examiner the write could not run",
+        "subhead": "Independent verify — no login, no trust-me dashboard. Receipt they can open.",
         "pain": "Board asks for proof. You have logs. They want independent verification.",
         "offer": "Bind Room assessment · pattern + gate export before bind",
         "price": "$1,750 due now",
@@ -99,7 +99,7 @@ PLATES: dict[str, dict] = {
         "emoji": "",
         "title": "Carriers & PAS",
         "headline": "Bind ALLOW/BLOCK with a receipt counsel can open",
-        "subhead": "Clearance before irreversible bind. Fail closed. Independent verify. Same hop family as PAS bind-check. Qusar agents draft — Gate owns bind.",
+        "subhead": "Clearance before irreversible bind. Fail closed. Independent verify. Same hop family as PAS bind-check. Qusar agents draft; your bind mouth stays yours.",
         "pain": "Bind went through on an agent you can't prove was cleared.",
         "offer": "Bind Room officer pack + PolicyCenter pre-bind weld. Control, not a rating model.",
         "price": "$1,750 Bind Room · $25,000 operator weld",
@@ -113,7 +113,7 @@ PLATES: dict[str, dict] = {
     "qusar": {
         "emoji": "",
         "title": "Guidewire Qusar implementers",
-        "headline": "Qusar agents draft. Gate owns bind.",
+        "headline": "Qusar agents draft. Your bind mouth stays yours.",
         "subhead": "Guidewire Agentic Framework + MCP can reach PolicyCenter. Bind is still irreversible. Fail-closed ALLOW/BLOCK + stranger-verifiable receipt before bind-only / bind-and-issue.",
         "pain": "You are wiring Qusar agents into InsuranceSuite. Guidewire still wants human review before bind. Third-party Guidewire MCPs are read-only. Carriers will ask who owns the bind mouth.",
         "offer": (
