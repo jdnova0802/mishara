@@ -677,6 +677,8 @@ class BindRoomFlaskTests(unittest.TestCase):
     def test_bind_room_page(self):
         r = self.client.get("/bind-room")
         self.assertEqual(r.status_code, 200)
+        self.assertIn(b"bank", r.data)
+        self.assertIn(b"/qusfi", r.data)
         self.assertIn(b"Officer pack", r.data)
         self.assertIn(b"data-settlement-clock", r.data)
         self.assertIn(b"No open receipt in the 60-minute window", r.data)
