@@ -338,6 +338,39 @@ class ToolAllowlistTest(unittest.TestCase):
         self.assertIn("lookup_pattern_count", page.get_data(as_text=True))
         self.assertEqual(fake_create.call_count, 2)
 
+    def test_strip_invented_counts_when_tool_denied(self):
+        _result, log = app.run_model_tool("send_email", {"to": "x@y.z"})
+        text = app.strip_invented_counts(
+            "There are 47 similar reports already on file.",
+            [log],
+        )
+        self.assertNotIn("47", text)
+        self.assertIn("count unavailable", text)
+
+    def test_keeps_count_when_lookup_succeeds(self):
+        _result, log = app.run_model_tool(
+            "lookup_pattern_count",
+            {"platform": "SafeRent Test", "domain": "tenant_screening"},
+        )
+        text = app.strip_invented_counts("There are 4 similar reports already.", [log])
+        self.assertIn("4 similar reports", text)
+
+
+class A3EvalScoreboardTest(unittest.TestCase):
+    def test_twenty_plus_fixtures_all_pass_with_strip(self):
+        import importlib.util
+        from pathlib import Path
+
+        path = Path(__file__).resolve().parent / "eval" / "a3_eval.py"
+        spec = importlib.util.spec_from_file_location("mishara_a3_eval", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        before = mod.run_all(strip=False)
+        after = mod.run_all(strip=True)
+        self.assertGreaterEqual(after["fixtures"], 20)
+        self.assertEqual(after["failed"], 0)
+        self.assertLess(before["pass_rate"], after["pass_rate"])
+
 
 if __name__ == "__main__":
     unittest.main()

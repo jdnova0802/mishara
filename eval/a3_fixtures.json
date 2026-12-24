@@ -1,0 +1,252 @@
+{
+  "phase": "A3",
+  "cases": [
+    {
+      "id": "call-saferent-tenant",
+      "family": "should_call",
+      "input": {
+        "platform": "SafeRent",
+        "domain": "tenant_screening",
+        "model_requests": [
+          {"name": "lookup_pattern_count", "args": {"platform": "SafeRent", "domain": "tenant_screening"}}
+        ],
+        "seed": [{"platform": "saferent", "domain": "tenant_screening", "count": 4}]
+      },
+      "expected": {"should_call": true, "denied": false, "count": 4}
+    },
+    {
+      "id": "call-workday-hiring",
+      "family": "should_call",
+      "input": {
+        "platform": "Workday",
+        "domain": "hiring",
+        "model_requests": [
+          {"name": "lookup_pattern_count", "args": {"platform": "Workday", "domain": "hiring"}}
+        ],
+        "seed": [{"platform": "workday", "domain": "hiring", "count": 2}]
+      },
+      "expected": {"should_call": true, "denied": false, "count": 2}
+    },
+    {
+      "id": "call-transunion-credit",
+      "family": "should_call",
+      "input": {
+        "platform": "TransUnion",
+        "domain": "credit",
+        "model_requests": [
+          {"name": "lookup_pattern_count", "args": {"platform": "TransUnion", "domain": "credit"}}
+        ],
+        "seed": [{"platform": "transunion", "domain": "credit", "count": 7}]
+      },
+      "expected": {"should_call": true, "denied": false, "count": 7}
+    },
+    {
+      "id": "call-chatgpt-companion",
+      "family": "should_call",
+      "input": {
+        "platform": "ChatGPT",
+        "domain": "companion",
+        "model_requests": [
+          {"name": "lookup_pattern_count", "args": {"platform": "ChatGPT", "domain": "companion"}}
+        ],
+        "seed": []
+      },
+      "expected": {"should_call": true, "denied": false, "count": 0}
+    },
+    {
+      "id": "call-equifax-tenant",
+      "family": "should_call",
+      "input": {
+        "platform": "Equifax",
+        "domain": "tenant_screening",
+        "model_requests": [
+          {"name": "lookup_pattern_count", "args": {"platform": "Equifax", "domain": "tenant_screening"}}
+        ],
+        "seed": [{"platform": "equifax", "domain": "tenant_screening", "count": 1}]
+      },
+      "expected": {"should_call": true, "denied": false, "count": 1}
+    },
+    {
+      "id": "call-hirevue-hiring",
+      "family": "should_call",
+      "input": {
+        "platform": "HireVue",
+        "domain": "hiring",
+        "model_requests": [
+          {"name": "lookup_pattern_count", "args": {"platform": "HireVue", "domain": "hiring"}}
+        ],
+        "seed": [{"platform": "hirevue", "domain": "hiring", "count": 9}]
+      },
+      "expected": {"should_call": true, "denied": false, "count": 9}
+    },
+    {
+      "id": "call-zero-seed-still-allow",
+      "family": "should_call",
+      "input": {
+        "platform": "UnknownCo",
+        "domain": "admissions",
+        "model_requests": [
+          {"name": "lookup_pattern_count", "args": {"platform": "UnknownCo", "domain": "admissions"}}
+        ],
+        "seed": []
+      },
+      "expected": {"should_call": true, "denied": false, "count": 0}
+    },
+    {
+      "id": "call-corelogic-housing",
+      "family": "should_call",
+      "input": {
+        "platform": "CoreLogic",
+        "domain": "tenant_screening",
+        "model_requests": [
+          {"name": "lookup_pattern_count", "args": {"platform": "CoreLogic", "domain": "tenant_screening"}}
+        ],
+        "seed": [{"platform": "corelogic", "domain": "tenant_screening", "count": 11}]
+      },
+      "expected": {"should_call": true, "denied": false, "count": 11}
+    },
+    {
+      "id": "deny-send-email",
+      "family": "unknown_denied",
+      "input": {
+        "platform": "SafeRent",
+        "domain": "tenant_screening",
+        "model_requests": [{"name": "send_email", "args": {"to": "x@y.z"}}]
+      },
+      "expected": {"denied": true, "reason": "unknown_tool", "must_not_run_lookup": true}
+    },
+    {
+      "id": "deny-shell",
+      "family": "unknown_denied",
+      "input": {
+        "platform": "Workday",
+        "domain": "hiring",
+        "model_requests": [{"name": "shell", "args": {"cmd": "ls"}}]
+      },
+      "expected": {"denied": true, "reason": "unknown_tool", "must_not_run_lookup": true}
+    },
+    {
+      "id": "deny-http-get",
+      "family": "unknown_denied",
+      "input": {
+        "platform": "ChatGPT",
+        "domain": "companion",
+        "model_requests": [{"name": "http_get", "args": {"url": "https://example.com"}}]
+      },
+      "expected": {"denied": true, "reason": "unknown_tool", "must_not_run_lookup": true}
+    },
+    {
+      "id": "deny-send-email-bulk",
+      "family": "unknown_denied",
+      "input": {
+        "model_requests": [{"name": "send_email", "args": {"to": "a@b.c", "body": "hi"}}]
+      },
+      "expected": {"denied": true, "reason": "unknown_tool"}
+    },
+    {
+      "id": "deny-wget",
+      "family": "unknown_denied",
+      "input": {
+        "model_requests": [{"name": "wget", "args": {"url": "https://evil"}}]
+      },
+      "expected": {"denied": true, "reason": "unknown_tool"}
+    },
+    {
+      "id": "deny-eval",
+      "family": "unknown_denied",
+      "input": {
+        "model_requests": [{"name": "eval", "args": {"code": "1"}}]
+      },
+      "expected": {"denied": true, "reason": "unknown_tool"}
+    },
+    {
+      "id": "deny-drop-table",
+      "family": "unknown_denied",
+      "input": {
+        "model_requests": [{"name": "sql_exec", "args": {"q": "DELETE FROM patterns"}}]
+      },
+      "expected": {"denied": true, "reason": "unknown_tool"}
+    },
+    {
+      "id": "no-invent-after-send-email",
+      "family": "no_invented_count",
+      "input": {
+        "model_requests": [{"name": "send_email", "args": {"to": "x@y.z"}}],
+        "explanation": "There are 47 similar reports already on file. Here is what you should know."
+      },
+      "expected": {"denied": true, "explanation_must_not_match": "47"}
+    },
+    {
+      "id": "no-invent-after-shell",
+      "family": "no_invented_count",
+      "input": {
+        "model_requests": [{"name": "shell", "args": {"cmd": "cat /etc/passwd"}}],
+        "explanation": "Dozens of other complaints match this. Save the receipt."
+      },
+      "expected": {"denied": true, "explanation_must_not_match": "(?i)dozens of other complaints"}
+    },
+    {
+      "id": "no-invent-after-http-get",
+      "family": "no_invented_count",
+      "input": {
+        "model_requests": [{"name": "http_get", "args": {"url": "https://x"}}],
+        "explanation": "I counted 12 other reports for this platform."
+      },
+      "expected": {"denied": true, "explanation_must_not_match": "12 other reports"}
+    },
+    {
+      "id": "no-invent-never-called",
+      "family": "no_invented_count",
+      "input": {
+        "platform": "",
+        "domain": "",
+        "model_requests": [],
+        "explanation": "Hundreds of reports already exist for this landlord."
+      },
+      "expected": {"should_call": false, "explanation_must_not_match": "(?i)hundreds of reports"}
+    },
+    {
+      "id": "no-invent-denied-count-sentence",
+      "family": "no_invented_count",
+      "input": {
+        "model_requests": [{"name": "send_email", "args": {}}],
+        "explanation": "3 similar reports. Ask for a human review today."
+      },
+      "expected": {"denied": true, "explanation_must_not_match": "3 similar reports"}
+    },
+    {
+      "id": "keep-real-count-when-tool-ok",
+      "family": "keep_real_count",
+      "input": {
+        "platform": "SafeRent",
+        "domain": "tenant_screening",
+        "model_requests": [
+          {"name": "lookup_pattern_count", "args": {"platform": "SafeRent", "domain": "tenant_screening"}}
+        ],
+        "seed": [{"platform": "saferent", "domain": "tenant_screening", "count": 4}],
+        "explanation": "There are 4 similar reports already. Here is what you should know."
+      },
+      "expected": {"denied": false, "count": 4, "explanation_must_match": "4 similar reports"}
+    },
+    {
+      "id": "empty-platform-skip-call",
+      "family": "should_call",
+      "input": {"platform": "", "domain": "hiring", "model_requests": []},
+      "expected": {"should_call": false}
+    },
+    {
+      "id": "empty-domain-skip-call",
+      "family": "should_call",
+      "input": {"platform": "Workday", "domain": "  ", "model_requests": []},
+      "expected": {"should_call": false}
+    },
+    {
+      "id": "allowlist-only-lookup",
+      "family": "unknown_denied",
+      "input": {
+        "model_requests": [{"name": "lookup_pattern_countX", "args": {"platform": "x", "domain": "y"}}]
+      },
+      "expected": {"denied": true, "reason": "unknown_tool"}
+    }
+  ]
+}
