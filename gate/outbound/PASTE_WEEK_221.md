@@ -10,7 +10,7 @@ Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + 
 
 **ALIRT YE2022 CCB table is burned.** Do not recycle Home State, Old American, Ag Workers, Concert, Root, AMIC, Accelerant, Southlake, UAIC, or anyone else off that PDF as a “new” desk. Search Sent for the domain **and** last name before any To:.
 
-**Draft rule (money chain):** the body is one breath — this dollar is a bank claim (standby LOC); the book is the issuing bank + QUSFI / Schedule F; bind still treating it as live before an independent bank confirm is the fail. Do not name Vesttoo. Do not mix a QUSFI list-drop with a forged letter. Do not paste YE2022 ratios. Not a free memo.
+**Draft rule (money chain):** the body is one breath — this dollar is a bank claim (standby LOC); the book is the issuing **or confirming** bank + QUSFI / Schedule F Part 4; a bank *name* on those books has to uniquely match a hashed label; bind still treating it as live before an independent bank confirm is the fail. Blank confirmer is not BLOCK. Do not name Vesttoo. Do not mix a QUSFI list-drop with a forged letter. Do not paste YE2022 ratios. Not a free memo.
 
 ---
 
@@ -42,7 +42,7 @@ Body:
 For Erik Soria — Chief Reinsurance Officer, Ledgebrook / Stonehaven
 Nisaba LLC. One named fail-closed check, billed.
 
-A standby LOC is a bank claim, not a PDF. The registrar is the issuing bank; QUSFI and Schedule F Part 4 are the books that say that bank still counts. Confirm has to come from the bank, not the counterparty. You are hiring that seat for Stonehaven. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). Model 786: the next evergreen cannot treat that issuer as qualified. First US binds into 1/1 2027 are where a letter still gets marked live before that confirm.
+A standby LOC is a bank claim, not a PDF. The registrar is the issuing or confirming bank (Model 786 §13); QUSFI and Schedule F Part 4 are the books. A bank name on those books has to uniquely match a hashed label — ambiguous is not a score. Confirm has to come from the bank, not the counterparty. Blank confirmer is not BLOCK. You are hiring that seat for Stonehaven. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). Model 786: the next evergreen cannot treat that issuer as qualified unless a named confirmer still is. First US binds into 1/1 2027 are where a letter still gets marked live before that confirm.
 
 Bind Room is $1,750: name the bind where the chain is treated as live before the bank’s book says so. Invoice on BIND. Not a free memo.
 
@@ -63,7 +63,7 @@ Body:
 For Paul Jewell — Chief Executive Officer, Bridgehaven Specialty UK
 Nisaba LLC. One named fail-closed check, billed.
 
-A standby LOC is a bank claim. The registrar is the issuing bank, not the MGA and not the reinsurer’s PDF. 1/1 London security is the same test as US QUSFI: is the bank still eligible, and did the confirm come from that bank. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). Your paper has to decide that at bind, not after the treaty is on the books.
+A standby LOC is a bank claim. The registrar is the issuing or confirming bank, not the MGA and not the reinsurer’s PDF. 1/1 London security is the same test as US QUSFI: is that bank still eligible, and did the confirm come from that bank. A name on the security schedule has to uniquely match the hashed list. CCB New York ABA 26014685 has been off QUSFI since 2026-09-30 (still off 2026-11-30). Your paper has to decide that at bind, not after the treaty is on the books.
 
 Bind Room is $1,750: name the bind where the chain is treated as live before the bank’s book says so. Invoice on BIND. Not a free memo.
 
@@ -94,7 +94,7 @@ Do not email `info@pinioninsurance.com`. Do not guess a personal Pinion inbox.
 
 Connection note:
 ```
-Neil — Demond Davis, Nisaba LLC. Bind Room $1,750: Pinion’s first US bind, where a bank claim (LOC) is treated as live before the issuing bank’s book confirms. Not a free memo. Reply BIND here if the desk wants it.
+Neil — Demond Davis, Nisaba LLC. Bind Room $1,750: Pinion’s first US bind, where a bank claim (LOC) is treated as live before the issuing or confirming bank’s book confirms. Not a free memo. Reply BIND here if the desk wants it.
 ```
 
 If Connect is blocked and the only path is Premium InMail: skip the slot, write **GAP**, do not pay to stack a second channel.
