@@ -23,7 +23,9 @@ from datetime import datetime, timezone
 from typing import Any
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, render_template, request, url_for
+from flask import Flask, Response, jsonify, render_template, request, url_for
+
+import mishara_confess as confess
 
 load_dotenv()
 
@@ -44,8 +46,12 @@ PRODUCTS = {
         "name": "Harm Receipt",
         "price_cents": 0,
         "price_label": "Free",
-        "blurb": "Describe the denial. Get a Velaru-signed receipt and verify URL.",
-        "includes": ["Velaru-signed receipt", "Stranger verify URL", "Plain-English next step"],
+        "blurb": "Paste a public AI share link. Get a FETCHED dunk card a stranger can verify.",
+        "includes": [
+            "Velaru-signed FETCHED receipt",
+            "Stranger verify URL",
+            "Dare copy + excerpt disclaimer",
+        ],
     },
     "demand_pack": {
         "id": "demand_pack",
@@ -822,6 +828,8 @@ def index():
         velaru_verify=VELARU_VERIFY,
         velaru_base=VELARU_BASE,
         contact_email=CONTACT_EMAIL,
+        disclaimer_short=confess.DISCLAIMER_SHORT,
+        disclaimer_full=confess.DISCLAIMER_FULL,
     )
 
 
@@ -871,6 +879,7 @@ def health():
             "status": "ok",
             "service": "mishara",
             "products": list(PRODUCTS.keys()),
+            "hook1": "confess",
             "velaru_reachable": velaru_health_ok(),
             "velaru_base": VELARU_BASE,
             "payments": PAYMENTS_MODE,
@@ -939,6 +948,126 @@ def submit():
             "receipt_page": url_for("receipt_page", receipt_hash=receipt["hash"]),
         }
     )
+
+
+def _mint_confess_receipt(
+    *,
+    share_url: str,
+    cost_note: str,
+    contribute_pattern: bool,
+) -> dict:
+    canonical, platform = confess.check_share_url(share_url)
+    html = confess.fetch_share(canonical).decode("utf-8", errors="replace")
+    turns = confess.parse_share_html(html)
+    if not turns:
+        raise confess.ConfessError(
+            "Could not read a conversation from that share. If the page needs a login, it is not public."
+        )
+    quote = confess.pick_quote(turns)
+    transcript = confess.canonical_transcript(canonical, platform, turns)
+    harm_type = confess.harm_type_for(quote, cost_note)
+    harm = HARM_TYPES[harm_type]
+    velaru_data, err = velaru_classify(transcript, harm["velaru_domain"])
+    if err:
+        raise RuntimeError(err)
+    receipt = extract_velaru_receipt(velaru_data, platform, harm_type, None)
+    receipt["provenance"] = confess.PROVENANCE_FETCHED
+    receipt["disclaimer"] = confess.DISCLAIMER_FULL
+    receipt["disclaimer_short"] = confess.DISCLAIMER_SHORT
+    receipt["quote"] = quote
+    receipt["rap_line"] = confess.rap_line(quote)
+    receipt["source_url"] = canonical
+    receipt["cost_note"] = cost_note
+    receipt["cost_note_signed"] = False
+    receipt["turn_count"] = len(turns)
+    receipt["transcript_sha256"] = hashlib.sha256(transcript.encode("utf-8")).hexdigest()
+    receipt["explanation"] = (
+        f"{confess.DISCLAIMER_FULL} Platform name is taken from the share host, not from you."
+    )
+    receipt["rights"] = RIGHTS_BY_DOMAIN.get(harm["velaru_domain"], RIGHTS_BY_DOMAIN["companion"])
+    receipt["help_links"] = HELP_RESOURCES.get(harm["velaru_domain"], HELP_RESOURCES["companion"])
+    billed = confess.looks_billed(quote, cost_note)
+    receipt["dare_copy"] = confess.dare_copy(
+        platform=platform, verify_url=receipt["verify_url"], billed=billed
+    )
+    receipt["og_url"] = url_for("confess_og", receipt_hash=receipt["hash"])
+    receipt["card_url"] = url_for("receipt_page", receipt_hash=receipt["hash"])
+    pattern_count = 0
+    pattern_level = "building"
+    pattern_message = ""
+    if contribute_pattern:
+        pattern_count = record_submission(
+            platform,
+            harm["velaru_domain"],
+            harm_type,
+            receipt["classification"],
+            receipt["hash"],
+            None,
+        )
+        pattern_level, pattern_message = pattern_status(pattern_count)
+    cache_receipt(receipt)
+    return {
+        "ok": True,
+        "product": PRODUCTS["harm_receipt"],
+        "receipt": receipt,
+        "pattern": {"count": pattern_count, "level": pattern_level, "message": pattern_message},
+        "upsells": [PRODUCTS["demand_pack"], PRODUCTS["advocate_bundle"]],
+        "receipt_page": receipt["card_url"],
+        "limitation": (
+            "FETCHED proves this public share was retrieved and signed. "
+            "It does not prove the thread is representative of normal usage. "
+            "Baited gotcha chats are a known cost of this mechanic."
+        ),
+    }
+
+
+@app.route("/confess", methods=["POST"])
+def confess_submit():
+    body = request.get_json(silent=True) or {}
+    share_url = (body.get("share_url") or body.get("url") or "").strip()
+    cost_note = (body.get("cost_note") or "").strip()[:200]
+    contribute_pattern = bool(body.get("contribute_pattern", True))
+    if body.get("platform"):
+        return jsonify(
+            {
+                "error": True,
+                "message": "Platform is taken from the share host. Do not send a platform name.",
+            }
+        ), 400
+    try:
+        payload = _mint_confess_receipt(
+            share_url=share_url,
+            cost_note=cost_note,
+            contribute_pattern=contribute_pattern,
+        )
+    except confess.ConfessError as e:
+        return jsonify({"error": True, "message": str(e)}), 400
+    except RuntimeError as e:
+        return jsonify({"error": True, "message": f"Could not generate receipt: {e}"}), 502
+    except ValueError as e:
+        return jsonify({"error": True, "message": str(e)}), 502
+    return jsonify(payload)
+
+
+@app.route("/receipt/<receipt_hash>/og.png")
+def confess_og(receipt_hash: str):
+    cached = load_receipt(receipt_hash)
+    if not cached or cached.get("provenance") != confess.PROVENANCE_FETCHED:
+        return jsonify({"error": True, "message": "No FETCHED card for that id."}), 404
+    png = confess.render_og_png(
+        platform=cached.get("platform") or "",
+        quote=cached.get("quote") or "",
+        hash_short=confess.short_hash(cached.get("hash")),
+    )
+    return Response(png, mimetype="image/png")
+
+
+@app.route("/receipt/<receipt_hash>/dare.txt")
+def confess_dare(receipt_hash: str):
+    cached = load_receipt(receipt_hash)
+    if not cached or not cached.get("dare_copy"):
+        return jsonify({"error": True, "message": "No dare copy for that id."}), 404
+    return Response(cached["dare_copy"], mimetype="text/plain; charset=utf-8")
 
 
 @app.route("/checkout", methods=["POST"])
