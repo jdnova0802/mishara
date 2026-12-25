@@ -25,6 +25,7 @@
     { href: "/conflict", title: "CHIPS vs failed", aliases: "chips fdic failed conflict hvps", group: "findings", hint: "alive and closed" },
     { href: "/stale", title: "Pulse vs bound", aliases: "keep pulse stale current qusfi pdf hash", group: "findings", hint: "PDF hash" },
     { href: "/open", title: "OCC open vs QUSFI", aliases: "occ enforcement open termination action qusfi", group: "findings", hint: "open institution action" },
+    { href: "/lei", title: "GLEIF LEI clock", aliases: "lei gleif issued lapsed registration status qusfi", group: "findings", hint: "ISSUED or LAPSED" },
     { href: "/crin", title: "CRIN passport", aliases: "crin reinsurer reciprocal certified collateral 785 786", group: "books" },
     { href: "/jdx", title: "JDX reciprocal", aliases: "jdx cayman barbados bermuda reciprocal recapture 2026-17-L", group: "books" },
     { href: "/iid", title: "IID alien insurers", aliases: "iid alien lloyds syndicate surplus lines quarterly listing 870", group: "books" },
