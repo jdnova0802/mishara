@@ -754,6 +754,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/chips.json",
         "/.well-known/chaps.json",
         "/.well-known/mdb.json",
+        "/.well-known/tree.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -2581,6 +2582,7 @@ def well_known_gate():
             "chips": f"{advertised_url()}/.well-known/chips.json",
             "chaps": f"{advertised_url()}/.well-known/chaps.json",
             "mdb": f"{advertised_url()}/.well-known/mdb.json",
+            "tree": f"{advertised_url()}/.well-known/tree.json",
             "house": f"{advertised_url()}/.well-known/house.json",
             "ceded": f"{advertised_url()}/.well-known/ceded.json",
             "object": f"{advertised_url()}/.well-known/object.json",
@@ -2597,6 +2599,7 @@ def well_known_gate():
             "chips_lookup": f"{advertised_url()}/v1/chips",
             "chaps_lookup": f"{advertised_url()}/v1/chaps",
             "mdb_lookup": f"{advertised_url()}/v1/mdb",
+            "tree_lookup": f"{advertised_url()}/v1/tree",
             "house_lookup": f"{advertised_url()}/v1/house",
             "ceded_lookup": f"{advertised_url()}/v1/ceded",
             "object_lookup": f"{advertised_url()}/v1/object",
@@ -2890,6 +2893,14 @@ def _mdb():
     except ImportError:
         import mdb as mdb_mod
     return mdb_mod
+
+
+def _tree():
+    try:
+        from gate import tree as tree_mod
+    except ImportError:
+        import tree as tree_mod
+    return tree_mod
 
 
 def _desk():
@@ -3428,6 +3439,41 @@ def mdb_check():
     body = _mdb().lookup(ident)
     if body.get("word"):
         body = _mdb().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/tree.json")
+def well_known_tree():
+    return jsonify(_tree().head(advertised_url()))
+
+
+@app.route("/tree")
+def tree_page():
+    tree_mod = _tree()
+    box = tree_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = tree_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("tree.html", box=box)
+
+
+@app.route("/v1/tree")
+def tree_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _tree().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/tree/check", methods=["POST"])
+def tree_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _tree().lookup(ident)
+    if body.get("word"):
+        body = _tree().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9271,6 +9317,7 @@ def sitemap():
         "/chips",
         "/chaps",
         "/mdb",
+        "/tree",
         "/house",
         "/ceded",
         "/object",
@@ -9289,6 +9336,7 @@ def sitemap():
         "/.well-known/chips.json",
         "/.well-known/chaps.json",
         "/.well-known/mdb.json",
+        "/.well-known/tree.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -9415,6 +9463,7 @@ def llms_txt():
         f"- CHIPS lookup (The Clearing House high-value USD participants, not a credit score): {advertised_url()}/chips",
         f"- CHAPS lookup (Bank of England high-value sterling participants, not a credit score): {advertised_url()}/chaps",
         f"- 0% MDB lookup (Basel CRE20.14 footnote 8, IDB Invest from 30 Nov 2026, not a credit score): {advertised_url()}/mdb",
+        f"- Control tree (bounded QUSFI × FDIC RSSD parent, not the whole NIC dump, not a credit score): {advertised_url()}/tree",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
         f"- Object (one paste as nodes and edges, not the receipt hop graph, not a credit score): {advertised_url()}/object",
@@ -9871,6 +9920,23 @@ def openapi_full():
                 "/v1/mdb/check": {
                     "post": {
                         "summary": "MDB name. 0% risk-weight eligible is ON LIST. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/tree.json": {
+                    "get": {
+                        "summary": "Bounded QUSFI × FDIC control-tree hash. RSSD parent. Not the whole NIC dump. Not a credit score."
+                    }
+                },
+                "/v1/tree": {
+                    "get": {
+                        "summary": "Control tree ?q=JPMorgan. Unique charter is ON TREE. Agribank is NOT ON BOOK. First National Bank is HALT.",
+                        "security": [],
+                    }
+                },
+                "/v1/tree/check": {
+                    "post": {
+                        "summary": "QUSFI name to RSSD parent. Not a credit score.",
                         "security": [],
                     }
                 },
