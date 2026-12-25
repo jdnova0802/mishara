@@ -753,6 +753,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/fail.json",
         "/.well-known/chips.json",
         "/.well-known/chaps.json",
+        "/.well-known/mdb.json",
         "/.well-known/file.json",
         "/.well-known/keep.json",
         "/.well-known/finding/ccb-svo.json",
@@ -2576,6 +2577,7 @@ def well_known_gate():
             "fail": f"{advertised_url()}/.well-known/fail.json",
             "chips": f"{advertised_url()}/.well-known/chips.json",
             "chaps": f"{advertised_url()}/.well-known/chaps.json",
+            "mdb": f"{advertised_url()}/.well-known/mdb.json",
             "file": f"{advertised_url()}/.well-known/file.json",
             "keep": f"{advertised_url()}/.well-known/keep.json",
             "qusfi_lookup": f"{advertised_url()}/v1/qusfi",
@@ -2588,6 +2590,7 @@ def well_known_gate():
             "fail_lookup": f"{advertised_url()}/v1/fail",
             "chips_lookup": f"{advertised_url()}/v1/chips",
             "chaps_lookup": f"{advertised_url()}/v1/chaps",
+            "mdb_lookup": f"{advertised_url()}/v1/mdb",
             "file_lookup": f"{advertised_url()}/v1/file",
             "deny_registry": f"{advertised_url()}/.well-known/deny-registry.json",
             "clear": f"{advertised_url()}/clear",
@@ -2870,6 +2873,14 @@ def _chaps():
     except ImportError:
         import chaps as chaps_mod
     return chaps_mod
+
+
+def _mdb():
+    try:
+        from gate import mdb as mdb_mod
+    except ImportError:
+        import mdb as mdb_mod
+    return mdb_mod
 
 
 def _desk():
@@ -3349,6 +3360,41 @@ def chaps_check():
     body = _chaps().lookup(ident)
     if body.get("word"):
         body = _chaps().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/mdb.json")
+def well_known_mdb():
+    return jsonify(_mdb().head(advertised_url()))
+
+
+@app.route("/mdb")
+def mdb_page():
+    mdb_mod = _mdb()
+    box = mdb_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = mdb_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("mdb.html", box=box)
+
+
+@app.route("/v1/mdb")
+def mdb_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _mdb().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/mdb/check", methods=["POST"])
+def mdb_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _mdb().lookup(ident)
+    if body.get("word"):
+        body = _mdb().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9038,6 +9084,7 @@ def sitemap():
         "/fail",
         "/chips",
         "/chaps",
+        "/mdb",
         "/file",
         "/signature",
         "/.well-known/signature-audit.json",
@@ -9052,6 +9099,7 @@ def sitemap():
         "/.well-known/fail.json",
         "/.well-known/chips.json",
         "/.well-known/chaps.json",
+        "/.well-known/mdb.json",
         "/.well-known/file.json",
         "/.well-known/keep.json",
         "/.well-known/security.txt",
@@ -9174,6 +9222,7 @@ def llms_txt():
         f"- Failed-bank lookup (FDIC Failed Bank List, closed charter is HALT, not a credit score): {advertised_url()}/fail",
         f"- CHIPS lookup (The Clearing House high-value USD participants, not a credit score): {advertised_url()}/chips",
         f"- CHAPS lookup (Bank of England high-value sterling participants, not a credit score): {advertised_url()}/chaps",
+        f"- 0% MDB lookup (Basel CRE20.14 footnote 8, IDB Invest from 30 Nov 2026, not a credit score): {advertised_url()}/mdb",
         f"- Desk file (one paste across the live hashed books, not a credit score): {advertised_url()}/file",
         f"- CL7 AIS/ECDIS handoff Seal: {advertised_url()}/cl7-handoff",
         f"- Stair (occupied egress — we will not weld): {advertised_url()}/stair",
@@ -9610,6 +9659,23 @@ def openapi_full():
                 "/v1/chaps/check": {
                     "post": {
                         "summary": "CHAPS name. Direct participant is ON LIST. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/mdb.json": {
+                    "get": {
+                        "summary": "Basel CRE20.14 0% MDB hash. IDB Invest from 30 Nov 2026. Not a credit score."
+                    }
+                },
+                "/v1/mdb": {
+                    "get": {
+                        "summary": "0% MDB lookup ?q=World Bank. On the hashed CRE20.14 book is ON LIST. IMF is HALT.",
+                        "security": [],
+                    }
+                },
+                "/v1/mdb/check": {
+                    "post": {
+                        "summary": "MDB name. 0% risk-weight eligible is ON LIST. Not a credit score.",
                         "security": [],
                     }
                 },

@@ -12,7 +12,7 @@ from typing import Any
 SPEC = "gate-file-v1"
 SCOPE = (
     "One paste against the live hashed books: QUSFI, CRIN, JDX, IID, G-SIB, "
-    "IRES, NY Fed primary dealers, FDIC failed banks, CHIPS, CHAPS. Each row is that "
+    "IRES, NY Fed primary dealers, FDIC failed banks, CHIPS, CHAPS, Basel 0% MDBs. Each row is that "
     "book's word. Ambiguous is HALT, not a pick-list. Unmatched is NOT ON BOOK, "
     "not a finding that the name is safe. Not a credit score."
 )
@@ -40,6 +40,7 @@ BOOKS: tuple[tuple[str, str, str], ...] = (
     ("fail", "FDIC failed banks", "/fail"),
     ("chips", "CHIPS HVPS", "/chips"),
     ("chaps", "CHAPS sterling HVPS", "/chaps"),
+    ("mdb", "Basel 0% MDBs", "/mdb"),
 )
 
 
@@ -54,6 +55,7 @@ def _load(name: str):
             iid,
             ires,
             jdx,
+            mdb,
             pdeal,
             qusfi,
         )
@@ -66,6 +68,7 @@ def _load(name: str):
         import iid
         import ires
         import jdx
+        import mdb
         import pdeal
         import qusfi
     return {
@@ -79,6 +82,7 @@ def _load(name: str):
         "fail": fail,
         "chips": chips,
         "chaps": chaps,
+        "mdb": mdb,
     }[name]
 
 
