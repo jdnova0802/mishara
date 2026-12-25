@@ -748,6 +748,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/jdx.json",
         "/.well-known/iid.json",
         "/.well-known/gsib.json",
+        "/.well-known/ires.json",
         "/.well-known/keep.json",
         "/.well-known/finding/ccb-svo.json",
         "/.well-known/security.txt",
@@ -2565,12 +2566,14 @@ def well_known_gate():
             "jdx": f"{advertised_url()}/.well-known/jdx.json",
             "iid": f"{advertised_url()}/.well-known/iid.json",
             "gsib": f"{advertised_url()}/.well-known/gsib.json",
+            "ires": f"{advertised_url()}/.well-known/ires.json",
             "keep": f"{advertised_url()}/.well-known/keep.json",
             "qusfi_lookup": f"{advertised_url()}/v1/qusfi",
             "crin_lookup": f"{advertised_url()}/v1/crin",
             "jdx_lookup": f"{advertised_url()}/v1/jdx",
             "iid_lookup": f"{advertised_url()}/v1/iid",
             "gsib_lookup": f"{advertised_url()}/v1/gsib",
+            "ires_lookup": f"{advertised_url()}/v1/ires",
             "deny_registry": f"{advertised_url()}/.well-known/deny-registry.json",
             "clear": f"{advertised_url()}/clear",
             "clear_json": f"{advertised_url()}/.well-known/clear.json",
@@ -2812,6 +2815,14 @@ def _gsib():
     except ImportError:
         import gsib as gsib_mod
     return gsib_mod
+
+
+def _ires():
+    try:
+        from gate import ires as ires_mod
+    except ImportError:
+        import ires as ires_mod
+    return ires_mod
 
 
 @app.route("/.well-known/qusfi.json")
@@ -3108,6 +3119,41 @@ def gsib_check():
     body = _gsib().lookup(ident)
     if body.get("word"):
         body = _gsib().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/ires.json")
+def well_known_ires():
+    return jsonify(_ires().head(advertised_url()))
+
+
+@app.route("/ires")
+def ires_page():
+    ires_mod = _ires()
+    box = ires_mod.public_box(request.args.get("q") or "")
+    if box.get("ran") and box.get("word"):
+        box = ires_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("ires.html", box=box)
+
+
+@app.route("/v1/ires")
+def ires_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _ires().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/ires/check", methods=["POST"])
+def ires_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _ires().lookup(ident)
+    if body.get("word"):
+        body = _ires().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -8757,6 +8803,7 @@ def sitemap():
         "/jdx",
         "/iid",
         "/gsib",
+        "/ires",
         "/signature",
         "/.well-known/signature-audit.json",
         "/.well-known/finding/ccb-svo.json",
@@ -8765,6 +8812,7 @@ def sitemap():
         "/.well-known/jdx.json",
         "/.well-known/iid.json",
         "/.well-known/gsib.json",
+        "/.well-known/ires.json",
         "/.well-known/keep.json",
         "/.well-known/security.txt",
         "/.well-known/cl7-handoff.json",
@@ -8881,6 +8929,7 @@ def llms_txt():
         f"- JDX lookup (NAIC Reciprocal Jurisdiction book, 2026-17-L perimeter, not a rating, proposal not in force): {advertised_url()}/jdx",
         f"- IID lookup (NAIC Quarterly Listing of Alien Insurers, surplus lines NRRA / Model 870, not a rating): {advertised_url()}/iid",
         f"- G-SIB lookup (FSB 2026 list, extra CET1 from 1 Jan 2028, not a credit score): {advertised_url()}/gsib",
+        f"- IRES lookup (FSB 2026 insurers subject to resolution planning, not a G-SII, not a credit score): {advertised_url()}/ires",
         f"- CL7 AIS/ECDIS handoff Seal: {advertised_url()}/cl7-handoff",
         f"- Stair (occupied egress — we will not weld): {advertised_url()}/stair",
         f"- DSP Reject (§ 202.1104 14-day report): {advertised_url()}/dsp-reject",
@@ -9231,6 +9280,23 @@ def openapi_full():
                 "/v1/gsib/check": {
                     "post": {
                         "summary": "G-SIB bank name. Off the hashed FSB list is HALT. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/ires.json": {
+                    "get": {
+                        "summary": "FSB 2026 insurer resolution list hash. Not a G-SII. Not a credit score."
+                    }
+                },
+                "/v1/ires": {
+                    "get": {
+                        "summary": "IRES lookup ?q=Athora. On the hashed FSB resolution-planning list, or HALT. Not a G-SII.",
+                        "security": [],
+                    }
+                },
+                "/v1/ires/check": {
+                    "post": {
+                        "summary": "Insurer name. Off the hashed FSB resolution book is HALT. Not a G-SII. Not a credit score.",
                         "security": [],
                     }
                 },
