@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}CHIPS check — paste the USD HVPS participant{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste a CHIPS routing number or bank name. On the hashed CHIPS book, or HALT. High-value USD. Not a credit score. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · CHIPS participants · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the CHIPS number or bank</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">On the hashed The Clearing House CHIPS book: direct participant for high-value USD. Off the book or not unique: HALT. Not a credit score. Fedwire is a different rail. QUSFI is whether that name can issue a Model 785 LOC. This is whether CHIPS will settle that name at all.</p>
+
+  <form method="get" action="{{ url_for('chips_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">CHIPS routing number or name</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="0002 or Mashreq" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Check the book</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }}{% if box.result.chips_ids %} · {{ box.result.chips_ids|join(', ') }}{% endif %} · list dated {{ box.current_as_of }}</p>
+    {% if box.result.claim or box.claim %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% elif box.word == "ON LIST" %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">On the hashed CHIPS participant book. Direct high-value USD settler. Not a credit score. Not a Fedwire check.</p>
+    {% endif %}
+    {% if box.result.institution %}
+    <p style="color: var(--muted); font-size: 0.9rem;">{{ box.result.institution.name }} · {{ box.result.institution.country }} · {{ (box.result.institution.chips_ids or [])|join(', ') }}</p>
+    {% endif %}
+    {% if box.result.id %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;"><a href="{{ url_for('chips_lookup', q=box.result.id) }}">JSON</a></p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>43 routing numbers, 42 names. Wells Fargo has two (0509 NY INTL and 0407 San Francisco). Mashreq is on this book and is not a G-SIB. Jefferies is not.</li>
+    <li>Not a fraud finding. Not a credit score. Does not rate the bank. QUSFI remains the LOC issuer book.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('gsib_page') }}">G-SIB extra CET1</a>.
+    <a href="{{ url_for('pdeal_page') }}">NY Fed primary dealers</a>.
+    <a href="{{ url_for('fail_page') }}">FDIC failed banks</a>.
+    <a href="{{ url_for('qusfi_page') }}">QUSFI LOC check</a>.
+    <a href="/.well-known/chips.json">Signed list head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}
