@@ -1,0 +1,140 @@
+{
+  "spec": "gate-ires-lists-v1",
+  "as_of": "2026-11-23",
+  "title": "FSB insurers subject to resolution planning standards",
+  "scope": "Financial Stability Board 2026 list of 24 insurers that member authorities reported as subject to resolution planning and resolvability assessment consistent with Key Attributes 8-11. Being on this list is not a finding that the insurer is systemically important. G-SII identification was discontinued in 2022. Not a credit score. Not a CRIN passport. Not a QUSFI LOC check.",
+  "sources": {
+    "page": "https://www.fsb.org/work-of-the-fsb/market-and-institutional-resilience/crisis-management-and-resolution/insurers-subject-to-resolution-standards/",
+    "names_sha256": "c3f96fb44b098a3035e3c02baee0f955cdb7417ab982a5aa353f7757c39bf2f2"
+  },
+  "insurers": [
+    {
+      "name": "QBE Insurance Group Limited",
+      "jurisdiction": "Australia"
+    },
+    {
+      "name": "The AXA Group",
+      "jurisdiction": "France"
+    },
+    {
+      "name": "Allianz SE",
+      "jurisdiction": "Germany"
+    },
+    {
+      "name": "Assicurazioni Generali S.p.A.",
+      "jurisdiction": "Italy"
+    },
+    {
+      "name": "Daiichi Life Group, Inc.",
+      "jurisdiction": "Japan"
+    },
+    {
+      "name": "MS&AD Insurance Group Holdings, Inc.",
+      "jurisdiction": "Japan"
+    },
+    {
+      "name": "Sompo Holdings, Inc.",
+      "jurisdiction": "Japan"
+    },
+    {
+      "name": "Sumitomo Life Insurance Company",
+      "jurisdiction": "Japan"
+    },
+    {
+      "name": "Tokio Marine Holdings, Inc.",
+      "jurisdiction": "Japan"
+    },
+    {
+      "name": "Nippon Life Insurance Company",
+      "jurisdiction": "Japan"
+    },
+    {
+      "name": "Meiji Yasuda Life Insurance Company",
+      "jurisdiction": "Japan"
+    },
+    {
+      "name": "NN Group N.V.",
+      "jurisdiction": "The Netherlands"
+    },
+    {
+      "name": "Athora Netherlands N.V.",
+      "jurisdiction": "The Netherlands"
+    },
+    {
+      "name": "Zurich Insurance Group Ltd",
+      "jurisdiction": "Switzerland"
+    },
+    {
+      "name": "Swiss Re Ltd",
+      "jurisdiction": "Switzerland"
+    },
+    {
+      "name": "Swiss Life Holding Ltd",
+      "jurisdiction": "Switzerland"
+    },
+    {
+      "name": "Legal and General Group Plc",
+      "jurisdiction": "UK"
+    },
+    {
+      "name": "Standard Life Plc formerly Phoenix Group Holdings Plc",
+      "jurisdiction": "UK"
+    },
+    {
+      "name": "The British United Provident Association Limited (BUPA)",
+      "jurisdiction": "UK"
+    },
+    {
+      "name": "Aviva Plc",
+      "jurisdiction": "UK"
+    },
+    {
+      "name": "M&G Plc",
+      "jurisdiction": "UK"
+    },
+    {
+      "name": "American International Group, Inc.",
+      "jurisdiction": "US"
+    },
+    {
+      "name": "MetLife, Inc.",
+      "jurisdiction": "US"
+    },
+    {
+      "name": "Prudential Financial, Inc.",
+      "jurisdiction": "US"
+    }
+  ],
+  "aliases": {
+    "QBE": "QBE Insurance Group Limited",
+    "AXA": "The AXA Group",
+    "ALLIANZ": "Allianz SE",
+    "GENERALI": "Assicurazioni Generali S.p.A.",
+    "DAIICHI": "Daiichi Life Group, Inc.",
+    "MSAD": "MS&AD Insurance Group Holdings, Inc.",
+    "SOMPO": "Sompo Holdings, Inc.",
+    "SUMITOMOLIFE": "Sumitomo Life Insurance Company",
+    "TOKIOMARINE": "Tokio Marine Holdings, Inc.",
+    "NIPPONLIFE": "Nippon Life Insurance Company",
+    "MEIJIYASUDA": "Meiji Yasuda Life Insurance Company",
+    "NN": "NN Group N.V.",
+    "NNGROUP": "NN Group N.V.",
+    "ATHORA": "Athora Netherlands N.V.",
+    "ZURICH": "Zurich Insurance Group Ltd",
+    "SWISSRE": "Swiss Re Ltd",
+    "SWISSLIFE": "Swiss Life Holding Ltd",
+    "LEGALANDGENERAL": "Legal and General Group Plc",
+    "LANDG": "Legal and General Group Plc",
+    "PHOENIX": "Standard Life Plc formerly Phoenix Group Holdings Plc",
+    "STANDARDLIFE": "Standard Life Plc formerly Phoenix Group Holdings Plc",
+    "PHOENIXGROUP": "Standard Life Plc formerly Phoenix Group Holdings Plc",
+    "BUPA": "The British United Provident Association Limited (BUPA)",
+    "AVIVA": "Aviva Plc",
+    "MANDG": "M&G Plc",
+    "AIG": "American International Group, Inc.",
+    "METLIFE": "MetLife, Inc.",
+    "PRUDENTIAL": "Prudential Financial, Inc.",
+    "PRUDENTIALFINANCIAL": "Prudential Financial, Inc.",
+    "PFI": "Prudential Financial, Inc."
+  }
+}
