@@ -12,7 +12,7 @@ from typing import Any
 SPEC = "gate-file-v1"
 SCOPE = (
     "One paste against the live hashed books: QUSFI, CRIN, JDX, IID, G-SIB, "
-    "IRES, NY Fed primary dealers, FDIC failed banks, CHIPS, CHAPS, Basel 0% MDBs, QUSFI control tree, GLEIF ultimate parent, FDIC vs GLEIF parent mismatch, CHIPS vs FDIC failed, QUSFI vs keep pulse. Each row is that "
+    "IRES, NY Fed primary dealers, FDIC failed banks, CHIPS, CHAPS, Basel 0% MDBs, QUSFI control tree, GLEIF ultimate parent, FDIC vs GLEIF parent mismatch, CHIPS vs FDIC failed, QUSFI vs keep pulse, OCC open vs QUSFI. Each row is that "
     "book's word. Ambiguous is HALT, not a pick-list. Unmatched is NOT ON BOOK, "
     "not a finding that the name is safe. Not a credit score."
 )
@@ -46,6 +46,7 @@ BOOKS: tuple[tuple[str, str, str], ...] = (
     ("mismatch", "FDIC vs GLEIF parent", "/mismatch"),
     ("conflict", "CHIPS vs FDIC failed", "/conflict"),
     ("stale", "QUSFI vs keep pulse", "/stale"),
+    ("open", "OCC open vs QUSFI", "/open"),
 )
 
 
@@ -69,6 +70,7 @@ def _load(name: str):
             stale,
             tree,
         )
+        from gate import open as open_mod
     except ImportError:
         import chaps
         import chips
@@ -86,6 +88,7 @@ def _load(name: str):
         import qusfi
         import stale
         import tree
+        import open as open_mod
     return {
         "qusfi": qusfi,
         "crin": crin,
@@ -103,6 +106,7 @@ def _load(name: str):
         "mismatch": mismatch,
         "conflict": conflict,
         "stale": stale,
+        "open": open_mod,
     }[name]
 
 
@@ -142,6 +146,7 @@ def _row_word(found: dict[str, Any]) -> str:
         "CURRENT",
         "STALE",
         "UNPROBED",
+        "OPEN",
         "HALT",
         "NOT ON BOOK",
     }:
@@ -156,7 +161,7 @@ def _row_word(found: dict[str, Any]) -> str:
 
 
 def _row_halt(word: str) -> bool:
-    return word in {"HALT", "OFF LIST", "MISMATCH", "CONFLICT", "STALE"}
+    return word in {"HALT", "OFF LIST", "MISMATCH", "CONFLICT", "STALE", "OPEN"}
 
 
 def lookup(ident: str) -> dict[str, Any]:

@@ -759,6 +759,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/mismatch.json",
         "/.well-known/conflict.json",
         "/.well-known/stale.json",
+        "/.well-known/open.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -2604,6 +2605,7 @@ def well_known_gate():
             "mismatch": f"{advertised_url()}/.well-known/mismatch.json",
             "conflict": f"{advertised_url()}/.well-known/conflict.json",
             "stale": f"{advertised_url()}/.well-known/stale.json",
+            "open": f"{advertised_url()}/.well-known/open.json",
             "house": f"{advertised_url()}/.well-known/house.json",
             "ceded": f"{advertised_url()}/.well-known/ceded.json",
             "object": f"{advertised_url()}/.well-known/object.json",
@@ -2625,6 +2627,7 @@ def well_known_gate():
             "mismatch_lookup": f"{advertised_url()}/v1/mismatch",
             "conflict_lookup": f"{advertised_url()}/v1/conflict",
             "stale_lookup": f"{advertised_url()}/v1/stale",
+            "open_lookup": f"{advertised_url()}/v1/open",
             "house_lookup": f"{advertised_url()}/v1/house",
             "ceded_lookup": f"{advertised_url()}/v1/ceded",
             "object_lookup": f"{advertised_url()}/v1/object",
@@ -2958,6 +2961,14 @@ def _stale():
     except ImportError:
         import stale as stale_mod
     return stale_mod
+
+
+def _open():
+    try:
+        from gate import open as open_mod
+    except ImportError:
+        import open as open_mod
+    return open_mod
 
 
 def _desk():
@@ -3671,6 +3682,41 @@ def stale_check():
     body = _stale().lookup(ident)
     if body.get("word"):
         body = _stale().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/open.json")
+def well_known_open():
+    return jsonify(_open().head(advertised_url()))
+
+
+@app.route("/open")
+def open_page():
+    open_mod = _open()
+    box = open_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = open_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("open.html", box=box)
+
+
+@app.route("/v1/open")
+def open_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _open().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/open/check", methods=["POST"])
+def open_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _open().lookup(ident)
+    if body.get("word"):
+        body = _open().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9519,6 +9565,7 @@ def sitemap():
         "/mismatch",
         "/conflict",
         "/stale",
+        "/open",
         "/house",
         "/ceded",
         "/object",
@@ -9542,6 +9589,7 @@ def sitemap():
         "/.well-known/mismatch.json",
         "/.well-known/conflict.json",
         "/.well-known/stale.json",
+        "/.well-known/open.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -9673,6 +9721,7 @@ def llms_txt():
         f"- Parent mismatch (FDIC high holder vs GLEIF ultimate, not a new list, not a credit score): {advertised_url()}/mismatch",
         f"- CHIPS vs FDIC failed (finding, not a new list, not a credit score): {advertised_url()}/conflict",
         f"- QUSFI vs keep pulse (CURRENT/STALE/UNPROBED, not ingest, not a credit score): {advertised_url()}/stale",
+        f"- OCC open vs QUSFI (OPEN/CLEAR, not the OCC dump, not a credit score): {advertised_url()}/open",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
         f"- Object (one paste as nodes and edges, not the receipt hop graph, not a credit score): {advertised_url()}/object",
@@ -10214,6 +10263,23 @@ def openapi_full():
                 "/v1/stale/check": {
                     "post": {
                         "summary": "QUSFI versus keep pulse. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/open.json": {
+                    "get": {
+                        "summary": "QUSFI paste vs open OCC institution action. Finding, not a dump. Not a credit score."
+                    }
+                },
+                "/v1/open": {
+                    "get": {
+                        "summary": "Open OCC vs QUSFI ?q=Citibank. Unique ON LIST with an open action is OPEN.",
+                        "security": [],
+                    }
+                },
+                "/v1/open/check": {
+                    "post": {
+                        "summary": "Open OCC institution action versus QUSFI. Not a credit score.",
                         "security": [],
                     }
                 },
