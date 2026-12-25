@@ -36,8 +36,9 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         data = r.get_json()
         self.assertEqual(data["spec"], "gate-file-v1")
-        self.assertEqual(len(data["books"]), 10)
+        self.assertEqual(len(data["books"]), 11)
         self.assertIn("chips", data["books"])
+        self.assertIn("mdb", data["books"])
         sm = self.client.get("/sitemap.xml").get_data(as_text=True)
         self.assertIn("/file", sm)
 
@@ -51,12 +52,17 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(_row(named, "gsib")["word"], "ON LIST")
         self.assertEqual(_row(named, "jdx")["word"], "NOT ON BOOK")
         self.assertEqual(_row(named, "pdeal")["word"], "ON LIST")
+        world = desk.lookup("World Bank")
+        self.assertEqual(_row(world, "mdb")["word"], "ON LIST")
+        imf = desk.lookup("IMF")
+        self.assertEqual(_row(imf, "mdb")["word"], "NOT ON BOOK")
 
     def test_jefferies_dealer_not_chips(self):
         body = desk.lookup("Jefferies")
         self.assertEqual(_row(body, "pdeal")["word"], "ON LIST")
         self.assertEqual(_row(body, "chips")["word"], "NOT ON BOOK")
         self.assertEqual(_row(body, "chaps")["word"], "NOT ON BOOK")
+        self.assertEqual(_row(body, "mdb")["word"], "NOT ON BOOK")
         self.assertEqual(_row(body, "gsib")["word"], "NOT ON BOOK")
 
     def test_deutsche_chips_ambiguous_halts_file(self):
@@ -80,7 +86,7 @@ class DeskTests(unittest.TestCase):
         body = self.client.post("/v1/file/check", json={"q": "0002"}).get_json()
         self.assertTrue(body.get("event_id"))
         self.assertTrue(body.get("receipt_hash"))
-        self.assertEqual(len(body["rows"]), 10)
+        self.assertEqual(len(body["rows"]), 11)
 
 
 if __name__ == "__main__":

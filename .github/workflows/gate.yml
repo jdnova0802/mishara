@@ -35,6 +35,7 @@ jobs:
           python3 test_fail.py -v
           python3 test_chips.py -v
           python3 test_chaps.py -v
+          python3 test_mdb.py -v
           python3 test_desk.py -v
           python3 test_keep.py -v
           python3 test_live_surface.py -v
