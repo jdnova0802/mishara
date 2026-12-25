@@ -45,7 +45,7 @@ The letter lives in **four seats**. Conversion, speed, and volume all come from 
 | §11 Insurer | Ceded reinsurance; collateral; credit for reinsurance / **Schedule F Part 4** (ABA + bank name) | The statutory clock. Part 4 is the book our check hashes against. |
 | §11 Insurer | Reinsurance security committee **pack**, not the vote | Committee chairs (often CFO/CRO) meet quarterly. The person who **builds the pack** buys a check. Do not mail the board. |
 
-Soria (CRO covering a vacant credit-collateral seat) is the one Monday To: that sits on this map. Keep him.
+Monday keep: **Soria** (CRO covering two vacant director seats) and **Anthony Segal-Knowles** (`anthony.segal-knowles@ledgebrook.com`, Stonehaven Treasurer on the DE org exam). Two organs, one firm. GAP CEO / programs@ / guessed CFO inboxes (Bridgehaven `tgidaracos@` is a guess — kill).
 
 **Starve (wrong organ = silence):**
 
