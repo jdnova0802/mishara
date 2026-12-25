@@ -30,7 +30,7 @@ Thu 2026-12-25 was Christmas (already skipped). Thu 2027-01-01 is New Year’s �
 | Bump 1 | Mon 2026-12-28 | Trisura programs | same thread, if silent |
 | LinkedIn 1 | Mon 2026-12-28 | Neil McConachie, Pinion | Connect **with note**. Do not also email `info@pinioninsurance.com`. |
 
-This week is **4 new + 1 bump + 1 LI**. If Trisura replied, skip the bump (then 4+0+1). Do not resurrect ALIRT names. Do not bump Gorgias. Do not email Gage Caligaris on top of Soria. Do not email `hello@bhvn-ins.com` on top of Jewell. Do not email `info@ledgebrook.com` / `uw@` / `hiring@` on top of Soria. Do not guess Hadron personal inboxes. Do not fall back to `contact@hadroninsurance.com`. Do not use Palomar `bloyd@` (burned).
+This week is **4 new + 1 bump + 1 LI** *if those Tos still stand after an organ check* (`METHOD_221.md`). **Soria is the keep** (CRO covering a vacant Director of Credit & Collateral Risk). Jewell / `programs@` / Binnie / McConachie are CEO or **program-submission** organs — they do not hold the letter. If a published **treasury / ceded RI / credit-collateral / Schedule F** To: appears at those firms before send, use that instead. If not: send Soria, GAP the rest, **do not fill with another CEO**. If Trisura replied, skip the bump. Do not resurrect ALIRT names. Do not bump Gorgias. Do not email Gage on top of Soria. Do not email `hello@bhvn-ins.com`, `info@ledgebrook.com` / `uw@` / `hiring@`, `contact@hadroninsurance.com`, or Palomar `bloyd@`.
 
 Standing 2-2-1 after this week. Next week’s two bumps = first two silent of these four. Do not fire four bumps on 2027-01-02.
 
