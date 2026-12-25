@@ -25,3 +25,5 @@ jobs:
         run: python3 gate/watch_evidence_head.py --url https://gate.velaru.xyz --cache .cache/evidence-head.json
       - name: QUSFI PDF hash still matches vendored current list
         run: python3 gate/watch_qusfi.py
+      - name: Live copy still names the current QUSFI month
+        run: python3 gate/watch_keep.py --repo --live --origin https://gate.velaru.xyz --strict
