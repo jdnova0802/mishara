@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Open — OCC institution action vs QUSFI{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste a QUSFI name. Unique ON LIST with an open OCC institution action is OPEN. Not the OCC dump. Not a credit score. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · open OCC vs QUSFI · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the issuer. Read whether an OCC action is still open.</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">Finding, not a list. Unique QUSFI ON LIST and an open OCC institution action (no individual, no termination date) is OPEN. Unique QUSFI with no such action is CLEAR. Ambiguous is HALT. Off QUSFI is NOT ON BOOK, not a pass. Not a credit score. Not the OCC dump.</p>
+
+  <form method="get" action="{{ url_for('open_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Name or ABA</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="Citibank or JPMorgan" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Read the action</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }} · OCC file {{ box.current_as_of }}</p>
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% if box.result.institution and box.result.institution.name %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">
+      {{ box.result.institution.name }}{% if box.result.institution.occ_type %} · {{ box.result.institution.occ_type }}{% endif %}{% if box.result.institution.occ_start %} started {{ box.result.institution.occ_start }}{% endif %}{% if box.result.institution.charter %} · charter {{ box.result.institution.charter }}{% endif %}
+    </p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>Citibank is OPEN. JPMorgan is CLEAR — the 2021 C&amp;D terminated 30 Mar 2026. First National Bank is HALT. Agribank is CLEAR. 0002 is NOT ON BOOK.</li>
+    <li>Not a fraud finding. Not a credit score. Does not rate the name.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('qusfi_page') }}">QUSFI LOC check</a>.
+    <a href="{{ url_for('file_page') }}">Desk file</a>.
+    <a href="/.well-known/open.json">Signed join head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}
