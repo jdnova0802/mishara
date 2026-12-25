@@ -1,0 +1,93 @@
+{
+  "spec": "gate-exception-lists-v1",
+  "as_of": "2026-12-25",
+  "qusfi_as_of": "2026-11-30",
+  "tree_as_of": "2026-12-18",
+  "scope": "Bounded GLEIF ultimate-parent reporting exception uniquely joined to a hashed QUSFI issuer that has an FDIC named high holder. Unique on both hops is EXCEPTION. Unique QUSFI with a unique LEI, an FDIC named parent, and a reported GLEIF ultimate parent is NAMED. Ambiguous is HALT. Off either hop is NOT ON BOOK. Not a credit score. Not the Golden Copy.",
+  "source_url": "https://api.gleif.org/api/v1/lei-records",
+  "count": 6,
+  "sources": {
+    "exception_lei_sha256": "325692d2e033b393af5be28c252f72492da8a3c47ce8404acd5f258fba6f8db3",
+    "qusfi_id_sha256": "e45ba84d0ca9aea1093ca101281941a89c02fbc46076c52935ed06618fd1076b"
+  },
+  "nodes": [
+    {
+      "lei": "549300ASIS4D2QDWH380",
+      "lei_name": "Amarillo National Bank",
+      "qusfi_id": "111300958",
+      "qusfi_label": "Amarillo National Bank Amarillo, TX",
+      "fdic_name": "Amarillo National Bank",
+      "exception_reason": "NO_LEI",
+      "exception_category": "ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT",
+      "fdic_parent": "AMARILLO NATIONAL BCORP INC",
+      "fdic_parent_rssd": "1107205",
+      "rssd": "353555",
+      "cert": "14531"
+    },
+    {
+      "lei": "549300CEHN5CVC6INV48",
+      "lei_name": "The Park National Bank",
+      "qusfi_id": "44101305",
+      "qusfi_label": "Park National Bank Columbus, OH",
+      "fdic_name": "The Park National Bank",
+      "exception_reason": "NO_KNOWN_PERSON",
+      "exception_category": "ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT",
+      "fdic_parent": "PARK NATIONAL CORP",
+      "fdic_parent_rssd": "1142336",
+      "rssd": "489623",
+      "cert": "6653"
+    },
+    {
+      "lei": "549300FZJCP0WM3QJH15",
+      "lei_name": "Peapack Private Bank & Trust",
+      "qusfi_id": "21205237",
+      "qusfi_label": "Peapack Private Bank & Trust Bedminster, NJ",
+      "fdic_name": "Peapack Private Bank & Trust",
+      "exception_reason": "NO_KNOWN_PERSON",
+      "exception_category": "ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT",
+      "fdic_parent": "PEAPACK-GLADSTONE FINL CORP",
+      "fdic_parent_rssd": "2651590",
+      "rssd": "236706",
+      "cert": "11035"
+    },
+    {
+      "lei": "549300XSS1CPK8G7B851",
+      "lei_name": "ServisFirst Bank",
+      "qusfi_id": "62006505",
+      "qusfi_label": "ServisFirst Bank Birmingham, AL",
+      "fdic_name": "ServisFirst Bank",
+      "exception_reason": "NO_LEI",
+      "exception_category": "ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT",
+      "fdic_parent": "SERVISFIRST BANCSHARES INC",
+      "fdic_parent_rssd": "3635319",
+      "rssd": "3348888",
+      "cert": "57993"
+    },
+    {
+      "lei": "LDVFX8JEECFFE8HRWA73",
+      "lei_name": "First National Bank of Omaha",
+      "qusfi_id": "104000016",
+      "qusfi_label": "First National Bank of Omaha Omaha, NE",
+      "fdic_name": "First National Bank of Omaha",
+      "exception_reason": "NON_CONSOLIDATING",
+      "exception_category": "ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT",
+      "fdic_parent": "LAURITZEN CORP",
+      "fdic_parent_rssd": "1066209",
+      "rssd": "527954",
+      "cert": "5452"
+    },
+    {
+      "lei": "WWJYKHS2UNKSDW8XLB53",
+      "lei_name": "First Hawaiian Bank",
+      "qusfi_id": "121301015",
+      "qusfi_label": "First Hawaiian Bank Honolulu, HI",
+      "fdic_name": "First Hawaiian Bank",
+      "exception_reason": "NON_PUBLIC",
+      "exception_category": "ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT",
+      "fdic_parent": "FIRST HAWAIIAN INC",
+      "fdic_parent_rssd": "1025608",
+      "rssd": "980661",
+      "cert": "17985"
+    }
+  ]
+}

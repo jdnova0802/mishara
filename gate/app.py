@@ -761,6 +761,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/stale.json",
         "/.well-known/open.json",
         "/.well-known/lei.json",
+        "/.well-known/exception.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -2608,6 +2609,7 @@ def well_known_gate():
             "stale": f"{advertised_url()}/.well-known/stale.json",
             "open": f"{advertised_url()}/.well-known/open.json",
             "lei": f"{advertised_url()}/.well-known/lei.json",
+            "exception": f"{advertised_url()}/.well-known/exception.json",
             "house": f"{advertised_url()}/.well-known/house.json",
             "ceded": f"{advertised_url()}/.well-known/ceded.json",
             "object": f"{advertised_url()}/.well-known/object.json",
@@ -2631,6 +2633,7 @@ def well_known_gate():
             "stale_lookup": f"{advertised_url()}/v1/stale",
             "open_lookup": f"{advertised_url()}/v1/open",
             "lei_lookup": f"{advertised_url()}/v1/lei",
+            "exception_lookup": f"{advertised_url()}/v1/exception",
             "house_lookup": f"{advertised_url()}/v1/house",
             "ceded_lookup": f"{advertised_url()}/v1/ceded",
             "object_lookup": f"{advertised_url()}/v1/object",
@@ -2980,6 +2983,14 @@ def _lei():
     except ImportError:
         import lei as lei_mod
     return lei_mod
+
+
+def _exception():
+    try:
+        from gate import exception as exception_mod
+    except ImportError:
+        import exception as exception_mod
+    return exception_mod
 
 
 def _desk():
@@ -3763,6 +3774,41 @@ def lei_check():
     body = _lei().lookup(ident)
     if body.get("word"):
         body = _lei().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/exception.json")
+def well_known_exception():
+    return jsonify(_exception().head(advertised_url()))
+
+
+@app.route("/exception")
+def exception_page():
+    exception_mod = _exception()
+    box = exception_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = exception_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("exception.html", box=box)
+
+
+@app.route("/v1/exception")
+def exception_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _exception().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/exception/check", methods=["POST"])
+def exception_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _exception().lookup(ident)
+    if body.get("word"):
+        body = _exception().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9613,6 +9659,7 @@ def sitemap():
         "/stale",
         "/open",
         "/lei",
+        "/exception",
         "/house",
         "/ceded",
         "/object",
@@ -9638,6 +9685,7 @@ def sitemap():
         "/.well-known/stale.json",
         "/.well-known/open.json",
         "/.well-known/lei.json",
+        "/.well-known/exception.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -9771,6 +9819,7 @@ def llms_txt():
         f"- QUSFI vs keep pulse (CURRENT/STALE/UNPROBED, not ingest, not a credit score): {advertised_url()}/stale",
         f"- OCC open vs QUSFI (OPEN/CLEAR, not the OCC dump, not a credit score): {advertised_url()}/open",
         f"- GLEIF LEI clock (ISSUED/LAPSED, not the Golden Copy, not a credit score): {advertised_url()}/lei",
+        f"- GLEIF reporting exception vs FDIC parent (EXCEPTION/NAMED, not the Golden Copy, not a credit score): {advertised_url()}/exception",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
         f"- Object (one paste as nodes and edges, not the receipt hop graph, not a credit score): {advertised_url()}/object",
@@ -10346,6 +10395,23 @@ def openapi_full():
                 "/v1/lei/check": {
                     "post": {
                         "summary": "GLEIF registrationStatus versus QUSFI. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/exception.json": {
+                    "get": {
+                        "summary": "QUSFI paste vs GLEIF ultimate-parent reporting exception vs FDIC named parent. EXCEPTION or NAMED. Not the Golden Copy. Not a credit score."
+                    }
+                },
+                "/v1/exception": {
+                    "get": {
+                        "summary": "Exception clock ?q=First National Bank of Omaha. Unique ON LIST with a GLEIF exception and an FDIC named parent is EXCEPTION. JPMorgan is NAMED.",
+                        "security": [],
+                    }
+                },
+                "/v1/exception/check": {
+                    "post": {
+                        "summary": "GLEIF reporting exception versus FDIC named parent. Not a credit score.",
                         "security": [],
                     }
                 },
