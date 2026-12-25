@@ -756,6 +756,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/mdb.json",
         "/.well-known/tree.json",
         "/.well-known/parent.json",
+        "/.well-known/mismatch.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -2598,6 +2599,7 @@ def well_known_gate():
             "mdb": f"{advertised_url()}/.well-known/mdb.json",
             "tree": f"{advertised_url()}/.well-known/tree.json",
             "parent": f"{advertised_url()}/.well-known/parent.json",
+            "mismatch": f"{advertised_url()}/.well-known/mismatch.json",
             "house": f"{advertised_url()}/.well-known/house.json",
             "ceded": f"{advertised_url()}/.well-known/ceded.json",
             "object": f"{advertised_url()}/.well-known/object.json",
@@ -2616,6 +2618,7 @@ def well_known_gate():
             "mdb_lookup": f"{advertised_url()}/v1/mdb",
             "tree_lookup": f"{advertised_url()}/v1/tree",
             "parent_lookup": f"{advertised_url()}/v1/parent",
+            "mismatch_lookup": f"{advertised_url()}/v1/mismatch",
             "house_lookup": f"{advertised_url()}/v1/house",
             "ceded_lookup": f"{advertised_url()}/v1/ceded",
             "object_lookup": f"{advertised_url()}/v1/object",
@@ -2925,6 +2928,14 @@ def _parent():
     except ImportError:
         import parent as parent_mod
     return parent_mod
+
+
+def _mismatch():
+    try:
+        from gate import mismatch as mismatch_mod
+    except ImportError:
+        import mismatch as mismatch_mod
+    return mismatch_mod
 
 
 def _desk():
@@ -3533,6 +3544,41 @@ def parent_check():
     body = _parent().lookup(ident)
     if body.get("word"):
         body = _parent().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/mismatch.json")
+def well_known_mismatch():
+    return jsonify(_mismatch().head(advertised_url()))
+
+
+@app.route("/mismatch")
+def mismatch_page():
+    mismatch_mod = _mismatch()
+    box = mismatch_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = mismatch_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("mismatch.html", box=box)
+
+
+@app.route("/v1/mismatch")
+def mismatch_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _mismatch().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/mismatch/check", methods=["POST"])
+def mismatch_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _mismatch().lookup(ident)
+    if body.get("word"):
+        body = _mismatch().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9378,6 +9424,7 @@ def sitemap():
         "/mdb",
         "/tree",
         "/parent",
+        "/mismatch",
         "/house",
         "/ceded",
         "/object",
@@ -9398,6 +9445,7 @@ def sitemap():
         "/.well-known/mdb.json",
         "/.well-known/tree.json",
         "/.well-known/parent.json",
+        "/.well-known/mismatch.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -9526,6 +9574,7 @@ def llms_txt():
         f"- 0% MDB lookup (Basel CRE20.14 footnote 8, IDB Invest from 30 Nov 2026, not a credit score): {advertised_url()}/mdb",
         f"- Control tree (bounded QUSFI × FDIC RSSD parent, not the whole NIC dump, not a credit score): {advertised_url()}/tree",
         f"- Ultimate parent (bounded GLEIF hop, not the Golden Copy, not a credit score): {advertised_url()}/parent",
+        f"- Parent mismatch (FDIC high holder vs GLEIF ultimate, not a new list, not a credit score): {advertised_url()}/mismatch",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
         f"- Object (one paste as nodes and edges, not the receipt hop graph, not a credit score): {advertised_url()}/object",
@@ -10016,6 +10065,23 @@ def openapi_full():
                 "/v1/parent/check": {
                     "post": {
                         "summary": "QUSFI charter to GLEIF ultimate parent. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/mismatch.json": {
+                    "get": {
+                        "summary": "FDIC high holder vs GLEIF ultimate parent. Finding, not a list. Not a credit score."
+                    }
+                },
+                "/v1/mismatch": {
+                    "get": {
+                        "summary": "Parent compare ?q=JPMorgan. Unique on both hops is MATCH or MISMATCH. Agribank is NOT ON BOOK.",
+                        "security": [],
+                    }
+                },
+                "/v1/mismatch/check": {
+                    "post": {
+                        "summary": "FDIC high holder versus GLEIF ultimate parent. Not a credit score.",
                         "security": [],
                     }
                 },
