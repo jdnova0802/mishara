@@ -352,6 +352,8 @@ class QusfiTests(unittest.TestCase):
 
     def test_diligence_keeps_grandfather_and_refuses_call_to_confirm(self):
         html = self.client.get("/diligence").get_data(as_text=True).lower()
+        self.assertIn("november 30, 2026", html)
+        self.assertNotIn("september 30, 2026", html)
         self.assertIn("next evergreen/renewal cannot support surplus credit", html)
         self.assertIn("model 786", html)
         self.assertIn("y5410", html)

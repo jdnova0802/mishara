@@ -20,6 +20,34 @@ FREE_ASK = "Reply REVIEW"
 PAID_ASK = "Reply DEPOSIT — invoice same day."
 
 
+def _month_day_year(as_of: str) -> str:
+    year, month, day = as_of.split("-")
+    months = (
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    )
+    return f"{months[int(month) - 1]} {int(day)}, {year}"
+
+
+def svo_list_words() -> tuple[str, str]:
+    """Same dated book as /qusfi. Do not hard-code a stale SVO month."""
+    try:
+        from gate import qusfi as qusfi_mod
+    except ImportError:
+        import qusfi as qusfi_mod
+    return _month_day_year(qusfi_mod.CURRENT_AS_OF), _month_day_year(qusfi_mod.PRIOR_AS_OF)
+
+
 def offer(public_url: str, contact_email: str) -> dict[str, Any]:
     base = (public_url or "").rstrip("/")
     return {
@@ -130,12 +158,13 @@ Contact
 
 
 def page_copy() -> dict[str, str]:
+    current, prior = svo_list_words()
     return {
         "headline": "Where does the next bind still treat collateral, duty to defend, or binder authority as live?",
         "sub": (
             "Free 72h REVIEW of public pages. As of the NAIC SVO List of Qualified "
-            "U.S. Financial Institutions dated September 30, 2026, China Construction "
-            "Bank does not appear (it was on the December 31, 2025 list). This issuer "
+            f"U.S. Financial Institutions dated {current}, China Construction "
+            f"Bank does not appear (it was on the {prior} list). This issuer "
             "is off the current list, so the next evergreen/renewal cannot support "
             "surplus credit. Model 786 §11A(3) grandfathers an LOC acceptable at "
             "issuance until it is expired, extended, renewed, modified, or amended. "
