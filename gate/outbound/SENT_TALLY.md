@@ -2,6 +2,8 @@
 
 **Current cadence: 2 / 2 / 1** (locked 2026-12-20). Kill the Monday 10-pack. **Exception week of 2026-12-28: 4 new + 1 bump + 1 LI** (pull-forward). Standing 2-2-1 resumes the week after.
 
+**Method (2026-12-25):** click HALT then BIND — `METHOD_221.md`. Bodies in `PASTE_WEEK_221.md` lead with `/qusfi` (CCB NY + Counterparty PDF), not a 72h memo.
+
 | Slot | When | What |
 |------|------|------|
 | **2 new** | Thu (off day). If Thu is a holiday, slide to Fri. | Named desk + one public cite + Reply **BIND** ($1,750). Paste: `PASTE_WEEK_221.md` |
