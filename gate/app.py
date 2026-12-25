@@ -746,6 +746,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/qusfi.json",
         "/.well-known/crin.json",
         "/.well-known/jdx.json",
+        "/.well-known/iid.json",
         "/.well-known/keep.json",
         "/.well-known/finding/ccb-svo.json",
         "/.well-known/security.txt",
@@ -2561,10 +2562,12 @@ def well_known_gate():
             "qusfi": f"{advertised_url()}/.well-known/qusfi.json",
             "crin": f"{advertised_url()}/.well-known/crin.json",
             "jdx": f"{advertised_url()}/.well-known/jdx.json",
+            "iid": f"{advertised_url()}/.well-known/iid.json",
             "keep": f"{advertised_url()}/.well-known/keep.json",
             "qusfi_lookup": f"{advertised_url()}/v1/qusfi",
             "crin_lookup": f"{advertised_url()}/v1/crin",
             "jdx_lookup": f"{advertised_url()}/v1/jdx",
+            "iid_lookup": f"{advertised_url()}/v1/iid",
             "deny_registry": f"{advertised_url()}/.well-known/deny-registry.json",
             "clear": f"{advertised_url()}/clear",
             "clear_json": f"{advertised_url()}/.well-known/clear.json",
@@ -2792,6 +2795,14 @@ def _jdx():
     return jdx_mod
 
 
+def _iid():
+    try:
+        from gate import iid as iid_mod
+    except ImportError:
+        import iid as iid_mod
+    return iid_mod
+
+
 @app.route("/.well-known/qusfi.json")
 def well_known_qusfi():
     return jsonify(_qusfi().head(advertised_url()))
@@ -3016,6 +3027,41 @@ def jdx_check():
     )
     if body.get("word"):
         body = _jdx().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/iid.json")
+def well_known_iid():
+    return jsonify(_iid().head(advertised_url()))
+
+
+@app.route("/iid")
+def iid_page():
+    iid_mod = _iid()
+    box = iid_mod.public_box(request.args.get("q") or "")
+    if box.get("ran") and box.get("word"):
+        box = iid_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("iid.html", box=box)
+
+
+@app.route("/v1/iid")
+def iid_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _iid().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/iid/check", methods=["POST"])
+def iid_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _iid().lookup(ident)
+    if body.get("word"):
+        body = _iid().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -8663,12 +8709,14 @@ def sitemap():
         "/qusfi",
         "/crin",
         "/jdx",
+        "/iid",
         "/signature",
         "/.well-known/signature-audit.json",
         "/.well-known/finding/ccb-svo.json",
         "/.well-known/qusfi.json",
         "/.well-known/crin.json",
         "/.well-known/jdx.json",
+        "/.well-known/iid.json",
         "/.well-known/keep.json",
         "/.well-known/security.txt",
         "/.well-known/cl7-handoff.json",
@@ -8783,6 +8831,7 @@ def llms_txt():
         f"- QUSFI lookup (Model 785 LOC issuers, not a bank score): {advertised_url()}/qusfi",
         f"- CRIN lookup (Model 785/786 reciprocal 0% vs certified reduced collateral, not a rating): {advertised_url()}/crin",
         f"- JDX lookup (NAIC Reciprocal Jurisdiction book, 2026-17-L perimeter, not a rating, proposal not in force): {advertised_url()}/jdx",
+        f"- IID lookup (NAIC Quarterly Listing of Alien Insurers, surplus lines NRRA / Model 870, not a rating): {advertised_url()}/iid",
         f"- CL7 AIS/ECDIS handoff Seal: {advertised_url()}/cl7-handoff",
         f"- Stair (occupied egress — we will not weld): {advertised_url()}/stair",
         f"- DSP Reject (§ 202.1104 14-day report): {advertised_url()}/dsp-reject",
@@ -9099,6 +9148,23 @@ def openapi_full():
                 "/v1/jdx/check": {
                     "post": {
                         "summary": "JDX + optional Bermuda class and collateral words. Non-reciprocal is HALT. Proposal 2026-17-L is not in force.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/iid.json": {
+                    "get": {
+                        "summary": "IID Quarterly Listing PDF hash. Surplus lines alien eligibility. Not a rating."
+                    }
+                },
+                "/v1/iid": {
+                    "get": {
+                        "summary": "IID lookup ?q=AA-1344102. On the dated Quarterly Listing or HALT. Not a rating.",
+                        "security": [],
+                    }
+                },
+                "/v1/iid/check": {
+                    "post": {
+                        "summary": "IID alien insurer or Lloyd's syndicate. Off the hashed book is HALT. Not a rating.",
                         "security": [],
                     }
                 },

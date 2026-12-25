@@ -1,0 +1,1272 @@
+{
+  "spec": "gate-iid-lists-v1",
+  "as_of": "2026-10-01",
+  "edition": 253,
+  "title": "NAIC Quarterly Listing of Alien Insurers",
+  "scope": "NAIC International Insurers Department Quarterly Listing. NRRA / Nonadmitted Insurance Model Act (#870) surplus lines eligibility for non-U.S. insurers and Lloyd's syndicates. Not a rating. Not a CRIN passport. Not a QUSFI LOC check. Not a reciprocal-jurisdiction recapture check.",
+  "sources": {
+    "pdf": "https://content.naic.org/sites/default/files/publication-qls-as-quarterly-alien-insurers-october-2026.pdf",
+    "pdf_sha256": "1ce8d02eae43bb63cf48321777148db081e2dba0145e6f427c8667c29dd155a6",
+    "page": "https://content.naic.org/industry/surplus-lines/quarterly-listing"
+  },
+  "companies": [
+    {
+      "kind": "company",
+      "id": "AA-1344102",
+      "name": "Allianz Global Corporate & Specialty SE",
+      "domicile": "Germany"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191229",
+      "name": "Ally International Insurance Company Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120187",
+      "name": "American International Group UK Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1780074",
+      "name": "AmTrust International Underwriters DAC",
+      "domicile": "Ireland"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120053",
+      "name": "Arch Insurance (UK) Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3190932",
+      "name": "Argo Re, Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120337",
+      "name": "Aspen Insurance UK Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3190004",
+      "name": "Associated Electric & Gas Insurance Services Ltd (AEGIS)",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1420113",
+      "name": "Assuranceforeningen SKULD (Gjensidig) AKA SKULD P&I Club",
+      "domicile": "Norway"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1420016",
+      "name": "Assuranceforeningen Gard - Gjensidig",
+      "domicile": "Norway"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120660",
+      "name": "Aviva Insurance Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120049",
+      "name": "AXA XL Insurance Company UK Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1784130",
+      "name": "AXIS Specialty Europe SE",
+      "domicile": "Ireland"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1780132",
+      "name": "Berkshire Hathaway European Insurance DAC",
+      "domicile": "Ireland"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120030",
+      "name": "Berkshire Hathaway International Insurance Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191413",
+      "name": "Brit Reinsurance (Bermuda) Limited",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1370054",
+      "name": "Britannia Steam Ship Insurance Association Europe m.a., The",
+      "domicile": "Luxembourg"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191434",
+      "name": "Cedar Hamilton, Limited",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1780116",
+      "name": "Chaucer Insurance Company DAC",
+      "domicile": "Ireland"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1320152",
+      "name": "Chubb European Group SE",
+      "domicile": "France"
+    },
+    {
+      "kind": "company",
+      "id": "AA-2730007",
+      "name": "Chubb Seguros M\u00e9xico, S.A",
+      "domicile": "Mexico"
+    },
+    {
+      "kind": "company",
+      "id": "AA-8310019",
+      "name": "Cigna Global Insurance Company, Limited",
+      "domicile": "Guernsey"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120191",
+      "name": "Convex Insurance UK Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191400",
+      "name": "Convex Re Limited",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120233",
+      "name": "Coverys Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1121106",
+      "name": "CNA Insurance Company Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191624",
+      "name": "Enact Re Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3194130",
+      "name": "Endurance Specialty Insurance Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1124129",
+      "name": "Endurance Worldwide Insurance Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3160013",
+      "name": "Energy Insurance Mutual Limited",
+      "domicile": "Barbados"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1780124",
+      "name": "Everest Insurance (Ireland), DAC",
+      "domicile": "Ireland"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191334",
+      "name": "Everest International Assurance, Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120248",
+      "name": "Fortegra Insurance UK Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1420017",
+      "name": "Gard Marine & Energy Insurance (Europe) AS",
+      "domicile": "Norway"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3194231",
+      "name": "Gard Marine & Energy Limited",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191188",
+      "name": "Gard P.&I. (Bermuda) Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1360015",
+      "name": "GENERALI, Assicurazioni Generali, S.p.A",
+      "domicile": "Italy"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1340043",
+      "name": "Great Lakes Insurance SE",
+      "domicile": "Germany"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1780104",
+      "name": "Hamilton Insurance DAC (FKA Ironshore Europe Limited)",
+      "domicile": "Ireland"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191316",
+      "name": "Hanover Atlantic Insurance Company, Ltd., The",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3190172",
+      "name": "HCC Reinsurance Company Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1340106",
+      "name": "HDI Global SE",
+      "domicile": "Germany"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1340041",
+      "name": "HDI Global Specialty SE",
+      "domicile": "Germany"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1490002",
+      "name": "Helvetia Global Solutions Ltd",
+      "domicile": "Liechtenstein"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191254",
+      "name": "International General Insurance Company, Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120209",
+      "name": "International General Insurance Company (UK) Ltd",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3190871",
+      "name": "Lancashire Insurance Company Limited",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120066",
+      "name": "Lancashire Insurance Company (UK) Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1370048",
+      "name": "Liberty Mutual Insurance Europe SE",
+      "domicile": "Luxembourg"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3190917",
+      "name": "Liberty Specialty Markets Bermuda Limited",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3160108",
+      "name": "London Life and Casualty (",
+      "domicile": "Barbados"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1840610",
+      "name": "Mapfre Espa\u00f1a, Compa\u00f1ia de Seguros y Reaseguros, S.A",
+      "domicile": "Spain"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1121276",
+      "name": "Marine Insurance Company Limited, The",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1340044",
+      "name": "Markel Insurance S.E",
+      "domicile": "Germany"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1121425",
+      "name": "Markel International Insurance Company Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1121410",
+      "name": "Mitsui Sumitomo Insurance Company (Europe) Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1560247",
+      "name": "Northbridge General Insurance Corporation",
+      "domicile": "Canada"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120006",
+      "name": "NorthStandard Ltd (FKA The North of England Protecting & Indemnity Association Ltd.)",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1420012",
+      "name": "Norwegian Hull Club",
+      "domicile": "Norway"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120377",
+      "name": "Ocean Marine Insurance Company Limited, The",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191431",
+      "name": "OCIL Specialty, Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3770038",
+      "name": "Palms Insurance Company, Ltd",
+      "domicile": "Cayman Islands"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191504",
+      "name": "PartnerRe Insurance Solutions Bermuda Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1780096",
+      "name": "PartnerRe Ireland Insurance DAC",
+      "domicile": "Ireland"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191289",
+      "name": "Pelagos Insurance Capital Bermuda Limited (5) (FKA Fidelis Insurance",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120175",
+      "name": "Pelagos Insurance Capital Underwriting Limited (6) (FKA Fidelis Underwriting Limited)",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191416",
+      "name": "QBE Capital Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1240051",
+      "name": "QBE Europe SA/NV",
+      "domicile": "Belgium"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120481",
+      "name": "QBE UK Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191238",
+      "name": "RenaissanceRe Specialty U.S. Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120465",
+      "name": "RiverStone Insurance (UK) Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3190637",
+      "name": "R.V.I. Guaranty Company Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120019",
+      "name": "SCOR UK Company Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1371003",
+      "name": "Shipowners' Mutual Protection and Indemnity Association",
+      "domicile": "Luxembourg"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1370046",
+      "name": "SI Insurance (Europe) S.A",
+      "domicile": "Luxembourg"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1440076",
+      "name": "SiriusPoint International Insurance Corporation (FKA Sirius International Insurance Corporation)",
+      "domicile": "Sweden"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1490005",
+      "name": "StarStone Insurance SE",
+      "domicile": "Belgium"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120155",
+      "name": "Steamship Mutual Underwriting Association Limited, The",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1440031",
+      "name": "Swedish Club, The",
+      "domicile": "Sweden"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1370020",
+      "name": "Swiss Re International SE",
+      "domicile": "Luxembourg"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191044",
+      "name": "Through Transport Mutual Insurance Association Limited",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1121375",
+      "name": "Travelers Insurance Company Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1124127",
+      "name": "TT Club Mutual Insurance Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1120138",
+      "name": "United Kingdom Mutual Steam Ship Assurance Association Limited, The AKA UK P&I Club",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1490003",
+      "name": "W. R. Berkley Europe A.G",
+      "domicile": "Liechtenstein"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1371000",
+      "name": "West of England Ship Owners Mutual Insurance Association (Luxembourg), The",
+      "domicile": "Luxembourg"
+    },
+    {
+      "kind": "company",
+      "id": "AA-3191315",
+      "name": "XL Bermuda Ltd",
+      "domicile": "Bermuda"
+    },
+    {
+      "kind": "company",
+      "id": "AA-1460190",
+      "name": "Zurich Insurance Company Ltd",
+      "domicile": "Switzerland"
+    }
+  ],
+  "syndicates": [
+    {
+      "kind": "syndicate",
+      "id": "AA-1126033",
+      "syndicate": "33",
+      "name": "Hiscox Syndicate 0033 Hiscox Syndicates Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126318",
+      "syndicate": "318",
+      "name": "Cincinnati Global Underwriting Cincinnati Global Underwriting Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126382",
+      "syndicate": "382",
+      "name": "CNA Hardy Syndicate 382 Hardy (Underwriting Agencies) Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126435",
+      "syndicate": "435",
+      "name": "Faraday Faraday Underwriting Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126457",
+      "syndicate": "457",
+      "name": "Munich Re Syndicate 457 Munich Re Syndicate Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126510",
+      "syndicate": "510",
+      "name": "Tokio Marine Combined Syndicate 510 Tokio Marine Kiln Syndicates Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126566",
+      "syndicate": "566",
+      "name": "[Incidental to # 2999] (2) QBE Reinsurance CSN 566 QBE Underwriting Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126609",
+      "syndicate": "609",
+      "name": "Atrium Syndicate 609 Atrium Underwriters Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126623",
+      "syndicate": "623",
+      "name": "A F Beazley and Others Beazley Furlonge Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126727",
+      "syndicate": "727",
+      "name": "S A Meacock & Others S A Meacock & Company Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1127036",
+      "syndicate": "1036",
+      "name": "[Incidental to # 2999] (2) QBE Marine & Energy CSN 1036 QBE Underwriting Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1127084",
+      "syndicate": "1084",
+      "name": "Chaucer Syndicates 1084 Chaucer Syndicates Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120238",
+      "syndicate": "1100",
+      "name": "Quaerere Syndicate 1100 Apollo Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1127176",
+      "syndicate": "1176",
+      "name": "Nuclear Syndicate 1176 Chaucer Syndicates Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1127183",
+      "syndicate": "1183",
+      "name": "TAL Syndicate 1183 Talbot Underwriting Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1127200",
+      "syndicate": "1200",
+      "name": "Westfield Specialty Syndicate 1200 Westfield Specialty Managing Agency Ltd",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1127218",
+      "syndicate": "1218",
+      "name": "Newline Newline Underwriting Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1127221",
+      "syndicate": "1221",
+      "name": "Syndicate 1221 Hartford Underwriting Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1127225",
+      "syndicate": "1225",
+      "name": "Aegis Syndicate 1225 AEGIS Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120085",
+      "syndicate": "1274",
+      "name": "Antares Antares Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1127301",
+      "syndicate": "1301",
+      "name": "Inigo Inigo Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120217",
+      "syndicate": "1322",
+      "name": "Trium Cyber Syndicate Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1127414",
+      "syndicate": "1414",
+      "name": "Ascot Ascot Underwriting Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120102",
+      "syndicate": "1458",
+      "name": "RenaissanceRe Syndicate Renaissance Re Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120169",
+      "syndicate": "1492",
+      "name": "Probitas Syndicate 1492 Aviva Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120197",
+      "syndicate": "1609",
+      "name": "Mosaic Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120198",
+      "syndicate": "1618",
+      "name": "Ki Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120254",
+      "syndicate": "1673",
+      "name": "[Incidental to # 2001] (2) MS Amlin ACSN 1673 MS Amlin Underwriting Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120156",
+      "syndicate": "1686",
+      "name": "Axis Syndicate 1686 AXIS Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120214",
+      "syndicate": "1699",
+      "name": "Volante Asta 1699 Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120157",
+      "syndicate": "1729",
+      "name": "Dale Underwriting Partners 1729 Dale Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120199",
+      "syndicate": "1796",
+      "name": "Parsyl Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120171",
+      "syndicate": "1856",
+      "name": "IQUW Starr Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120096",
+      "syndicate": "1880",
+      "name": "Tokio Marine Kiln Syndicate 1880 Tokio Marine Kiln Syndicates Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120166",
+      "syndicate": "1884",
+      "name": "Premia Syndicate 1884 Premia Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120054",
+      "syndicate": "1886",
+      "name": "[Incidental to # 2999] (2) QBE CSN 1886 QBE Underwriting Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120204",
+      "syndicate": "1902",
+      "name": "MCI Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120083",
+      "syndicate": "1910",
+      "name": "Ariel Syndicate Ariel Re Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120256",
+      "syndicate": "1918",
+      "name": "Santam Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120064",
+      "syndicate": "1919",
+      "name": "CVS Starr Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120223",
+      "syndicate": "1922",
+      "name": "Oka Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120124",
+      "syndicate": "1945",
+      "name": "Sirius Syndicate at Lloyd's Sirius International Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120186",
+      "syndicate": "1947",
+      "name": "GIC Syndicate 1947 Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120084",
+      "syndicate": "1955",
+      "name": "Arch Syndicate 1955 Arch Managing Agency",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120103",
+      "syndicate": "1967",
+      "name": "W.R.Berkley syndicate W R Berkley Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120106",
+      "syndicate": "1969",
+      "name": "Apollo Syndicate 1969 Apollo Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120206",
+      "syndicate": "1971",
+      "name": "Apollo Syndicate 1971 Apollo Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120246",
+      "syndicate": "1984",
+      "name": "Convex Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120216",
+      "syndicate": "1985",
+      "name": "Flux Syndicate 1985 Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120271",
+      "syndicate": "1987",
+      "name": "Convex Syndicate 1987 Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120203",
+      "syndicate": "1988",
+      "name": "CFC syndicate 1988 Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120221",
+      "syndicate": "1996",
+      "name": "Wildfire Defense Syndicate 1996 Polo Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1128001",
+      "syndicate": "2001",
+      "name": "Syndicate 2001 MS Amlin Underwriting Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1128003",
+      "syndicate": "2003",
+      "name": "AXA XL Syndicate 2003 AXA XL Underwriting Agencies Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120262",
+      "syndicate": "2006",
+      "name": "Ariel Re Ariel Re Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1128010",
+      "syndicate": "2010",
+      "name": "Lancashire Syndicate 2010 Lancashire Syndicates Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120104",
+      "syndicate": "2012",
+      "name": "Arch Syndicate at Lloyd's Arch Underwriting at Lloyd's Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120114",
+      "syndicate": "2015",
+      "name": "SCOR Syndicate SCOR Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120259",
+      "syndicate": "2024",
+      "name": "AdA Aviva Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120252",
+      "syndicate": "2025",
+      "name": "Awbury Polo Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120251",
+      "syndicate": "2026",
+      "name": "Atrium Syndicate 2026 Atrium Underwriters Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120224",
+      "syndicate": "2050",
+      "name": "AXIS Energy Transition Syndicate 2050 AXIS Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1128121",
+      "syndicate": "2121",
+      "name": "Argenta Syndicate Argenta Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120264",
+      "syndicate": "2126",
+      "name": "Fidelis 2126 Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120112",
+      "syndicate": "2232",
+      "name": "Allied World Syndicate 2232 Allied World Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120152",
+      "syndicate": "2357",
+      "name": "Nephila 2357 Nephila Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120196",
+      "syndicate": "2358",
+      "name": "Nephila 2358 Nephila Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120253",
+      "syndicate": "2359",
+      "name": "Nephila 2359 Nephila Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120267",
+      "syndicate": "2427",
+      "name": "Agile SIAB Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1128488",
+      "syndicate": "2488",
+      "name": "Chubb Global Markets Chubb Underwriting Agencies Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120249",
+      "syndicate": "2546",
+      "name": "Coface Apollo Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120266",
+      "syndicate": "2610",
+      "name": "Mosaic Parallel Syndicate Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1128623",
+      "syndicate": "2623",
+      "name": "A F Beazley and others Beazley Furlonge Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120182",
+      "syndicate": "2689",
+      "name": "Hampden Risk Partners Syndicate 2689 Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120172",
+      "syndicate": "2786",
+      "name": "Everest Syndicate 2786 Everest Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1128791",
+      "syndicate": "2791",
+      "name": "MAP 2791 Managing Agency Partners Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120236",
+      "syndicate": "2843",
+      "name": "Oak Re Syndicate 2843 Polo Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120247",
+      "syndicate": "2880",
+      "name": "OIC SIAB 2880 Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1128987",
+      "syndicate": "2987",
+      "name": "Brit Syndicate 2987 Brit Syndicates Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120179",
+      "syndicate": "2988",
+      "name": "Brit Syndicate 2988 Brit Syndicates Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1129000",
+      "syndicate": "3000",
+      "name": "Markel Syndicate Management Markel Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120082",
+      "syndicate": "3010",
+      "name": "Lancashire Syndicate 3010 Lancashire Syndicates Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120218",
+      "syndicate": "3033",
+      "name": "[Incidental to # 33] (2) Hiscox ESG ACSN 3033 Hiscox Syndicates Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120227",
+      "syndicate": "3123",
+      "name": "The Fidelis Partnership Syndicate Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120210",
+      "syndicate": "3456",
+      "name": "Greenlight Re Innovations Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120055",
+      "syndicate": "3623",
+      "name": "Beazley A&H - non life Beazley Furlonge Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120098",
+      "syndicate": "3624",
+      "name": "Hiscox Syndicate 3624 Hiscox Syndicates Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120234",
+      "syndicate": "3705",
+      "name": "Somers Syndicate 3705 Somers Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120229",
+      "syndicate": "3832",
+      "name": "[Incidental to # 4020] (2) Ark ACSN 3832 Ark Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120116",
+      "syndicate": "3902",
+      "name": "Ark Syndicate 3902 Ark Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120222",
+      "syndicate": "3939",
+      "name": "NormanMax Apollo Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126005",
+      "syndicate": "4000",
+      "name": "Hamilton Hamilton Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120075",
+      "syndicate": "4020",
+      "name": "Ark Syndicate 4020 Ark Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120086",
+      "syndicate": "4141",
+      "name": "HCC 4141 HCC Underwriting Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120067",
+      "syndicate": "4242",
+      "name": "Beat Syndicate 4242 Statera Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120207",
+      "syndicate": "4321",
+      "name": "Beazley ESG SIAB Beazley Furlonge Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126004",
+      "syndicate": "4444",
+      "name": "Canopius Canopius Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126006",
+      "syndicate": "4472",
+      "name": "Liberty Liberty Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120090",
+      "syndicate": "4711",
+      "name": "Aspen Aspen Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120219",
+      "syndicate": "4747",
+      "name": "Carbon Asta Managing Agency Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1126003",
+      "syndicate": "5000",
+      "name": "Travelers at Lloyd's Travelers Syndicate Management Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120065",
+      "syndicate": "5555",
+      "name": "[Incidental to # 2999] (2) QBE CSN 5555 QBE Underwriting Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120213",
+      "syndicate": "5623",
+      "name": "Beazley Facilities Syndicate Beazley Furlonge Limited",
+      "domicile": "United Kingdom"
+    },
+    {
+      "kind": "syndicate",
+      "id": "AA-1120181",
+      "syndicate": "5886",
+      "name": "Blenheim Blenheim Underwriting Limited",
+      "domicile": "United Kingdom"
+    }
+  ]
+}
