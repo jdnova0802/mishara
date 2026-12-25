@@ -33,11 +33,12 @@ class QusfiTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         data = r.get_json()
         self.assertEqual(data["spec"], "gate-qusfi-v1")
-        self.assertEqual(data["current"]["as_of"], "2026-09-30")
+        self.assertEqual(data["current"]["as_of"], "2026-11-30")
         self.assertEqual(
             data["current"]["pdf_sha256"],
-            "0b1f3503d12ae8899cb7966515cf5f33277781051d075104fa1cbfd48dd75d8d",
+            "5d796da1b18c8a9fb8be679467fae9d171f53c96d948c98b1e81a3c7762f706f",
         )
+        self.assertEqual(data["current"]["institution_count"], 145)
         self.assertEqual(data["prior"]["as_of"], "2025-12-31")
         self.assertEqual(
             data["prior"]["pdf_sha256"],
@@ -377,10 +378,10 @@ class QusfiTests(unittest.TestCase):
         import watch_qusfi
 
         current = watch_qusfi.vendored_current()
-        self.assertEqual(current["as_of"], "2026-09-30")
+        self.assertEqual(current["as_of"], "2026-11-30")
         self.assertEqual(
             current["pdf_sha256"],
-            "0b1f3503d12ae8899cb7966515cf5f33277781051d075104fa1cbfd48dd75d8d",
+            "5d796da1b18c8a9fb8be679467fae9d171f53c96d948c98b1e81a3c7762f706f",
         )
         r = self.client.get("/watch/qusfi.py")
         self.assertEqual(r.status_code, 200)
@@ -511,6 +512,40 @@ class QusfiTests(unittest.TestCase):
         self.assertTrue(data["urls"]["page"].endswith("/qusfi"))
         sm = self.client.get("/sitemap.xml").get_data(as_text=True)
         self.assertIn("/qusfi", sm)
+
+    def test_nine_digit_aba_checksum_typo_halts(self):
+        self.assertTrue(qusfi.aba_check_digit_ok("111000025"))
+        self.assertFalse(qusfi.aba_check_digit_ok("111000026"))
+        self.assertIsNone(qusfi.aba_check_digit_ok("26014685"))
+        body = self.client.post(
+            "/v1/qusfi/check",
+            json={
+                "aba": "111000026",
+                "confirmation_channel": "advised_mt760_via_own_bank",
+                "event": "renewal",
+            },
+        ).get_json()
+        self.assertEqual(body["word"], "HALT")
+        self.assertIn("check digit", body["reason"].lower())
+        html = self.client.get("/qusfi?q=111000026").get_data(as_text=True)
+        self.assertIn("HALT", html)
+        self.assertIn("check digit", html.lower())
+
+    def test_check_and_html_stamp_a_stranger_receipt(self):
+        body = self.client.post(
+            "/v1/qusfi/check",
+            json={
+                "aba": "26014685",
+                "confirmation_channel": "pdf",
+            },
+        ).get_json()
+        self.assertEqual(body["word"], "HALT")
+        self.assertTrue(body.get("event_id"))
+        self.assertIn("/v1/verify?event_id=", body.get("verify_url") or "")
+        self.assertTrue(body.get("receipt_hash"))
+        html = self.client.get("/qusfi?q=26014685&channel=pdf").get_data(as_text=True)
+        self.assertIn("stranger verify", html.lower())
+        self.assertIn("No letter uploaded", html)
 
 
 if __name__ == "__main__":

@@ -61,6 +61,9 @@
     {% if box.result.id %}
     <p style="margin-top: 0.75rem; font-size: 0.85rem;"><a href="{{ url_for('qusfi_lookup', aba=box.result.id) }}">JSON</a></p>
     {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>. No letter uploaded.</p>
+    {% endif %}
     <p style="margin-top: 1rem;">
       <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
     </p>
