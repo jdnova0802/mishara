@@ -762,6 +762,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/open.json",
         "/.well-known/lei.json",
         "/.well-known/exception.json",
+        "/.well-known/uk.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -2610,6 +2611,7 @@ def well_known_gate():
             "open": f"{advertised_url()}/.well-known/open.json",
             "lei": f"{advertised_url()}/.well-known/lei.json",
             "exception": f"{advertised_url()}/.well-known/exception.json",
+            "uk": f"{advertised_url()}/.well-known/uk.json",
             "house": f"{advertised_url()}/.well-known/house.json",
             "ceded": f"{advertised_url()}/.well-known/ceded.json",
             "object": f"{advertised_url()}/.well-known/object.json",
@@ -2634,6 +2636,7 @@ def well_known_gate():
             "open_lookup": f"{advertised_url()}/v1/open",
             "lei_lookup": f"{advertised_url()}/v1/lei",
             "exception_lookup": f"{advertised_url()}/v1/exception",
+            "uk_lookup": f"{advertised_url()}/v1/uk",
             "house_lookup": f"{advertised_url()}/v1/house",
             "ceded_lookup": f"{advertised_url()}/v1/ceded",
             "object_lookup": f"{advertised_url()}/v1/object",
@@ -2991,6 +2994,14 @@ def _exception():
     except ImportError:
         import exception as exception_mod
     return exception_mod
+
+
+def _uk():
+    try:
+        from gate import uk as uk_mod
+    except ImportError:
+        import uk as uk_mod
+    return uk_mod
 
 
 def _desk():
@@ -3809,6 +3820,41 @@ def exception_check():
     body = _exception().lookup(ident)
     if body.get("word"):
         body = _exception().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/uk.json")
+def well_known_uk():
+    return jsonify(_uk().head(advertised_url()))
+
+
+@app.route("/uk")
+def uk_page():
+    uk_mod = _uk()
+    box = uk_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = uk_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("uk.html", box=box)
+
+
+@app.route("/v1/uk")
+def uk_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _uk().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/uk/check", methods=["POST"])
+def uk_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _uk().lookup(ident)
+    if body.get("word"):
+        body = _uk().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9660,6 +9706,7 @@ def sitemap():
         "/open",
         "/lei",
         "/exception",
+        "/uk",
         "/house",
         "/ceded",
         "/object",
@@ -9686,6 +9733,7 @@ def sitemap():
         "/.well-known/open.json",
         "/.well-known/lei.json",
         "/.well-known/exception.json",
+        "/.well-known/uk.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -9820,6 +9868,7 @@ def llms_txt():
         f"- OCC open vs QUSFI (OPEN/CLEAR, not the OCC dump, not a credit score): {advertised_url()}/open",
         f"- GLEIF LEI clock (ISSUED/LAPSED, not the Golden Copy, not a credit score): {advertised_url()}/lei",
         f"- GLEIF reporting exception vs FDIC parent (EXCEPTION/NAMED, not the Golden Copy, not a credit score): {advertised_url()}/exception",
+        f"- UK provider (OpenAI Help vs EU Terms, MATCH/MISMATCH, not a catalog, not a credit score): {advertised_url()}/uk",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
         f"- Object (one paste as nodes and edges, not the receipt hop graph, not a credit score): {advertised_url()}/object",
@@ -10412,6 +10461,23 @@ def openapi_full():
                 "/v1/exception/check": {
                     "post": {
                         "summary": "GLEIF reporting exception versus FDIC named parent. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/uk.json": {
+                    "get": {
+                        "summary": "OpenAI Help vs EU Terms provider. MATCH or MISMATCH. Not a catalog. Not a credit score."
+                    }
+                },
+                "/v1/uk": {
+                    "get": {
+                        "summary": "UK provider ?q=UK. Unique UK with Help silent and Terms naming OpCo is MISMATCH. Switzerland is MATCH.",
+                        "security": [],
+                    }
+                },
+                "/v1/uk/check": {
+                    "post": {
+                        "summary": "OpenAI Help versus EU Terms provider. Not a credit score.",
                         "security": [],
                     }
                 },

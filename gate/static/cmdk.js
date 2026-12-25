@@ -27,6 +27,7 @@
     { href: "/open", title: "OCC open vs QUSFI", aliases: "occ enforcement open termination action qusfi", group: "findings", hint: "open institution action" },
     { href: "/lei", title: "GLEIF LEI clock", aliases: "lei gleif issued lapsed registration status qusfi", group: "findings", hint: "ISSUED or LAPSED" },
     { href: "/exception", title: "GLEIF exception vs FDIC", aliases: "exception gleif reporting parent fdic named no_lei no_known_person", group: "findings", hint: "EXCEPTION or NAMED" },
+    { href: "/uk", title: "UK provider Help vs Terms", aliases: "uk openai opco ireland help terms provider mismatch", group: "findings", hint: "MATCH or MISMATCH" },
     { href: "/crin", title: "CRIN passport", aliases: "crin reinsurer reciprocal certified collateral 785 786", group: "books" },
     { href: "/jdx", title: "JDX reciprocal", aliases: "jdx cayman barbados bermuda reciprocal recapture 2026-17-L", group: "books" },
     { href: "/iid", title: "IID alien insurers", aliases: "iid alien lloyds syndicate surplus lines quarterly listing 870", group: "books" },
