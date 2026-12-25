@@ -1,0 +1,63 @@
+{
+  "spec": "gate-uk-lists-v1",
+  "as_of": "2026-12-25",
+  "scope": "OpenAI EU Terms of Use versus Help Center provider summary for one unique residence. Unique UK is MISMATCH when Help is silent and Terms name OpCo. Unique EEA or Switzerland is MATCH when both name Ireland Ltd. Ambiguous is HALT. Off this join is NOT ON BOOK. Not a catalog. Not a credit score.",
+  "terms_url": "https://openai.com/policies/eu-terms-of-use/",
+  "help_url": "https://help.openai.com/en/articles/6837156-summary-of-openais-terms-and-policies",
+  "terms_updated": "2026-01-16",
+  "help_updated": "2026-12-23",
+  "checked": "2026-12-25",
+  "sources": {
+    "join_sha256": "6fbe3f9017a62133370af170f624f41312ad4ab2f57facbbafa830ad25fc605a"
+  },
+  "shared_halt_aliases": [
+    "OpenAI",
+    "ChatGPT",
+    "Europe",
+    "Help",
+    "Terms",
+    "consumer",
+    "provider"
+  ],
+  "nodes": [
+    {
+      "id": "uk",
+      "label": "UK consumer",
+      "residence": "United Kingdom",
+      "aliases": [
+        "UK",
+        "United Kingdom",
+        "Great Britain",
+        "Britain",
+        "England",
+        "OpenAI OpCo",
+        "OpenAI OpCo, LLC",
+        "OpCo LLC",
+        "7063675"
+      ],
+      "terms_entity": "OpenAI OpCo, LLC",
+      "help_entity": "",
+      "terms_quote": "Our Services are provided to you by: OpenAI OpCo, LLC, a Delaware company with its registered office at 1455 3rd Street, San Francisco, CA 94158, United States and company number 7063675, if you are resident in the UK",
+      "help_quote": "If you live in the European Economic Area (EEA) or Switzerland, your provider is OpenAI Ireland Limited"
+    },
+    {
+      "id": "eea",
+      "label": "EEA or Switzerland consumer",
+      "residence": "EEA or Switzerland",
+      "aliases": [
+        "EEA",
+        "European Economic Area",
+        "Switzerland",
+        "OpenAI Ireland",
+        "OpenAI Ireland Ltd",
+        "OpenAI Ireland Limited",
+        "Ireland Limited",
+        "Ireland Ltd"
+      ],
+      "terms_entity": "OpenAI Ireland Ltd",
+      "help_entity": "OpenAI Ireland Limited",
+      "terms_quote": "Our Services are provided to you by OpenAI Ireland Ltd if you are resident in the EEA or Switzerland",
+      "help_quote": "If you live in the European Economic Area (EEA) or Switzerland, your provider is OpenAI Ireland Limited"
+    }
+  ]
+}
