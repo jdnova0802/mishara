@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Began — Google Cloud header vs addendum{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste a Google Cloud incident ID. Header start versus addendum start: MATCH or MISMATCH. Not a status dashboard. Not a credit score. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · header vs addendum · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the incident. Read whether the header agrees with the addendum on when it began.</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">Finding, not a list. Unique J5ia5t9p3g9Q5Wi7r8Ev is MISMATCH when the header says 07:42 and the addendum says 07:41. Ambiguous is HALT. Off this join is NOT ON BOOK, not a pass. Not a credit score. Not a status dashboard.</p>
+
+  <form method="get" action="{{ url_for('began_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Incident ID or URL</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="J5ia5t9p3g9Q5Wi7r8Ev" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Compare the starts</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }} · pages checked {{ box.current_as_of }}</p>
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% if box.result.institution %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">
+      {{ box.result.institution.name }}
+      · header {{ box.result.institution.header_start }}
+      · addendum {{ box.result.institution.addendum_start }}
+      · US/Pacific
+    </p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>J5ia5t9p3g9Q5Wi7r8Ev is MISMATCH. Google is HALT. Agribank is NOT ON BOOK.</li>
+    <li>Not a fraud finding. Not a credit score. Does not rate the name.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('uk_page') }}">UK provider</a>.
+    <a href="{{ url_for('file_page') }}">Desk file</a>.
+    <a href="/.well-known/began.json">Signed join head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}
