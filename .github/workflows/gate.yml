@@ -37,6 +37,7 @@ jobs:
           python3 test_chaps.py -v
           python3 test_mdb.py -v
           python3 test_tree.py -v
+          python3 test_parent.py -v
           python3 test_house.py -v
           python3 test_ceded.py -v
           python3 test_object.py -v

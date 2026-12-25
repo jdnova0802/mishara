@@ -755,6 +755,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/chaps.json",
         "/.well-known/mdb.json",
         "/.well-known/tree.json",
+        "/.well-known/parent.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -2596,6 +2597,7 @@ def well_known_gate():
             "chaps": f"{advertised_url()}/.well-known/chaps.json",
             "mdb": f"{advertised_url()}/.well-known/mdb.json",
             "tree": f"{advertised_url()}/.well-known/tree.json",
+            "parent": f"{advertised_url()}/.well-known/parent.json",
             "house": f"{advertised_url()}/.well-known/house.json",
             "ceded": f"{advertised_url()}/.well-known/ceded.json",
             "object": f"{advertised_url()}/.well-known/object.json",
@@ -2613,6 +2615,7 @@ def well_known_gate():
             "chaps_lookup": f"{advertised_url()}/v1/chaps",
             "mdb_lookup": f"{advertised_url()}/v1/mdb",
             "tree_lookup": f"{advertised_url()}/v1/tree",
+            "parent_lookup": f"{advertised_url()}/v1/parent",
             "house_lookup": f"{advertised_url()}/v1/house",
             "ceded_lookup": f"{advertised_url()}/v1/ceded",
             "object_lookup": f"{advertised_url()}/v1/object",
@@ -2914,6 +2917,14 @@ def _tree():
     except ImportError:
         import tree as tree_mod
     return tree_mod
+
+
+def _parent():
+    try:
+        from gate import parent as parent_mod
+    except ImportError:
+        import parent as parent_mod
+    return parent_mod
 
 
 def _desk():
@@ -3487,6 +3498,41 @@ def tree_check():
     body = _tree().lookup(ident)
     if body.get("word"):
         body = _tree().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/parent.json")
+def well_known_parent():
+    return jsonify(_parent().head(advertised_url()))
+
+
+@app.route("/parent")
+def parent_page():
+    parent_mod = _parent()
+    box = parent_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = parent_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("parent.html", box=box)
+
+
+@app.route("/v1/parent")
+def parent_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _parent().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/parent/check", methods=["POST"])
+def parent_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _parent().lookup(ident)
+    if body.get("word"):
+        body = _parent().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9331,6 +9377,7 @@ def sitemap():
         "/chaps",
         "/mdb",
         "/tree",
+        "/parent",
         "/house",
         "/ceded",
         "/object",
@@ -9350,6 +9397,7 @@ def sitemap():
         "/.well-known/chaps.json",
         "/.well-known/mdb.json",
         "/.well-known/tree.json",
+        "/.well-known/parent.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -9477,6 +9525,7 @@ def llms_txt():
         f"- CHAPS lookup (Bank of England high-value sterling participants, not a credit score): {advertised_url()}/chaps",
         f"- 0% MDB lookup (Basel CRE20.14 footnote 8, IDB Invest from 30 Nov 2026, not a credit score): {advertised_url()}/mdb",
         f"- Control tree (bounded QUSFI × FDIC RSSD parent, not the whole NIC dump, not a credit score): {advertised_url()}/tree",
+        f"- Ultimate parent (bounded GLEIF hop, not the Golden Copy, not a credit score): {advertised_url()}/parent",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
         f"- Object (one paste as nodes and edges, not the receipt hop graph, not a credit score): {advertised_url()}/object",
@@ -9950,6 +9999,23 @@ def openapi_full():
                 "/v1/tree/check": {
                     "post": {
                         "summary": "QUSFI name to RSSD parent. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/parent.json": {
+                    "get": {
+                        "summary": "Bounded GLEIF ultimate-parent hash. Not the Golden Copy. Not a credit score."
+                    }
+                },
+                "/v1/parent": {
+                    "get": {
+                        "summary": "Ultimate parent ?q=JPMorgan. Unique is ON PARENT. Agribank is NOT ON BOOK.",
+                        "security": [],
+                    }
+                },
+                "/v1/parent/check": {
+                    "post": {
+                        "summary": "QUSFI charter to GLEIF ultimate parent. Not a credit score.",
                         "security": [],
                     }
                 },
