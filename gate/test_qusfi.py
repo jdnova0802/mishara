@@ -608,6 +608,40 @@ class QusfiTests(unittest.TestCase):
         self.assertIn("stranger verify", html.lower())
         self.assertIn("No letter uploaded", html)
 
+    def test_finemark_leading_zero_and_comerica_successor(self):
+        for aba in (qusfi.FINEMARK_ABA, "67016231"):
+            data = self.client.get(f"/v1/qusfi?aba={aba}").get_json()
+            self.assertFalse(data["current"]["on_list"], aba)
+            self.assertTrue(data["prior"]["on_list"], aba)
+            self.assertIn("FineMark", data["prior"]["institution"]["label"])
+            self.assertEqual(data["successor"]["successor_aba"], "101000019")
+            self.assertTrue(data["successor"]["on_current_list"])
+            self.assertIn("cannot keep the old bank", data["successor"]["claim"])
+        comerica = self.client.get(f"/v1/qusfi?aba={qusfi.COMERICA_ABA}").get_json()
+        self.assertFalse(comerica["current"]["on_list"])
+        self.assertEqual(comerica["successor"]["successor_aba"], "042000314")
+        self.assertTrue(comerica["successor"]["on_current_list"])
+        self.assertIn("Fifth Third", comerica["successor"]["successor_name"])
+        html = self.client.get(f"/qusfi?q={qusfi.COMERICA_ABA}").get_data(as_text=True)
+        self.assertIn("Fifth Third", html)
+        self.assertIn("cannot keep the old bank", html)
+
+    def test_first_interstate_ein_maps_to_aba_and_receipt_has_verify_url(self):
+        ein = self.client.get(f"/v1/qusfi?aba={qusfi.FIRST_INTERSTATE_EIN}").get_json()
+        self.assertNotIn("check digit", (ein.get("reason") or "").lower())
+        self.assertTrue(ein["prior"]["on_list"])
+        self.assertFalse(ein["current"]["on_list"])
+        aba = self.client.get(f"/v1/qusfi?aba={qusfi.FIRST_INTERSTATE_ABA}").get_json()
+        self.assertTrue(aba["prior"]["on_list"])
+        part4 = self.client.post(
+            "/v1/qusfi/part4",
+            json={"text": f"{qusfi.COMERICA_ABA}\tComerica\t4444000000"},
+        ).get_json()
+        self.assertEqual(part4["word"], "HALT")
+        self.assertTrue(part4["rows"][0]["successor"]["on_current_list"])
+        rec = self.client.get(f"/v1/qusfi/receipt.json?event_id={part4['event_id']}").get_json()
+        self.assertIn("/v1/verify?event_id=", rec.get("verify_url") or "")
+
 
 if __name__ == "__main__":
     unittest.main()

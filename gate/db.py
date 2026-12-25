@@ -426,10 +426,11 @@ def record_bind_event(
     verify_url: str | None = None,
     hop: dict | None = None,
     charge_id: str | None = None,
+    event_id: str | None = None,
 ) -> str:
     import json
 
-    event_id = str(uuid.uuid4())
+    event_id = event_id or str(uuid.uuid4())
     created_at = utc_now()
 
     with db() as conn:

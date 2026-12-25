@@ -66,6 +66,10 @@
     {% if box.result.name_resolve and box.result.name_resolve.candidates %}
     <p style="margin-top: 0.75rem;">More than one hashed label matched. That is HALT. Not a pick-list.</p>
     {% endif %}
+    {% if box.result.successor %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.successor.claim }}</p>
+    <p style="color: var(--muted); font-size: 0.9rem;">Successor ABA {{ box.result.successor.successor_aba }} · {{ box.result.successor.event }} · {{ box.result.successor.effective }}{% if box.result.successor.source %} · <a href="{{ box.result.successor.source }}">8-K</a>{% endif %}</p>
+    {% endif %}
     {% if box.result.not_a_claim %}
     <p style="margin-top: 0.75rem; color: var(--muted);">{{ box.result.not_a_claim }}</p>
     {% endif %}
@@ -79,7 +83,7 @@
     <p style="margin-top: 0.75rem;">{{ box.halt_count }} HALT of {{ box.row_count }} Part 4 rows.</p>
     <ul class="check-list">
       {% for row in box.rows %}
-      <li>{{ row.word }} · {{ row.q }}{% if row.reason %} — {{ row.reason }}{% endif %}</li>
+      <li>{{ row.word }} · {{ row.q }}{% if row.reason %} — {{ row.reason }}{% endif %}{% if row.successor %} — {{ row.successor.claim }}{% endif %}</li>
       {% endfor %}
     </ul>
     {% endif %}

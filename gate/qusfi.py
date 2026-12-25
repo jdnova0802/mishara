@@ -11,6 +11,7 @@ import calendar
 import json
 import os
 import re
+import uuid
 from datetime import date
 from typing import Any
 
@@ -33,6 +34,52 @@ PART4_SPEC = "gate-qusfi-part4-v1"
 CCB_NY_ABA = "26014685"
 BOC_NY_ABA = "26003269"
 ABC_NY_ABA = "133951245"
+FINEMARK_ABA = "067016231"
+COMERICA_ABA = "111000753"
+FIRST_INTERSTATE_EIN = "810192860"
+FIRST_INTERSTATE_ABA = "092901683"
+# SVO listed First Interstate under EIN. Schedule F wants the routing ABA.
+ID_ALIASES = {
+    FIRST_INTERSTATE_EIN: FIRST_INTERSTATE_ABA,
+}
+# Dropped current-list ABA → successor still on the book. 8-K dates are charter facts.
+SUCCESSORS = {
+    COMERICA_ABA: {
+        "successor_name": "Fifth Third Bank, National Association",
+        "successor_aba": "042000314",
+        "event": "Merged into Fifth Third. Charter ceased.",
+        "effective": "2026-02-01",
+        "source": "https://www.sec.gov/Archives/edgar/data/35527/000119312526032625/d642888d8k.htm",
+    },
+    "084201278": {
+        "successor_name": "The Huntington National Bank",
+        "successor_aba": "044000024",
+        "event": "Merged into Huntington. Charter ceased.",
+        "effective": "2026-02-01",
+        "source": "https://www.sec.gov/Archives/edgar/data/49196/000114036126003083/ef20064500_8k.htm",
+    },
+    "113024164": {
+        "successor_name": "The Huntington National Bank",
+        "successor_aba": "044000024",
+        "event": "Merged into Huntington. Charter ceased.",
+        "effective": "2025-10-20",
+        "source": "https://www.sec.gov/Archives/edgar/data/49196/000114036125038574/ef20057398_8k.htm",
+    },
+    "113025723": {
+        "successor_name": "Prosperity Bank",
+        "successor_aba": "111093715",
+        "event": "Merged into Prosperity. Brand stays until March 2027.",
+        "effective": "2026-07-01",
+        "source": "https://www.sec.gov/Archives/edgar/data/1068851/000119312526291486/d109409d8k.htm",
+    },
+    FINEMARK_ABA: {
+        "successor_name": "Commerce Bank",
+        "successor_aba": "101000019",
+        "event": "Merged into Commerce. Charter ceased.",
+        "effective": "2026-01-01",
+        "source": "https://www.sec.gov/Archives/edgar/data/22356/000110465926000016/tm2534427d1_8k.htm",
+    },
+}
 
 CURRENT_URL = "https://staspoprodcus01.blob.core.windows.net/svo/svo_qusfi_list.pdf"
 PRIOR_URL = (
@@ -303,8 +350,16 @@ def _list_by_as_of(as_of: str) -> dict[str, Any]:
     raise KeyError(as_of)
 
 
-def _index(as_of: str) -> dict[str, dict[str, Any]]:
+def _raw_index(as_of: str) -> dict[str, dict[str, Any]]:
     return {inst["id"]: inst for inst in _list_by_as_of(as_of)["institutions"]}
+
+
+def _index(as_of: str) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    for inst in _list_by_as_of(as_of)["institutions"]:
+        for key in _id_keys(inst["id"]):
+            out[key] = inst
+    return out
 
 
 def normalize_id(raw: str) -> str:
@@ -312,6 +367,39 @@ def normalize_id(raw: str) -> str:
     if text.isdigit():
         return text.lstrip("0") or "0"
     return text
+
+
+def _id_keys(raw: str) -> list[str]:
+    compact = (raw or "").strip().upper().replace("-", "").replace(" ", "")
+    keys: list[str] = []
+    for item in (compact, normalize_id(compact)):
+        if item and item not in keys:
+            keys.append(item)
+        if item.isdigit() and 1 <= len(item) <= 9:
+            padded = item.zfill(9)
+            if padded not in keys:
+                keys.append(padded)
+    mapped = ID_ALIASES.get(compact) or ID_ALIASES.get(normalize_id(compact))
+    if mapped:
+        for item in _id_keys(mapped):
+            if item not in keys:
+                keys.append(item)
+    else:
+        for ein, aba in ID_ALIASES.items():
+            aba_keys = [aba, normalize_id(aba), aba.zfill(9) if aba.isdigit() else aba]
+            if compact in aba_keys or normalize_id(compact) in {normalize_id(aba), aba.zfill(9)}:
+                for item in (ein, normalize_id(ein)):
+                    if item and item not in keys:
+                        keys.append(item)
+    return keys
+
+
+def canonical_id(raw: str) -> str:
+    compact = (raw or "").strip().upper().replace("-", "").replace(" ", "")
+    mapped = ID_ALIASES.get(compact) or ID_ALIASES.get(normalize_id(compact))
+    if mapped:
+        return mapped
+    return compact or normalize_id(raw)
 
 
 def aba_check_digit_ok(raw: str) -> bool | None:
@@ -334,6 +422,11 @@ def lei_check_digit_ok(raw: str) -> bool | None:
 
 
 def _checksum_fail(raw: str) -> dict[str, Any] | None:
+    compact = (raw or "").strip().replace("-", "").replace(" ", "")
+    if compact in ID_ALIASES or normalize_id(compact) in {
+        normalize_id(k) for k in ID_ALIASES
+    }:
+        return None
     if aba_check_digit_ok(raw) is False:
         return {
             "match": "unmatched",
@@ -428,11 +521,12 @@ def _ident_from_body(body: dict[str, Any]) -> tuple[str, dict[str, Any] | None]:
     failed = _checksum_fail(raw_aba)
     if failed:
         return "", failed
-    ident = normalize_id(raw_aba)
+    ident = canonical_id(raw_aba) if (raw_aba or "").strip() else ""
     name = str(body.get("issuer_name") or body.get("name") or "").strip()
     resolved = resolve_name(name) if name else None
     if ident and resolved and resolved.get("match") == "unique" and resolved.get("id") != ident:
-        return ident, {**resolved, "conflict": True, "reason": CLAIM_NAME}
+        if not (set(_id_keys(ident)) & set(_id_keys(str(resolved.get("id") or "")))):
+            return ident, {**resolved, "conflict": True, "reason": CLAIM_NAME}
     if not ident and resolved and resolved.get("match") == "unique":
         return str(resolved["id"]), resolved
     return ident, resolved
@@ -447,9 +541,10 @@ def _confirmer_from_body(body: dict[str, Any]) -> tuple[str, dict[str, Any] | No
         raw = str(body.get("confirmer") or "")
     name = str(body.get("confirmer_name") or "").strip()
     resolved = resolve_name(name) if name else None
-    ident = normalize_id(raw)
+    ident = canonical_id(raw) if raw else normalize_id(raw)
     if ident and resolved and resolved.get("match") == "unique" and resolved.get("id") != ident:
-        return ident, {**resolved, "conflict": True, "reason": CLAIM_NAME}
+        if not (set(_id_keys(ident)) & set(_id_keys(str(resolved.get("id") or "")))):
+            return ident, {**resolved, "conflict": True, "reason": CLAIM_NAME}
     if not ident and resolved and resolved.get("match") == "unique":
         return str(resolved["id"]), resolved
     return ident, resolved
@@ -467,13 +562,43 @@ def _list_meta(as_of: str) -> dict[str, Any]:
 
 
 def _membership(as_of: str, ident: str) -> dict[str, Any]:
-    inst = _index(as_of).get(ident)
+    idx = _index(as_of)
+    inst = None
+    for key in _id_keys(ident):
+        inst = idx.get(key)
+        if inst:
+            break
     meta = _list_meta(as_of)
     out = dict(meta)
     out["on_list"] = inst is not None
     if inst:
         out["institution"] = inst
     return out
+
+
+def successor_exhibit(ident: str) -> dict[str, Any] | None:
+    keys = set(_id_keys(ident))
+    dropped = None
+    spec = None
+    for aba, row in SUCCESSORS.items():
+        if keys & set(_id_keys(aba)):
+            dropped = aba
+            spec = row
+            break
+    if not spec:
+        return None
+    succ = dict(spec)
+    succ["dropped_aba"] = dropped
+    on_list = bool(_membership(CURRENT_AS_OF, succ["successor_aba"]).get("on_list"))
+    succ["on_current_list"] = on_list
+    succ["claim"] = (
+        f"This ABA died as a surplus-credit issuer. Successor {succ['successor_name']} "
+        f"ABA {succ['successor_aba']} is "
+        f"{'still qualified on the current book' if on_list else 'not on the current book'}. "
+        "The next evergreen cannot keep the old bank."
+    )
+    succ["not_a_score"] = True
+    return succ
 
 
 def head(public_url: str = "") -> dict[str, Any]:
@@ -544,8 +669,8 @@ def diff(from_as_of: str | None = None, to_as_of: str | None = None) -> dict[str
             "known_as_of": known,
             "scope": SCOPE,
         }
-    old = _index(start)
-    new = _index(end)
+    old = _raw_index(start)
+    new = _raw_index(end)
     dropped_ids = sorted(set(old) - set(new), key=lambda i: (len(i), i))
     added_ids = sorted(set(new) - set(old), key=lambda i: (len(i), i))
     dropped = [old[i] for i in dropped_ids]
@@ -754,7 +879,7 @@ def public_box(
 
 def lookup(ident: str, confirmer: str | None = None, name: str | None = None) -> dict[str, Any]:
     resolved = resolve_name(name) if name else None
-    aba = normalize_id(ident)
+    aba = (ident or "").strip()
     if not aba and resolved and resolved.get("match") == "unique":
         aba = str(resolved["id"])
     if not aba:
@@ -773,9 +898,10 @@ def lookup(ident: str, confirmer: str | None = None, name: str | None = None) ->
     prior = _membership(PRIOR_AS_OF, aba)
     conf = confirmer_exhibit(confirmer)
     via = surplus_via(bool(current["on_list"]), conf)
+    listed = (current.get("institution") or prior.get("institution") or {}).get("id")
     body: dict[str, Any] = {
         "spec": SPEC,
-        "id": aba,
+        "id": listed or aba,
         "current": current,
         "prior": prior,
         "confirmer": conf,
@@ -784,6 +910,9 @@ def lookup(ident: str, confirmer: str | None = None, name: str | None = None) ->
         "grandfather": GRANDFATHER,
         "their_production": False,
     }
+    succ = successor_exhibit(aba)
+    if succ:
+        body["successor"] = succ
     if resolved:
         body["name_resolve"] = resolved
     if via is None and not current["on_list"]:
@@ -842,6 +971,7 @@ def check(body: dict[str, Any]) -> dict[str, Any]:
         "call_to_confirm_path": False,
         "clocks": clocks(),
         "lloyds_y5410": lloyds_confirm(body),
+        "successor": found.get("successor"),
     }
     if issuer_resolved and issuer_resolved.get("checksum") is False:
         claim = issuer_resolved.get("reason") or CLAIM_ABA_CHECKSUM
@@ -983,6 +1113,7 @@ def part4_book(raw: str, *, channel: str = "", evergreen: str = "") -> dict[str,
                 "word": word,
                 "reason": reason,
                 "amount": row.get("amount") or None,
+                "successor": result.get("successor") if isinstance(result, dict) else None,
             }
         )
     word = "HALT" if halt_n else ("ON LIST" if rows_out else None)
@@ -1031,11 +1162,15 @@ def stamp_receipt(body: dict[str, Any], *, public_url: str) -> dict[str, Any]:
     except ImportError:
         import db as db_mod
     base = (public_url or "").rstrip("/")
+    event_id = str(uuid.uuid4())
+    verify = f"{base}/v1/verify?event_id={event_id}" if base else f"/v1/verify?event_id={event_id}"
     event_id = db_mod.record_bind_event(
         fuse_id="fuse_qusfi",
         decision=str(word),
         job_id=str(body.get("id") or (body.get("result") or {}).get("id") or "qusfi"),
         acted=False,
+        event_id=event_id,
+        verify_url=verify,
         hop={
             "state": str(word),
             "halt": word == "HALT" or bool(body.get("halt")),
@@ -1044,7 +1179,6 @@ def stamp_receipt(body: dict[str, Any], *, public_url: str) -> dict[str, Any]:
             "channel": body.get("channel") or body.get("confirmation_channel"),
         },
     )
-    verify = f"{base}/v1/verify?event_id={event_id}" if base else f"/v1/verify?event_id={event_id}"
     try:
         row = db_mod.get_bind_event(event_id) or {}
     except Exception:
