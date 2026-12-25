@@ -1,10 +1,11 @@
-# Build and technology — research instrument
+# Build and technology — max research instrument
 
 **Logged:** 25 December 2026.  
+**Edition:** max breadth and depth. Sections 1–26 are the operating instrument. Sections 27–36 are the discovery layer: protocol, specialty maps, catalog atlas, sector overlays, classification systems, playbooks, prompt compiler, and glossary.  
 **Status:** standalone. Use this when a prompt would otherwise say “look at engineering” or “find something in tech.”  
 **Clock status below was checked against primary pages on that date.** Re-open the cited page before you treat a date as still live. A delayed rule, a revoked directive, and a guidance letter are different objects.
 
-This document is the depth and breadth pass for one section:
+This document is the max breadth and depth pass for one section:
 
 ```
 BUILD AND TECHNOLOGY
@@ -35,6 +36,7 @@ The job is to find a specific public object a common product ignores, and to wri
 4. Fill the prompt block in section 3. If any required field is blank, the prompt is still vague. Fill it or stop.
 5. Score the answer with section 5. A gem has a named object, a public place a stranger can look, a binary, a clock or a reason there is no clock, a payer, and a check of who already occupies the seat.
 6. Kill with the tests in section 6 before you write the find up.
+7. If the answer is still a department, a tool list, or a near-gem, continue at section 27 and run the max discovery layer.
 
 Do the physical-product rows only when the product is physical or safety-critical. When you do them, hunt the classification, the certificate, the public database, and the report clock. Factory unit cost and supplier logistics are a different search.
 
@@ -1296,6 +1298,26 @@ Primary pages used for the status board. Open them again on the day of a hunt.
 - CISA secure software attestation form, including the M-26-05 note: https://www.cisa.gov/resources-tools/resources/secure-software-development-attestation-form
 - Rekor: https://rekor.sigstore.dev/
 - NERC CIP standards: https://www.nerc.com/standards/reliability-standards
+- EUDAMED overview: https://health.ec.europa.eu/medical-devices-eudamed/overview_en
+- EUDAMED public site: https://webgate.ec.europa.eu/eudamed/landing-page
+- AccessGUDID: https://accessgudid.nlm.nih.gov/
+- 49 CFR 573.6: https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-573/section-573.6
+- 49 CFR 573.15: https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-573/section-573.15
+- NHTSA recalls: https://www.nhtsa.gov/recalls
+- FAA Dynamic Regulatory System: https://drs.faa.gov/
+- NIST CMVP validated modules: https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules
+- CMVP FAQ: https://csrc.nist.gov/Projects/cryptographic-module-validation-program/faqs
+- FedRAMP Marketplace: https://www.fedramp.gov/marketplace/products/
+- NIAP Product Compliant List: https://www.niap-ccevs.org/products
+- Common Criteria Portal: https://www.commoncriteriaportal.org/products/
+- Form SD: https://www.sec.gov/forms/formsd.pdf
+- DFARS 252.204-7012: https://www.acquisition.gov/dfars/252.204-7012-safeguarding-covered-defense-information-and-cyber-incident-reporting.
+- DC3 contractor incident reporting: https://www.dc3.mil/Missions/DIB-Cybersecurity/DIB-Support-and-Resources/
+- CMMC page, Phase II suspension 13 July 2026: https://dodcio.defense.gov/CMMC/
+- 16 CFR 318.4: https://www.ecfr.gov/current/title-16/section-318.4
+- FTC health breach notices: https://search.ftc.gov/system/files/ftc_gov/pdf/Health%20Breach%20Notices%20Received%20by%20the%20FTC.pdf
+- ENISA CRA SRP FAQ: https://www.enisa.europa.eu/topics/product-security/vulnerability-services/eu-incident-response-and-cyber-crisis-management/single-reporting-platform-srp/frequently-asked-questions
+- Regulation (EU) 2026/1744: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng
 
 PCI DSS requirements 6.4.3 and 11.6.1 are in PCI DSS v4.0.1. The Council’s March 2025 guidance describes authorization, integrity, inventory, and tamper detection. Read the current PCI SSC document before quoting a requirement number in a filing or a customer claim.
 
@@ -1306,3 +1328,755 @@ NYC Local Law 144: Administrative Code § 20-870 definitions and § 20-871 requi
 ## 26. Recheck rule
 
 Before a find is written up, re-open every instrument the find cites and write the date checked. This board was true on 25 December 2026 for the pages listed above. CIRCIA was still in OIRA review. Colorado’s rewritten law was not yet effective. EU AI Act high-risk logging was not yet applicable. BOD 22-01 was already revoked. SR 11-7 was already replaced. A prompt that freezes those facts will go stale, and a stale prompt is a vague prompt with a date on it.
+
+---
+
+# Max discovery layer
+
+Sections 27–36 are the max edition. Use them after the operating instrument, when the first prompt returned a department, a tool list, or a near-gem. The aim is the same: a public binary the common product ignores, written as a prompt that cannot stay vague.
+
+---
+
+## 27. Discovery protocol
+
+Run this in order. Stop when a step fails, and fix that step before writing a longer prompt.
+
+1. **Name the irreversible act.** Ship, grant access, change production, publish a model decision, disclose, recall, patch, delete a required record, place a device on the market.
+2. **Name the classification that must happen before or after that act.** Material, major, actively exploited, safety-related, high-risk, certified, listed, recalled, validated, archived.
+3. **Name the public catalog.** If no catalog exists, the public edge is a filing, a label, a grant, a recall, or a posted summary. Write which one.
+4. **Name the clock and its start event.** Awareness, discovery, determination, classification, primary completion, catalog addition. Two clocks on one incident are normal. Say which one the prompt is scoring.
+5. **Name the common product** that tracks the act and skips the classification.
+6. **Walk one adjacent tree.** Law, money, broker, firm, ownership, finance, or classification clock.
+7. **Check occupancy.** Who attests, what act depends on it, who already gets paid to check.
+8. **Write the prompt with the eight fields in section 3.** Require the answer contract. Refuse tool lists, maturity scores, and inferred materiality.
+9. **Score the hit.** Keep, near-gem, or kill. A near-gem is logged with the reason: not yet in force, seat occupied, catalog not public, or stranger cannot verify.
+10. **Recheck the cited page the same day.** Write the date.
+
+A discovery session that skips steps 1–4 produces a survey. A survey is not a gem.
+
+### What “max” changes in the prompt
+
+The operating prompt asks for one object. The max prompt also asks for:
+
+- the exact catalog URL the stranger opened
+- the identifier the catalog uses: FCC ID, CVE, KEV due date, NCT number, DI, VIN, AD number, CMVP certificate, FedRAMP ID, NIAP certificate, Form SD accession
+- the classification system, so two meanings of “class” cannot collapse
+- the start event of the clock, quoted from the rule
+- the public edge when the filing itself is confidential
+- the occupancy line
+
+---
+
+## 28. Specialty maps
+
+These maps are the breadth layer. Pick one specialty, then one object inside it. A prompt that says “software engineering” is still wide. A prompt that says “published container digest versus Rekor entry” is narrow enough to score.
+
+### 28.1 CTO and engineering leadership
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| Portfolio of technical bets | Named system the firm says it operates | Annual report, product page, status page |
+| Architecture authority | Who may approve an exception | Rarely public. Hunt the later incident or recall that the exception allowed. |
+| Technical diligence | Asset list in a deal | Patents, repositories, FCC grants, FDA listings, package registries |
+| Officer accountability | Named executive and the disclosure | Proxy, 10-K, Item 1.05 |
+| Build / buy / partner | Which legal entity controls the artifact | Registry publisher, grant holder, certificate holder |
+| External representation | Claim made to customers or regulators | The claim, checked against a catalog row |
+
+Hard problem: authority without a record. The gem is a public commitment the firm can no longer reconcile with a catalog.
+
+### 28.2 Software engineering
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| Source identity | Commit, tag, protected branch | Public repository, when one exists |
+| Dependency graph | Direct and transitive components | Lockfile in a public repo; SBOM when published |
+| Build | Builder identity, inputs, outputs | SLSA provenance, Sigstore, Rekor |
+| Artifact | Version, digest, publish time | Package registry, container registry |
+| API compatibility | Versioned contract | Public API docs and changelog |
+| License | Distributed license text | License file in the artifact |
+| Release note | What the firm says changed | Changelog versus advisory |
+| End of support | Last supported version | Vendor support page |
+
+Hard problems worth naming in a prompt: reproducibility, dependency confusion, typosquatting, unsigned artifacts, and a changelog that omits a security fix. Each one has a binary if the artifact is public.
+
+Identifiers to require: package name, version, digest, CVE, advisory URL, source tag.
+
+### 28.3 Quality assurance and test
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| Property under test | Named requirement | Spec, standard, or posted audit criterion |
+| Build identity | Which build was tested | Version on the release note |
+| Gate | Which failure blocks shipment | Public incident that shipped anyway |
+| Independence | Who tested, and whether they were independent | NYC bias-audit independence rules; lab accreditation directories where they exist |
+| Regulated verification | Computer software assurance, IQ/OQ/PQ | Clearance summary, inspection observation FDA later publishes |
+| Accessibility | Conformance claim | The product a stranger can open, against the claimed WCAG level |
+| Flake and coverage | Internal metrics | Not public. Do not hunt them. |
+
+Hard problem: a test that passed on a different build from the build that shipped. The public edge is the version.
+
+### 28.4 Release, DevOps, and SRE
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| Production write | Version, environment, time | Changelog, registry, status page |
+| Progressive delivery | Canary, flag, rollback | Public incident timeline |
+| SLI / SLO | Stated service level | Status history against the stated level |
+| Incident command | Start, severity, resolution | Status page |
+| Change classification | Emergency versus standard | Rarely public. The incident record is the edge. |
+| Dependency failure | Provider outage | Provider status page |
+| Customer notice | What users were told | Status page, email archive if published, 8-K |
+
+Hard problem: the customer-visible start and the legal classification start are different timestamps. Score both.
+
+Name collision to forbid in the prompt: DORA the EU regulation, and DORA the deployment metrics.
+
+### 28.5 Platform and internal developer tools
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| Paved path | Required check before production | Public workflow, if published |
+| Runner isolation | Who can change the build | Provenance builder identity |
+| Artifact promotion | Which registry stage is production | Public tag |
+| Secrets and workload identity | Which identity signed | Certificate or key identity in the attestation |
+| Golden image | Base image version | Public image digest and its CVEs |
+| Service catalog | Which service owns the artifact | Rarely public |
+| Bypass | Deploy path that skips the platform | Public incident attributed to an unmanaged change |
+
+Hard problem: the platform is internal. Hunt the artifact the platform emitted.
+
+### 28.6 Data, analytics, and BI
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| Metric definition | Numerator, denominator, window | Two public filings |
+| Lineage | Source system | Public methodology note |
+| Freshness | As-of date | Filing date versus data date |
+| Access class | Personal, PHI, cardholder, confidential | The rule that classifies it |
+| Experiment | Claimed causal result | Pre-registration, if the firm published one |
+| Regulatory dataset | Number in a required report | The report, when it is public |
+| Retention | How long a required record must remain recreatable | The retention rule, not the warehouse |
+
+Hard problem: the same metric name with two definitions. Quote both.
+
+### 28.7 Machine learning and AI
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| Use classification | Employment, credit, education, biometric, infrastructure | The statute’s use list |
+| Model version | Registry identity | Public model card, if versioned |
+| Evaluation | Dataset, metric, date | Published eval, if a stranger can rerun it |
+| Training data | Categories, not the raw set | NYC audit data-source field; later EU disclosures |
+| Human review | Who verified the result | Later Article 12 field for Annex III point 1(a); not yet a current high-risk duty |
+| Vendor model | Deployer versus provider | Contract claim versus the public audit duty, which sits on the employer in NYC |
+| Generative system | Output that a person relies on | Public claim versus a later correction |
+| Agentic system | Irreversible tool call | Public allow/deny record, if one exists |
+| Bank model | Statistical model versus generative/agentic | SR 26-2 scope line |
+
+Hard problem: collapsing four regimes. NYC Local Law 144 is live. SR 26-2 excludes generative and agentic AI. EU high-risk logging applies from 2 December 2027 or 2 August 2028. The EU high-risk database is not a catalog a stranger can search today; treat registration as a watch until the Commission database is operational and the application date has arrived.
+
+### 28.8 Security
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| Vulnerability identity | CVE | NVD, vendor advisory |
+| Exploitation | Evidence in this product | Advisory, incident notice, not KEV alone |
+| Catalog priority | KEV entry and due date | CISA KEV |
+| Enrichment | Automatable, technical impact | CISA Vulnrichment |
+| Fix | Fixed version | Advisory and registry |
+| Disclosure | Who was told, and when | security.txt, advisory, 8-K |
+| Incident | Discovery, classification, notice | Status page, 8-K, HHS portal, FTC health-breach list |
+| Cryptography | Validated module | CMVP certificate, active / historical / revoked |
+| Evaluated product | Common Criteria certificate | NIAP PCL, Common Criteria Portal |
+| Cloud authorization | FedRAMP designation | FedRAMP Marketplace |
+| Defense contractor incident | Covered defense information | DIBNet report is not public. The public edge is a later customer, regulator, or 8-K notice. |
+| Product with digital elements | CRA Article 14 event | Duty is public. The notification goes to the CSIRT and ENISA. |
+
+Hard problems: KEV is not CRA awareness. BOD 22-01 is revoked. A FIPS 140-2 certificate left the active list on 22 September 2026. “Compliant” is not “validated”; CMVP says to ask for the certificate number.
+
+### 28.9 IT, identity, endpoints, service desk
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| Identity | Account and authenticator | Breach notice naming the path |
+| Privilege | Admin path | Same |
+| Device | Endpoint inventory field | NYDFS rule is public; the inventory is not |
+| SaaS admin | Third-party access | Breach notice naming the vendor |
+| Ticket | Request that became a production change | Status page or advisory |
+| Certificate expiry | Service identity | Public outage |
+| Leaver | Access removed | Rarely public until an incident |
+
+Hard problem: “we use MFA” is a claim. The public binary is usually an incident record.
+
+### 28.10 Technical writing
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| User claim | Limit, warning, supported configuration | Grant, recall, advisory |
+| API reference | Versioned behavior | Live endpoint or changelog |
+| Operator runbook | Instruction for a safety or security stop | Public incident showing the stop was or was not used |
+| Label | Marketed configuration | FCC grant, UDI, instructions for use |
+| Translation | Controlling language | The market’s required language |
+| End-of-support notice | Date support ends | Download still offered after that date |
+
+Hard problem: the document and the artifact drifted. Quote both.
+
+### 28.11 Research laboratory
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| Registration | Trial identifier | ClinicalTrials.gov |
+| Primary completion | Date results clock starts | Same record |
+| Results | Posted outcome tables | Same record |
+| Protocol | Planned outcome | Posted protocol, where required |
+| Publication | Paper’s primary claim | Compare with the posted outcome |
+| Funding | Grant | NIH RePORTER, when NIH-funded |
+| Device study | Intervention identity | FDA clearance or listing |
+
+Hard problem: a missing result is a binary only after the rule’s deadline and any allowed delay. Read 42 CFR 11.44 before calling it late.
+
+### 28.12 Hardware and manufacturing
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| Radio authorization | FCC ID | FCC grant database |
+| SDoC device | No FCC ID by design | Absence is not automatically a violation |
+| Device identity | UDI / DI | AccessGUDID |
+| EU device record | Actor, UDI, certificate | EUDAMED public site, where the module is public |
+| Vehicle safety | Recall campaign | NHTSA |
+| Aircraft | Airworthiness directive | FAA DRS |
+| Consumer product | Recall | CPSC recalls; Section 15 filing stays confidential |
+| Conflict minerals | Form SD | EDGAR and the company website |
+| Lot | Field population | Recall population description |
+| Firmware on hardware | Version | Advisory, AD, or recall remedy |
+
+Hard problem: two class systems. FDA device class and FDA recall class are different. Say which one.
+
+Factory cost, yield, and freight stay outside this hunt.
+
+### 28.13 Quality and functional safety
+
+| Specialty | Object | Public edge |
+|---|---|---|
+| Hazard | Named harm | Recall, AD, safety notice |
+| Safety function | What must happen on failure | Public description versus incident |
+| Integrity level | SIL, ASIL, DAL, or the sector’s scheme | Claim versus certificate |
+| Safe state | Fail closed or fail open | Public incident narrative |
+| Proof test | Interval | Rarely public. The directive or recall is the edge. |
+| Change | Safety-related firmware | Advisory or recall reason |
+| Sector standard | IEC 61508, ISO 26262, IEC 62304, DO-178C, IEC 61511 | Name the one that applies |
+
+Hard problem: an ISO 9001 logo is not a functional-safety certificate.
+
+---
+
+## 29. Public catalog atlas
+
+Open the catalog. Record the identifier. A hit without an identifier is still vague.
+
+| Catalog | What a stranger can check | Identifier | URL |
+|---|---|---|---|
+| SEC EDGAR | 8-K Item 1.05, Form SD, annual reports | CIK, accession number | https://www.sec.gov/edgar/search/ |
+| CISA KEV | Exploited-vulnerability entries and due dates | CVE, date added, due date | https://www.cisa.gov/known-exploited-vulnerabilities-catalog |
+| NVD | CVE records | CVE ID | https://nvd.nist.gov/ |
+| HHS breach portal | HIPAA breaches of 500 or more, last 24 months under investigation | Entity name, date | https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf |
+| FTC health breach notices | Breaches of 500 or more under the Health Breach Notification Rule | Entity, discovery date | FTC notice PDF linked in section 25 |
+| FCC equipment authorization | Certification grants | FCC ID | https://www.fcc.gov/oet/ea/fccid |
+| openFDA 510(k) | Device clearances | K number | https://open.fda.gov/apis/device/510k/ |
+| openFDA device enforcement | Recalls and hazard class | Recall number | https://api.fda.gov/device/enforcement.json |
+| AccessGUDID | Device identifier records | DI | https://accessgudid.nlm.nih.gov/ |
+| EUDAMED | EU device actors, UDIs, certificates, where publicly shown | SRN, UDI | https://webgate.ec.europa.eu/eudamed/landing-page |
+| MAUDE | Device adverse-event reports, with lag and redaction | Report number | FDA MAUDE search |
+| ClinicalTrials.gov | Registration and results | NCT number | https://clinicaltrials.gov/ |
+| NHTSA recalls | Vehicle, tire, car-seat, equipment recalls | Campaign number, VIN | https://www.nhtsa.gov/recalls |
+| FAA DRS | Airworthiness directives | AD number | https://drs.faa.gov/ |
+| NIST CMVP | Validated cryptographic modules | Certificate number | https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules |
+| FedRAMP Marketplace | Cloud offerings and certification status | FedRAMP ID | https://www.fedramp.gov/marketplace/products/ |
+| NIAP PCL | US Common Criteria compliant products | Certificate / PCL entry | https://www.niap-ccevs.org/products |
+| Common Criteria Portal | International certified products | Certificate | https://www.commoncriteriaportal.org/products/ |
+| CPSC recalls | Consumer product recalls | Recall number | https://www.cpsc.gov/Recalls |
+| NYC employer site | Local Law 144 audit summary | Employer URL, audit date | The employer’s own website |
+| Rekor | Signature and attestation log entries | Log index, UUID | https://rekor.sigstore.dev/ |
+| Package registries | Published versions and digests | Name and version | npm, PyPI, Maven, and the relevant registry |
+| NIH RePORTER | NIH-funded projects | Project number | https://reporter.nih.gov/ |
+
+Catalogs that are not stranger catalogs, even though the duty is real: DIBNet incident reports, NYDFS incident notices, GDPR authority notices, CRA Single Reporting Platform notifications, CPSC Section 15 reports, SOC 2 reports under NDA, the firm’s asset inventory, the firm’s model inventory.
+
+EUDAMED note, checked against the Commission overview: actor registration, UDI/device registration, notified bodies and certificates, and market surveillance became mandatory on 28 May 2026. Legacy devices placed on the market before that date had a registration transition ending 28 November 2026. Certificates issued before the mandatory date have a transition ending 28 May 2027. Clinical investigations and vigilance modules were not yet the mandatory public catalogs. Market surveillance is a competent-authority module. Use the public EUDAMED site, and say which module the prompt is asking about.
+
+FedRAMP note, from the Marketplace page in December 2026: “Authorization” is being replaced by “Certification,” and impact levels by Classes A–D, with old impact-level names shown in parentheses through 31 December 2026. A prompt in 2027 should use the class name and re-check the Marketplace.
+
+CMVP note: FIPS 140-2 modules remained on the active list through 21 September 2026. From 22 September 2026, only FIPS 140-3 validations remain active. A 140-2 certificate may still be historical. Historical is not the same status as revoked.
+
+---
+
+## 30. Sector overlays
+
+The function stays the same. The catalog and the clock change with the sector. Name the sector in the prompt.
+
+| Sector | Functions that light up | Catalog | Clock or binary to name |
+|---|---|---|---|
+| Public company, any sector | Security, SRE, CTO | EDGAR Item 1.05 | Four business days from materiality determination |
+| EU product with digital elements | Security, software, hardware, release | CRA duty; SRP is not a public hit list | 24 / 72 hours from awareness; products already on the market are in scope; awareness before 11 September 2026 is not retrospectively reportable |
+| EU financial entity | SRE, security, IT | DORA clocks | 4 hours from classification as major, outer bound 24 hours from awareness |
+| NYDFS covered entity | IT, security, identity | Part 500 text | 72 hours from determination; MFA and inventory rules in force |
+| HIPAA covered entity | Security, IT, data | HHS portal | 60 days from discovery for breaches of 500 or more |
+| Health app outside HIPAA | Security, software, data | FTC health-breach notices | 60 calendar days from discovery; FTC notice for 500 or more is contemporaneous with individual notice |
+| Broker-dealer | Software, data, platform | 17a-4(f) rule text | Audit trail or WORM; production to regulators |
+| Bank over $30 billion | ML, data, model risk | SR 26-2 | Guidance, no filing clock; generative and agentic AI outside scope |
+| NYC employer | ML, QA, writing | Employer website | Audit no more than one year old; notice ten business days |
+| Medical device, US | QA, hardware, safety, research | 510(k), GUDID, enforcement, MAUDE, ClinicalTrials.gov | MDR 30 calendar days or 5 work days; QMSR since 2 February 2026 |
+| Medical device, EU | Hardware, QA, safety | EUDAMED public site | Registration duties from 28 May 2026, with the transitions in section 29 |
+| Road vehicle | Hardware, safety, software | NHTSA recalls | Defect report not more than 5 working days after the safety determination; VIN lookup for large manufacturers, updated at least every 7 days |
+| Aircraft | Hardware, safety, software | FAA DRS | Each AD carries its own compliance time. Read that AD. |
+| Consumer product | Hardware, QA, safety | CPSC recalls | Section 15 report within 24 hours, confidential |
+| Payment page | Release, platform, security | The page itself; PCI text | Script authorization, integrity, inventory; tamper detection weekly or at the TRA frequency |
+| Federal civilian supplier | Security, platform, release | KEV; contract may pull BOD 26-04 | Due date on the KEV entry |
+| Defense contractor | Security, IT | DFARS 7012 text | 72 hours from discovery to DIBNet; report is not public. CMMC Phase II third-party assessments suspended 13 July 2026; Phase I self-assessment remains. |
+| Federal cloud buyer | Platform, security, IT | FedRAMP Marketplace | Certified or not; class or legacy impact level |
+| Crypto module claim | Security, hardware | CMVP | Certificate active, historical, or revoked |
+| Evaluated IT product | Security | NIAP or CC portal | Certificate current or archived |
+| Grid operator | Release, security | NERC CIP text | 35-day patch evaluation; 30-day baseline update |
+| Clinical research | Research, writing, QA | ClinicalTrials.gov | Results generally one year after primary completion |
+
+---
+
+## 31. Classification systems
+
+A prompt that says “class” without the system will mix objects. Name the system.
+
+| System | Classes | What the class decides |
+|---|---|---|
+| FDA device class | I, II, III | Premarket path and controls |
+| FDA recall class | I, II, III | Health-hazard level of a recall. Class I is the most serious. |
+| EU MDR device class | I, IIa, IIb, III | Conformity path. Do not reuse US class numbers. |
+| NHTSA | Safety defect or noncompliance | Whether a Part 573 report is due |
+| FAA | AD applicability to make and model | Whether the directive binds that aircraft |
+| CISA KEV | In catalog or not | Federal remediation attention. Not, by itself, CRA awareness. |
+| BOD 26-04 | Four variables: exposure, KEV, automatable, technical impact | Federal remediation timeline |
+| CRA | Actively exploited vulnerability, or severe incident | Whether Article 14 reporting applies |
+| SEC | Material cyber incident, or not | Whether Item 1.05 applies |
+| DORA | Major ICT incident, or not | Whether the 4-hour clock applies |
+| NIS2 | Significant incident, or not | Whether Article 23 reporting applies |
+| NYDFS | Cybersecurity incident, as defined in Part 500 | Whether the 72-hour notice applies |
+| HIPAA | Breach of unsecured PHI, and whether 500 or more | Portal posting and the 60-day clock |
+| NYC | Automated employment decision tool, or not | Whether the audit and notice duties apply |
+| EU AI Act | Prohibited, GPAI, high-risk Annex III, high-risk Annex I, other | Which duties apply, and on which date |
+| SR 26-2 | In-scope model, or generative/agentic outside scope | Which supervisory text the prompt may cite |
+| FCC | Certification or SDoC | Whether an FCC ID must exist |
+| CMVP | Active, historical, revoked | Whether the certificate may still be cited as active |
+| NIAP | Certified, in evaluation, archived | Whether the PCL entry is current |
+| FedRAMP | Certification status and class | Whether the Marketplace row supports the claim |
+| PCI | In scope of payment-page requirements, or not | Whether 6.4.3 and 11.6.1 apply |
+| NERC | High, medium, or low impact BES Cyber System | Which CIP requirements apply |
+| Functional safety | SIL, ASIL, DAL, or sector equivalent | Which evidence the integrity level requires |
+
+When two systems both use I / II / III, write the system name beside every class.
+
+---
+
+## 32. Discovery playbooks
+
+Each playbook is a hunt pattern. Fill the brackets. Stop at the first kill.
+
+### Playbook A — Catalog absence
+
+Look up the identifier the product must have.  
+Binary: row present, or row absent.  
+Absence is a lead only if the rule requires the row. An SDoC radio has no FCC ID by design. A legacy EU device may still have been inside a transition; check the transition date before calling absence a miss.  
+Prompt close: “Return the catalog URL, the identifier searched, and present or absent.”
+
+### Playbook B — Classification mismatch
+
+Take a public claim and the catalog’s class.  
+Examples: marketing says Class II device, database says another class; recall notice omits the FDA recall class; security page says FIPS validated and CMVP shows historical or revoked.  
+Binary: claim matches the catalog, or it does not.
+
+### Playbook C — Clock gap
+
+Collect three timestamps: event visible to customers, classification or determination, public or regulator notice.  
+Binary: the notice interval fits the rule, or the public record does not show the start event.  
+Do not infer materiality. Quote the filing.
+
+### Playbook D — Version mismatch
+
+Compare registry version, changelog, advisory fixed version, and deployed public endpoint if one is visible.  
+Binary: the fixed version is the version now published, or the affected version is still published.
+
+### Playbook E — Claim versus grant
+
+Quote the product page. Open the grant, certificate, or listing.  
+Binary: frequency, model, version, or scope matches, or it does not.
+
+### Playbook F — Name collision
+
+Force the prompt to define the collided term before answering.  
+DORA, class, validated, certified, authorized, high-risk, model, incident.  
+If the answer uses the word without the system name, send it back.
+
+### Playbook G — Dead instrument
+
+Search the firm’s public security or AI page for BOD 22-01, SR 11-7, M-22-18 Common Form as a current government-wide mandate, QSR 820.70, or FedRAMP “authorization / Moderate” after the terminology change.  
+Binary: the page cites a current instrument, or it cites a superseded one.  
+A stale citation is a documentation find. It is not, by itself, proof the control failed.
+
+### Playbook H — Confidential filing, public edge
+
+If the duty’s filing is closed, hunt the public edge: recall, 8-K, HHS portal, FTC notice list, status page, advisory, grant.  
+Kill any prompt that asks the model to reveal the confidential filing.
+
+### Playbook I — Occupied seat
+
+After a real binary, name the vendor or agency that already sells or performs the check.  
+If the seat is occupied, log the map entry and stop. Do not promote it to an open find.
+
+### Playbook J — Sector overlay
+
+If the first pass stayed inside the function, apply section 30. The same firmware change is a changelog item in SaaS, an MDR fact in a device, an AD fact in an aircraft, and a Part 573 fact in a vehicle. The sector picks the catalog.
+
+---
+
+## 33. Prompt compiler
+
+Paste one block. Replace every bracket. If a bracket remains, the prompt is not ready.
+
+### Compiler rules
+
+- One firm, one product, one sector, one function.
+- One catalog.
+- One binary.
+- One clock, or an explicit “no clock.”
+- One date checked.
+- Answer contract from section 3.
+
+### Max prompts
+
+**Artifact identity**
+
+```
+Firm: [ ]
+Product artifact: [name and version]
+Function: software engineering
+Catalog: [registry URL] and Rekor
+Identifier: digest [ ]
+Binary: digest matches the published version; provenance verifies or is absent
+Clock: none, because this prompt scores identity
+Adjacent tree: ownership — who is the publisher
+Return the registry URL, digest, publisher, provenance result, and date checked.
+```
+
+**KEV versus shipped version**
+
+```
+Firm: [ ]
+Product: [ ]
+Function: security
+Catalog: CISA KEV and the vendor advisory
+Identifier: CVE-[ ]
+Binary: affected version still published, yes/no; KEV, yes/no; public evidence of exploitation in this product, yes/no
+Clock: KEV due date on the entry. Do not apply BOD 22-01.
+Adjacent tree: classification
+Return URLs and the date checked. Do not treat KEV as CRA awareness.
+```
+
+**CRA awareness**
+
+```
+Manufacturer: [ ]
+Product with digital elements: [ ]
+Market: EU
+Function: security and release
+Catalog: vendor advisory, incident notice, ENISA SRP FAQ for the duty
+Binary: public evidence the manufacturer became aware of active exploitation in this product after 11 September 2026, yes/no/unknown
+Clock: 24-hour early warning and 72-hour notification from awareness
+Adjacent tree: law
+Unknown is an allowed result. Do not invent awareness from a KEV listing.
+```
+
+**Item 1.05 timing**
+
+```
+Public company: [ ]
+Function: SRE and security
+Catalog: status page and EDGAR
+Identifier: CIK [ ]
+Binary: Item 1.05 present or absent for each material cyber incident the firm itself disclosed
+Clock: four business days from materiality determination
+Adjacent tree: finance
+Return filing URLs, dates, and whether the filing states the determination date.
+```
+
+**NYC audit age**
+
+```
+Employer: [ ]
+Function: ML and QA
+Catalog: employer careers site
+Identifier: audit summary URL
+Binary: summary posted; audit date no more than one year before use; required fields present
+Clock: Admin. Code § 20-871
+Adjacent tree: money — employer responsible
+Return the posted rates. Do not invent a passing ratio.
+```
+
+**SR 26-2 scope**
+
+```
+Bank: [ ]
+System: [ ]
+Function: ML
+Catalog: SR 26-2 PDF and the bank’s public description
+Binary: assets over $30 billion; system is generative or agentic; system is inside or outside SR 26-2
+Clock: none in the guidance
+Kill if the answer cites SR 11-7 as current.
+```
+
+**FCC grant match**
+
+```
+Product: [ ]
+Function: hardware
+Catalog: FCC ID search
+Identifier: FCC ID [ ]
+Binary: grant found and matches marketed radio; mismatch; no ID and SDoC applies; no ID and certification appears required
+Clock: authorization before marketing or import
+Return grant URL, equipment class, frequency range, and date checked.
+Do not discuss factory cost.
+```
+
+**UDI match**
+
+```
+Device: [ ]
+Function: hardware and QA
+Catalog: AccessGUDID and openFDA 510(k)
+Identifier: DI [ ] and K number if claimed
+Binary: DI record present; brand and version match the label; premarket number matches the claim
+Clock: none for the lookup; MDR clock only if a harm report is the question
+Return both URLs.
+```
+
+**EU device registration watch**
+
+```
+Manufacturer: [ ]
+Device: [ ]
+Market: EU
+Function: hardware
+Catalog: EUDAMED public site
+Binary: public actor or device record present or absent
+Clock: mandatory modules from 28 May 2026; legacy registration transition ended 28 November 2026; certificate transition ends 28 May 2027
+State which module was searched. Do not treat the vigilance module as a live public catalog.
+```
+
+**Vehicle recall**
+
+```
+Manufacturer: [ ]
+Vehicle: [year make model] or VIN [ ]
+Function: hardware and functional safety
+Catalog: NHTSA recalls
+Identifier: campaign number
+Binary: open recall present or absent; remedy available or not
+Clock: Part 573 report not more than 5 working days after the safety determination
+If the manufacturer is large enough for 49 CFR 573.15, also check the manufacturer VIN lookup and its last-update date.
+```
+
+**Airworthiness directive**
+
+```
+Aircraft or appliance: [make and model]
+Function: functional safety and hardware
+Catalog: FAA DRS AD rules
+Identifier: AD number
+Binary: current AD applies to this model, yes/no
+Clock: the compliance time written in that AD
+Do not invent a single FAA clock.
+```
+
+**CMVP certificate**
+
+```
+Vendor: [ ]
+Module: [ ]
+Function: security
+Catalog: NIST CMVP
+Identifier: certificate number [ ]
+Binary: active, historical, revoked, or not found
+Clock: FIPS 140-2 left the active list after 21 September 2026
+A product that embeds a module is not itself the certificate. Say which object was searched.
+```
+
+**FedRAMP claim**
+
+```
+Cloud offering: [ ]
+Function: platform and security
+Catalog: FedRAMP Marketplace
+Identifier: FedRAMP ID [ ]
+Binary: listed and certified, listed and not certified, or absent
+Record the class, and the legacy impact level if the Marketplace still shows it in parentheses.
+Date checked: [ ]
+```
+
+**NIAP claim**
+
+```
+Product and version: [ ]
+Function: security
+Catalog: NIAP PCL
+Binary: current PCL entry for this version, archived, in evaluation, or absent
+A certificate for another version does not cover this version.
+```
+
+**Form SD**
+
+```
+Issuer: [ ]
+Function: hardware and writing
+Catalog: EDGAR Form SD and the issuer website
+Binary: Form SD filed for the latest calendar year, yes/no; website copy present, yes/no
+Clock: 31 May, or the next business day
+Quote the determination the filing actually states. Do not infer the country of origin.
+```
+
+**Clinical results**
+
+```
+NCT: [ ]
+Function: research
+Catalog: ClinicalTrials.gov
+Binary: results required and posted; required and missing; not required
+Clock: generally one year after primary completion, subject to 42 CFR 11.44 delay rules
+Return the dates.
+```
+
+**Health-app breach**
+
+```
+Company: [ ]
+Function: security and data
+Catalog: FTC health breach notices and, if HIPAA applies, the HHS portal
+Binary: named on the FTC list, the HHS list, both, or neither, for [window]
+Clock: 60 calendar days from discovery
+State which rule the prompt is using. Do not assume a health app is a HIPAA covered entity.
+```
+
+**Defense contractor public edge**
+
+```
+Contractor: [ ]
+Function: security
+Catalog: the contractor’s public notices and EDGAR if public
+Binary: public notice of a cyber incident present or absent in [window]
+Clock: DFARS 252.204-7012 requires a DIBNet report within 72 hours of discovery. That report is not a public catalog.
+Do not ask for the DIBNet filing. CMMC Phase II third-party assessment is suspended; do not score a missing C3PAO certificate as a current default requirement.
+```
+
+**Payment-page scripts**
+
+```
+Merchant: [ ]
+URL: [payment page]
+Function: platform, release, security
+Catalog: the scripts the browser receives
+Binary: each script first-party or third-party; unexpected script present or absent
+Clock: PCI tamper detection weekly or at the TRA frequency. The scan log is usually not public.
+State what a stranger can see.
+```
+
+**Documentation drift**
+
+```
+Product and version: [ ]
+Claim quote: [ ]
+Function: technical writing
+Catalog: [advisory, grant, registry, or recall]
+Binary: claim matches the artifact, or it does not
+Return both URLs and both quotes.
+```
+
+---
+
+## 34. Glossary for prompts
+
+Use these words in the prompt so the answer cannot slide back into a department summary.
+
+**Actively exploited.** Under the CRA, reliable evidence that a malicious actor exploited the vulnerability in a system without the system owner’s permission. A catalog listing elsewhere is not that finding.
+
+**Advisory.** The vendor’s public notice of a flaw and a fixed version.
+
+**Artifact.** The thing that shipped: package, image, firmware, device build.
+
+**Awareness.** The start event for several clocks. It is not the same as discovery, determination, or classification. Name the one the rule uses.
+
+**Binary.** A result that can be scored yes/no, present/absent, match/mismatch, on time/late.
+
+**Catalog.** A public list a stranger can search.
+
+**Classification.** The decision that selects the duty or the clock.
+
+**Clock.** A duration that starts at a named event.
+
+**Common product.** The dashboard, scanner, ticket queue, or status page that answers the obvious question and skips the classification.
+
+**Determination.** The firm’s decision that a defect is safety-related, or that an incident is material, or that a NYDFS incident occurred. Several clocks start here, not at first rumor.
+
+**Digest.** The hash of a published artifact.
+
+**Gem.** A public binary the common product ignores, with occupancy checked.
+
+**Historical certificate.** In CMVP, a certificate that is no longer on the active list and is not thereby revoked.
+
+**Identifier.** The catalog key: CVE, FCC ID, DI, NCT, VIN, AD number, certificate number, CIK.
+
+**Near-gem.** A real binary that is not yet in force, already occupied, or not stranger-verifiable.
+
+**Occupancy.** Who already attests, and who already gets paid to check.
+
+**Provenance.** A signed statement of how an artifact was built.
+
+**Public edge.** The stranger-visible record next to a confidential filing.
+
+**Safe state.** The condition a safety function enters when it must stop the hazard.
+
+**Stranger.** A person who is not the firm, the vendor, or the regulator’s case file.
+
+**Superseded instrument.** A rule, directive, or letter that a later instrument replaced. Citing it makes the prompt stale.
+
+---
+
+## 35. Max clock additions — checked 25 December 2026
+
+These rows extend section 7. Re-check before use.
+
+| Instrument | Status | Binary and clock | Stranger can see |
+|---|---|---|---|
+| CRA Article 14 on products already on the market | Live since 11 September 2026 | Same 24 / 72 / final-report clocks. Applies to in-scope products placed on the market before 11 December 2027. Awareness before 11 September 2026 is not retrospectively reportable; awareness after that date is reportable even if the flaw is older. | Duty and SRP existence are public. Notifications go to the CSIRT and ENISA. |
+| EUDAMED first four modules | Mandatory from 28 May 2026 | Actor, UDI/device, notified bodies and certificates, market surveillance. Legacy device registration transition ended 28 November 2026. Certificate transition ends 28 May 2027. | Public EUDAMED site, module by module. Vigilance and clinical modules were not yet the mandatory catalogs. |
+| 49 CFR 573.6 | Live | Defect and noncompliance report not more than 5 working days after the safety determination. | NHTSA recall database. Large manufacturers also publish VIN lookup, updated at least every 7 days, under 573.15. |
+| FAA airworthiness directives | Live | Each AD states its own compliance time. | https://drs.faa.gov/ |
+| DFARS 252.204-7012 | Live | Report to DIBNet within 72 hours of discovery. Preserve media for at least 90 days after the report. | The clause is public. The report is not. |
+| CMMC Phase II | Suspended 13 July 2026 | Phase I self-assessment remains. Third-party Level 2 and Level 3 designations were suspended. No restart date was stated on the CIO page when checked. | CIO page is public. SPRS scores are not a public stranger catalog. |
+| FTC Health Breach Notification Rule | Live | Notice without unreasonable delay and no later than 60 calendar days after discovery. FTC notice for 500 or more is contemporaneous with individual notice. | FTC publishes notices received for breaches of 500 or more. |
+| Form SD conflict minerals | Live | File by 31 May after the calendar year, or the next business day. | EDGAR and the issuer’s website. |
+| CMVP active list | Live | From 22 September 2026, active validations are FIPS 140-3. | CMVP search. |
+| FedRAMP Marketplace terminology | In transition through 31 December 2026 | Certification and Classes A–D replace authorization and impact levels; old names shown in parentheses through that date. | Marketplace. |
+| EU AI Act high-risk database | Not a live stranger catalog on the 2026 record used here | Annex III high-risk application date is 2 December 2027. Re-check whether the Commission database is operational before hunting registrations. | Do not treat an empty third-party tracker as the legal database. |
+| NYC Admin. Code § 20-871 | Live | Audit no more than one year prior to use; summary and distribution date public before use; notice no less than ten business days. | Employer or employment-agency website. |
+
+---
+
+## 36. How to run a max session
+
+1. Read sections 1–6 once.
+2. Pick the sector from section 30.
+3. Pick the function and one specialty from section 28.
+4. Pick the catalog and identifier from section 29.
+5. Name the classification system from section 31.
+6. Choose a playbook from section 32.
+7. Paste the matching compiler prompt from section 33, or build one from section 27.
+8. Score with sections 5 and 6.
+9. Recheck every URL the same day.
+
+A session is finished when every kept hit has an identifier, a URL, a binary, a clock or a stated absence of clock, an occupancy line, and a date checked. Anything short of that is still a vague prompt.
