@@ -744,6 +744,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/clear.json",
         "/.well-known/rail-truth.json",
         "/.well-known/qusfi.json",
+        "/.well-known/keep.json",
         "/.well-known/finding/ccb-svo.json",
         "/.well-known/security.txt",
         "/.well-known/deny-registry.json",
@@ -1249,6 +1250,14 @@ def metered_api(view=None, *, count_usage=True):
 # ── Web pages ────────────────────────────────────────────────────────────────
 
 
+def _keep():
+    try:
+        from gate import keep as keep_mod
+    except ImportError:
+        import keep as keep_mod
+    return keep_mod
+
+
 def _checkout_surface() -> dict:
     """Which commercial doors are armed. Booleans only — no price ids or secrets."""
     diligence_env = (os.getenv("STRIPE_DILIGENCE_PRICE_ID") or "").strip()
@@ -1312,6 +1321,7 @@ def health():
         "ephemeral_db": ephemeral_db,
         "dev_mode": GATE_DEV_MODE,
         "listings": f"{pub}/.well-known/listings.json",
+        "keep": _keep().catalog(),
         "mcp": f"{pub}/mcp",
         "bind_room": f"{pub}/bind-room",
         "diligence": f"{pub}/diligence",
@@ -2547,6 +2557,7 @@ def well_known_gate():
             "canary_report": f"{advertised_url()}/v1/canary/bypass",
             "rail_truth": f"{advertised_url()}/.well-known/rail-truth.json",
             "qusfi": f"{advertised_url()}/.well-known/qusfi.json",
+            "keep": f"{advertised_url()}/.well-known/keep.json",
             "qusfi_lookup": f"{advertised_url()}/v1/qusfi",
             "deny_registry": f"{advertised_url()}/.well-known/deny-registry.json",
             "clear": f"{advertised_url()}/clear",
@@ -2762,6 +2773,11 @@ def _qusfi():
 @app.route("/.well-known/qusfi.json")
 def well_known_qusfi():
     return jsonify(_qusfi().head(advertised_url()))
+
+
+@app.route("/.well-known/keep.json")
+def well_known_keep():
+    return jsonify(_keep().catalog()), 200, {"Cache-Control": "no-store"}
 
 
 def _finding_ccb():
@@ -8512,6 +8528,7 @@ def sitemap():
         "/.well-known/signature-audit.json",
         "/.well-known/finding/ccb-svo.json",
         "/.well-known/qusfi.json",
+        "/.well-known/keep.json",
         "/.well-known/security.txt",
         "/.well-known/cl7-handoff.json",
         "/.well-known/stair.json",
@@ -8895,6 +8912,11 @@ def openapi_full():
                 "/.well-known/qusfi.json": {
                     "get": {
                         "summary": "QUSFI list dates + PDF hashes. Model 785 LOC issuers, not a bank score."
+                    }
+                },
+                "/.well-known/keep.json": {
+                    "get": {
+                        "summary": "Nisaba keep: live copy must name the current QUSFI month, not a stale one."
                     }
                 },
                 "/v1/qusfi": {

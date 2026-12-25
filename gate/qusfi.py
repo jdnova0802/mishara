@@ -648,6 +648,7 @@ def head(public_url: str = "") -> dict[str, Any]:
             "receipt_json": f"{base}/v1/qusfi/receipt.json" if base else "/v1/qusfi/receipt.json",
             "diff": f"{base}/v1/qusfi/diff" if base else "/v1/qusfi/diff",
             "watch": f"{base}/watch/qusfi.py" if base else "/watch/qusfi.py",
+            "keep": f"{base}/.well-known/keep.json" if base else "/.well-known/keep.json",
         },
         "their_production": False,
     }

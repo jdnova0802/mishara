@@ -55,6 +55,7 @@ class QusfiTests(unittest.TestCase):
         self.assertIn("not naic", data["clocks"]["lloyds_six_month_confirm"]["scope"].lower())
         self.assertEqual(data["clocks"]["publication"]["cadence"], "monthly")
         self.assertIn("/watch/qusfi.py", data["urls"]["watch"])
+        self.assertIn("/.well-known/keep.json", data["urls"]["keep"])
         self.assertNotIn("their_production", data)
 
     def test_ccb_off_current_on_prior(self):
