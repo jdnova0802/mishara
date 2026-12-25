@@ -49,6 +49,8 @@ class QusfiTests(unittest.TestCase):
         self.assertTrue(data["confirmation"]["confirmer"]["blank_is_not_block"])
         self.assertTrue(data["confirmation"]["name_resolve"]["not_a_score"])
         self.assertIn("/v1/qusfi/diff", data["urls"]["diff"])
+        self.assertIn("/v1/qusfi/part4", data["urls"]["part4"])
+        self.assertIn("/v1/qusfi/receipt.json", data["urls"]["receipt_json"])
         self.assertEqual(data["clocks"]["lloyds_six_month_confirm"]["bulletin"], "Y5410")
         self.assertIn("not naic", data["clocks"]["lloyds_six_month_confirm"]["scope"].lower())
         self.assertEqual(data["clocks"]["publication"]["cadence"], "monthly")
@@ -530,6 +532,63 @@ class QusfiTests(unittest.TestCase):
         html = self.client.get("/qusfi?q=111000026").get_data(as_text=True)
         self.assertIn("HALT", html)
         self.assertIn("check digit", html.lower())
+
+    def test_lei_checksum_and_evergreen_and_part4_are_not_a_pdf(self):
+        self.assertIsNone(qusfi.lei_check_digit_ok("26014685"))
+        bad_lei = "AAAAAAAAAAAAAAAAAAAA"
+        self.assertFalse(qusfi.lei_check_digit_ok(bad_lei))
+        lei_halt = self.client.post(
+            "/v1/qusfi/check",
+            json={
+                "aba": bad_lei,
+                "confirmation_channel": "advised_mt760_via_own_bank",
+                "event": "renewal",
+            },
+        ).get_json()
+        self.assertEqual(lei_halt["word"], "HALT")
+        self.assertIn("LEI", lei_halt["reason"])
+        short = self.client.post(
+            "/v1/qusfi/check",
+            json={
+                "aba": qusfi.BOC_NY_ABA,
+                "confirmation_channel": "advised_mt760_via_own_bank",
+                "event": "renewal",
+                "evergreen": "short",
+            },
+        ).get_json()
+        self.assertEqual(short["word"], "HALT")
+        self.assertIn("30 days", short["reason"])
+        html = self.client.get(
+            f"/qusfi?q={qusfi.BOC_NY_ABA}&channel=advised_mt760_via_own_bank&evergreen=short"
+        ).get_data(as_text=True)
+        self.assertIn("HALT", html)
+        self.assertIn("30 days", html)
+        part4 = self.client.post(
+            "/v1/qusfi/part4",
+            json={
+                "text": "26014685\tChina Construction Bank\t1000\n"
+                f"{qusfi.BOC_NY_ABA}\tBank of China New York Branch\t2000"
+            },
+        ).get_json()
+        self.assertEqual(part4["spec"], "gate-qusfi-part4-v1")
+        self.assertEqual(part4["row_count"], 2)
+        self.assertGreaterEqual(part4["halt_count"], 1)
+        self.assertEqual(part4["word"], "HALT")
+        self.assertTrue(part4.get("receipt_json"))
+        rec = self.client.get(f"/v1/qusfi/receipt.json?event_id={part4['event_id']}")
+        self.assertEqual(rec.status_code, 200)
+        payload = rec.get_json()
+        self.assertEqual(payload["spec"], "gate-receipt-payload-v1")
+        self.assertEqual(payload["event_id"], part4["event_id"])
+        form = self.client.post(
+            "/qusfi",
+            data={"part4": "26014685\tChina Construction Bank\t1000"},
+        )
+        html = form.get_data(as_text=True)
+        self.assertIn("HALT", html)
+        self.assertIn("Part 4", html)
+        self.assertIn("26014685", html)
+        self.assertNotIn("<li></li>", html)
 
     def test_check_and_html_stamp_a_stranger_receipt(self):
         body = self.client.post(
