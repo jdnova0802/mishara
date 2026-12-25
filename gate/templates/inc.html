@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Inc — Stripe, Inc. vs Stripe, LLC{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste a Stripe consumer product. Contracting-entity page versus SSA: MATCH or MISMATCH on Stripe, Inc. vs Stripe, LLC. Not a catalog. Not a credit score. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · Stripe, Inc. vs LLC · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the product. Read whether the consumer page still names Stripe, Inc.</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">Finding, not a list. Unique Financial Connections is MISMATCH when the consumer page names Stripe, Inc. and the SSA names Stripe, LLC after the January 2026 conversion. Unique Link is MATCH when both name Stripe, LLC. Ambiguous is HALT. Off this join is NOT ON BOOK, not a pass. Not a credit score.</p>
+
+  <form method="get" action="{{ url_for('inc_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Product or entity</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="Financial Connections or Link" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Compare the entities</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }} · pages checked {{ box.current_as_of }}</p>
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% if box.result.institution %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">
+      {{ box.result.institution.name }}
+      · consumer page {{ box.result.institution.page_entity }}
+      · SSA / legal-process {{ box.result.institution.book_entity }}
+    </p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>Financial Connections is MISMATCH. Link is MATCH. Stripe is HALT. Agribank is NOT ON BOOK.</li>
+    <li>Not a fraud finding. Not a credit score. Does not rate the name.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('uk_page') }}">UK provider</a>.
+    <a href="{{ url_for('file_page') }}">Desk file</a>.
+    <a href="/.well-known/inc.json">Signed join head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}

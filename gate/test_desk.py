@@ -36,7 +36,7 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         data = r.get_json()
         self.assertEqual(data["spec"], "gate-file-v1")
-        self.assertEqual(len(data["books"]), 20)
+        self.assertEqual(len(data["books"]), 21)
         self.assertIn("chips", data["books"])
         self.assertIn("mdb", data["books"])
         self.assertIn("tree", data["books"])
@@ -48,6 +48,7 @@ class DeskTests(unittest.TestCase):
         self.assertIn("lei", data["books"])
         self.assertIn("exception", data["books"])
         self.assertIn("uk", data["books"])
+        self.assertIn("inc", data["books"])
         sm = self.client.get("/sitemap.xml").get_data(as_text=True)
         self.assertIn("/file", sm)
 
@@ -71,6 +72,10 @@ class DeskTests(unittest.TestCase):
         uk_res = desk.lookup("UK")
         self.assertEqual(_row(uk_res, "uk")["word"], "MISMATCH")
         self.assertTrue(_row(uk_res, "uk")["halt"])
+        self.assertEqual(_row(named, "inc")["word"], "NOT ON BOOK")
+        inc_res = desk.lookup("Financial Connections")
+        self.assertEqual(_row(inc_res, "inc")["word"], "MISMATCH")
+        self.assertTrue(_row(inc_res, "inc")["halt"])
         omaha = desk.lookup("First National Bank of Omaha")
         self.assertEqual(_row(omaha, "exception")["word"], "EXCEPTION")
         self.assertTrue(_row(omaha, "exception")["halt"])
@@ -113,7 +118,7 @@ class DeskTests(unittest.TestCase):
         body = self.client.post("/v1/file/check", json={"q": "0002"}).get_json()
         self.assertTrue(body.get("event_id"))
         self.assertTrue(body.get("receipt_hash"))
-        self.assertEqual(len(body["rows"]), 20)
+        self.assertEqual(len(body["rows"]), 21)
 
 
 if __name__ == "__main__":
