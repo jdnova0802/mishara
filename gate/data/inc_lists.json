@@ -1,0 +1,53 @@
+{
+  "spec": "gate-inc-lists-v1",
+  "as_of": "2026-12-25",
+  "scope": "Stripe consumer contracting-entity page versus Stripe Services Agreement / legal-process guide for one unique US product. Unique Financial Connections is MISMATCH when the consumer page names Stripe, Inc. and the SSA names Stripe, LLC. Unique Link is MATCH when both name Stripe, LLC. Ambiguous is HALT. Off this join is NOT ON BOOK. Not a catalog. Not a credit score.",
+  "consumer_url": "https://stripe.com/legal/consumer/contracting-entity",
+  "book_url": "https://stripe.com/legal/legal-process-guide",
+  "ssa_url": "https://stripe.com/legal/ssa",
+  "affiliates_url": "https://stripe.com/legal/service-providers",
+  "conversion": "2026-01-05",
+  "affiliates_updated": "2026-09-27",
+  "checked": "2026-12-25",
+  "sources": {
+    "join_sha256": "3d7baa338689ed97e10b007d4b6198ed276275ba6ff474bd9c52e68dc7c4e89a"
+  },
+  "shared_halt_aliases": [
+    "Stripe",
+    "SPC",
+    "consumer",
+    "contracting entity"
+  ],
+  "nodes": [
+    {
+      "id": "financial-connections",
+      "label": "US Financial Connections",
+      "product": "Financial Connections",
+      "aliases": [
+        "Financial Connections",
+        "linked financial account",
+        "Stripe, Inc.",
+        "Stripe Inc",
+        "Stripe, Inc"
+      ],
+      "page_entity": "Stripe, Inc.",
+      "book_entity": "Stripe, LLC",
+      "page_quote": "For Financial Connections (including the linked financial account feature), \"we\" means: Stripe, Inc., a U.S. corporation, if you are an individual residing in the United States.",
+      "book_quote": "For businesses in the United States, the contracting entity is Stripe, LLC. Stripe, Inc., the previous US contracting entity, converted to Stripe, LLC in January 2026. Sub-processor list: removed all references to Stripe, Inc., as this entity no longer exists."
+    },
+    {
+      "id": "link",
+      "label": "US Link",
+      "product": "Link",
+      "aliases": [
+        "Link",
+        "Stripe, LLC",
+        "Stripe LLC"
+      ],
+      "page_entity": "Stripe, LLC",
+      "book_entity": "Stripe, LLC",
+      "page_quote": "For Link, \"we\" means: Stripe, LLC., a U.S. limited liability company, if you are an individual residing in North America, Central America, or South America other than Brazil.",
+      "book_quote": "For businesses in the United States, the contracting entity is Stripe, LLC."
+    }
+  ]
+}

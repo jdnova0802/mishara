@@ -763,6 +763,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/lei.json",
         "/.well-known/exception.json",
         "/.well-known/uk.json",
+        "/.well-known/inc.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -2612,6 +2613,7 @@ def well_known_gate():
             "lei": f"{advertised_url()}/.well-known/lei.json",
             "exception": f"{advertised_url()}/.well-known/exception.json",
             "uk": f"{advertised_url()}/.well-known/uk.json",
+            "inc": f"{advertised_url()}/.well-known/inc.json",
             "house": f"{advertised_url()}/.well-known/house.json",
             "ceded": f"{advertised_url()}/.well-known/ceded.json",
             "object": f"{advertised_url()}/.well-known/object.json",
@@ -2637,6 +2639,7 @@ def well_known_gate():
             "lei_lookup": f"{advertised_url()}/v1/lei",
             "exception_lookup": f"{advertised_url()}/v1/exception",
             "uk_lookup": f"{advertised_url()}/v1/uk",
+            "inc_lookup": f"{advertised_url()}/v1/inc",
             "house_lookup": f"{advertised_url()}/v1/house",
             "ceded_lookup": f"{advertised_url()}/v1/ceded",
             "object_lookup": f"{advertised_url()}/v1/object",
@@ -3002,6 +3005,14 @@ def _uk():
     except ImportError:
         import uk as uk_mod
     return uk_mod
+
+
+def _inc():
+    try:
+        from gate import inc as inc_mod
+    except ImportError:
+        import inc as inc_mod
+    return inc_mod
 
 
 def _desk():
@@ -3855,6 +3866,41 @@ def uk_check():
     body = _uk().lookup(ident)
     if body.get("word"):
         body = _uk().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/inc.json")
+def well_known_inc():
+    return jsonify(_inc().head(advertised_url()))
+
+
+@app.route("/inc")
+def inc_page():
+    inc_mod = _inc()
+    box = inc_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = inc_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("inc.html", box=box)
+
+
+@app.route("/v1/inc")
+def inc_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _inc().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/inc/check", methods=["POST"])
+def inc_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _inc().lookup(ident)
+    if body.get("word"):
+        body = _inc().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9707,6 +9753,7 @@ def sitemap():
         "/lei",
         "/exception",
         "/uk",
+        "/inc",
         "/house",
         "/ceded",
         "/object",
@@ -9734,6 +9781,7 @@ def sitemap():
         "/.well-known/lei.json",
         "/.well-known/exception.json",
         "/.well-known/uk.json",
+        "/.well-known/inc.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -9869,6 +9917,7 @@ def llms_txt():
         f"- GLEIF LEI clock (ISSUED/LAPSED, not the Golden Copy, not a credit score): {advertised_url()}/lei",
         f"- GLEIF reporting exception vs FDIC parent (EXCEPTION/NAMED, not the Golden Copy, not a credit score): {advertised_url()}/exception",
         f"- UK provider (OpenAI Help vs EU Terms, MATCH/MISMATCH, not a catalog, not a credit score): {advertised_url()}/uk",
+        f"- Stripe, Inc. vs LLC (Financial Connections leftover Inc, MATCH/MISMATCH, not a catalog, not a credit score): {advertised_url()}/inc",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
         f"- Object (one paste as nodes and edges, not the receipt hop graph, not a credit score): {advertised_url()}/object",
@@ -10478,6 +10527,23 @@ def openapi_full():
                 "/v1/uk/check": {
                     "post": {
                         "summary": "OpenAI Help versus EU Terms provider. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/inc.json": {
+                    "get": {
+                        "summary": "Stripe consumer page vs SSA. Stripe, Inc. vs Stripe, LLC. MATCH or MISMATCH. Not a catalog. Not a credit score."
+                    }
+                },
+                "/v1/inc": {
+                    "get": {
+                        "summary": "Inc clock ?q=Financial Connections. Unique leftover Stripe, Inc. is MISMATCH. Link is MATCH.",
+                        "security": [],
+                    }
+                },
+                "/v1/inc/check": {
+                    "post": {
+                        "summary": "Stripe, Inc. versus Stripe, LLC. Not a credit score.",
                         "security": [],
                     }
                 },
