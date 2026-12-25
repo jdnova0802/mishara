@@ -12,7 +12,7 @@ from typing import Any
 SPEC = "gate-file-v1"
 SCOPE = (
     "One paste against the live hashed books: QUSFI, CRIN, JDX, IID, G-SIB, "
-    "IRES, NY Fed primary dealers, FDIC failed banks, CHIPS, CHAPS, Basel 0% MDBs, QUSFI control tree. Each row is that "
+    "IRES, NY Fed primary dealers, FDIC failed banks, CHIPS, CHAPS, Basel 0% MDBs, QUSFI control tree, GLEIF ultimate parent. Each row is that "
     "book's word. Ambiguous is HALT, not a pick-list. Unmatched is NOT ON BOOK, "
     "not a finding that the name is safe. Not a credit score."
 )
@@ -42,6 +42,7 @@ BOOKS: tuple[tuple[str, str, str], ...] = (
     ("chaps", "CHAPS sterling HVPS", "/chaps"),
     ("mdb", "Basel 0% MDBs", "/mdb"),
     ("tree", "QUSFI control tree", "/tree"),
+    ("parent", "GLEIF ultimate parent", "/parent"),
 )
 
 
@@ -58,6 +59,7 @@ def _load(name: str):
             jdx,
             mdb,
             pdeal,
+            parent,
             qusfi,
             tree,
         )
@@ -72,6 +74,7 @@ def _load(name: str):
         import jdx
         import mdb
         import pdeal
+        import parent
         import qusfi
         import tree
     return {
@@ -87,6 +90,7 @@ def _load(name: str):
         "chaps": chaps,
         "mdb": mdb,
         "tree": tree,
+        "parent": parent,
     }[name]
 
 
@@ -115,7 +119,7 @@ def _row_word(found: dict[str, Any]) -> str:
     word = str(found.get("word") or "")
     if word == "OFF LIST":
         return "OFF LIST"
-    if word in {"ON LIST", "ON TREE", "HALT", "NOT ON BOOK"}:
+    if word in {"ON LIST", "ON TREE", "ON PARENT", "HALT", "NOT ON BOOK"}:
         return word
     if found.get("halt"):
         return "HALT"
@@ -152,7 +156,7 @@ def lookup(ident: str) -> dict[str, Any]:
         halt = _row_halt(word)
         if halt:
             halt_n += 1
-        if word in {"ON LIST", "ON TREE"}:
+        if word in {"ON LIST", "ON TREE", "ON PARENT"}:
             on_n += 1
         inst = found.get("institution") or {}
         body["rows"].append(
