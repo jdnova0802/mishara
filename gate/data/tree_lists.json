@@ -1,0 +1,1122 @@
+{
+  "spec": "gate-tree-lists-v1",
+  "as_of": "2026-12-18",
+  "scope": "Bounded FDIC/NIC control tree for QUSFI issuers that uniquely match one active FDIC-insured charter. RSSD is the Fed join key. Parent is the FDIC high holder (RSSDHCR). Not the whole NIC dump. Unique on this join is ON TREE. Ambiguous is HALT. Not on this join is NOT ON BOOK. Not a credit score.",
+  "source_url": "https://api.fdic.gov/banks/institutions",
+  "fdic_index": "institutions_20261218100007",
+  "qusfi_as_of": "2026-11-30",
+  "count": 65,
+  "sources": {
+    "names_sha256": "74ed24c399caac8f158f0588e240a37cda68629304ca337833a2d84ba5b9f55e",
+    "rssd_sha256": "1614cd48cbc786a5588ab73a3db96f519448f29c939943033ba2dc2d1646cfae"
+  },
+  "nodes": [
+    {
+      "qusfi_id": "111300958",
+      "qusfi_label": "Amarillo National Bank Amarillo, TX",
+      "fdic_name": "Amarillo National Bank",
+      "city": "Amarillo",
+      "state": "TX",
+      "cert": "14531",
+      "rssd": "353555",
+      "parent_rssd": "1107205",
+      "parent_name": "AMARILLO NATIONAL BCORP INC",
+      "qusfi_ids": [
+        "111300958"
+      ],
+      "qusfi_labels": [
+        "Amarillo National Bank Amarillo, TX"
+      ]
+    },
+    {
+      "qusfi_id": "61201754",
+      "qusfi_label": "Ameris Bank Piedmont Road Branch,GA",
+      "fdic_name": "Ameris Bank",
+      "city": "Atlanta",
+      "state": "GA",
+      "cert": "20504",
+      "rssd": "764030",
+      "parent_rssd": "1082067",
+      "parent_name": "AMERIS BCORP",
+      "qusfi_ids": [
+        "61201754"
+      ],
+      "qusfi_labels": [
+        "Ameris Bank Piedmont Road Branch,GA"
+      ]
+    },
+    {
+      "qusfi_id": "75900575",
+      "qusfi_label": "Associated Bank N A Green Bay, WI",
+      "fdic_name": "Associated Bank, National Association",
+      "city": "Green Bay",
+      "state": "WI",
+      "cert": "5296",
+      "rssd": "917742",
+      "parent_rssd": "1199563",
+      "parent_name": "ASSOCIATED BANC-CORP",
+      "qusfi_ids": [
+        "75900575"
+      ],
+      "qusfi_labels": [
+        "Associated Bank N A Green Bay, WI"
+      ]
+    },
+    {
+      "qusfi_id": "122238200",
+      "qusfi_label": "Banc of California Los Angeles, CA",
+      "fdic_name": "Banc of California",
+      "city": "Los Angeles",
+      "state": "CA",
+      "cert": "24045",
+      "rssd": "494261",
+      "parent_rssd": "3153130",
+      "parent_name": "BANC OF CALIFORNIA INC",
+      "qusfi_ids": [
+        "122238200"
+      ],
+      "qusfi_labels": [
+        "Banc of California Los Angeles, CA"
+      ]
+    },
+    {
+      "qusfi_id": "26009593",
+      "qusfi_label": "Bank of America N A Charlotte, NC",
+      "fdic_name": "Bank of America, National Association",
+      "city": "Charlotte",
+      "state": "NC",
+      "cert": "3510",
+      "rssd": "480228",
+      "parent_rssd": "1073757",
+      "parent_name": "BANK OF AMERICA CORP",
+      "qusfi_ids": [
+        "26009593"
+      ],
+      "qusfi_labels": [
+        "Bank of America N A Charlotte, NC"
+      ]
+    },
+    {
+      "qusfi_id": "26003269",
+      "qusfi_label": "Bank of China New York Branch New York, NY",
+      "fdic_name": "Bank of China",
+      "city": "New York",
+      "state": "NY",
+      "cert": "33653",
+      "rssd": "908508",
+      "parent_rssd": null,
+      "parent_name": null,
+      "qusfi_ids": [
+        "26003269"
+      ],
+      "qusfi_labels": [
+        "Bank of China New York Branch New York, NY"
+      ]
+    },
+    {
+      "qusfi_id": "121301028",
+      "qusfi_label": "Bank of Hawaii Honolulu, HI",
+      "fdic_name": "Bank of Hawaii",
+      "city": "Honolulu",
+      "state": "HI",
+      "cert": "18053",
+      "rssd": "795968",
+      "parent_rssd": "1025309",
+      "parent_name": "BANK OF HAWAII CORP",
+      "qusfi_ids": [
+        "121301028"
+      ],
+      "qusfi_labels": [
+        "Bank of Hawaii Honolulu, HI"
+      ]
+    },
+    {
+      "qusfi_id": "21113662",
+      "qusfi_label": "Bankwell Bank New Canaan, CT",
+      "fdic_name": "Bankwell Bank",
+      "city": "New Canaan",
+      "state": "CT",
+      "cert": "57368",
+      "rssd": "3109043",
+      "parent_rssd": "3553815",
+      "parent_name": "BANKWELL FINANCIAL GROUP INC",
+      "qusfi_ids": [
+        "21113662"
+      ],
+      "qusfi_labels": [
+        "Bankwell Bank New Canaan, CT"
+      ]
+    },
+    {
+      "qusfi_id": "71904627",
+      "qusfi_label": "BMO Bank N A Chicago, IL",
+      "fdic_name": "BMO Bank National Association",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "16571",
+      "rssd": "75633",
+      "parent_rssd": "1231333",
+      "parent_name": "BANK OF MONTREAL",
+      "qusfi_ids": [
+        "71904627"
+      ],
+      "qusfi_labels": [
+        "BMO Bank N A Chicago, IL"
+      ]
+    },
+    {
+      "qusfi_id": "71102568",
+      "qusfi_label": "Busey Bank Leawood, KS",
+      "fdic_name": "Busey Bank",
+      "city": "Champaign",
+      "state": "IL",
+      "cert": "16450",
+      "rssd": "416245",
+      "parent_rssd": "1203602",
+      "parent_name": "FIRST BUSEY CORP",
+      "qusfi_ids": [
+        "71102568"
+      ],
+      "qusfi_labels": [
+        "Busey Bank Leawood, KS"
+      ]
+    },
+    {
+      "qusfi_id": "65000090",
+      "qusfi_label": "Capital One N A New York, NY",
+      "fdic_name": "Capital One, National Association",
+      "city": "Mclean",
+      "state": "VA",
+      "cert": "4297",
+      "rssd": "112837",
+      "parent_rssd": "2277860",
+      "parent_name": "CAPITAL ONE FINANCIAL CORP",
+      "qusfi_ids": [
+        "65000090"
+      ],
+      "qusfi_labels": [
+        "Capital One N A New York, NY"
+      ]
+    },
+    {
+      "qusfi_id": "71006486",
+      "qusfi_label": "CIBC BANK USA Chicago, IL",
+      "fdic_name": "CIBC Bank USA",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "33306",
+      "rssd": "1842065",
+      "parent_rssd": "1231342",
+      "parent_name": "CANADIAN IMPERIAL BK OF COM",
+      "qusfi_ids": [
+        "71006486"
+      ],
+      "qusfi_labels": [
+        "CIBC BANK USA Chicago, IL"
+      ]
+    },
+    {
+      "qusfi_id": "21000089",
+      "qusfi_label": "Citibank N A New York, NY",
+      "fdic_name": "Citibank, National Association",
+      "city": "Sioux Falls",
+      "state": "SD",
+      "cert": "7213",
+      "rssd": "476810",
+      "parent_rssd": "1951350",
+      "parent_name": "CITIGROUP INC",
+      "qusfi_ids": [
+        "21000089"
+      ],
+      "qusfi_labels": [
+        "Citibank N A New York, NY"
+      ]
+    },
+    {
+      "qusfi_id": "11500120",
+      "qusfi_label": "Citizens Bank N A Providence, RI",
+      "fdic_name": "Citizens Bank, National Association",
+      "city": "Providence",
+      "state": "RI",
+      "cert": "57957",
+      "rssd": "3303298",
+      "parent_rssd": "1132449",
+      "parent_name": "CITIZENS FINANCIAL GROUP INC",
+      "qusfi_ids": [
+        "11500120"
+      ],
+      "qusfi_labels": [
+        "Citizens Bank N A Providence, RI"
+      ]
+    },
+    {
+      "qusfi_id": "122016066",
+      "qusfi_label": "City National Bank Beverly Hills, CA",
+      "fdic_name": "City National Bank",
+      "city": "Los Angeles",
+      "state": "CA",
+      "cert": "17281",
+      "rssd": "63069",
+      "parent_rssd": "1232497",
+      "parent_name": "ROYAL BANK OF CANADA",
+      "qusfi_ids": [
+        "122016066"
+      ],
+      "qusfi_labels": [
+        "City National Bank Beverly Hills, CA"
+      ]
+    },
+    {
+      "qusfi_id": "123205054",
+      "qusfi_label": "Columbia Bank Lake Oswego, OR",
+      "fdic_name": "Columbia Bank",
+      "city": "Roseburg",
+      "state": "OR",
+      "cert": "17266",
+      "rssd": "143662",
+      "parent_rssd": "2078816",
+      "parent_name": "COLUMBIA BANKING SYSTEM INC",
+      "qusfi_ids": [
+        "123205054"
+      ],
+      "qusfi_labels": [
+        "Columbia Bank Lake Oswego, OR"
+      ]
+    },
+    {
+      "qusfi_id": "101000019",
+      "qusfi_label": "Commerce Bank Kansas City, MO",
+      "fdic_name": "Commerce Bank",
+      "city": "Kansas City",
+      "state": "MO",
+      "cert": "24998",
+      "rssd": "601050",
+      "parent_rssd": "1049341",
+      "parent_name": "COMMERCE BANCSHARES INC",
+      "qusfi_ids": [
+        "101000019"
+      ],
+      "qusfi_labels": [
+        "Commerce Bank Kansas City, MO"
+      ]
+    },
+    {
+      "qusfi_id": "31302971",
+      "qusfi_label": "Customers Bank New York, NY",
+      "fdic_name": "Customers Bank",
+      "city": "Malvern",
+      "state": "PA",
+      "cert": "34444",
+      "rssd": "2354985",
+      "parent_rssd": "4284536",
+      "parent_name": "CUSTOMERS BCORP INC",
+      "qusfi_ids": [
+        "31302971"
+      ],
+      "qusfi_labels": [
+        "Customers Bank New York, NY"
+      ]
+    },
+    {
+      "qusfi_id": "21001033",
+      "qusfi_label": "Deutsche Bank Trust Company Americas Jersey City, NJ",
+      "fdic_name": "Deutsche Bank Trust Company Americas",
+      "city": "New York",
+      "state": "NY",
+      "cert": "623",
+      "rssd": "214807",
+      "parent_rssd": "1242423",
+      "parent_name": "DEUTSCHE BK AKTIENGESELLSCHAFT",
+      "qusfi_ids": [
+        "21001033"
+      ],
+      "qusfi_labels": [
+        "Deutsche Bank Trust Company Americas Jersey City, NJ"
+      ]
+    },
+    {
+      "qusfi_id": "81006162",
+      "qusfi_label": "Enterprise Bank & Trust Clayton, MO",
+      "fdic_name": "Enterprise Bank & Trust",
+      "city": "Clayton",
+      "state": "MO",
+      "cert": "27237",
+      "rssd": "1190476",
+      "parent_rssd": "2303910",
+      "parent_name": "ENTERPRISE FINL SERVICES CORP",
+      "qusfi_ids": [
+        "81006162"
+      ],
+      "qusfi_labels": [
+        "Enterprise Bank & Trust Clayton, MO"
+      ]
+    },
+    {
+      "qusfi_id": "322070381",
+      "qusfi_label": "East West Bank Pasadena, CA",
+      "fdic_name": "East West Bank",
+      "city": "Pasadena",
+      "state": "CA",
+      "cert": "31628",
+      "rssd": "197478",
+      "parent_rssd": "2734233",
+      "parent_name": "EAST WEST BCORP INC",
+      "qusfi_ids": [
+        "322070381"
+      ],
+      "qusfi_labels": [
+        "East West Bank Pasadena, CA"
+      ]
+    },
+    {
+      "qusfi_id": "42000314",
+      "qusfi_label": "Fifth Third Bank Cincinnati, OH",
+      "fdic_name": "Fifth Third Bank, National Association",
+      "city": "Cincinnati",
+      "state": "OH",
+      "cert": "6672",
+      "rssd": "723112",
+      "parent_rssd": "1070345",
+      "parent_name": "FIFTH THIRD BCORP",
+      "qusfi_ids": [
+        "42000314"
+      ],
+      "qusfi_labels": [
+        "Fifth Third Bank Cincinnati, OH"
+      ]
+    },
+    {
+      "qusfi_id": "42200910",
+      "qusfi_label": "First Financial Bank Cincinnati, OH",
+      "fdic_name": "First Financial Bank",
+      "city": "Cincinnati",
+      "state": "OH",
+      "cert": "6600",
+      "rssd": "165628",
+      "parent_rssd": "1071276",
+      "parent_name": "FIRST FINANCIAL BCORP",
+      "qusfi_ids": [
+        "42200910"
+      ],
+      "qusfi_labels": [
+        "First Financial Bank Cincinnati, OH"
+      ]
+    },
+    {
+      "qusfi_id": "121301015",
+      "qusfi_label": "First Hawaiian Bank Honolulu, HI",
+      "fdic_name": "First Hawaiian Bank",
+      "city": "Honolulu",
+      "state": "HI",
+      "cert": "17985",
+      "rssd": "980661",
+      "parent_rssd": "1025608",
+      "parent_name": "FIRST HAWAIIAN INC",
+      "qusfi_ids": [
+        "121301015"
+      ],
+      "qusfi_labels": [
+        "First Hawaiian Bank Honolulu, HI"
+      ]
+    },
+    {
+      "qusfi_id": "84000026",
+      "qusfi_label": "First Horizon Bank Memphis, TN",
+      "fdic_name": "First Horizon Bank",
+      "city": "Memphis",
+      "state": "TN",
+      "cert": "4977",
+      "rssd": "485559",
+      "parent_rssd": "1094640",
+      "parent_name": "FIRST HORIZON CORP",
+      "qusfi_ids": [
+        "84000026"
+      ],
+      "qusfi_labels": [
+        "First Horizon Bank Memphis, TN"
+      ]
+    },
+    {
+      "qusfi_id": "104000016",
+      "qusfi_label": "First National Bank of Omaha Omaha, NE",
+      "fdic_name": "First National Bank of Omaha",
+      "city": "Omaha",
+      "state": "NE",
+      "cert": "5452",
+      "rssd": "527954",
+      "parent_rssd": "1066209",
+      "parent_name": "LAURITZEN CORP",
+      "qusfi_ids": [
+        "104000016"
+      ],
+      "qusfi_labels": [
+        "First National Bank of Omaha Omaha, NE"
+      ]
+    },
+    {
+      "qusfi_id": "N8T7HW55LK5D2ORCKP39",
+      "qusfi_label": "First National Bank of Pennsylvania Pittsburgh, PA",
+      "fdic_name": "First National Bank of Pennsylvania",
+      "city": "Greenville",
+      "state": "PA",
+      "cert": "7888",
+      "rssd": "379920",
+      "parent_rssd": "3005332",
+      "parent_name": "F N B CORP",
+      "qusfi_ids": [
+        "N8T7HW55LK5D2ORCKP39"
+      ],
+      "qusfi_labels": [
+        "First National Bank of Pennsylvania Pittsburgh, PA"
+      ]
+    },
+    {
+      "qusfi_id": "53100300",
+      "qusfi_label": "First-Citizens Bank & Trust Company Raleigh, NC",
+      "fdic_name": "First-Citizens Bank & Trust Company",
+      "city": "Raleigh",
+      "state": "NC",
+      "cert": "11063",
+      "rssd": "491224",
+      "parent_rssd": "1075612",
+      "parent_name": "FIRST CITIZENS BANCSHARES INC",
+      "qusfi_ids": [
+        "53100300"
+      ],
+      "qusfi_labels": [
+        "First-Citizens Bank & Trust Company Raleigh, NC"
+      ]
+    },
+    {
+      "qusfi_id": "114000093",
+      "qusfi_label": "Frost Bank San Antonio, TX",
+      "fdic_name": "Frost Bank",
+      "city": "San Antonio",
+      "state": "TX",
+      "cert": "5510",
+      "rssd": "682563",
+      "parent_rssd": "1102367",
+      "parent_name": "CULLEN FROST BANKERS INC",
+      "qusfi_ids": [
+        "114000093"
+      ],
+      "qusfi_labels": [
+        "Frost Bank San Antonio, TX"
+      ]
+    },
+    {
+      "qusfi_id": "31301422",
+      "qusfi_label": "Fulton Bank Lancaster, PA",
+      "fdic_name": "Fulton Bank, National Association",
+      "city": "Lancaster",
+      "state": "PA",
+      "cert": "7551",
+      "rssd": "474919",
+      "parent_rssd": "1117129",
+      "parent_name": "FULTON FINANCIAL CORP",
+      "qusfi_ids": [
+        "31301422"
+      ],
+      "qusfi_labels": [
+        "Fulton Bank Lancaster, PA"
+      ]
+    },
+    {
+      "qusfi_id": "26014601",
+      "qusfi_label": "Goldman Sachs Bank USA New York, NY",
+      "fdic_name": "Goldman Sachs Bank USA",
+      "city": "New York",
+      "state": "NY",
+      "cert": "33124",
+      "rssd": "2182786",
+      "parent_rssd": "2380443",
+      "parent_name": "GOLDMAN SACHS GROUP INC THE",
+      "qusfi_ids": [
+        "26014601"
+      ],
+      "qusfi_labels": [
+        "Goldman Sachs Bank USA New York, NY"
+      ]
+    },
+    {
+      "qusfi_id": "26342098",
+      "qusfi_label": "Guaranty Bank Springfield, MO",
+      "fdic_name": "Guaranty Bank",
+      "city": "Springfield",
+      "state": "MO",
+      "cert": "58892",
+      "rssd": "3804535",
+      "parent_rssd": "2125813",
+      "parent_name": "QCR HOLDINGS INC",
+      "qusfi_ids": [
+        "26342098"
+      ],
+      "qusfi_labels": [
+        "Guaranty Bank Springfield, MO"
+      ]
+    },
+    {
+      "qusfi_id": "65503681",
+      "qusfi_label": "Hancock Whitney Bank New Orleans, LA",
+      "fdic_name": "Hancock Whitney Bank",
+      "city": "Gulfport",
+      "state": "MS",
+      "cert": "12441",
+      "rssd": "463735",
+      "parent_rssd": "1086533",
+      "parent_name": "HANCOCK WHITNEY CORP",
+      "qusfi_ids": [
+        "65503681"
+      ],
+      "qusfi_labels": [
+        "Hancock Whitney Bank New Orleans, LA"
+      ]
+    },
+    {
+      "qusfi_id": "21001088",
+      "qusfi_label": "HSBC Bank USA N A New York, NY",
+      "fdic_name": "HSBC Bank USA, National Association",
+      "city": "Tysons",
+      "state": "VA",
+      "cert": "57890",
+      "rssd": "413208",
+      "parent_rssd": "1857108",
+      "parent_name": "HSBC HOLDINGS PLC",
+      "qusfi_ids": [
+        "21001088"
+      ],
+      "qusfi_labels": [
+        "HSBC Bank USA N A New York, NY"
+      ]
+    },
+    {
+      "qusfi_id": "44000024",
+      "qusfi_label": "Huntington National Bank Columbus, OH",
+      "fdic_name": "The Huntington National Bank",
+      "city": "Columbus",
+      "state": "OH",
+      "cert": "6560",
+      "rssd": "12311",
+      "parent_rssd": "1068191",
+      "parent_name": "HUNTINGTON BANCSHARES INC",
+      "qusfi_ids": [
+        "44000024"
+      ],
+      "qusfi_labels": [
+        "Huntington National Bank Columbus, OH"
+      ]
+    },
+    {
+      "qusfi_id": "21000021",
+      "qusfi_label": "JPMorgan Chase Bank New York, NY",
+      "fdic_name": "JPMorgan Chase Bank, National Association",
+      "city": "Columbus",
+      "state": "OH",
+      "cert": "628",
+      "rssd": "852218",
+      "parent_rssd": "1039502",
+      "parent_name": "JPMORGAN CHASE&CO",
+      "qusfi_ids": [
+        "21000021"
+      ],
+      "qusfi_labels": [
+        "JPMorgan Chase Bank New York, NY"
+      ]
+    },
+    {
+      "qusfi_id": "26014630",
+      "qusfi_label": "Morgan Stanley Bank N A Salt Lake City, UT",
+      "fdic_name": "Morgan Stanley Bank, National Association",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "cert": "32992",
+      "rssd": "1456501",
+      "parent_rssd": "2162966",
+      "parent_name": "MORGAN STANLEY",
+      "qusfi_ids": [
+        "26014630"
+      ],
+      "qusfi_labels": [
+        "Morgan Stanley Bank N A Salt Lake City, UT"
+      ]
+    },
+    {
+      "qusfi_id": "21272778",
+      "qusfi_label": "Morgan Stanley Private Bank N A Purchase, NY",
+      "fdic_name": "Morgan Stanley Private Bank, National Association",
+      "city": "Purchase",
+      "state": "NY",
+      "cert": "34221",
+      "rssd": "2489805",
+      "parent_rssd": "2162966",
+      "parent_name": "MORGAN STANLEY",
+      "qusfi_ids": [
+        "21272778"
+      ],
+      "qusfi_labels": [
+        "Morgan Stanley Private Bank N A Purchase, NY"
+      ]
+    },
+    {
+      "qusfi_id": "86300012",
+      "qusfi_label": "Old National Bank Evansville, IN",
+      "fdic_name": "Old National Bank",
+      "city": "Evansville",
+      "state": "IN",
+      "cert": "3832",
+      "rssd": "208244",
+      "parent_rssd": "1098303",
+      "parent_name": "OLD NATIONAL BCORP",
+      "qusfi_ids": [
+        "86300012"
+      ],
+      "qusfi_labels": [
+        "Old National Bank Evansville, IN"
+      ]
+    },
+    {
+      "qusfi_id": "44101305",
+      "qusfi_label": "Park National Bank Columbus, OH",
+      "fdic_name": "The Park National Bank",
+      "city": "Newark",
+      "state": "OH",
+      "cert": "6653",
+      "rssd": "489623",
+      "parent_rssd": "1142336",
+      "parent_name": "PARK NATIONAL CORP",
+      "qusfi_ids": [
+        "44101305"
+      ],
+      "qusfi_labels": [
+        "Park National Bank Columbus, OH"
+      ]
+    },
+    {
+      "qusfi_id": "21205237",
+      "qusfi_label": "Peapack Private Bank & Trust Bedminster, NJ",
+      "fdic_name": "Peapack Private Bank & Trust",
+      "city": "Bedminster",
+      "state": "NJ",
+      "cert": "11035",
+      "rssd": "236706",
+      "parent_rssd": "2651590",
+      "parent_name": "PEAPACK-GLADSTONE FINL CORP",
+      "qusfi_ids": [
+        "21205237"
+      ],
+      "qusfi_labels": [
+        "Peapack Private Bank & Trust Bedminster, NJ"
+      ]
+    },
+    {
+      "qusfi_id": "64008637",
+      "qusfi_label": "Pinnacle Bank Nashville, TN",
+      "fdic_name": "Pinnacle Bank",
+      "city": "Nashville",
+      "state": "TN",
+      "cert": "35583",
+      "rssd": "2925666",
+      "parent_rssd": "6073350",
+      "parent_name": "PINNACLE FINL PARTNERS INC",
+      "qusfi_ids": [
+        "64008637"
+      ],
+      "qusfi_labels": [
+        "Pinnacle Bank Nashville, TN"
+      ]
+    },
+    {
+      "qusfi_id": "43000096",
+      "qusfi_label": "PNC Bank National Association Pittsburgh, PA",
+      "fdic_name": "PNC Bank, National Association",
+      "city": "Wilmington",
+      "state": "DE",
+      "cert": "6384",
+      "rssd": "817824",
+      "parent_rssd": "1069778",
+      "parent_name": "PNC FINL SERVICES GROUP INC",
+      "qusfi_ids": [
+        "43000096"
+      ],
+      "qusfi_labels": [
+        "PNC Bank National Association Pittsburgh, PA"
+      ]
+    },
+    {
+      "qusfi_id": "111093715",
+      "qusfi_label": "Prosperity Bank Plano, TX",
+      "fdic_name": "Prosperity Bank",
+      "city": "El Campo",
+      "state": "TX",
+      "cert": "16835",
+      "rssd": "664756",
+      "parent_rssd": "1109599",
+      "parent_name": "PROSPERITY BANCSHARES INC",
+      "qusfi_ids": [
+        "111093715"
+      ],
+      "qusfi_labels": [
+        "Prosperity Bank Plano, TX"
+      ]
+    },
+    {
+      "qusfi_id": "62000019",
+      "qusfi_label": "Regions Bank Birmingham, AL",
+      "fdic_name": "Regions Bank",
+      "city": "Birmingham",
+      "state": "AL",
+      "cert": "12368",
+      "rssd": "233031",
+      "parent_rssd": "3242838",
+      "parent_name": "REGIONS FINANCIAL CORP",
+      "qusfi_ids": [
+        "62000019"
+      ],
+      "qusfi_labels": [
+        "Regions Bank Birmingham, AL"
+      ]
+    },
+    {
+      "qusfi_id": "84201294",
+      "qusfi_label": "Renasant Bank Tupelo, MS",
+      "fdic_name": "Renasant Bank",
+      "city": "Tupelo",
+      "state": "MS",
+      "cert": "12437",
+      "rssd": "749242",
+      "parent_rssd": "1098844",
+      "parent_name": "RENASANT CORP",
+      "qusfi_ids": [
+        "84201294"
+      ],
+      "qusfi_labels": [
+        "Renasant Bank Tupelo, MS"
+      ]
+    },
+    {
+      "qusfi_id": "11075150",
+      "qusfi_label": "Santander Bank, National Association Boston, MA",
+      "fdic_name": "Santander Bank, N.A.",
+      "city": "Wilmington",
+      "state": "DE",
+      "cert": "29950",
+      "rssd": "722777",
+      "parent_rssd": "1239254",
+      "parent_name": "BANCO SANTANDER SA",
+      "qusfi_ids": [
+        "11075150"
+      ],
+      "qusfi_labels": [
+        "Santander Bank, National Association Boston, MA"
+      ]
+    },
+    {
+      "qusfi_id": "67005158",
+      "qusfi_label": "Seacoast National Bank Stuart, FL",
+      "fdic_name": "Seacoast National Bank",
+      "city": "Stuart",
+      "state": "FL",
+      "cert": "131",
+      "rssd": "34537",
+      "parent_rssd": "1085013",
+      "parent_name": "SEACOAST BANKING CORP OF FL",
+      "qusfi_ids": [
+        "67005158"
+      ],
+      "qusfi_labels": [
+        "Seacoast National Bank Stuart, FL"
+      ]
+    },
+    {
+      "qusfi_id": "62006505",
+      "qusfi_label": "ServisFirst Bank Birmingham, AL",
+      "fdic_name": "ServisFirst Bank",
+      "city": "Birmingham",
+      "state": "AL",
+      "cert": "57993",
+      "rssd": "3348888",
+      "parent_rssd": "3635319",
+      "parent_name": "SERVISFIRST BANCSHARES INC",
+      "qusfi_ids": [
+        "62006505"
+      ],
+      "qusfi_labels": [
+        "ServisFirst Bank Birmingham, AL"
+      ]
+    },
+    {
+      "qusfi_id": "63114030",
+      "qusfi_label": "Southstate Bank Winter Haven, FL",
+      "fdic_name": "SouthState Bank, National Association",
+      "city": "Winter Haven",
+      "state": "FL",
+      "cert": "33555",
+      "rssd": "1929247",
+      "parent_rssd": "1133437",
+      "parent_name": "SOUTHSTATE BANK CORP",
+      "qusfi_ids": [
+        "63114030"
+      ],
+      "qusfi_labels": [
+        "Southstate Bank Winter Haven, FL"
+      ]
+    },
+    {
+      "qusfi_id": "11000028",
+      "qusfi_label": "State Street Bank and Trust Company Boston, MA",
+      "fdic_name": "State Street Bank and Trust Company",
+      "city": "Boston",
+      "state": "MA",
+      "cert": "14",
+      "rssd": "35301",
+      "parent_rssd": "1111435",
+      "parent_name": "STATE STREET CORP",
+      "qusfi_ids": [
+        "11000028"
+      ],
+      "qusfi_labels": [
+        "State Street Bank and Trust Company Boston, MA"
+      ]
+    },
+    {
+      "qusfi_id": "31201360",
+      "qusfi_label": "TD Bank N A Mt. Laurel, NJ",
+      "fdic_name": "TD Bank, National Association",
+      "city": "Wilmington",
+      "state": "DE",
+      "cert": "18409",
+      "rssd": "497404",
+      "parent_rssd": "1238565",
+      "parent_name": "TORONTO-DOMINION BANK THE",
+      "qusfi_ids": [
+        "31201360"
+      ],
+      "qusfi_labels": [
+        "TD Bank N A Mt. Laurel, NJ"
+      ]
+    },
+    {
+      "qusfi_id": "111017979",
+      "qusfi_label": "Texas Capital Bank Dallas, TX",
+      "fdic_name": "Texas Capital Bank",
+      "city": "Dallas",
+      "state": "TX",
+      "cert": "34383",
+      "rssd": "2618780",
+      "parent_rssd": "2706735",
+      "parent_name": "TEXAS CAPITAL BANCSHARES INC",
+      "qusfi_ids": [
+        "111017979"
+      ],
+      "qusfi_labels": [
+        "Texas Capital Bank Dallas, TX"
+      ]
+    },
+    {
+      "qusfi_id": "21000018",
+      "qusfi_label": "The Bank of New York Mellon New York, NY",
+      "fdic_name": "The Bank of New York Mellon",
+      "city": "New York",
+      "state": "NY",
+      "cert": "639",
+      "rssd": "541101",
+      "parent_rssd": "3587146",
+      "parent_name": "BANK OF NY MELLON CORP THE",
+      "qusfi_ids": [
+        "21000018"
+      ],
+      "qusfi_labels": [
+        "The Bank of New York Mellon New York, NY"
+      ]
+    },
+    {
+      "qusfi_id": "6PTKHDJ8HDUF78PFWH30",
+      "qusfi_label": "The Northern Trust Company Chicago, IL",
+      "fdic_name": "The Northern Trust Company",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "913",
+      "rssd": "210434",
+      "parent_rssd": "1199611",
+      "parent_name": "NORTHERN TRUST CORP",
+      "qusfi_ids": [
+        "6PTKHDJ8HDUF78PFWH30"
+      ],
+      "qusfi_labels": [
+        "The Northern Trust Company Chicago, IL"
+      ]
+    },
+    {
+      "qusfi_id": "51408949",
+      "qusfi_label": "TowneBank Portsmouth, VA",
+      "fdic_name": "TowneBank",
+      "city": "Portsmouth",
+      "state": "VA",
+      "cert": "35095",
+      "rssd": "2797724",
+      "parent_rssd": null,
+      "parent_name": null,
+      "qusfi_ids": [
+        "51408949"
+      ],
+      "qusfi_labels": [
+        "TowneBank Portsmouth, VA"
+      ]
+    },
+    {
+      "qusfi_id": "61000104",
+      "qusfi_label": "Truist Bank Atlanta, GA",
+      "fdic_name": "Truist Bank",
+      "city": "Charlotte",
+      "state": "NC",
+      "cert": "9846",
+      "rssd": "852320",
+      "parent_rssd": "1074156",
+      "parent_name": "TRUIST FINANCIAL CORP",
+      "qusfi_ids": [
+        "61000104"
+      ],
+      "qusfi_labels": [
+        "Truist Bank Atlanta, GA"
+      ]
+    },
+    {
+      "qusfi_id": "101000695",
+      "qusfi_label": "UMB Bank N A Kansas City, MO",
+      "fdic_name": "UMB Bank, National Association",
+      "city": "Kansas City",
+      "state": "MO",
+      "cert": "8273",
+      "rssd": "936855",
+      "parent_rssd": "1049828",
+      "parent_name": "UMB FINANCIAL CORP",
+      "qusfi_ids": [
+        "101000695"
+      ],
+      "qusfi_labels": [
+        "UMB Bank N A Kansas City, MO"
+      ]
+    },
+    {
+      "qusfi_id": "42000013",
+      "qusfi_label": "U.S. Bank N.A Cincinnati, OH",
+      "fdic_name": "U.S. Bank National Association",
+      "city": "Cincinnati",
+      "state": "OH",
+      "cert": "6548",
+      "rssd": "504713",
+      "parent_rssd": "1119794",
+      "parent_name": "U S BCORP",
+      "qusfi_ids": [
+        "42000013"
+      ],
+      "qusfi_labels": [
+        "U.S. Bank N.A Cincinnati, OH"
+      ]
+    },
+    {
+      "qusfi_id": "121000248",
+      "qusfi_label": "Wells Fargo Bank N A Winston-Salem, NC",
+      "fdic_name": "Wells Fargo Bank, National Association",
+      "city": "Sioux Falls",
+      "state": "SD",
+      "cert": "3511",
+      "rssd": "451965",
+      "parent_rssd": "1120754",
+      "parent_name": "WELLS FARGO&COMPANY",
+      "qusfi_ids": [
+        "121000248"
+      ],
+      "qusfi_labels": [
+        "Wells Fargo Bank N A Winston-Salem, NC"
+      ]
+    },
+    {
+      "qusfi_id": "550143590",
+      "qusfi_label": "Wesbanco Bank, Inc. Wheeling, WV",
+      "fdic_name": "WesBanco Bank, Inc.",
+      "city": "Wheeling",
+      "state": "WV",
+      "cert": "803",
+      "rssd": "645625",
+      "parent_rssd": "1070448",
+      "parent_name": "WESBANCO INC",
+      "qusfi_ids": [
+        "550143590"
+      ],
+      "qusfi_labels": [
+        "Wesbanco Bank, Inc. Wheeling, WV"
+      ]
+    },
+    {
+      "qusfi_id": "122105980",
+      "qusfi_label": "Western Alliance Bank Phoenix, AZ",
+      "fdic_name": "Western Alliance Bank",
+      "city": "Phoenix",
+      "state": "AZ",
+      "cert": "57512",
+      "rssd": "3138146",
+      "parent_rssd": "2349815",
+      "parent_name": "WESTERN ALLIANCE BCORP",
+      "qusfi_ids": [
+        "122105980"
+      ],
+      "qusfi_labels": [
+        "Western Alliance Bank Phoenix, AZ"
+      ]
+    },
+    {
+      "qusfi_id": "31100092",
+      "qusfi_label": "Wilmington Trust Company Wilmington, DE",
+      "fdic_name": "Wilmington Trust, National Association",
+      "city": "Wilmington",
+      "state": "DE",
+      "cert": "34069",
+      "rssd": "2265456",
+      "parent_rssd": "1037003",
+      "parent_name": "M&T BANK CORP",
+      "qusfi_ids": [
+        "31100092",
+        "22313005"
+      ],
+      "qusfi_labels": [
+        "Wilmington Trust Company Wilmington, DE",
+        "Wilmington Trust National Association Wilmington, DE"
+      ]
+    },
+    {
+      "qusfi_id": "71925444",
+      "qusfi_label": "Wintrust Bank Chicago, IL",
+      "fdic_name": "Wintrust Bank, National Association",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "33935",
+      "rssd": "2239288",
+      "parent_rssd": "2260406",
+      "parent_name": "WINTRUST FINANCIAL CORP",
+      "qusfi_ids": [
+        "71925444"
+      ],
+      "qusfi_labels": [
+        "Wintrust Bank Chicago, IL"
+      ]
+    },
+    {
+      "qusfi_id": "124000054",
+      "qusfi_label": "Zions Bancorporation, N.A. Salt Lake City, UT",
+      "fdic_name": "Zions Bancorporation, N.A.",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "cert": "2270",
+      "rssd": "276579",
+      "parent_rssd": null,
+      "parent_name": null,
+      "qusfi_ids": [
+        "124000054"
+      ],
+      "qusfi_labels": [
+        "Zions Bancorporation, N.A. Salt Lake City, UT"
+      ]
+    }
+  ]
+}
