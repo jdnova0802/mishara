@@ -752,6 +752,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/pdeal.json",
         "/.well-known/fail.json",
         "/.well-known/chips.json",
+        "/.well-known/file.json",
         "/.well-known/keep.json",
         "/.well-known/finding/ccb-svo.json",
         "/.well-known/security.txt",
@@ -2573,6 +2574,7 @@ def well_known_gate():
             "pdeal": f"{advertised_url()}/.well-known/pdeal.json",
             "fail": f"{advertised_url()}/.well-known/fail.json",
             "chips": f"{advertised_url()}/.well-known/chips.json",
+            "file": f"{advertised_url()}/.well-known/file.json",
             "keep": f"{advertised_url()}/.well-known/keep.json",
             "qusfi_lookup": f"{advertised_url()}/v1/qusfi",
             "crin_lookup": f"{advertised_url()}/v1/crin",
@@ -2583,6 +2585,7 @@ def well_known_gate():
             "pdeal_lookup": f"{advertised_url()}/v1/pdeal",
             "fail_lookup": f"{advertised_url()}/v1/fail",
             "chips_lookup": f"{advertised_url()}/v1/chips",
+            "file_lookup": f"{advertised_url()}/v1/file",
             "deny_registry": f"{advertised_url()}/.well-known/deny-registry.json",
             "clear": f"{advertised_url()}/clear",
             "clear_json": f"{advertised_url()}/.well-known/clear.json",
@@ -2856,6 +2859,14 @@ def _chips():
     except ImportError:
         import chips as chips_mod
     return chips_mod
+
+
+def _desk():
+    try:
+        from gate import desk as desk_mod
+    except ImportError:
+        import desk as desk_mod
+    return desk_mod
 
 
 @app.route("/.well-known/qusfi.json")
@@ -3292,6 +3303,41 @@ def chips_check():
     body = _chips().lookup(ident)
     if body.get("word"):
         body = _chips().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/file.json")
+def well_known_file():
+    return jsonify(_desk().head(advertised_url()))
+
+
+@app.route("/file")
+def file_page():
+    desk_mod = _desk()
+    box = desk_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = desk_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("file.html", box=box)
+
+
+@app.route("/v1/file")
+def file_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _desk().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/file/check", methods=["POST"])
+def file_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _desk().lookup(ident)
+    if body.get("word"):
+        body = _desk().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -8945,6 +8991,7 @@ def sitemap():
         "/pdeal",
         "/fail",
         "/chips",
+        "/file",
         "/signature",
         "/.well-known/signature-audit.json",
         "/.well-known/finding/ccb-svo.json",
@@ -8957,6 +9004,7 @@ def sitemap():
         "/.well-known/pdeal.json",
         "/.well-known/fail.json",
         "/.well-known/chips.json",
+        "/.well-known/file.json",
         "/.well-known/keep.json",
         "/.well-known/security.txt",
         "/.well-known/cl7-handoff.json",
@@ -9077,6 +9125,7 @@ def llms_txt():
         f"- Primary dealer lookup (NY Fed list, NatWest withdrew 16 Oct 2026, not a credit score): {advertised_url()}/pdeal",
         f"- Failed-bank lookup (FDIC Failed Bank List, closed charter is HALT, not a credit score): {advertised_url()}/fail",
         f"- CHIPS lookup (The Clearing House high-value USD participants, not a credit score): {advertised_url()}/chips",
+        f"- Desk file (one paste across the live hashed books, not a credit score): {advertised_url()}/file",
         f"- CL7 AIS/ECDIS handoff Seal: {advertised_url()}/cl7-handoff",
         f"- Stair (occupied egress — we will not weld): {advertised_url()}/stair",
         f"- DSP Reject (§ 202.1104 14-day report): {advertised_url()}/dsp-reject",
@@ -9495,6 +9544,23 @@ def openapi_full():
                 "/v1/chips/check": {
                     "post": {
                         "summary": "CHIPS routing number or name. Direct participant is ON LIST. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/file.json": {
+                    "get": {
+                        "summary": "Desk file head. One paste across the live hashed books. Not a credit score."
+                    }
+                },
+                "/v1/file": {
+                    "get": {
+                        "summary": "Desk file lookup ?q=0002. Each book answers. Ambiguous is HALT. Off a book is not a pass.",
+                        "security": [],
+                    }
+                },
+                "/v1/file/check": {
+                    "post": {
+                        "summary": "One paste, every live book, one receipt. Not a credit score.",
                         "security": [],
                     }
                 },

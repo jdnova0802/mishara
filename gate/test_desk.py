@@ -1,0 +1,86 @@
+"""Desk file — one paste, every live book, not a credit score."""
+from __future__ import annotations
+
+import os
+import sys
+import tempfile
+import unittest
+
+os.environ.setdefault("GATE_DEV_MODE", "1")
+os.environ.setdefault("GATE_SECRET_KEY", "test-secret")
+os.environ["GATE_DB_PATH"] = os.path.join(tempfile.gettempdir(), "gate-test-file.db")
+os.environ.pop("RENDER_EXTERNAL_URL", None)
+os.environ.pop("RENDER_EXTERNAL_HOSTNAME", None)
+
+if os.path.exists(os.environ["GATE_DB_PATH"]):
+    os.remove(os.environ["GATE_DB_PATH"])
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import app as app_mod  # noqa: E402
+import desk  # noqa: E402
+
+
+def _row(body: dict, book: str) -> dict:
+    return next(r for r in body["rows"] if r["book"] == book)
+
+
+class DeskTests(unittest.TestCase):
+    def setUp(self):
+        self.client = app_mod.app.test_client()
+
+    def test_head_lists_nine_books(self):
+        r = self.client.get("/.well-known/file.json")
+        self.assertEqual(r.status_code, 200)
+        data = r.get_json()
+        self.assertEqual(data["spec"], "gate-file-v1")
+        self.assertEqual(len(data["books"]), 9)
+        self.assertIn("chips", data["books"])
+        sm = self.client.get("/sitemap.xml").get_data(as_text=True)
+        self.assertIn("/file", sm)
+
+    def test_jpm_chips_and_gsib_on_fail_not_on_book(self):
+        by_id = desk.lookup("0002")
+        self.assertEqual(_row(by_id, "chips")["word"], "ON LIST")
+        self.assertEqual(_row(by_id, "gsib")["word"], "NOT ON BOOK")
+        self.assertEqual(_row(by_id, "fail")["word"], "NOT ON BOOK")
+        named = desk.lookup("JPMorgan")
+        self.assertEqual(_row(named, "chips")["word"], "ON LIST")
+        self.assertEqual(_row(named, "gsib")["word"], "ON LIST")
+        self.assertEqual(_row(named, "jdx")["word"], "NOT ON BOOK")
+        self.assertEqual(_row(named, "pdeal")["word"], "ON LIST")
+
+    def test_jefferies_dealer_not_chips(self):
+        body = desk.lookup("Jefferies")
+        self.assertEqual(_row(body, "pdeal")["word"], "ON LIST")
+        self.assertEqual(_row(body, "chips")["word"], "NOT ON BOOK")
+        self.assertEqual(_row(body, "gsib")["word"], "NOT ON BOOK")
+
+    def test_deutsche_chips_ambiguous_halts_file(self):
+        r = self.client.get("/v1/file?q=Deutsche")
+        self.assertEqual(r.status_code, 200)
+        body = r.get_json()
+        self.assertEqual(body["word"], "HALT")
+        self.assertEqual(_row(body, "chips")["word"], "HALT")
+
+    def test_html_is_a_check_not_a_pitch(self):
+        text = self.client.get("/file").get_data(as_text=True)
+        self.assertIn("Paste the name or number once", text)
+        self.assertNotIn("Stripe", text)
+        self.assertNotIn("Book Bind Room", text)
+
+    def test_result_offers_bind_room_and_receipt(self):
+        html = self.client.get("/file?q=0002").get_data(as_text=True)
+        self.assertIn("CHIPS HVPS", html)
+        self.assertIn("ON LIST", html)
+        self.assertIn("Book Bind Room · $1,750", html)
+        body = self.client.post("/v1/file/check", json={"q": "0002"}).get_json()
+        self.assertTrue(body.get("event_id"))
+        self.assertTrue(body.get("receipt_hash"))
+        self.assertEqual(len(body["rows"]), 9)
+
+
+if __name__ == "__main__":
+    unittest.main()
