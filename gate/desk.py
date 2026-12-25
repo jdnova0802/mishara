@@ -12,7 +12,7 @@ from typing import Any
 SPEC = "gate-file-v1"
 SCOPE = (
     "One paste against the live hashed books: QUSFI, CRIN, JDX, IID, G-SIB, "
-    "IRES, NY Fed primary dealers, FDIC failed banks, CHIPS, CHAPS, Basel 0% MDBs, QUSFI control tree, GLEIF ultimate parent, FDIC vs GLEIF parent mismatch. Each row is that "
+    "IRES, NY Fed primary dealers, FDIC failed banks, CHIPS, CHAPS, Basel 0% MDBs, QUSFI control tree, GLEIF ultimate parent, FDIC vs GLEIF parent mismatch, CHIPS vs FDIC failed, QUSFI vs keep pulse. Each row is that "
     "book's word. Ambiguous is HALT, not a pick-list. Unmatched is NOT ON BOOK, "
     "not a finding that the name is safe. Not a credit score."
 )
@@ -44,6 +44,8 @@ BOOKS: tuple[tuple[str, str, str], ...] = (
     ("tree", "QUSFI control tree", "/tree"),
     ("parent", "GLEIF ultimate parent", "/parent"),
     ("mismatch", "FDIC vs GLEIF parent", "/mismatch"),
+    ("conflict", "CHIPS vs FDIC failed", "/conflict"),
+    ("stale", "QUSFI vs keep pulse", "/stale"),
 )
 
 
@@ -52,6 +54,7 @@ def _load(name: str):
         from gate import (
             chaps,
             chips,
+            conflict,
             crin,
             fail,
             gsib,
@@ -63,11 +66,13 @@ def _load(name: str):
             pdeal,
             parent,
             qusfi,
+            stale,
             tree,
         )
     except ImportError:
         import chaps
         import chips
+        import conflict
         import crin
         import fail
         import gsib
@@ -79,6 +84,7 @@ def _load(name: str):
         import pdeal
         import parent
         import qusfi
+        import stale
         import tree
     return {
         "qusfi": qusfi,
@@ -95,6 +101,8 @@ def _load(name: str):
         "tree": tree,
         "parent": parent,
         "mismatch": mismatch,
+        "conflict": conflict,
+        "stale": stale,
     }[name]
 
 
@@ -123,7 +131,20 @@ def _row_word(found: dict[str, Any]) -> str:
     word = str(found.get("word") or "")
     if word == "OFF LIST":
         return "OFF LIST"
-    if word in {"ON LIST", "ON TREE", "ON PARENT", "MATCH", "MISMATCH", "HALT", "NOT ON BOOK"}:
+    if word in {
+        "ON LIST",
+        "ON TREE",
+        "ON PARENT",
+        "MATCH",
+        "MISMATCH",
+        "CLEAR",
+        "CONFLICT",
+        "CURRENT",
+        "STALE",
+        "UNPROBED",
+        "HALT",
+        "NOT ON BOOK",
+    }:
         return word
     if found.get("halt"):
         return "HALT"
@@ -135,7 +156,7 @@ def _row_word(found: dict[str, Any]) -> str:
 
 
 def _row_halt(word: str) -> bool:
-    return word in {"HALT", "OFF LIST", "MISMATCH"}
+    return word in {"HALT", "OFF LIST", "MISMATCH", "CONFLICT", "STALE"}
 
 
 def lookup(ident: str) -> dict[str, Any]:
@@ -160,7 +181,7 @@ def lookup(ident: str) -> dict[str, Any]:
         halt = _row_halt(word)
         if halt:
             halt_n += 1
-        if word in {"ON LIST", "ON TREE", "ON PARENT", "MATCH"}:
+        if word in {"ON LIST", "ON TREE", "ON PARENT", "MATCH", "CLEAR", "CURRENT", "UNPROBED"}:
             on_n += 1
         inst = found.get("institution") or {}
         body["rows"].append(
