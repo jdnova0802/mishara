@@ -20,6 +20,16 @@ PRIOR_AS_OF = "2025-12-31"
 CLAIM_ABA_CHECKSUM = (
     "ABA check digit failed (weights 3-7-1). That is a typo, not a list word."
 )
+CLAIM_LEI_CHECKSUM = (
+    "LEI check digit failed (ISO 17442 mod 97-10). That is a typo, not a list word."
+)
+CLAIM_EVERGREEN = (
+    "Model 786 §13 requires a term of at least one year and an evergreen clause "
+    "with at least 30 days' written notice before expiry or non-renewal. "
+    "A shorter window is HALT. This is the face of the letter, not a list date."
+)
+PART4_CAP = 40
+PART4_SPEC = "gate-qusfi-part4-v1"
 CCB_NY_ABA = "26014685"
 BOC_NY_ABA = "26003269"
 ABC_NY_ABA = "133951245"
@@ -314,11 +324,27 @@ def aba_check_digit_ok(raw: str) -> bool | None:
     return total % 10 == 0
 
 
+def lei_check_digit_ok(raw: str) -> bool | None:
+    """ISO 17442: 20-char LEI, letters A=10..Z=35, whole number mod 97 equals 1."""
+    text = (raw or "").strip().upper().replace(" ", "").replace("-", "")
+    if not re.fullmatch(r"[A-Z0-9]{20}", text):
+        return None
+    digits = "".join(str(ord(ch) - 55) if ch.isalpha() else ch for ch in text)
+    return int(digits) % 97 == 1
+
+
 def _checksum_fail(raw: str) -> dict[str, Any] | None:
     if aba_check_digit_ok(raw) is False:
         return {
             "match": "unmatched",
             "reason": CLAIM_ABA_CHECKSUM,
+            "not_a_score": True,
+            "checksum": False,
+        }
+    if lei_check_digit_ok(raw) is False:
+        return {
+            "match": "unmatched",
+            "reason": CLAIM_LEI_CHECKSUM,
             "not_a_score": True,
             "checksum": False,
         }
@@ -493,6 +519,8 @@ def head(public_url: str = "") -> dict[str, Any]:
             "lookup": f"{base}/v1/qusfi" if base else "/v1/qusfi",
             "page": f"{base}/qusfi" if base else "/qusfi",
             "check": f"{base}/v1/qusfi/check" if base else "/v1/qusfi/check",
+            "part4": f"{base}/v1/qusfi/part4" if base else "/v1/qusfi/part4",
+            "receipt_json": f"{base}/v1/qusfi/receipt.json" if base else "/v1/qusfi/receipt.json",
             "diff": f"{base}/v1/qusfi/diff" if base else "/v1/qusfi/diff",
             "watch": f"{base}/watch/qusfi.py" if base else "/watch/qusfi.py",
         },
@@ -589,6 +617,12 @@ def _field_to_aba(raw: str) -> tuple[str, dict[str, Any] | None]:
         if failed:
             return "", failed
         return compact, None
+    lei = compact.upper()
+    if re.fullmatch(r"[A-Z0-9]{20}", lei):
+        failed = _checksum_fail(lei)
+        if failed:
+            return "", failed
+        return lei, None
     if not text:
         return "", None
     resolved = resolve_name(text)
@@ -624,16 +658,49 @@ def _apply_html_channel(out: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def public_box(q: str = "", confirmer: str = "", channel: str = "") -> dict[str, Any]:
+def evergreen_short(raw: str) -> bool:
+    text = (raw or "").strip().lower()
+    if not text:
+        return False
+    if text in {"ok", "30", "60", "90", "ge30", "evergreen_ok"}:
+        return False
+    if text in {"short", "lt30", "7", "15", "0", "none", "missing"}:
+        return True
+    try:
+        return int(text) < 30
+    except ValueError:
+        return False
+
+
+def _apply_evergreen(out: dict[str, Any]) -> dict[str, Any]:
+    if not out.get("ran") or not evergreen_short(str(out.get("evergreen") or "")):
+        return out
+    result = out.get("result") if isinstance(out.get("result"), dict) else {}
+    result["list_word"] = result.get("list_word") or out.get("word")
+    result["reason"] = CLAIM_EVERGREEN
+    result["evergreen"] = out.get("evergreen")
+    out["result"] = result
+    out["word"] = "HALT"
+    return out
+
+
+def public_box(
+    q: str = "",
+    confirmer: str = "",
+    channel: str = "",
+    evergreen: str = "",
+) -> dict[str, Any]:
     """HTML mouth: paste a Schedule F / LOC bank. No login. Not a score."""
     q = (q or "").strip()
     confirmer = (confirmer or "").strip()
     channel = (channel or "").strip().lower()
+    evergreen = (evergreen or "").strip().lower()
     out: dict[str, Any] = {
         "spec": SPEC,
         "q": q,
         "confirmer_q": confirmer,
         "channel": channel,
+        "evergreen": evergreen,
         "ran": bool(q),
         "word": None,
         "result": None,
@@ -657,7 +724,7 @@ def public_box(q: str = "", confirmer: str = "", channel: str = "") -> dict[str,
             "name_resolve": confirmer_resolved,
             "not_a_score": True,
         }
-        return _apply_html_channel(out)
+        return _apply_evergreen(_apply_html_channel(out))
     if not ident:
         out["word"] = "HALT"
         out["result"] = {
@@ -666,7 +733,7 @@ def public_box(q: str = "", confirmer: str = "", channel: str = "") -> dict[str,
             "name_resolve": issuer_resolved,
             "not_a_score": True,
         }
-        return _apply_html_channel(out)
+        return _apply_evergreen(_apply_html_channel(out))
     found = lookup(ident, confirmer=conf_ident or None)
     if issuer_resolved:
         found["name_resolve"] = issuer_resolved
@@ -682,7 +749,7 @@ def public_box(q: str = "", confirmer: str = "", channel: str = "") -> dict[str,
         out["word"] = "OFF LIST"
     else:
         out["word"] = "HALT"
-    return _apply_html_channel(out)
+    return _apply_evergreen(_apply_html_channel(out))
 
 
 def lookup(ident: str, confirmer: str | None = None, name: str | None = None) -> dict[str, Any]:
@@ -777,13 +844,15 @@ def check(body: dict[str, Any]) -> dict[str, Any]:
         "lloyds_y5410": lloyds_confirm(body),
     }
     if issuer_resolved and issuer_resolved.get("checksum") is False:
-        extra["claim"] = CLAIM_ABA_CHECKSUM
+        claim = issuer_resolved.get("reason") or CLAIM_ABA_CHECKSUM
+        extra["claim"] = claim
         extra["not_a_score"] = True
-        return _halt(CLAIM_ABA_CHECKSUM, extra)
+        return _halt(claim, extra)
     if confirmer_resolved and confirmer_resolved.get("checksum") is False:
-        extra["claim"] = CLAIM_ABA_CHECKSUM
+        claim = confirmer_resolved.get("reason") or CLAIM_ABA_CHECKSUM
         extra["not_a_score"] = True
-        return _halt(CLAIM_ABA_CHECKSUM, extra)
+        extra["claim"] = claim
+        return _halt(claim, extra)
     if issuer_resolved and (
         issuer_resolved.get("conflict")
         or issuer_resolved.get("match") in {"ambiguous", "unmatched"}
@@ -809,6 +878,10 @@ def check(body: dict[str, Any]) -> dict[str, Any]:
             "still does not make an off-list issuer qualified for the next renewal.",
             extra,
         )
+    if evergreen_short(str(body.get("evergreen") or body.get("evergreen_notice") or "")):
+        extra["evergreen"] = body.get("evergreen") or body.get("evergreen_notice")
+        extra["claim"] = CLAIM_EVERGREEN
+        return _halt(CLAIM_EVERGREEN, extra)
     if via is None and (not event or event in RENEWAL_EVENTS):
         claim = CLAIM_NEITHER if confirmer.get("named") else CLAIM_OFF_LIST
         extra["claim"] = claim
@@ -849,6 +922,105 @@ def check(body: dict[str, Any]) -> dict[str, Any]:
     return _apply_y5410(extra)
 
 
+def parse_part4_rows(raw: str) -> list[dict[str, Any]]:
+    """Schedule F Part 4 paste. ABA / name / amount. Not a PDF. Cap PART4_CAP."""
+    rows: list[dict[str, Any]] = []
+    for line_no, line in enumerate((raw or "").splitlines(), 1):
+        text = line.strip()
+        if not text:
+            continue
+        low = text.lower()
+        if low.startswith("aba") or low.startswith("issuing") or "routing number" in low:
+            continue
+        parts = [p.strip().strip('"') for p in re.split(r"[\t,;|]+", text) if p.strip()]
+        aba = ""
+        name = ""
+        amount = ""
+        code = ""
+        if len(parts) >= 5 and parts[2].replace("-", "").replace(" ", "").isdigit():
+            code, aba, name, amount = parts[1], parts[2], parts[3], parts[4]
+        elif len(parts) >= 3 and parts[0].replace("-", "").replace(" ", "").isdigit():
+            aba, name, amount = parts[0], parts[1], parts[2]
+        elif len(parts) == 2:
+            aba, name = parts[0], parts[1]
+        else:
+            aba = parts[0] if parts else text
+        rows.append(
+            {
+                "line": line_no,
+                "aba": aba,
+                "name": name,
+                "amount": amount,
+                "loc_code": code,
+            }
+        )
+        if len(rows) >= PART4_CAP:
+            break
+    return rows
+
+
+def part4_book(raw: str, *, channel: str = "", evergreen: str = "") -> dict[str, Any]:
+    """Row HALTs on a Part 4 extract. One book word. No letter file."""
+    parsed = parse_part4_rows(raw)
+    rows_out: list[dict[str, Any]] = []
+    halt_n = 0
+    for row in parsed:
+        q = row["aba"] or row["name"]
+        box = public_box(q, "", channel, evergreen)
+        word = box.get("word") or "HALT"
+        result = box.get("result") if isinstance(box.get("result"), dict) else {}
+        reason = None
+        if isinstance(result, dict):
+            reason = result.get("reason") or result.get("claim")
+        if word in {"HALT", "OFF LIST"}:
+            halt_n += 1
+            word = "HALT"
+        rows_out.append(
+            {
+                "line": row["line"],
+                "q": q,
+                "id": result.get("id") if isinstance(result, dict) else None,
+                "word": word,
+                "reason": reason,
+                "amount": row.get("amount") or None,
+            }
+        )
+    word = "HALT" if halt_n else ("ON LIST" if rows_out else None)
+    return {
+        "spec": PART4_SPEC,
+        "q": "",
+        "confirmer_q": "",
+        "part4": raw,
+        "ran": bool(rows_out),
+        "word": word,
+        "halt": word == "HALT",
+        "row_count": len(rows_out),
+        "halt_count": halt_n,
+        "capped_at": PART4_CAP,
+        "rows": rows_out,
+        "channel": channel or None,
+        "evergreen": evergreen or None,
+        "not_a_pdf": True,
+        "current_as_of": CURRENT_AS_OF,
+        "prior_as_of": PRIOR_AS_OF,
+        "result": {
+            "reason": (
+                f"{halt_n} HALT of {len(rows_out)} Part 4 rows. "
+                "Off the current list cannot support surplus credit on the next renewal. "
+                "This is a paste, not a PDF."
+            )
+            if halt_n
+            else None,
+            "claim": None,
+        },
+        "scope": SCOPE,
+        "grandfather": GRANDFATHER,
+        "name_rule": NAME_RESOLVE,
+        "blank_confirmer": BLANK_CONFIRMER,
+        "their_production": False,
+    }
+
+
 def stamp_receipt(body: dict[str, Any], *, public_url: str) -> dict[str, Any]:
     """Signed HALT/ON LIST/CLEAR on the click. No letter upload. ABA is the public book id."""
     word = body.get("word")
@@ -879,6 +1051,11 @@ def stamp_receipt(body: dict[str, Any], *, public_url: str) -> dict[str, Any]:
         row = {}
     body["event_id"] = event_id
     body["verify_url"] = verify
+    body["receipt_json"] = (
+        f"{base}/v1/qusfi/receipt.json?event_id={event_id}"
+        if base
+        else f"/v1/qusfi/receipt.json?event_id={event_id}"
+    )
     body["receipt_hash"] = row.get("receipt_hash")
     body["receipt_signature"] = row.get("receipt_signature")
     return body

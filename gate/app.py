@@ -2783,13 +2783,23 @@ def finding_ccb_page():
     return render_template("finding_ccb.html", finding=_finding_ccb().publish())
 
 
-@app.route("/qusfi")
+@app.route("/qusfi", methods=["GET", "POST"])
 def qusfi_page():
     qusfi_mod = _qusfi()
+    if request.method == "POST" and (request.form.get("part4") or "").strip():
+        box = qusfi_mod.part4_book(
+            request.form.get("part4") or "",
+            channel=request.form.get("channel") or "",
+            evergreen=request.form.get("evergreen") or "",
+        )
+        if box.get("ran") and box.get("word"):
+            box = qusfi_mod.stamp_receipt(box, public_url=advertised_url())
+        return render_template("qusfi.html", box=box)
     box = qusfi_mod.public_box(
         request.args.get("q") or "",
         request.args.get("confirmer") or "",
         request.args.get("channel") or "",
+        request.args.get("evergreen") or "",
     )
     if box.get("ran") and box.get("word"):
         box = qusfi_mod.stamp_receipt(box, public_url=advertised_url())
@@ -2824,6 +2834,38 @@ def qusfi_check():
     if body.get("word"):
         body = _qusfi().stamp_receipt(body, public_url=advertised_url())
     return jsonify(body)
+
+
+@app.route("/v1/qusfi/part4", methods=["POST"])
+def qusfi_part4():
+    payload = request.get_json(silent=True) or {}
+    raw = payload.get("text") or payload.get("part4") or ""
+    body = _qusfi().part4_book(
+        str(raw),
+        channel=str(payload.get("confirmation_channel") or payload.get("channel") or ""),
+        evergreen=str(payload.get("evergreen") or ""),
+    )
+    if body.get("ran") and body.get("word"):
+        body = _qusfi().stamp_receipt(body, public_url=advertised_url())
+    return jsonify(body)
+
+
+@app.route("/v1/qusfi/receipt.json")
+def qusfi_receipt_json():
+    event_id = (request.args.get("event_id") or "").strip()
+    if not event_id:
+        return jsonify({"error": "event_id_required"}), 400
+    row = db.get_bind_event(event_id)
+    if not row:
+        return jsonify({"error": "not_found"}), 404
+    try:
+        from gate import receipt as receipt_mod
+    except ImportError:
+        import receipt as receipt_mod
+    payload = receipt_mod.receipt_to_public_payload(
+        receipt_row=row, public_url=advertised_url()
+    )
+    return jsonify(payload)
 
 
 @app.route("/v1/rail-truth")
