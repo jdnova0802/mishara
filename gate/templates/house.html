@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}This desk's house — names you will take{% endblock %}
+{% block meta %}
+<meta name="description" content="Your seat. Put unique QUSFI issuers on this desk. A name on QUSFI but not on this house is HALT here. Not a credit score. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">This desk · hashed house · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Names this desk will take</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">Not another public list. This seat is yours. Put a unique QUSFI ON LIST issuer on it. A check that is on QUSFI but not on this house is HALT for this desk. Empty house is HALT when you check. Bookmark the URL. Not a credit score. Not an OFAC screen.</p>
+
+  {% if box.seat %}
+  <p style="color: var(--muted); font-size: 0.85rem; word-break: break-all;">Seat <code>{{ box.seat }}</code></p>
+
+  {% if box.house %}
+  <ul class="check-list">
+    {% for row in box.house %}
+    <li>{{ row.name }} · {{ row.id }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <form method="get" action="{{ url_for('house_page') }}" style="margin: 1.5rem 0;">
+    <input type="hidden" name="seat" value="{{ box.seat }}">
+    <input type="hidden" name="action" value="put">
+    <label for="putq" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Put on this desk</label>
+    <input id="putq" name="q" value="{% if box.action == 'put' %}{{ box.q }}{% endif %}" required autocomplete="off" placeholder="JPMorgan" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Put on this desk</button>
+  </form>
+
+  <form method="get" action="{{ url_for('house_page') }}" style="margin: 1.5rem 0;">
+    <input type="hidden" name="seat" value="{{ box.seat }}">
+    <input type="hidden" name="action" value="check">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Check this desk</label>
+    <input id="q" name="q" value="{% if box.action != 'put' %}{{ box.q }}{% endif %}" required autocomplete="off" placeholder="Citibank" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Check this desk</button>
+  </form>
+  {% endif %}
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }}{% if box.seat %} · this seat{% endif %}</p>
+    {% if box.result.claim or box.claim %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% endif %}
+    {% if box.result.institution %}
+    <p style="color: var(--muted); font-size: 0.9rem;">{{ box.result.institution.name }}</p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>Eight names max. QUSFI remains the LOC issuer book. This house is only the names this desk will take.</li>
+    <li>Not a fraud finding. Not a credit score. Does not rate the name.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('qusfi_page') }}">QUSFI LOC check</a>.
+    <a href="{{ url_for('file_page') }}">Desk file</a>.
+    <a href="{{ url_for('mdb_page') }}">0% MDBs</a>.
+    <a href="/.well-known/house.json">Signed head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}
