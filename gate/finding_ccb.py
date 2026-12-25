@@ -38,7 +38,7 @@ def _core() -> dict[str, Any]:
         "finding": (
             "On the NAIC SVO List of Qualified U.S. Financial Institutions dated "
             "2025-12-31, ABA 26014685 (China Construction Bank Corporation, New York) "
-            "appears. On the list dated 2026-09-30, it does not. The next evergreen, "
+            "appears. On the lists dated 2026-09-30 and 2026-11-30, it does not. The next evergreen, "
             "renewal, extension, modification, or amendment cannot treat that issuer "
             "as qualified for surplus credit. A letter issued while the issuer was "
             "on the list is not automatically dead."

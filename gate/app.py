@@ -2785,11 +2785,14 @@ def finding_ccb_page():
 
 @app.route("/qusfi")
 def qusfi_page():
-    box = _qusfi().public_box(
+    qusfi_mod = _qusfi()
+    box = qusfi_mod.public_box(
         request.args.get("q") or "",
         request.args.get("confirmer") or "",
         request.args.get("channel") or "",
     )
+    if box.get("ran") and box.get("word"):
+        box = qusfi_mod.stamp_receipt(box, public_url=advertised_url())
     return render_template("qusfi.html", box=box)
 
 
@@ -2817,7 +2820,10 @@ def qusfi_diff():
 @app.route("/v1/qusfi/check", methods=["POST"])
 def qusfi_check():
     payload = request.get_json(silent=True) or {}
-    return jsonify(_qusfi().check(payload))
+    body = _qusfi().check(payload)
+    if body.get("word"):
+        body = _qusfi().stamp_receipt(body, public_url=advertised_url())
+    return jsonify(body)
 
 
 @app.route("/v1/rail-truth")
@@ -7682,6 +7688,7 @@ def bind_room_checkout():
         mode="payment",
         customer_email=email,
         line_items=[{"price": STRIPE_BIND_ROOM_PRICE_ID, "quantity": 1}],
+        payment_method_types=["card", "us_bank_account"],
         success_url=f"{advertised_url()}/install/success?session_id={{CHECKOUT_SESSION_ID}}",
         cancel_url=f"{advertised_url()}/bind-room?canceled=1",
         metadata={"product": "bind_room", "contact_email": email},

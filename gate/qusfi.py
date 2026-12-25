@@ -15,8 +15,11 @@ from datetime import date
 from typing import Any
 
 SPEC = "gate-qusfi-v1"
-CURRENT_AS_OF = "2026-09-30"
+CURRENT_AS_OF = "2026-11-30"
 PRIOR_AS_OF = "2025-12-31"
+CLAIM_ABA_CHECKSUM = (
+    "ABA check digit failed (weights 3-7-1). That is a typo, not a list word."
+)
 CCB_NY_ABA = "26014685"
 BOC_NY_ABA = "26003269"
 ABC_NY_ABA = "133951245"
@@ -301,6 +304,27 @@ def normalize_id(raw: str) -> str:
     return text
 
 
+def aba_check_digit_ok(raw: str) -> bool | None:
+    """Nine-digit ABA uses weights 3-7-1. Shorter ids and LEIs skip. False = typo."""
+    compact = (raw or "").strip().replace("-", "").replace(" ", "")
+    if not compact.isdigit() or len(compact) != 9:
+        return None
+    weights = (3, 7, 1, 3, 7, 1, 3, 7, 1)
+    total = sum(int(digit) * weight for digit, weight in zip(compact, weights))
+    return total % 10 == 0
+
+
+def _checksum_fail(raw: str) -> dict[str, Any] | None:
+    if aba_check_digit_ok(raw) is False:
+        return {
+            "match": "unmatched",
+            "reason": CLAIM_ABA_CHECKSUM,
+            "not_a_score": True,
+            "checksum": False,
+        }
+    return None
+
+
 def _name_tokens(raw: str) -> list[str]:
     parts = re.sub(r"[^A-Z0-9]+", " ", (raw or "").upper()).split()
     return [p for p in parts if p not in _NAME_SKIP]
@@ -374,7 +398,11 @@ def resolve_name(raw: str | None) -> dict[str, Any]:
 
 
 def _ident_from_body(body: dict[str, Any]) -> tuple[str, dict[str, Any] | None]:
-    ident = normalize_id(str(body.get("aba") or body.get("id") or ""))
+    raw_aba = str(body.get("aba") or body.get("id") or "")
+    failed = _checksum_fail(raw_aba)
+    if failed:
+        return "", failed
+    ident = normalize_id(raw_aba)
     name = str(body.get("issuer_name") or body.get("name") or "").strip()
     resolved = resolve_name(name) if name else None
     if ident and resolved and resolved.get("match") == "unique" and resolved.get("id") != ident:
@@ -386,6 +414,9 @@ def _ident_from_body(body: dict[str, Any]) -> tuple[str, dict[str, Any] | None]:
 
 def _confirmer_from_body(body: dict[str, Any]) -> tuple[str, dict[str, Any] | None]:
     raw = str(body.get("confirmer_aba") or "").strip()
+    failed = _checksum_fail(raw) or _checksum_fail(str(body.get("confirmer") or ""))
+    if failed:
+        return "", failed
     if not raw and str(body.get("confirmer") or "").strip().replace("-", "").replace(" ", "").isdigit():
         raw = str(body.get("confirmer") or "")
     name = str(body.get("confirmer_name") or "").strip()
@@ -554,6 +585,9 @@ def _field_to_aba(raw: str) -> tuple[str, dict[str, Any] | None]:
     text = (raw or "").strip()
     compact = text.replace("-", "").replace(" ", "")
     if compact.isdigit() and len(compact) >= 6:
+        failed = _checksum_fail(compact)
+        if failed:
+            return "", failed
         return compact, None
     if not text:
         return "", None
@@ -628,7 +662,7 @@ def public_box(q: str = "", confirmer: str = "", channel: str = "") -> dict[str,
         out["word"] = "HALT"
         out["result"] = {
             "error": (issuer_resolved or {}).get("match") or "unmatched",
-            "reason": CLAIM_NAME,
+            "reason": (issuer_resolved or {}).get("reason") or CLAIM_NAME,
             "name_resolve": issuer_resolved,
             "not_a_score": True,
         }
@@ -742,6 +776,14 @@ def check(body: dict[str, Any]) -> dict[str, Any]:
         "clocks": clocks(),
         "lloyds_y5410": lloyds_confirm(body),
     }
+    if issuer_resolved and issuer_resolved.get("checksum") is False:
+        extra["claim"] = CLAIM_ABA_CHECKSUM
+        extra["not_a_score"] = True
+        return _halt(CLAIM_ABA_CHECKSUM, extra)
+    if confirmer_resolved and confirmer_resolved.get("checksum") is False:
+        extra["claim"] = CLAIM_ABA_CHECKSUM
+        extra["not_a_score"] = True
+        return _halt(CLAIM_ABA_CHECKSUM, extra)
     if issuer_resolved and (
         issuer_resolved.get("conflict")
         or issuer_resolved.get("match") in {"ambiguous", "unmatched"}
@@ -805,3 +847,38 @@ def check(body: dict[str, Any]) -> dict[str, Any]:
     extra["scope"] = SCOPE
     extra["their_production"] = False
     return _apply_y5410(extra)
+
+
+def stamp_receipt(body: dict[str, Any], *, public_url: str) -> dict[str, Any]:
+    """Signed HALT/ON LIST/CLEAR on the click. No letter upload. ABA is the public book id."""
+    word = body.get("word")
+    if not word:
+        return body
+    try:
+        from gate import db as db_mod
+    except ImportError:
+        import db as db_mod
+    base = (public_url or "").rstrip("/")
+    event_id = db_mod.record_bind_event(
+        fuse_id="fuse_qusfi",
+        decision=str(word),
+        job_id=str(body.get("id") or (body.get("result") or {}).get("id") or "qusfi"),
+        acted=False,
+        hop={
+            "state": str(word),
+            "halt": word == "HALT" or bool(body.get("halt")),
+            "verdict": word,
+            "list_as_of": CURRENT_AS_OF,
+            "channel": body.get("channel") or body.get("confirmation_channel"),
+        },
+    )
+    verify = f"{base}/v1/verify?event_id={event_id}" if base else f"/v1/verify?event_id={event_id}"
+    try:
+        row = db_mod.get_bind_event(event_id) or {}
+    except Exception:
+        row = {}
+    body["event_id"] = event_id
+    body["verify_url"] = verify
+    body["receipt_hash"] = row.get("receipt_hash")
+    body["receipt_signature"] = row.get("receipt_signature")
+    return body
