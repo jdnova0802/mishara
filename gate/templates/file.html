@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Desk file — paste once across the live books{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste a name or number once. Each hashed book answers. Ambiguous is HALT. Off a book is not a pass. Not a credit score. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · desk file · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the name or number once</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">QUSFI, CRIN, JDX, IID, G-SIB, IRES, NY Fed dealers, FDIC failed banks, CHIPS. Each row is that book's word. Ambiguous is HALT, not a pick-list. NOT ON BOOK is not a pass. Not a credit score.</p>
+
+  <form method="get" action="{{ url_for('file_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Name, ABA, CHIPS number, or cert</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="0002 or Mashreq or Jefferies" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Check the books</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }}{% if box.result.halt_rows is defined %} · {{ box.result.halt_rows }} halt rows · {{ box.result.on_list_rows }} on list{% endif %}</p>
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    <table style="width:100%; font-size: 0.9rem; border-collapse: collapse;">
+      {% for row in box.rows %}
+      <tr>
+        <td style="padding: 0.35rem 0; border-top: 1px solid var(--border);"><a href="{{ row.path }}?q={{ box.q|urlencode }}">{{ row.label }}</a></td>
+        <td style="padding: 0.35rem 0; border-top: 1px solid var(--border); text-align: right;">{{ row.word }}{% if row.as_of %} · {{ row.as_of }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;"><a href="{{ url_for('file_lookup', q=box.q) }}">JSON</a></p>
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>FILE means no row halted. It is not a green light. Read the grid.</li>
+    <li>Not a fraud finding. Not a credit score. Does not rate the name.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('qusfi_page') }}">QUSFI</a>.
+    <a href="{{ url_for('chips_page') }}">CHIPS</a>.
+    <a href="{{ url_for('pdeal_page') }}">primary dealers</a>.
+    <a href="{{ url_for('fail_page') }}">failed banks</a>.
+    <a href="/.well-known/file.json">Signed list head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}
