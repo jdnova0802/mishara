@@ -7,7 +7,7 @@
 <section class="container section" style="max-width: 40rem;">
   <p class="museum-flag">Public check · desk file · Demond Davis, Nisaba LLC · no login</p>
   <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the name or number once</h1>
-  <p style="margin: 1rem 0; line-height: 1.5;">QUSFI, CRIN, JDX, IID, G-SIB, IRES, NY Fed dealers, FDIC failed banks, CHIPS, CHAPS, Basel 0% MDBs. Each row is that book's word. Ambiguous is HALT, not a pick-list. NOT ON BOOK is not a pass. Not a credit score.</p>
+  <p style="margin: 1rem 0; line-height: 1.5;">One paste against the live hashed books. Each row is that book's word. Ambiguous is HALT, not a pick-list. NOT ON BOOK is not a pass. Not a credit score.</p>
 
   <form method="get" action="{{ url_for('file_page') }}" style="margin: 1.5rem 0;">
     <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Name, ABA, CHIPS number, or cert</label>
@@ -19,11 +19,11 @@
   <div class="card" style="margin: 1.25rem 0;">
     <p class="museum-flag">{{ box.word }}{% if box.result.halt_rows is defined %} · {{ box.result.halt_rows }} halt rows · {{ box.result.on_list_rows }} on list{% endif %}</p>
     <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
-    <table style="width:100%; font-size: 0.9rem; border-collapse: collapse;">
+    <table class="desk-file">
       {% for row in box.rows %}
       <tr>
-        <td style="padding: 0.35rem 0; border-top: 1px solid var(--border);"><a href="{{ row.path }}?q={{ box.q|urlencode }}">{{ row.label }}</a></td>
-        <td style="padding: 0.35rem 0; border-top: 1px solid var(--border); text-align: right;">{{ row.word }}{% if row.as_of %} · {{ row.as_of }}{% endif %}</td>
+        <td><a href="{{ row.path }}?q={{ box.q|urlencode }}">{{ row.label }}</a></td>
+        <td>{{ row.word }}{% if row.as_of %} · {{ row.as_of }}{% endif %}</td>
       </tr>
       {% endfor %}
     </table>
