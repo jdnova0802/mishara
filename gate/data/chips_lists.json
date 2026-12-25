@@ -1,0 +1,332 @@
+{
+  "spec": "gate-chips-lists-v1",
+  "as_of": "2026-09-28",
+  "title": "CHIPS network participants",
+  "scope": "The Clearing House Interbank Payments System (CHIPS) direct participants. High-value USD. A unique CHIPS routing number or name on the hashed book is ON LIST. Off the book or not unique is HALT. Not a credit score. Not a Fedwire membership check. Not a QUSFI LOC check.",
+  "sources": {
+    "page": "https://www.theclearinghouse.org/payment-systems/CHIPS/CHIPS-Participants",
+    "names_sha256": "9f44893b3a82983c55a55d3ceb7479d1fea7e8fb487aa09e27e2ec423712710d"
+  },
+  "banks": [
+    {
+      "name": "Banco Bilbao Vizcaya, S.A.",
+      "country": "Spain",
+      "chips_ids": [
+        "0184"
+      ]
+    },
+    {
+      "name": "Banco do Brasil S.A.",
+      "country": "Brazil",
+      "chips_ids": [
+        "0355"
+      ]
+    },
+    {
+      "name": "Bangkok Bank Public Company Limited",
+      "country": "Thailand",
+      "chips_ids": [
+        "0869"
+      ]
+    },
+    {
+      "name": "Bank of America, N.A.",
+      "country": "United States",
+      "chips_ids": [
+        "0959"
+      ]
+    },
+    {
+      "name": "Bank of China",
+      "country": "China",
+      "chips_ids": [
+        "0326"
+      ]
+    },
+    {
+      "name": "Bank of Communications",
+      "country": "China",
+      "chips_ids": [
+        "1262"
+      ]
+    },
+    {
+      "name": "Barclays Bank PLC",
+      "country": "England",
+      "chips_ids": [
+        "0257"
+      ]
+    },
+    {
+      "name": "BNP Paribas New York",
+      "country": "France",
+      "chips_ids": [
+        "0768"
+      ]
+    },
+    {
+      "name": "Brown Brothers Harriman & Co.",
+      "country": "United States",
+      "chips_ids": [
+        "0480"
+      ]
+    },
+    {
+      "name": "China Merchants Bank",
+      "country": "China",
+      "chips_ids": [
+        "1455"
+      ]
+    },
+    {
+      "name": "Citibank, N.A.",
+      "country": "United States",
+      "chips_ids": [
+        "0008"
+      ]
+    },
+    {
+      "name": "Commerzbank AG",
+      "country": "Germany",
+      "chips_ids": [
+        "0804"
+      ]
+    },
+    {
+      "name": "Credit Agricole Corporation and Investment Bank",
+      "country": "France",
+      "chips_ids": [
+        "0807"
+      ]
+    },
+    {
+      "name": "Deutsche Bank AG",
+      "country": "Germany",
+      "chips_ids": [
+        "0378"
+      ]
+    },
+    {
+      "name": "Deutsche Bank Trust Co Americas",
+      "country": "United States",
+      "chips_ids": [
+        "0103"
+      ]
+    },
+    {
+      "name": "Fifth Third Bank",
+      "country": "United States",
+      "chips_ids": [
+        "0031"
+      ]
+    },
+    {
+      "name": "Habib American Bank",
+      "country": "United States",
+      "chips_ids": [
+        "0736"
+      ]
+    },
+    {
+      "name": "HSBC Bank USA",
+      "country": "United States",
+      "chips_ids": [
+        "0108"
+      ]
+    },
+    {
+      "name": "Huntington Bank",
+      "country": "United States",
+      "chips_ids": [
+        "1002"
+      ]
+    },
+    {
+      "name": "Industrial and Commercial Bank of China",
+      "country": "China",
+      "chips_ids": [
+        "1459"
+      ]
+    },
+    {
+      "name": "Intesa Sanpaolo S.p.A.",
+      "country": "Italy",
+      "chips_ids": [
+        "0531"
+      ]
+    },
+    {
+      "name": "Israel Discount Bank of New York",
+      "country": "United States",
+      "chips_ids": [
+        "0976"
+      ]
+    },
+    {
+      "name": "JPMorgan Chase Bank, N.A.",
+      "country": "United States",
+      "chips_ids": [
+        "0002"
+      ]
+    },
+    {
+      "name": "KBC Bank N.V.",
+      "country": "Belgium",
+      "chips_ids": [
+        "0824"
+      ]
+    },
+    {
+      "name": "Manufacturers and Traders Trust Company",
+      "country": "United States",
+      "chips_ids": [
+        "0555"
+      ]
+    },
+    {
+      "name": "Mashreqbank psc",
+      "country": "United Arab Emirates",
+      "chips_ids": [
+        "0174"
+      ]
+    },
+    {
+      "name": "Mega Int\u2019l Commercial Bank Co.",
+      "country": "Taiwan",
+      "chips_ids": [
+        "0908"
+      ]
+    },
+    {
+      "name": "Morgan Stanley",
+      "country": "United States",
+      "chips_ids": [
+        "1463"
+      ]
+    },
+    {
+      "name": "Mizuho Bank, Ltd. \u2013 NY",
+      "country": "Japan",
+      "chips_ids": [
+        "0430"
+      ]
+    },
+    {
+      "name": "MUFG Bank, Ltd.",
+      "country": "Japan",
+      "chips_ids": [
+        "0963"
+      ]
+    },
+    {
+      "name": "The Northern Trust Company",
+      "country": "United States",
+      "chips_ids": [
+        "0112"
+      ]
+    },
+    {
+      "name": "PNC Bank",
+      "country": "United States",
+      "chips_ids": [
+        "0222"
+      ]
+    },
+    {
+      "name": "Societe Generale",
+      "country": "France",
+      "chips_ids": [
+        "0422"
+      ]
+    },
+    {
+      "name": "Standard Chartered Bank",
+      "country": "England",
+      "chips_ids": [
+        "0256"
+      ]
+    },
+    {
+      "name": "State Bank of India",
+      "country": "India",
+      "chips_ids": [
+        "0914"
+      ]
+    },
+    {
+      "name": "State Street Bank and Trust Company",
+      "country": "United States",
+      "chips_ids": [
+        "0487"
+      ]
+    },
+    {
+      "name": "Sumitomo Mitsui Banking Corporation",
+      "country": "Japan",
+      "chips_ids": [
+        "0967"
+      ]
+    },
+    {
+      "name": "The Bank of New York Mellon",
+      "country": "United States",
+      "chips_ids": [
+        "0001"
+      ]
+    },
+    {
+      "name": "Truist Bank",
+      "country": "United States",
+      "chips_ids": [
+        "0160"
+      ]
+    },
+    {
+      "name": "UBS AG",
+      "country": "Switzerland",
+      "chips_ids": [
+        "0799"
+      ]
+    },
+    {
+      "name": "Valley National Bank",
+      "country": "United States",
+      "chips_ids": [
+        "0279"
+      ]
+    },
+    {
+      "name": "Wells Fargo, N.A.",
+      "country": "United States",
+      "chips_ids": [
+        "0509",
+        "0407"
+      ]
+    }
+  ],
+  "aliases": {
+    "JPM": "JPMorgan Chase Bank, N.A.",
+    "JPMORGAN": "JPMorgan Chase Bank, N.A.",
+    "BOA": "Bank of America, N.A.",
+    "BAC": "Bank of America, N.A.",
+    "CITI": "Citibank, N.A.",
+    "BNY": "The Bank of New York Mellon",
+    "BNYMELLON": "The Bank of New York Mellon",
+    "ICBC": "Industrial and Commercial Bank of China",
+    "BBVA": "Banco Bilbao Vizcaya, S.A.",
+    "BOCOM": "Bank of Communications",
+    "MUFG": "MUFG Bank, Ltd.",
+    "SMBC": "Sumitomo Mitsui Banking Corporation",
+    "HSBC": "HSBC Bank USA",
+    "PNC": "PNC Bank",
+    "TRUIST": "Truist Bank",
+    "WELLS": "Wells Fargo, N.A.",
+    "WELLSFARGO": "Wells Fargo, N.A.",
+    "SOCGEN": "Societe Generale",
+    "MASHREQ": "Mashreqbank psc",
+    "BBH": "Brown Brothers Harriman & Co.",
+    "SBI": "State Bank of India",
+    "M&T": "Manufacturers and Traders Trust Company",
+    "MTBANK": "Manufacturers and Traders Trust Company"
+  }
+}
