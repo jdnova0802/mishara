@@ -61,6 +61,12 @@ class KeepTests(unittest.TestCase):
         health = self.client.get("/health").get_json()
         self.assertEqual(health["keep"]["spec"], "nisaba-keep-v1")
         self.assertTrue(health["keep"]["ok"])
+        self.assertEqual(data["pulse"]["current_as_of"], "2026-11-30")
+        self.assertFalse(data["pulse"]["probed"])
+        self.assertIn("QUSFI 2026-11-30", data["pulse"]["word"])
+        home = self.client.get("/qusfi").get_data(as_text=True)
+        self.assertIn("QUSFI 2026-11-30", home)
+        self.assertIn("keep.json", home)
 
 
 if __name__ == "__main__":

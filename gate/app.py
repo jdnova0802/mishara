@@ -964,6 +964,10 @@ _EMPTY_LIVE = {
     "sunday_utc": False,
     "next_mass_iso": "",
     "next_sunday_utc": "",
+    "keep_word": "",
+    "keep_as_of": "",
+    "keep_match": None,
+    "keep_probed_at": "",
 }
 
 
@@ -984,6 +988,11 @@ def public_live():
         leaves = evidence_log_mod.log_from_rows(db.with_clearance_stamps(rows))
         head = evidence_log_mod.signed_tree_head(leaves)
         root = (head.get("root_hash") or "").strip()
+        try:
+            from gate import keep as keep_mod
+        except ImportError:
+            import keep as keep_mod
+        beat = keep_mod.pulse()
         live = {
             "tree_size": int(head.get("tree_size") or 0),
             "root_hash": root,
@@ -993,6 +1002,10 @@ def public_live():
             "sunday_utc": liturgy_mod.stranger_mass(advertised_url(), rows)["sunday_utc"],
             "next_mass_iso": liturgy_mod.next_mass_start().isoformat(),
             "next_sunday_utc": liturgy_mod.next_sunday_utc(),
+            "keep_word": beat.get("word") or "",
+            "keep_as_of": beat.get("current_as_of") or "",
+            "keep_match": beat.get("pdf_match"),
+            "keep_probed_at": beat.get("probed_at") or "",
         }
     except Exception:
         live = dict(_EMPTY_LIVE)
