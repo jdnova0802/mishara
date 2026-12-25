@@ -1,0 +1,5224 @@
+{
+  "spec": "gate-fail-lists-v1",
+  "as_of": "2026-11-27",
+  "title": "FDIC Failed Bank List",
+  "scope": "FDIC list of insured banks that failed since 1 October 2000. On this book the charter is closed. That is HALT for treating the name as a living issuer. Not a credit score. Not a QUSFI LOC check. Not on this book is not a finding that the name is safe.",
+  "sources": {
+    "csv": "https://www.fdic.gov/bank-failures/download-data.csv",
+    "page": "https://www.fdic.gov/bank-failures/failed-bank-list",
+    "names_sha256": "1f661fa91839fceb060ea550af8495f409ed7051843788f464a0b64ed5cc1563"
+  },
+  "banks": [
+    {
+      "name": "United Fidelity Bank, fsb",
+      "city": "Evansville",
+      "state": "IN",
+      "cert": "29566",
+      "closed": "27-Nov-26",
+      "acquirer": "First-Citizens Bank & Trust Company",
+      "fund": "10556"
+    },
+    {
+      "name": "Nano Banc",
+      "city": "Irvine",
+      "state": "CA",
+      "cert": "58590",
+      "closed": "25-Sep-26",
+      "acquirer": "Sunwest Bank",
+      "fund": "10555"
+    },
+    {
+      "name": "Tioga-Franklin Savings Bank",
+      "city": "Philadelphia",
+      "state": "PA",
+      "cert": "33802",
+      "closed": "21-Aug-26",
+      "acquirer": "Second Federal Savings and Loan Association of Philadelphia",
+      "fund": "10554"
+    },
+    {
+      "name": "Small Business Bank",
+      "city": "Lenexa",
+      "state": "KS",
+      "cert": "25744",
+      "closed": "17-Jul-26",
+      "acquirer": "The Farmers State Bank of Oakley, Kansas",
+      "fund": "10553"
+    },
+    {
+      "name": "Kentland Federal Savings and Loan Association",
+      "city": "Kentland",
+      "state": "IN",
+      "cert": "28722",
+      "closed": "10-Jul-26",
+      "acquirer": "Kentland Bank",
+      "fund": "10552"
+    },
+    {
+      "name": "Community Bank and Trust - West Georgia",
+      "city": "LaGrange",
+      "state": "GA",
+      "cert": "25796",
+      "closed": "1-May-26",
+      "acquirer": "Anchor Bank",
+      "fund": "10551"
+    },
+    {
+      "name": "Metropolitan Capital Bank & Trust",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "57488",
+      "closed": "30-Jan-26",
+      "acquirer": "First Independence Bank",
+      "fund": "10550"
+    },
+    {
+      "name": "The Santa Anna National Bank",
+      "city": "Santa Anna",
+      "state": "TX",
+      "cert": "5520",
+      "closed": "27-Jun-25",
+      "acquirer": "Coleman County State Bank",
+      "fund": "10549"
+    },
+    {
+      "name": "Pulaski Savings Bank",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "28611",
+      "closed": "17-Jan-25",
+      "acquirer": "Millennium Bank",
+      "fund": "10548"
+    },
+    {
+      "name": "The First National Bank of Lindsay",
+      "city": "Lindsay",
+      "state": "OK",
+      "cert": "4134",
+      "closed": "18-Oct-24",
+      "acquirer": "First Bank & Trust Co.",
+      "fund": "10547"
+    },
+    {
+      "name": "Republic First Bank dba Republic Bank",
+      "city": "Philadelphia",
+      "state": "PA",
+      "cert": "27332",
+      "closed": "26-Apr-24",
+      "acquirer": "Fulton Bank, National Association",
+      "fund": "10546"
+    },
+    {
+      "name": "Citizens Bank",
+      "city": "Sac City",
+      "state": "IA",
+      "cert": "8758",
+      "closed": "3-Nov-23",
+      "acquirer": "Iowa Trust & Savings Bank",
+      "fund": "10545"
+    },
+    {
+      "name": "Heartland Tri-State Bank",
+      "city": "Elkhart",
+      "state": "KS",
+      "cert": "25851",
+      "closed": "28-Jul-23",
+      "acquirer": "Dream First Bank, N.A.",
+      "fund": "10544"
+    },
+    {
+      "name": "First Republic Bank",
+      "city": "San Francisco",
+      "state": "CA",
+      "cert": "59017",
+      "closed": "1-May-23",
+      "acquirer": "JPMorgan Chase Bank, N.A.",
+      "fund": "10543"
+    },
+    {
+      "name": "Signature Bank",
+      "city": "New York",
+      "state": "NY",
+      "cert": "57053",
+      "closed": "12-Mar-23",
+      "acquirer": "Flagstar Bank, N.A.",
+      "fund": "10540"
+    },
+    {
+      "name": "Silicon Valley Bank",
+      "city": "Santa Clara",
+      "state": "CA",
+      "cert": "24735",
+      "closed": "10-Mar-23",
+      "acquirer": "First\u2013Citizens Bank & Trust Company",
+      "fund": "10539"
+    },
+    {
+      "name": "Almena State Bank",
+      "city": "Almena",
+      "state": "KS",
+      "cert": "15426",
+      "closed": "23-Oct-20",
+      "acquirer": "Equity Bank",
+      "fund": "10538"
+    },
+    {
+      "name": "First City Bank of Florida",
+      "city": "Fort Walton Beach",
+      "state": "FL",
+      "cert": "16748",
+      "closed": "16-Oct-20",
+      "acquirer": "United Fidelity Bank, fsb",
+      "fund": "10537"
+    },
+    {
+      "name": "The First State Bank",
+      "city": "Barboursville",
+      "state": "WV",
+      "cert": "14361",
+      "closed": "3-Apr-20",
+      "acquirer": "MVB Bank, Inc.",
+      "fund": "10536"
+    },
+    {
+      "name": "Ericson State Bank",
+      "city": "Ericson",
+      "state": "NE",
+      "cert": "18265",
+      "closed": "14-Feb-20",
+      "acquirer": "Farmers and Merchants Bank",
+      "fund": "10535"
+    },
+    {
+      "name": "City National Bank of New Jersey",
+      "city": "Newark",
+      "state": "NJ",
+      "cert": "21111",
+      "closed": "1-Nov-19",
+      "acquirer": "Industrial Bank",
+      "fund": "10534"
+    },
+    {
+      "name": "Resolute Bank",
+      "city": "Maumee",
+      "state": "OH",
+      "cert": "58317",
+      "closed": "25-Oct-19",
+      "acquirer": "Buckeye State Bank",
+      "fund": "10533"
+    },
+    {
+      "name": "Louisa Community Bank",
+      "city": "Louisa",
+      "state": "KY",
+      "cert": "58112",
+      "closed": "25-Oct-19",
+      "acquirer": "Kentucky Farmers Bank Corporation",
+      "fund": "10532"
+    },
+    {
+      "name": "The Enloe State Bank",
+      "city": "Cooper",
+      "state": "TX",
+      "cert": "10716",
+      "closed": "31-May-19",
+      "acquirer": "Legend Bank, N. A.",
+      "fund": "10531"
+    },
+    {
+      "name": "Washington Federal Bank for Savings",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "30570",
+      "closed": "15-Dec-17",
+      "acquirer": "Royal Savings Bank",
+      "fund": "10530"
+    },
+    {
+      "name": "The Farmers and Merchants State Bank of Argonia",
+      "city": "Argonia",
+      "state": "KS",
+      "cert": "17719",
+      "closed": "13-Oct-17",
+      "acquirer": "Conway Bank",
+      "fund": "10529"
+    },
+    {
+      "name": "Fayette County Bank",
+      "city": "Saint Elmo",
+      "state": "IL",
+      "cert": "1802",
+      "closed": "26-May-17",
+      "acquirer": "United Fidelity Bank, fsb",
+      "fund": "10528"
+    },
+    {
+      "name": "Guaranty Bank, (d/b/a BestBank in Georgia & Michigan)",
+      "city": "Milwaukee",
+      "state": "WI",
+      "cert": "30003",
+      "closed": "5-May-17",
+      "acquirer": "First-Citizens Bank & Trust Company",
+      "fund": "10527"
+    },
+    {
+      "name": "First NBC Bank",
+      "city": "New Orleans",
+      "state": "LA",
+      "cert": "58302",
+      "closed": "28-Apr-17",
+      "acquirer": "Whitney Bank",
+      "fund": "10526"
+    },
+    {
+      "name": "Proficio Bank",
+      "city": "Cottonwood Heights",
+      "state": "UT",
+      "cert": "35495",
+      "closed": "3-Mar-17",
+      "acquirer": "Cache Valley Bank",
+      "fund": "10525"
+    },
+    {
+      "name": "Seaway Bank and Trust Company",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "19328",
+      "closed": "27-Jan-17",
+      "acquirer": "State Bank of Texas",
+      "fund": "10524"
+    },
+    {
+      "name": "Harvest Community Bank",
+      "city": "Pennsville",
+      "state": "NJ",
+      "cert": "34951",
+      "closed": "13-Jan-17",
+      "acquirer": "First-Citizens Bank & Trust Company",
+      "fund": "10523"
+    },
+    {
+      "name": "Allied Bank",
+      "city": "Mulberry",
+      "state": "AR",
+      "cert": "91",
+      "closed": "23-Sep-16",
+      "acquirer": "Today's Bank",
+      "fund": "10522"
+    },
+    {
+      "name": "The Woodbury Banking Company",
+      "city": "Woodbury",
+      "state": "GA",
+      "cert": "11297",
+      "closed": "19-Aug-16",
+      "acquirer": "United Bank",
+      "fund": "10521"
+    },
+    {
+      "name": "First CornerStone Bank",
+      "city": "King of Prussia",
+      "state": "PA",
+      "cert": "35312",
+      "closed": "6-May-16",
+      "acquirer": "First-Citizens Bank & Trust Company",
+      "fund": "10520"
+    },
+    {
+      "name": "Trust Company Bank",
+      "city": "Memphis",
+      "state": "TN",
+      "cert": "9956",
+      "closed": "29-Apr-16",
+      "acquirer": "The Bank of Fayette County",
+      "fund": "10519"
+    },
+    {
+      "name": "North Milwaukee State Bank",
+      "city": "Milwaukee",
+      "state": "WI",
+      "cert": "20364",
+      "closed": "11-Mar-16",
+      "acquirer": "First-Citizens Bank & Trust Company",
+      "fund": "10518"
+    },
+    {
+      "name": "Hometown National Bank",
+      "city": "Longview",
+      "state": "WA",
+      "cert": "35156",
+      "closed": "2-Oct-15",
+      "acquirer": "Twin City Bank",
+      "fund": "10517"
+    },
+    {
+      "name": "The Bank of Georgia",
+      "city": "Peachtree City",
+      "state": "GA",
+      "cert": "35259",
+      "closed": "2-Oct-15",
+      "acquirer": "Fidelity Bank",
+      "fund": "10516"
+    },
+    {
+      "name": "Premier Bank",
+      "city": "Denver",
+      "state": "CO",
+      "cert": "34112",
+      "closed": "10-Jul-15",
+      "acquirer": "United Fidelity Bank, fsb",
+      "fund": "10515"
+    },
+    {
+      "name": "Edgebrook Bank",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "57772",
+      "closed": "8-May-15",
+      "acquirer": "Republic Bank of Chicago",
+      "fund": "10514"
+    },
+    {
+      "name": "Doral Bank",
+      "city": "San Juan",
+      "state": "PR",
+      "cert": "32102",
+      "closed": "27-Feb-15",
+      "acquirer": "Banco Popular de Puerto Rico",
+      "fund": "10513"
+    },
+    {
+      "name": "Capitol City Bank & Trust Company",
+      "city": "Atlanta",
+      "state": "GA",
+      "cert": "33938",
+      "closed": "13-Feb-15",
+      "acquirer": "First-Citizens Bank & Trust Company",
+      "fund": "10512"
+    },
+    {
+      "name": "Highland Community Bank",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "20290",
+      "closed": "23-Jan-15",
+      "acquirer": "United Fidelity Bank, fsb",
+      "fund": "10511"
+    },
+    {
+      "name": "First National Bank of Crestview",
+      "city": "Crestview",
+      "state": "FL",
+      "cert": "17557",
+      "closed": "16-Jan-15",
+      "acquirer": "First NBC Bank",
+      "fund": "10510"
+    },
+    {
+      "name": "Northern Star Bank",
+      "city": "Mankato",
+      "state": "MN",
+      "cert": "34983",
+      "closed": "19-Dec-14",
+      "acquirer": "BankVista",
+      "fund": "10509"
+    },
+    {
+      "name": "Frontier Bank, FSB D/B/A El Paseo Bank",
+      "city": "Palm Desert",
+      "state": "CA",
+      "cert": "34738",
+      "closed": "7-Nov-14",
+      "acquirer": "Bank of Southern California, N.A.",
+      "fund": "10508"
+    },
+    {
+      "name": "The National Republic Bank of Chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "916",
+      "closed": "24-Oct-14",
+      "acquirer": "State Bank of Texas",
+      "fund": "10507"
+    },
+    {
+      "name": "NBRS Financial",
+      "city": "Rising Sun",
+      "state": "MD",
+      "cert": "4862",
+      "closed": "17-Oct-14",
+      "acquirer": "Howard Bank",
+      "fund": "10506"
+    },
+    {
+      "name": "GreenChoice Bank, fsb",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "28462",
+      "closed": "25-Jul-14",
+      "acquirer": "Providence Bank, LLC",
+      "fund": "10505"
+    },
+    {
+      "name": "Eastside Commercial Bank",
+      "city": "Conyers",
+      "state": "GA",
+      "cert": "58125",
+      "closed": "18-Jul-14",
+      "acquirer": "Community & Southern Bank",
+      "fund": "10504"
+    },
+    {
+      "name": "The Freedom State Bank",
+      "city": "Freedom",
+      "state": "OK",
+      "cert": "12483",
+      "closed": "27-Jun-14",
+      "acquirer": "Alva State Bank & Trust Company",
+      "fund": "10503"
+    },
+    {
+      "name": "Valley Bank",
+      "city": "Fort Lauderdale",
+      "state": "FL",
+      "cert": "21793",
+      "closed": "20-Jun-14",
+      "acquirer": "Landmark Bank, National Association",
+      "fund": "10501"
+    },
+    {
+      "name": "Valley Bank",
+      "city": "Moline",
+      "state": "IL",
+      "cert": "10450",
+      "closed": "20-Jun-14",
+      "acquirer": "Great Southern Bank",
+      "fund": "10502"
+    },
+    {
+      "name": "Slavie Federal Savings Bank",
+      "city": "Bel Air",
+      "state": "MD",
+      "cert": "32368",
+      "closed": "30-May-14",
+      "acquirer": "Bay Bank, FSB",
+      "fund": "10500"
+    },
+    {
+      "name": "Columbia Savings Bank",
+      "city": "Cincinnati",
+      "state": "OH",
+      "cert": "32284",
+      "closed": "23-May-14",
+      "acquirer": "United Fidelity Bank, fsb",
+      "fund": "10499"
+    },
+    {
+      "name": "AztecAmerica Bank",
+      "city": "Berwyn",
+      "state": "IL",
+      "cert": "57866",
+      "closed": "16-May-14",
+      "acquirer": "Republic Bank of Chicago",
+      "fund": "10498"
+    },
+    {
+      "name": "Allendale County Bank",
+      "city": "Fairfax",
+      "state": "SC",
+      "cert": "15062",
+      "closed": "25-Apr-14",
+      "acquirer": "Palmetto State Bank",
+      "fund": "10497"
+    },
+    {
+      "name": "Vantage Point Bank",
+      "city": "Horsham",
+      "state": "PA",
+      "cert": "58531",
+      "closed": "28-Feb-14",
+      "acquirer": "First Choice Bank",
+      "fund": "10496"
+    },
+    {
+      "name": "Millennium Bank, National Association",
+      "city": "Sterling",
+      "state": "VA",
+      "cert": "35096",
+      "closed": "28-Feb-14",
+      "acquirer": "WashingtonFirst Bank",
+      "fund": "10495"
+    },
+    {
+      "name": "Syringa Bank",
+      "city": "Boise",
+      "state": "ID",
+      "cert": "34296",
+      "closed": "31-Jan-14",
+      "acquirer": "Sunwest Bank",
+      "fund": "10494"
+    },
+    {
+      "name": "The Bank of Union",
+      "city": "El Reno",
+      "state": "OK",
+      "cert": "17967",
+      "closed": "24-Jan-14",
+      "acquirer": "BancFirst",
+      "fund": "10493"
+    },
+    {
+      "name": "DuPage National Bank",
+      "city": "West Chicago",
+      "state": "IL",
+      "cert": "5732",
+      "closed": "17-Jan-14",
+      "acquirer": "Republic Bank of Chicago",
+      "fund": "10492"
+    },
+    {
+      "name": "Texas Community Bank, National Association",
+      "city": "The Woodlands",
+      "state": "TX",
+      "cert": "57431",
+      "closed": "13-Dec-13",
+      "acquirer": "Spirit of Texas Bank, SSB",
+      "fund": "10491"
+    },
+    {
+      "name": "Bank of Jackson County",
+      "city": "Graceville",
+      "state": "FL",
+      "cert": "14794",
+      "closed": "30-Oct-13",
+      "acquirer": "First Federal Bank of Florida",
+      "fund": "10490"
+    },
+    {
+      "name": "First National Bank also operating as The National Bank of El Paso",
+      "city": "Edinburg",
+      "state": "TX",
+      "cert": "14318",
+      "closed": "13-Sep-13",
+      "acquirer": "PlainsCapital Bank",
+      "fund": "10488"
+    },
+    {
+      "name": "The Community's Bank",
+      "city": "Bridgeport",
+      "state": "CT",
+      "cert": "57041",
+      "closed": "13-Sep-13",
+      "acquirer": "No Acquirer",
+      "fund": "10489"
+    },
+    {
+      "name": "Sunrise Bank of Arizona",
+      "city": "Phoenix",
+      "state": "AZ",
+      "cert": "34707",
+      "closed": "23-Aug-13",
+      "acquirer": "First Fidelity Bank, National Association",
+      "fund": "10487"
+    },
+    {
+      "name": "Community South Bank",
+      "city": "Parsons",
+      "state": "TN",
+      "cert": "19849",
+      "closed": "23-Aug-13",
+      "acquirer": "CB&S Bank, Inc.",
+      "fund": "10486"
+    },
+    {
+      "name": "Bank of Wausau",
+      "city": "Wausau",
+      "state": "WI",
+      "cert": "35016",
+      "closed": "9-Aug-13",
+      "acquirer": "Nicolet National Bank",
+      "fund": "10485"
+    },
+    {
+      "name": "First Community Bank of Southwest Florida (also operating as Community Bank of Cape Coral)",
+      "city": "Fort Myers",
+      "state": "FL",
+      "cert": "34943",
+      "closed": "2-Aug-13",
+      "acquirer": "C1 Bank",
+      "fund": "10484"
+    },
+    {
+      "name": "Mountain National Bank",
+      "city": "Sevierville",
+      "state": "TN",
+      "cert": "34789",
+      "closed": "7-Jun-13",
+      "acquirer": "First Tennessee Bank, National Association",
+      "fund": "10483"
+    },
+    {
+      "name": "1st Commerce Bank",
+      "city": "North Las Vegas",
+      "state": "NV",
+      "cert": "58358",
+      "closed": "6-Jun-13",
+      "acquirer": "Plaza Bank",
+      "fund": "10482"
+    },
+    {
+      "name": "Banks of Wisconsin d/b/a Bank of Kenosha",
+      "city": "Kenosha",
+      "state": "WI",
+      "cert": "35386",
+      "closed": "31-May-13",
+      "acquirer": "North Shore Bank, FSB",
+      "fund": "10478"
+    },
+    {
+      "name": "Central Arizona Bank",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "cert": "34527",
+      "closed": "14-May-13",
+      "acquirer": "Western State Bank",
+      "fund": "10479"
+    },
+    {
+      "name": "Sunrise Bank",
+      "city": "Valdosta",
+      "state": "GA",
+      "cert": "58185",
+      "closed": "10-May-13",
+      "acquirer": "Synovus Bank",
+      "fund": "10481"
+    },
+    {
+      "name": "Pisgah Community Bank",
+      "city": "Asheville",
+      "state": "NC",
+      "cert": "58701",
+      "closed": "10-May-13",
+      "acquirer": "Capital Bank, N.A.",
+      "fund": "10480"
+    },
+    {
+      "name": "Douglas County Bank",
+      "city": "Douglasville",
+      "state": "GA",
+      "cert": "21649",
+      "closed": "26-Apr-13",
+      "acquirer": "Hamilton State Bank",
+      "fund": "10476"
+    },
+    {
+      "name": "Parkway Bank",
+      "city": "Lenoir",
+      "state": "NC",
+      "cert": "57158",
+      "closed": "26-Apr-13",
+      "acquirer": "CertusBank, National Association",
+      "fund": "10477"
+    },
+    {
+      "name": "Chipola Community Bank",
+      "city": "Marianna",
+      "state": "FL",
+      "cert": "58034",
+      "closed": "19-Apr-13",
+      "acquirer": "First Federal Bank of Florida",
+      "fund": "10473"
+    },
+    {
+      "name": "Heritage Bank of North Florida",
+      "city": "Orange Park",
+      "state": "FL",
+      "cert": "26680",
+      "closed": "19-Apr-13",
+      "acquirer": "FirstAtlantic Bank",
+      "fund": "10475"
+    },
+    {
+      "name": "First Federal Bank",
+      "city": "Lexington",
+      "state": "KY",
+      "cert": "29594",
+      "closed": "19-Apr-13",
+      "acquirer": "Your Community Bank",
+      "fund": "10474"
+    },
+    {
+      "name": "Gold Canyon Bank",
+      "city": "Gold Canyon",
+      "state": "AZ",
+      "cert": "58066",
+      "closed": "5-Apr-13",
+      "acquirer": "First Scottsdale Bank, National Association",
+      "fund": "10472"
+    },
+    {
+      "name": "Frontier Bank",
+      "city": "LaGrange",
+      "state": "GA",
+      "cert": "16431",
+      "closed": "8-Mar-13",
+      "acquirer": "HeritageBank of the South",
+      "fund": "10471"
+    },
+    {
+      "name": "Covenant Bank",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "22476",
+      "closed": "15-Feb-13",
+      "acquirer": "Liberty Bank and Trust Company",
+      "fund": "10470"
+    },
+    {
+      "name": "1st Regents Bank",
+      "city": "Andover",
+      "state": "MN",
+      "cert": "57157",
+      "closed": "18-Jan-13",
+      "acquirer": "First Minnesota Bank",
+      "fund": "10469"
+    },
+    {
+      "name": "Westside Community Bank",
+      "city": "University Place",
+      "state": "WA",
+      "cert": "33997",
+      "closed": "11-Jan-13",
+      "acquirer": "Sunwest Bank",
+      "fund": "10468"
+    },
+    {
+      "name": "Community Bank of the Ozarks",
+      "city": "Sunrise Beach",
+      "state": "MO",
+      "cert": "27331",
+      "closed": "14-Dec-12",
+      "acquirer": "Bank of Sullivan",
+      "fund": "10467"
+    },
+    {
+      "name": "Hometown Community Bank",
+      "city": "Braselton",
+      "state": "GA",
+      "cert": "57928",
+      "closed": "16-Nov-12",
+      "acquirer": "CertusBank, National Association",
+      "fund": "10466"
+    },
+    {
+      "name": "Citizens First National Bank",
+      "city": "Princeton",
+      "state": "IL",
+      "cert": "3731",
+      "closed": "2-Nov-12",
+      "acquirer": "Heartland Bank and Trust Company",
+      "fund": "10464"
+    },
+    {
+      "name": "Heritage Bank of Florida",
+      "city": "Lutz",
+      "state": "FL",
+      "cert": "35009",
+      "closed": "2-Nov-12",
+      "acquirer": "Centennial Bank",
+      "fund": "10465"
+    },
+    {
+      "name": "NOVA Bank",
+      "city": "Berwyn",
+      "state": "PA",
+      "cert": "27148",
+      "closed": "26-Oct-12",
+      "acquirer": "No Acquirer",
+      "fund": "10463"
+    },
+    {
+      "name": "Excel Bank",
+      "city": "Sedalia",
+      "state": "MO",
+      "cert": "19189",
+      "closed": "19-Oct-12",
+      "acquirer": "Simmons First National Bank",
+      "fund": "10460"
+    },
+    {
+      "name": "First East Side Savings Bank",
+      "city": "Tamarac",
+      "state": "FL",
+      "cert": "28144",
+      "closed": "19-Oct-12",
+      "acquirer": "Stearns Bank N.A.",
+      "fund": "10461"
+    },
+    {
+      "name": "GulfSouth Private Bank",
+      "city": "Destin",
+      "state": "FL",
+      "cert": "58073",
+      "closed": "19-Oct-12",
+      "acquirer": "SmartBank",
+      "fund": "10462"
+    },
+    {
+      "name": "First United Bank",
+      "city": "Crete",
+      "state": "IL",
+      "cert": "20685",
+      "closed": "28-Sep-12",
+      "acquirer": "Old Plank Trail Community Bank, National Association",
+      "fund": "10459"
+    },
+    {
+      "name": "Truman Bank",
+      "city": "St. Louis",
+      "state": "MO",
+      "cert": "27316",
+      "closed": "14-Sep-12",
+      "acquirer": "Simmons First National Bank",
+      "fund": "10458"
+    },
+    {
+      "name": "First Commercial Bank",
+      "city": "Bloomington",
+      "state": "MN",
+      "cert": "35246",
+      "closed": "7-Sep-12",
+      "acquirer": "Republic Bank & Trust Company",
+      "fund": "10457"
+    },
+    {
+      "name": "Waukegan Savings Bank",
+      "city": "Waukegan",
+      "state": "IL",
+      "cert": "28243",
+      "closed": "3-Aug-12",
+      "acquirer": "First Midwest Bank",
+      "fund": "10456"
+    },
+    {
+      "name": "Jasper Banking Company",
+      "city": "Jasper",
+      "state": "GA",
+      "cert": "16240",
+      "closed": "27-Jul-12",
+      "acquirer": "Stearns Bank N.A.",
+      "fund": "10455"
+    },
+    {
+      "name": "Second Federal Savings and Loan Association of Chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "27986",
+      "closed": "20-Jul-12",
+      "acquirer": "Hinsdale Bank & Trust Company",
+      "fund": "10453"
+    },
+    {
+      "name": "Heartland Bank",
+      "city": "Leawood",
+      "state": "KS",
+      "cert": "1361",
+      "closed": "20-Jul-12",
+      "acquirer": "Metcalf Bank",
+      "fund": "10452"
+    },
+    {
+      "name": "First Cherokee State Bank",
+      "city": "Woodstock",
+      "state": "GA",
+      "cert": "32711",
+      "closed": "20-Jul-12",
+      "acquirer": "Community & Southern Bank",
+      "fund": "10450"
+    },
+    {
+      "name": "Georgia Trust Bank",
+      "city": "Buford",
+      "state": "GA",
+      "cert": "57847",
+      "closed": "20-Jul-12",
+      "acquirer": "Community & Southern Bank",
+      "fund": "10451"
+    },
+    {
+      "name": "The Royal Palm Bank of Florida",
+      "city": "Naples",
+      "state": "FL",
+      "cert": "57096",
+      "closed": "20-Jul-12",
+      "acquirer": "First National Bank of the Gulf Coast",
+      "fund": "10454"
+    },
+    {
+      "name": "Glasgow Savings Bank",
+      "city": "Glasgow",
+      "state": "MO",
+      "cert": "1056",
+      "closed": "13-Jul-12",
+      "acquirer": "Regional Missouri Bank",
+      "fund": "10449"
+    },
+    {
+      "name": "Montgomery Bank & Trust",
+      "city": "Ailey",
+      "state": "GA",
+      "cert": "19498",
+      "closed": "6-Jul-12",
+      "acquirer": "Ameris Bank",
+      "fund": "10448"
+    },
+    {
+      "name": "The Farmers Bank of Lynchburg",
+      "city": "Lynchburg",
+      "state": "TN",
+      "cert": "1690",
+      "closed": "15-Jun-12",
+      "acquirer": "Clayton Bank and Trust",
+      "fund": "10447"
+    },
+    {
+      "name": "Security Exchange Bank",
+      "city": "Marietta",
+      "state": "GA",
+      "cert": "35299",
+      "closed": "15-Jun-12",
+      "acquirer": "Fidelity Bank",
+      "fund": "10446"
+    },
+    {
+      "name": "Putnam State Bank",
+      "city": "Palatka",
+      "state": "FL",
+      "cert": "27405",
+      "closed": "15-Jun-12",
+      "acquirer": "Harbor Community Bank",
+      "fund": "10445"
+    },
+    {
+      "name": "Waccamaw Bank",
+      "city": "Whiteville",
+      "state": "NC",
+      "cert": "34515",
+      "closed": "8-Jun-12",
+      "acquirer": "First Community Bank",
+      "fund": "10444"
+    },
+    {
+      "name": "Farmers' and Traders' State Bank",
+      "city": "Shabbona",
+      "state": "IL",
+      "cert": "9257",
+      "closed": "8-Jun-12",
+      "acquirer": "First State Bank",
+      "fund": "10442"
+    },
+    {
+      "name": "Carolina Federal Savings Bank",
+      "city": "Charleston",
+      "state": "SC",
+      "cert": "35372",
+      "closed": "8-Jun-12",
+      "acquirer": "Bank of North Carolina",
+      "fund": "10441"
+    },
+    {
+      "name": "First Capital Bank",
+      "city": "Kingfisher",
+      "state": "OK",
+      "cert": "416",
+      "closed": "8-Jun-12",
+      "acquirer": "F & M Bank",
+      "fund": "10443"
+    },
+    {
+      "name": "Alabama Trust Bank, National Association",
+      "city": "Sylacauga",
+      "state": "AL",
+      "cert": "35224",
+      "closed": "18-May-12",
+      "acquirer": "Southern States Bank",
+      "fund": "10440"
+    },
+    {
+      "name": "Security Bank, National Association",
+      "city": "North Lauderdale",
+      "state": "FL",
+      "cert": "23156",
+      "closed": "4-May-12",
+      "acquirer": "Banesco USA",
+      "fund": "10439"
+    },
+    {
+      "name": "Palm Desert National Bank",
+      "city": "Palm Desert",
+      "state": "CA",
+      "cert": "23632",
+      "closed": "27-Apr-12",
+      "acquirer": "Pacific Premier Bank",
+      "fund": "10437"
+    },
+    {
+      "name": "Plantation Federal Bank",
+      "city": "Pawleys Island",
+      "state": "SC",
+      "cert": "32503",
+      "closed": "27-Apr-12",
+      "acquirer": "First Federal Bank",
+      "fund": "10438"
+    },
+    {
+      "name": "Inter Savings Bank, fsb D/B/A InterBank, fsb",
+      "city": "Maple Grove",
+      "state": "MN",
+      "cert": "31495",
+      "closed": "27-Apr-12",
+      "acquirer": "Great Southern Bank",
+      "fund": "10436"
+    },
+    {
+      "name": "HarVest Bank of Maryland",
+      "city": "Gaithersburg",
+      "state": "MD",
+      "cert": "57766",
+      "closed": "27-Apr-12",
+      "acquirer": "Sonabank",
+      "fund": "10435"
+    },
+    {
+      "name": "Bank of the Eastern Shore",
+      "city": "Cambridge",
+      "state": "MD",
+      "cert": "26759",
+      "closed": "27-Apr-12",
+      "acquirer": "No Acquirer",
+      "fund": "10434"
+    },
+    {
+      "name": "Fort Lee Federal Savings Bank, FSB",
+      "city": "Fort Lee",
+      "state": "NJ",
+      "cert": "35527",
+      "closed": "20-Apr-12",
+      "acquirer": "Alma Bank",
+      "fund": "10433"
+    },
+    {
+      "name": "Fidelity Bank",
+      "city": "Dearborn",
+      "state": "MI",
+      "cert": "33883",
+      "closed": "30-Mar-12",
+      "acquirer": "The Huntington National Bank",
+      "fund": "10432"
+    },
+    {
+      "name": "Premier Bank",
+      "city": "Wilmette",
+      "state": "IL",
+      "cert": "35419",
+      "closed": "23-Mar-12",
+      "acquirer": "International Bank of Chicago",
+      "fund": "10431"
+    },
+    {
+      "name": "Covenant Bank & Trust",
+      "city": "Rock Spring",
+      "state": "GA",
+      "cert": "58068",
+      "closed": "23-Mar-12",
+      "acquirer": "Stearns Bank, N.A.",
+      "fund": "10430"
+    },
+    {
+      "name": "New City Bank",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "57597",
+      "closed": "9-Mar-12",
+      "acquirer": "No Acquirer",
+      "fund": "10429"
+    },
+    {
+      "name": "Global Commerce Bank",
+      "city": "Doraville",
+      "state": "GA",
+      "cert": "34046",
+      "closed": "2-Mar-12",
+      "acquirer": "Metro City Bank",
+      "fund": "10428"
+    },
+    {
+      "name": "Home Savings of America",
+      "city": "Little Falls",
+      "state": "MN",
+      "cert": "29178",
+      "closed": "24-Feb-12",
+      "acquirer": "No Acquirer",
+      "fund": "10427"
+    },
+    {
+      "name": "Central Bank of Georgia",
+      "city": "Ellaville",
+      "state": "GA",
+      "cert": "5687",
+      "closed": "24-Feb-12",
+      "acquirer": "Ameris Bank",
+      "fund": "10426"
+    },
+    {
+      "name": "SCB Bank",
+      "city": "Shelbyville",
+      "state": "IN",
+      "cert": "29761",
+      "closed": "10-Feb-12",
+      "acquirer": "First Merchants Bank, National Association",
+      "fund": "10425"
+    },
+    {
+      "name": "Charter National Bank and Trust",
+      "city": "Hoffman Estates",
+      "state": "IL",
+      "cert": "23187",
+      "closed": "10-Feb-12",
+      "acquirer": "Barrington Bank & Trust Company, National Association",
+      "fund": "10424"
+    },
+    {
+      "name": "BankEast",
+      "city": "Knoxville",
+      "state": "TN",
+      "cert": "19869",
+      "closed": "27-Jan-12",
+      "acquirer": "U.S. Bank, N.A.",
+      "fund": "10420"
+    },
+    {
+      "name": "Patriot Bank Minnesota",
+      "city": "Forest Lake",
+      "state": "MN",
+      "cert": "34823",
+      "closed": "27-Jan-12",
+      "acquirer": "First Resource Bank",
+      "fund": "10422"
+    },
+    {
+      "name": "Tennessee Commerce Bank",
+      "city": "Franklin",
+      "state": "TN",
+      "cert": "35296",
+      "closed": "27-Jan-12",
+      "acquirer": "Republic Bank & Trust Company",
+      "fund": "10423"
+    },
+    {
+      "name": "First Guaranty Bank and Trust Company of Jacksonville",
+      "city": "Jacksonville",
+      "state": "FL",
+      "cert": "16579",
+      "closed": "27-Jan-12",
+      "acquirer": "CenterState Bank of Florida, N.A.",
+      "fund": "10421"
+    },
+    {
+      "name": "American Eagle Savings Bank",
+      "city": "Boothwyn",
+      "state": "PA",
+      "cert": "31581",
+      "closed": "20-Jan-12",
+      "acquirer": "Capital Bank, N.A.",
+      "fund": "10417"
+    },
+    {
+      "name": "The First State Bank",
+      "city": "Stockbridge",
+      "state": "GA",
+      "cert": "19252",
+      "closed": "20-Jan-12",
+      "acquirer": "Hamilton State Bank",
+      "fund": "10419"
+    },
+    {
+      "name": "Central Florida State Bank",
+      "city": "Belleview",
+      "state": "FL",
+      "cert": "57186",
+      "closed": "20-Jan-12",
+      "acquirer": "CenterState Bank of Florida, N.A.",
+      "fund": "10418"
+    },
+    {
+      "name": "Western National Bank",
+      "city": "Phoenix",
+      "state": "AZ",
+      "cert": "57917",
+      "closed": "16-Dec-11",
+      "acquirer": "Washington Federal",
+      "fund": "10416"
+    },
+    {
+      "name": "Premier Community Bank of the Emerald Coast",
+      "city": "Crestview",
+      "state": "FL",
+      "cert": "58343",
+      "closed": "16-Dec-11",
+      "acquirer": "Summit Bank",
+      "fund": "10415"
+    },
+    {
+      "name": "Central Progressive Bank",
+      "city": "Lacombe",
+      "state": "LA",
+      "cert": "19657",
+      "closed": "18-Nov-11",
+      "acquirer": "First NBC Bank",
+      "fund": "10413"
+    },
+    {
+      "name": "Polk County Bank",
+      "city": "Johnston",
+      "state": "IA",
+      "cert": "14194",
+      "closed": "18-Nov-11",
+      "acquirer": "Grinnell State Bank",
+      "fund": "10414"
+    },
+    {
+      "name": "Community Bank of Rockmart",
+      "city": "Rockmart",
+      "state": "GA",
+      "cert": "57860",
+      "closed": "10-Nov-11",
+      "acquirer": "Century Bank of Georgia",
+      "fund": "10412"
+    },
+    {
+      "name": "SunFirst Bank",
+      "city": "Saint George",
+      "state": "UT",
+      "cert": "57087",
+      "closed": "4-Nov-11",
+      "acquirer": "Cache Valley Bank",
+      "fund": "10411"
+    },
+    {
+      "name": "Mid City Bank, Inc.",
+      "city": "Omaha",
+      "state": "NE",
+      "cert": "19397",
+      "closed": "4-Nov-11",
+      "acquirer": "Premier Bank",
+      "fund": "10410"
+    },
+    {
+      "name": "All American Bank",
+      "city": "Des Plaines",
+      "state": "IL",
+      "cert": "57759",
+      "closed": "28-Oct-11",
+      "acquirer": "International Bank of Chicago",
+      "fund": "10409"
+    },
+    {
+      "name": "Community Banks of Colorado",
+      "city": "Greenwood Village",
+      "state": "CO",
+      "cert": "21132",
+      "closed": "21-Oct-11",
+      "acquirer": "Bank Midwest, N.A.",
+      "fund": "10405"
+    },
+    {
+      "name": "Community Capital Bank",
+      "city": "Jonesboro",
+      "state": "GA",
+      "cert": "57036",
+      "closed": "21-Oct-11",
+      "acquirer": "State Bank and Trust Company",
+      "fund": "10406"
+    },
+    {
+      "name": "Decatur First Bank",
+      "city": "Decatur",
+      "state": "GA",
+      "cert": "34392",
+      "closed": "21-Oct-11",
+      "acquirer": "Fidelity Bank",
+      "fund": "10407"
+    },
+    {
+      "name": "Old Harbor Bank",
+      "city": "Clearwater",
+      "state": "FL",
+      "cert": "57537",
+      "closed": "21-Oct-11",
+      "acquirer": "1st United Bank",
+      "fund": "10408"
+    },
+    {
+      "name": "Country Bank",
+      "city": "Aledo",
+      "state": "IL",
+      "cert": "35395",
+      "closed": "14-Oct-11",
+      "acquirer": "Blackhawk Bank & Trust",
+      "fund": "10402"
+    },
+    {
+      "name": "First State Bank",
+      "city": "Cranford",
+      "state": "NJ",
+      "cert": "58046",
+      "closed": "14-Oct-11",
+      "acquirer": "Northfield Bank",
+      "fund": "10403"
+    },
+    {
+      "name": "Blue Ridge Savings Bank, Inc.",
+      "city": "Asheville",
+      "state": "NC",
+      "cert": "32347",
+      "closed": "14-Oct-11",
+      "acquirer": "Bank of North Carolina",
+      "fund": "10401"
+    },
+    {
+      "name": "Piedmont Community Bank",
+      "city": "Gray",
+      "state": "GA",
+      "cert": "57256",
+      "closed": "14-Oct-11",
+      "acquirer": "State Bank and Trust Company",
+      "fund": "10404"
+    },
+    {
+      "name": "Sun Security Bank",
+      "city": "Ellington",
+      "state": "MO",
+      "cert": "20115",
+      "closed": "7-Oct-11",
+      "acquirer": "Great Southern Bank",
+      "fund": "10400"
+    },
+    {
+      "name": "The RiverBank",
+      "city": "Wyoming",
+      "state": "MN",
+      "cert": "10216",
+      "closed": "7-Oct-11",
+      "acquirer": "Central Bank",
+      "fund": "10399"
+    },
+    {
+      "name": "First International Bank",
+      "city": "Plano",
+      "state": "TX",
+      "cert": "33513",
+      "closed": "30-Sep-11",
+      "acquirer": "American First National Bank",
+      "fund": "10398"
+    },
+    {
+      "name": "Citizens Bank of Northern California",
+      "city": "Nevada City",
+      "state": "CA",
+      "cert": "33983",
+      "closed": "23-Sep-11",
+      "acquirer": "Tri Counties Bank",
+      "fund": "10397"
+    },
+    {
+      "name": "Bank of the Commonwealth",
+      "city": "Norfolk",
+      "state": "VA",
+      "cert": "20408",
+      "closed": "23-Sep-11",
+      "acquirer": "Southern Bank and Trust Company",
+      "fund": "10396"
+    },
+    {
+      "name": "The First National Bank of Florida",
+      "city": "Milton",
+      "state": "FL",
+      "cert": "25155",
+      "closed": "9-Sep-11",
+      "acquirer": "CharterBank",
+      "fund": "10395"
+    },
+    {
+      "name": "CreekSide Bank",
+      "city": "Woodstock",
+      "state": "GA",
+      "cert": "58226",
+      "closed": "2-Sep-11",
+      "acquirer": "Georgia Commerce Bank",
+      "fund": "10393"
+    },
+    {
+      "name": "Patriot Bank of Georgia",
+      "city": "Cumming",
+      "state": "GA",
+      "cert": "58273",
+      "closed": "2-Sep-11",
+      "acquirer": "Georgia Commerce Bank",
+      "fund": "10394"
+    },
+    {
+      "name": "First Choice Bank",
+      "city": "Geneva",
+      "state": "IL",
+      "cert": "57212",
+      "closed": "19-Aug-11",
+      "acquirer": "Inland Bank & Trust",
+      "fund": "10390"
+    },
+    {
+      "name": "First Southern National Bank",
+      "city": "Statesboro",
+      "state": "GA",
+      "cert": "57239",
+      "closed": "19-Aug-11",
+      "acquirer": "Heritage Bank of the South",
+      "fund": "10391"
+    },
+    {
+      "name": "Lydian Private Bank",
+      "city": "Palm Beach",
+      "state": "FL",
+      "cert": "35356",
+      "closed": "19-Aug-11",
+      "acquirer": "Sabadell United Bank, N.A.",
+      "fund": "10392"
+    },
+    {
+      "name": "Public Savings Bank",
+      "city": "Huntingdon Valley",
+      "state": "PA",
+      "cert": "34130",
+      "closed": "18-Aug-11",
+      "acquirer": "Capital Bank, N.A.",
+      "fund": "10389"
+    },
+    {
+      "name": "The First National Bank of Olathe",
+      "city": "Olathe",
+      "state": "KS",
+      "cert": "4744",
+      "closed": "12-Aug-11",
+      "acquirer": "Enterprise Bank & Trust",
+      "fund": "10388"
+    },
+    {
+      "name": "Bank of Whitman",
+      "city": "Colfax",
+      "state": "WA",
+      "cert": "22528",
+      "closed": "5-Aug-11",
+      "acquirer": "Columbia State Bank",
+      "fund": "10387"
+    },
+    {
+      "name": "Bank of Shorewood",
+      "city": "Shorewood",
+      "state": "IL",
+      "cert": "22637",
+      "closed": "5-Aug-11",
+      "acquirer": "Heartland Bank and Trust Company",
+      "fund": "10386"
+    },
+    {
+      "name": "Integra Bank National Association",
+      "city": "Evansville",
+      "state": "IN",
+      "cert": "4392",
+      "closed": "29-Jul-11",
+      "acquirer": "Old National Bank",
+      "fund": "10384"
+    },
+    {
+      "name": "BankMeridian, N.A.",
+      "city": "Columbia",
+      "state": "SC",
+      "cert": "58222",
+      "closed": "29-Jul-11",
+      "acquirer": "SCBT National Association",
+      "fund": "10383"
+    },
+    {
+      "name": "Virginia Business Bank",
+      "city": "Richmond",
+      "state": "VA",
+      "cert": "58283",
+      "closed": "29-Jul-11",
+      "acquirer": "Xenith Bank",
+      "fund": "10385"
+    },
+    {
+      "name": "Bank of Choice",
+      "city": "Greeley",
+      "state": "CO",
+      "cert": "2994",
+      "closed": "22-Jul-11",
+      "acquirer": "Bank Midwest, N.A.",
+      "fund": "10380"
+    },
+    {
+      "name": "LandMark Bank of Florida",
+      "city": "Sarasota",
+      "state": "FL",
+      "cert": "35244",
+      "closed": "22-Jul-11",
+      "acquirer": "American Momentum Bank",
+      "fund": "10381"
+    },
+    {
+      "name": "Southshore Community Bank",
+      "city": "Apollo Beach",
+      "state": "FL",
+      "cert": "58056",
+      "closed": "22-Jul-11",
+      "acquirer": "American Momentum Bank",
+      "fund": "10382"
+    },
+    {
+      "name": "Summit Bank",
+      "city": "Prescott",
+      "state": "AZ",
+      "cert": "57442",
+      "closed": "15-Jul-11",
+      "acquirer": "The Foothills Bank",
+      "fund": "10379"
+    },
+    {
+      "name": "First Peoples Bank",
+      "city": "Port St. Lucie",
+      "state": "FL",
+      "cert": "34870",
+      "closed": "15-Jul-11",
+      "acquirer": "Premier American Bank, N.A.",
+      "fund": "10376"
+    },
+    {
+      "name": "High Trust Bank",
+      "city": "Stockbridge",
+      "state": "GA",
+      "cert": "19554",
+      "closed": "15-Jul-11",
+      "acquirer": "Ameris Bank",
+      "fund": "10377"
+    },
+    {
+      "name": "One Georgia Bank",
+      "city": "Atlanta",
+      "state": "GA",
+      "cert": "58238",
+      "closed": "15-Jul-11",
+      "acquirer": "Ameris Bank",
+      "fund": "10378"
+    },
+    {
+      "name": "Signature Bank",
+      "city": "Windsor",
+      "state": "CO",
+      "cert": "57835",
+      "closed": "8-Jul-11",
+      "acquirer": "Points West Community Bank",
+      "fund": "10375"
+    },
+    {
+      "name": "Colorado Capital Bank",
+      "city": "Castle Rock",
+      "state": "CO",
+      "cert": "34522",
+      "closed": "8-Jul-11",
+      "acquirer": "First-Citizens Bank & Trust Company",
+      "fund": "10373"
+    },
+    {
+      "name": "First Chicago Bank & Trust",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "27935",
+      "closed": "8-Jul-11",
+      "acquirer": "Northbrook Bank & Trust Company",
+      "fund": "10374"
+    },
+    {
+      "name": "Mountain Heritage Bank",
+      "city": "Clayton",
+      "state": "GA",
+      "cert": "57593",
+      "closed": "24-Jun-11",
+      "acquirer": "First American Bank and Trust Company",
+      "fund": "10372"
+    },
+    {
+      "name": "First Commercial Bank of Tampa Bay",
+      "city": "Tampa",
+      "state": "FL",
+      "cert": "27583",
+      "closed": "17-Jun-11",
+      "acquirer": "Stonegate Bank",
+      "fund": "10370"
+    },
+    {
+      "name": "McIntosh State Bank",
+      "city": "Jackson",
+      "state": "GA",
+      "cert": "19237",
+      "closed": "17-Jun-11",
+      "acquirer": "Hamilton State Bank",
+      "fund": "10371"
+    },
+    {
+      "name": "Atlantic Bank and Trust",
+      "city": "Charleston",
+      "state": "SC",
+      "cert": "58420",
+      "closed": "3-Jun-11",
+      "acquirer": "First Citizens Bank and Trust Company, Inc.",
+      "fund": "10369"
+    },
+    {
+      "name": "First Heritage Bank",
+      "city": "Snohomish",
+      "state": "WA",
+      "cert": "23626",
+      "closed": "27-May-11",
+      "acquirer": "Columbia State Bank",
+      "fund": "10368"
+    },
+    {
+      "name": "Summit Bank",
+      "city": "Burlington",
+      "state": "WA",
+      "cert": "513",
+      "closed": "20-May-11",
+      "acquirer": "Columbia State Bank",
+      "fund": "10367"
+    },
+    {
+      "name": "First Georgia Banking Company",
+      "city": "Franklin",
+      "state": "GA",
+      "cert": "57647",
+      "closed": "20-May-11",
+      "acquirer": "CertusBank, National Association",
+      "fund": "10366"
+    },
+    {
+      "name": "Atlantic Southern Bank",
+      "city": "Macon",
+      "state": "GA",
+      "cert": "57213",
+      "closed": "20-May-11",
+      "acquirer": "CertusBank, National Association",
+      "fund": "10365"
+    },
+    {
+      "name": "Coastal Bank",
+      "city": "Cocoa Beach",
+      "state": "FL",
+      "cert": "34898",
+      "closed": "6-May-11",
+      "acquirer": "Florida Community Bank, a division of Premier American Bank, N.A.",
+      "fund": "10364"
+    },
+    {
+      "name": "Community Central Bank",
+      "city": "Mount Clemens",
+      "state": "MI",
+      "cert": "34234",
+      "closed": "29-Apr-11",
+      "acquirer": "Talmer Bank & Trust",
+      "fund": "10359"
+    },
+    {
+      "name": "The Park Avenue Bank",
+      "city": "Valdosta",
+      "state": "GA",
+      "cert": "19797",
+      "closed": "29-Apr-11",
+      "acquirer": "Bank of the Ozarks",
+      "fund": "10363"
+    },
+    {
+      "name": "First Choice Community Bank",
+      "city": "Dallas",
+      "state": "GA",
+      "cert": "58539",
+      "closed": "29-Apr-11",
+      "acquirer": "Bank of the Ozarks",
+      "fund": "10361"
+    },
+    {
+      "name": "Cortez Community Bank",
+      "city": "Brooksville",
+      "state": "FL",
+      "cert": "57625",
+      "closed": "29-Apr-11",
+      "acquirer": "Florida Community Bank, a division of Premier American Bank, N.A.",
+      "fund": "10360"
+    },
+    {
+      "name": "First National Bank of Central Florida",
+      "city": "Winter Park",
+      "state": "FL",
+      "cert": "26297",
+      "closed": "29-Apr-11",
+      "acquirer": "Florida Community Bank, a division of Premier American Bank, N.A.",
+      "fund": "10362"
+    },
+    {
+      "name": "Heritage Banking Group",
+      "city": "Carthage",
+      "state": "MS",
+      "cert": "14273",
+      "closed": "15-Apr-11",
+      "acquirer": "Trustmark National Bank",
+      "fund": "10354"
+    },
+    {
+      "name": "Rosemount National Bank",
+      "city": "Rosemount",
+      "state": "MN",
+      "cert": "24099",
+      "closed": "15-Apr-11",
+      "acquirer": "Central Bank",
+      "fund": "10357"
+    },
+    {
+      "name": "Superior Bank",
+      "city": "Birmingham",
+      "state": "AL",
+      "cert": "17750",
+      "closed": "15-Apr-11",
+      "acquirer": "Superior Bank, National Association",
+      "fund": "10358"
+    },
+    {
+      "name": "Nexity Bank",
+      "city": "Birmingham",
+      "state": "AL",
+      "cert": "19794",
+      "closed": "15-Apr-11",
+      "acquirer": "AloStar Bank of Commerce",
+      "fund": "10356"
+    },
+    {
+      "name": "New Horizons Bank",
+      "city": "East Ellijay",
+      "state": "GA",
+      "cert": "57705",
+      "closed": "15-Apr-11",
+      "acquirer": "Citizens South Bank",
+      "fund": "10355"
+    },
+    {
+      "name": "Bartow County Bank",
+      "city": "Cartersville",
+      "state": "GA",
+      "cert": "21495",
+      "closed": "15-Apr-11",
+      "acquirer": "Hamilton State Bank",
+      "fund": "10353"
+    },
+    {
+      "name": "Nevada Commerce Bank",
+      "city": "Las Vegas",
+      "state": "NV",
+      "cert": "35418",
+      "closed": "8-Apr-11",
+      "acquirer": "City National Bank",
+      "fund": "10351"
+    },
+    {
+      "name": "Western Springs National Bank and Trust",
+      "city": "Western Springs",
+      "state": "IL",
+      "cert": "10086",
+      "closed": "8-Apr-11",
+      "acquirer": "Heartland Bank and Trust Company",
+      "fund": "10352"
+    },
+    {
+      "name": "The Bank of Commerce",
+      "city": "Wood Dale",
+      "state": "IL",
+      "cert": "34292",
+      "closed": "25-Mar-11",
+      "acquirer": "Advantage National Bank Group",
+      "fund": "10350"
+    },
+    {
+      "name": "Legacy Bank",
+      "city": "Milwaukee",
+      "state": "WI",
+      "cert": "34818",
+      "closed": "11-Mar-11",
+      "acquirer": "Seaway Bank and Trust Company",
+      "fund": "10348"
+    },
+    {
+      "name": "First National Bank of Davis",
+      "city": "Davis",
+      "state": "OK",
+      "cert": "4077",
+      "closed": "11-Mar-11",
+      "acquirer": "The Pauls Valley National Bank",
+      "fund": "10349"
+    },
+    {
+      "name": "Valley Community Bank",
+      "city": "St. Charles",
+      "state": "IL",
+      "cert": "34187",
+      "closed": "25-Feb-11",
+      "acquirer": "First State Bank",
+      "fund": "10347"
+    },
+    {
+      "name": "San Luis Trust Bank, FSB",
+      "city": "San Luis Obispo",
+      "state": "CA",
+      "cert": "34783",
+      "closed": "18-Feb-11",
+      "acquirer": "First California Bank",
+      "fund": "10346"
+    },
+    {
+      "name": "Charter Oak Bank",
+      "city": "Napa",
+      "state": "CA",
+      "cert": "57855",
+      "closed": "18-Feb-11",
+      "acquirer": "Bank of Marin",
+      "fund": "10343"
+    },
+    {
+      "name": "Citizens Bank of Effingham",
+      "city": "Springfield",
+      "state": "GA",
+      "cert": "34601",
+      "closed": "18-Feb-11",
+      "acquirer": "Heritage Bank of the South",
+      "fund": "10344"
+    },
+    {
+      "name": "Habersham Bank",
+      "city": "Clarkesville",
+      "state": "GA",
+      "cert": "151",
+      "closed": "18-Feb-11",
+      "acquirer": "SCBT National Association",
+      "fund": "10345"
+    },
+    {
+      "name": "Canyon National Bank",
+      "city": "Palm Springs",
+      "state": "CA",
+      "cert": "34692",
+      "closed": "11-Feb-11",
+      "acquirer": "Pacific Premier Bank",
+      "fund": "10340"
+    },
+    {
+      "name": "Badger State Bank",
+      "city": "Cassville",
+      "state": "WI",
+      "cert": "13272",
+      "closed": "11-Feb-11",
+      "acquirer": "Royal Bank",
+      "fund": "10339"
+    },
+    {
+      "name": "Peoples State Bank",
+      "city": "Hamtramck",
+      "state": "MI",
+      "cert": "14939",
+      "closed": "11-Feb-11",
+      "acquirer": "First Michigan Bank",
+      "fund": "10341"
+    },
+    {
+      "name": "Sunshine State Community Bank",
+      "city": "Port Orange",
+      "state": "FL",
+      "cert": "35478",
+      "closed": "11-Feb-11",
+      "acquirer": "Premier American Bank, N.A.",
+      "fund": "10342"
+    },
+    {
+      "name": "Community First Bank - Chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "57948",
+      "closed": "4-Feb-11",
+      "acquirer": "Northbrook Bank & Trust Company",
+      "fund": "10337"
+    },
+    {
+      "name": "North Georgia Bank",
+      "city": "Watkinsville",
+      "state": "GA",
+      "cert": "35242",
+      "closed": "4-Feb-11",
+      "acquirer": "BankSouth",
+      "fund": "10338"
+    },
+    {
+      "name": "American Trust Bank",
+      "city": "Roswell",
+      "state": "GA",
+      "cert": "57432",
+      "closed": "4-Feb-11",
+      "acquirer": "Renasant Bank",
+      "fund": "10336"
+    },
+    {
+      "name": "First Community Bank",
+      "city": "Taos",
+      "state": "NM",
+      "cert": "12261",
+      "closed": "28-Jan-11",
+      "acquirer": "U.S. Bank, N.A.",
+      "fund": "10333"
+    },
+    {
+      "name": "FirsTier Bank",
+      "city": "Louisville",
+      "state": "CO",
+      "cert": "57646",
+      "closed": "28-Jan-11",
+      "acquirer": "No Acquirer",
+      "fund": "10334"
+    },
+    {
+      "name": "Evergreen State Bank",
+      "city": "Stoughton",
+      "state": "WI",
+      "cert": "5328",
+      "closed": "28-Jan-11",
+      "acquirer": "McFarland State Bank",
+      "fund": "10332"
+    },
+    {
+      "name": "The First State Bank",
+      "city": "Camargo",
+      "state": "OK",
+      "cert": "2303",
+      "closed": "28-Jan-11",
+      "acquirer": "Bank 7",
+      "fund": "10335"
+    },
+    {
+      "name": "United Western Bank",
+      "city": "Denver",
+      "state": "CO",
+      "cert": "31293",
+      "closed": "21-Jan-11",
+      "acquirer": "First-Citizens Bank & Trust Company",
+      "fund": "10331"
+    },
+    {
+      "name": "The Bank of Asheville",
+      "city": "Asheville",
+      "state": "NC",
+      "cert": "34516",
+      "closed": "21-Jan-11",
+      "acquirer": "First Bank",
+      "fund": "10330"
+    },
+    {
+      "name": "CommunitySouth Bank and Trust",
+      "city": "Easley",
+      "state": "SC",
+      "cert": "57868",
+      "closed": "21-Jan-11",
+      "acquirer": "CertusBank, National Association",
+      "fund": "10328"
+    },
+    {
+      "name": "Enterprise Banking Company",
+      "city": "McDonough",
+      "state": "GA",
+      "cert": "19758",
+      "closed": "21-Jan-11",
+      "acquirer": "No Acquirer",
+      "fund": "10329"
+    },
+    {
+      "name": "Oglethorpe Bank",
+      "city": "Brunswick",
+      "state": "GA",
+      "cert": "57440",
+      "closed": "14-Jan-11",
+      "acquirer": "Bank of the Ozarks",
+      "fund": "10327"
+    },
+    {
+      "name": "Legacy Bank",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "cert": "57820",
+      "closed": "7-Jan-11",
+      "acquirer": "Enterprise Bank & Trust",
+      "fund": "10326"
+    },
+    {
+      "name": "First Commercial Bank of Florida",
+      "city": "Orlando",
+      "state": "FL",
+      "cert": "34965",
+      "closed": "7-Jan-11",
+      "acquirer": "First Southern Bank",
+      "fund": "10325"
+    },
+    {
+      "name": "Community National Bank",
+      "city": "Lino Lakes",
+      "state": "MN",
+      "cert": "23306",
+      "closed": "17-Dec-10",
+      "acquirer": "Farmers & Merchants Savings Bank",
+      "fund": "10321"
+    },
+    {
+      "name": "First Southern Bank",
+      "city": "Batesville",
+      "state": "AR",
+      "cert": "58052",
+      "closed": "17-Dec-10",
+      "acquirer": "Southern Bank",
+      "fund": "10322"
+    },
+    {
+      "name": "United Americas Bank, N.A.",
+      "city": "Atlanta",
+      "state": "GA",
+      "cert": "35065",
+      "closed": "17-Dec-10",
+      "acquirer": "State Bank and Trust Company",
+      "fund": "10323"
+    },
+    {
+      "name": "Appalachian Community Bank, FSB",
+      "city": "McCaysville",
+      "state": "GA",
+      "cert": "58495",
+      "closed": "17-Dec-10",
+      "acquirer": "Peoples Bank of East Tennessee",
+      "fund": "10319"
+    },
+    {
+      "name": "Chestatee State Bank",
+      "city": "Dawsonville",
+      "state": "GA",
+      "cert": "34578",
+      "closed": "17-Dec-10",
+      "acquirer": "Bank of the Ozarks",
+      "fund": "10320"
+    },
+    {
+      "name": "The Bank of Miami, N.A.",
+      "city": "Coral Gables",
+      "state": "FL",
+      "cert": "19040",
+      "closed": "17-Dec-10",
+      "acquirer": "1st United Bank",
+      "fund": "10324"
+    },
+    {
+      "name": "Earthstar Bank",
+      "city": "Southampton",
+      "state": "PA",
+      "cert": "35561",
+      "closed": "10-Dec-10",
+      "acquirer": "Polonia Bank",
+      "fund": "10317"
+    },
+    {
+      "name": "Paramount Bank",
+      "city": "Farmington Hills",
+      "state": "MI",
+      "cert": "34673",
+      "closed": "10-Dec-10",
+      "acquirer": "Level One Bank",
+      "fund": "10318"
+    },
+    {
+      "name": "First Banking Center",
+      "city": "Burlington",
+      "state": "WI",
+      "cert": "5287",
+      "closed": "19-Nov-10",
+      "acquirer": "First Michigan Bank",
+      "fund": "10315"
+    },
+    {
+      "name": "Allegiance Bank of North America",
+      "city": "Bala Cynwyd",
+      "state": "PA",
+      "cert": "35078",
+      "closed": "19-Nov-10",
+      "acquirer": "VIST Bank",
+      "fund": "10314"
+    },
+    {
+      "name": "Gulf State Community Bank",
+      "city": "Carrabelle",
+      "state": "FL",
+      "cert": "20340",
+      "closed": "19-Nov-10",
+      "acquirer": "Centennial Bank",
+      "fund": "10316"
+    },
+    {
+      "name": "Copper Star Bank",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "cert": "35463",
+      "closed": "12-Nov-10",
+      "acquirer": "Stearns Bank, N.A.",
+      "fund": "10311"
+    },
+    {
+      "name": "Darby Bank & Trust Co.",
+      "city": "Vidalia",
+      "state": "GA",
+      "cert": "14580",
+      "closed": "12-Nov-10",
+      "acquirer": "Ameris Bank",
+      "fund": "10312"
+    },
+    {
+      "name": "Tifton Banking Company",
+      "city": "Tifton",
+      "state": "GA",
+      "cert": "57831",
+      "closed": "12-Nov-10",
+      "acquirer": "Ameris Bank",
+      "fund": "10313"
+    },
+    {
+      "name": "First Vietnamese American Bank",
+      "city": "Westminster",
+      "state": "CA",
+      "cert": "57885",
+      "closed": "5-Nov-10",
+      "acquirer": "Grandpoint Bank",
+      "fund": "10307"
+    },
+    {
+      "name": "Pierce Commercial Bank",
+      "city": "Tacoma",
+      "state": "WA",
+      "cert": "34411",
+      "closed": "5-Nov-10",
+      "acquirer": "Heritage Bank",
+      "fund": "10309"
+    },
+    {
+      "name": "Western Commercial Bank",
+      "city": "Woodland Hills",
+      "state": "CA",
+      "cert": "58087",
+      "closed": "5-Nov-10",
+      "acquirer": "First California Bank",
+      "fund": "10310"
+    },
+    {
+      "name": "K Bank",
+      "city": "Randallstown",
+      "state": "MD",
+      "cert": "31263",
+      "closed": "5-Nov-10",
+      "acquirer": "Manufacturers and Traders Trust Company (M&T Bank)",
+      "fund": "10308"
+    },
+    {
+      "name": "First Arizona Savings, A FSB",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "cert": "32582",
+      "closed": "22-Oct-10",
+      "acquirer": "No Acquirer",
+      "fund": "10306"
+    },
+    {
+      "name": "Hillcrest Bank",
+      "city": "Overland Park",
+      "state": "KS",
+      "cert": "22173",
+      "closed": "22-Oct-10",
+      "acquirer": "Hillcrest Bank, N.A.",
+      "fund": "10302"
+    },
+    {
+      "name": "First Suburban National Bank",
+      "city": "Maywood",
+      "state": "IL",
+      "cert": "16089",
+      "closed": "22-Oct-10",
+      "acquirer": "Seaway Bank and Trust Company",
+      "fund": "10301"
+    },
+    {
+      "name": "The First National Bank of Barnesville",
+      "city": "Barnesville",
+      "state": "GA",
+      "cert": "2119",
+      "closed": "22-Oct-10",
+      "acquirer": "United Bank",
+      "fund": "10304"
+    },
+    {
+      "name": "The Gordon Bank",
+      "city": "Gordon",
+      "state": "GA",
+      "cert": "33904",
+      "closed": "22-Oct-10",
+      "acquirer": "Morris Bank",
+      "fund": "10305"
+    },
+    {
+      "name": "Progress Bank of Florida",
+      "city": "Tampa",
+      "state": "FL",
+      "cert": "32251",
+      "closed": "22-Oct-10",
+      "acquirer": "Bay Cities Bank",
+      "fund": "10303"
+    },
+    {
+      "name": "First Bank of Jacksonville",
+      "city": "Jacksonville",
+      "state": "FL",
+      "cert": "27573",
+      "closed": "22-Oct-10",
+      "acquirer": "Ameris Bank",
+      "fund": "10300"
+    },
+    {
+      "name": "Premier Bank",
+      "city": "Jefferson City",
+      "state": "MO",
+      "cert": "34016",
+      "closed": "15-Oct-10",
+      "acquirer": "Providence Bank",
+      "fund": "10297"
+    },
+    {
+      "name": "WestBridge Bank and Trust Company",
+      "city": "Chesterfield",
+      "state": "MO",
+      "cert": "58205",
+      "closed": "15-Oct-10",
+      "acquirer": "Midland States Bank",
+      "fund": "10299"
+    },
+    {
+      "name": "Security Savings Bank, F.S.B.",
+      "city": "Olathe",
+      "state": "KS",
+      "cert": "30898",
+      "closed": "15-Oct-10",
+      "acquirer": "Simmons First National Bank",
+      "fund": "10298"
+    },
+    {
+      "name": "Shoreline Bank",
+      "city": "Shoreline",
+      "state": "WA",
+      "cert": "35250",
+      "closed": "1-Oct-10",
+      "acquirer": "GBC International Bank",
+      "fund": "10295"
+    },
+    {
+      "name": "Wakulla Bank",
+      "city": "Crawfordville",
+      "state": "FL",
+      "cert": "21777",
+      "closed": "1-Oct-10",
+      "acquirer": "Centennial Bank",
+      "fund": "10296"
+    },
+    {
+      "name": "North County Bank",
+      "city": "Arlington",
+      "state": "WA",
+      "cert": "35053",
+      "closed": "24-Sep-10",
+      "acquirer": "Whidbey Island Bank",
+      "fund": "10294"
+    },
+    {
+      "name": "Haven Trust Bank Florida",
+      "city": "Ponte Vedra Beach",
+      "state": "FL",
+      "cert": "58308",
+      "closed": "24-Sep-10",
+      "acquirer": "First Southern Bank",
+      "fund": "10293"
+    },
+    {
+      "name": "Maritime Savings Bank",
+      "city": "West Allis",
+      "state": "WI",
+      "cert": "28612",
+      "closed": "17-Sep-10",
+      "acquirer": "North Shore Bank, FSB",
+      "fund": "10291"
+    },
+    {
+      "name": "Bramble Savings Bank",
+      "city": "Milford",
+      "state": "OH",
+      "cert": "27808",
+      "closed": "17-Sep-10",
+      "acquirer": "Foundation Bank",
+      "fund": "10288"
+    },
+    {
+      "name": "The Peoples Bank",
+      "city": "Winder",
+      "state": "GA",
+      "cert": "182",
+      "closed": "17-Sep-10",
+      "acquirer": "Community & Southern Bank",
+      "fund": "10292"
+    },
+    {
+      "name": "First Commerce Community Bank",
+      "city": "Douglasville",
+      "state": "GA",
+      "cert": "57448",
+      "closed": "17-Sep-10",
+      "acquirer": "Community & Southern Bank",
+      "fund": "10289"
+    },
+    {
+      "name": "Bank of Ellijay",
+      "city": "Ellijay",
+      "state": "GA",
+      "cert": "58197",
+      "closed": "17-Sep-10",
+      "acquirer": "Community & Southern Bank",
+      "fund": "10287"
+    },
+    {
+      "name": "ISN Bank",
+      "city": "Cherry Hill",
+      "state": "NJ",
+      "cert": "57107",
+      "closed": "17-Sep-10",
+      "acquirer": "Customers Bank",
+      "fund": "10290"
+    },
+    {
+      "name": "Horizon Bank",
+      "city": "Bradenton",
+      "state": "FL",
+      "cert": "35061",
+      "closed": "10-Sep-10",
+      "acquirer": "Bank of the Ozarks",
+      "fund": "10286"
+    },
+    {
+      "name": "Sonoma Valley Bank",
+      "city": "Sonoma",
+      "state": "CA",
+      "cert": "27259",
+      "closed": "20-Aug-10",
+      "acquirer": "Westamerica Bank",
+      "fund": "10285"
+    },
+    {
+      "name": "Los Padres Bank",
+      "city": "Solvang",
+      "state": "CA",
+      "cert": "32165",
+      "closed": "20-Aug-10",
+      "acquirer": "Pacific Western Bank",
+      "fund": "10282"
+    },
+    {
+      "name": "Butte Community Bank",
+      "city": "Chico",
+      "state": "CA",
+      "cert": "33219",
+      "closed": "20-Aug-10",
+      "acquirer": "Rabobank, N.A.",
+      "fund": "10278"
+    },
+    {
+      "name": "Pacific State Bank",
+      "city": "Stockton",
+      "state": "CA",
+      "cert": "27090",
+      "closed": "20-Aug-10",
+      "acquirer": "Rabobank, N.A.",
+      "fund": "10283"
+    },
+    {
+      "name": "ShoreBank",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "15640",
+      "closed": "20-Aug-10",
+      "acquirer": "Urban Partnership Bank",
+      "fund": "10284"
+    },
+    {
+      "name": "Imperial Savings and Loan Association",
+      "city": "Martinsville",
+      "state": "VA",
+      "cert": "31623",
+      "closed": "20-Aug-10",
+      "acquirer": "River Community Bank, N.A.",
+      "fund": "10280"
+    },
+    {
+      "name": "Independent National Bank",
+      "city": "Ocala",
+      "state": "FL",
+      "cert": "27344",
+      "closed": "20-Aug-10",
+      "acquirer": "CenterState Bank of Florida, N.A.",
+      "fund": "10281"
+    },
+    {
+      "name": "Community National Bank at Bartow",
+      "city": "Bartow",
+      "state": "FL",
+      "cert": "25266",
+      "closed": "20-Aug-10",
+      "acquirer": "CenterState Bank of Florida, N.A.",
+      "fund": "10279"
+    },
+    {
+      "name": "Palos Bank and Trust Company",
+      "city": "Palos Heights",
+      "state": "IL",
+      "cert": "17599",
+      "closed": "13-Aug-10",
+      "acquirer": "First Midwest Bank",
+      "fund": "10277"
+    },
+    {
+      "name": "Ravenswood Bank",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "34231",
+      "closed": "6-Aug-10",
+      "acquirer": "Northbrook Bank & Trust Company",
+      "fund": "10276"
+    },
+    {
+      "name": "LibertyBank",
+      "city": "Eugene",
+      "state": "OR",
+      "cert": "31964",
+      "closed": "30-Jul-10",
+      "acquirer": "Home Federal Bank",
+      "fund": "10273"
+    },
+    {
+      "name": "The Cowlitz Bank",
+      "city": "Longview",
+      "state": "WA",
+      "cert": "22643",
+      "closed": "30-Jul-10",
+      "acquirer": "Heritage Bank",
+      "fund": "10275"
+    },
+    {
+      "name": "Coastal Community Bank",
+      "city": "Panama City Beach",
+      "state": "FL",
+      "cert": "9619",
+      "closed": "30-Jul-10",
+      "acquirer": "Centennial Bank",
+      "fund": "10272"
+    },
+    {
+      "name": "Bayside Savings Bank",
+      "city": "Port Saint Joe",
+      "state": "FL",
+      "cert": "57669",
+      "closed": "30-Jul-10",
+      "acquirer": "Centennial Bank",
+      "fund": "10271"
+    },
+    {
+      "name": "Northwest Bank & Trust",
+      "city": "Acworth",
+      "state": "GA",
+      "cert": "57658",
+      "closed": "30-Jul-10",
+      "acquirer": "State Bank and Trust Company",
+      "fund": "10274"
+    },
+    {
+      "name": "Home Valley Bank",
+      "city": "Cave Junction",
+      "state": "OR",
+      "cert": "23181",
+      "closed": "23-Jul-10",
+      "acquirer": "South Valley Bank & Trust",
+      "fund": "10266"
+    },
+    {
+      "name": "SouthwestUSA Bank",
+      "city": "Las Vegas",
+      "state": "NV",
+      "cert": "35434",
+      "closed": "23-Jul-10",
+      "acquirer": "Plaza Bank",
+      "fund": "10267"
+    },
+    {
+      "name": "Community Security Bank",
+      "city": "New Prague",
+      "state": "MN",
+      "cert": "34486",
+      "closed": "23-Jul-10",
+      "acquirer": "Roundbank",
+      "fund": "10264"
+    },
+    {
+      "name": "Thunder Bank",
+      "city": "Sylvan Grove",
+      "state": "KS",
+      "cert": "10506",
+      "closed": "23-Jul-10",
+      "acquirer": "The Bennington State Bank",
+      "fund": "10269"
+    },
+    {
+      "name": "Williamsburg First National Bank",
+      "city": "Kingstree",
+      "state": "SC",
+      "cert": "17837",
+      "closed": "23-Jul-10",
+      "acquirer": "First Citizens Bank and Trust Company, Inc.",
+      "fund": "10270"
+    },
+    {
+      "name": "Crescent Bank and Trust Company",
+      "city": "Jasper",
+      "state": "GA",
+      "cert": "27559",
+      "closed": "23-Jul-10",
+      "acquirer": "Renasant Bank",
+      "fund": "10265"
+    },
+    {
+      "name": "Sterling Bank",
+      "city": "Lantana",
+      "state": "FL",
+      "cert": "32536",
+      "closed": "23-Jul-10",
+      "acquirer": "IBERIABANK",
+      "fund": "10268"
+    },
+    {
+      "name": "Mainstreet Savings Bank, FSB",
+      "city": "Hastings",
+      "state": "MI",
+      "cert": "28136",
+      "closed": "16-Jul-10",
+      "acquirer": "Commercial Bank",
+      "fund": "10258"
+    },
+    {
+      "name": "Olde Cypress Community Bank",
+      "city": "Clewiston",
+      "state": "FL",
+      "cert": "28864",
+      "closed": "16-Jul-10",
+      "acquirer": "CenterState Bank of Florida, N.A.",
+      "fund": "10260"
+    },
+    {
+      "name": "Turnberry Bank",
+      "city": "Aventura",
+      "state": "FL",
+      "cert": "32280",
+      "closed": "16-Jul-10",
+      "acquirer": "NAFH National Bank",
+      "fund": "10261"
+    },
+    {
+      "name": "Metro Bank of Dade County",
+      "city": "Miami",
+      "state": "FL",
+      "cert": "25172",
+      "closed": "16-Jul-10",
+      "acquirer": "NAFH National Bank",
+      "fund": "10259"
+    },
+    {
+      "name": "First National Bank of the South",
+      "city": "Spartanburg",
+      "state": "SC",
+      "cert": "35383",
+      "closed": "16-Jul-10",
+      "acquirer": "NAFH National Bank",
+      "fund": "10263"
+    },
+    {
+      "name": "Woodlands Bank",
+      "city": "Bluffton",
+      "state": "SC",
+      "cert": "32571",
+      "closed": "16-Jul-10",
+      "acquirer": "Bank of the Ozarks",
+      "fund": "10262"
+    },
+    {
+      "name": "Home National Bank",
+      "city": "Blackwell",
+      "state": "OK",
+      "cert": "11636",
+      "closed": "9-Jul-10",
+      "acquirer": "RCB Bank",
+      "fund": "10256"
+    },
+    {
+      "name": "USA Bank",
+      "city": "Port Chester",
+      "state": "NY",
+      "cert": "58072",
+      "closed": "9-Jul-10",
+      "acquirer": "New Century Bank",
+      "fund": "10254"
+    },
+    {
+      "name": "Ideal Federal Savings Bank",
+      "city": "Baltimore",
+      "state": "MD",
+      "cert": "32456",
+      "closed": "9-Jul-10",
+      "acquirer": "No Acquirer",
+      "fund": "10257"
+    },
+    {
+      "name": "Bay National Bank",
+      "city": "Baltimore",
+      "state": "MD",
+      "cert": "35462",
+      "closed": "9-Jul-10",
+      "acquirer": "Bay Bank, FSB",
+      "fund": "10255"
+    },
+    {
+      "name": "High Desert State Bank",
+      "city": "Albuquerque",
+      "state": "NM",
+      "cert": "35279",
+      "closed": "25-Jun-10",
+      "acquirer": "First American Bank",
+      "fund": "10252"
+    },
+    {
+      "name": "First National Bank",
+      "city": "Savannah",
+      "state": "GA",
+      "cert": "34152",
+      "closed": "25-Jun-10",
+      "acquirer": "The Savannah Bank, N.A.",
+      "fund": "10251"
+    },
+    {
+      "name": "Peninsula Bank",
+      "city": "Englewood",
+      "state": "FL",
+      "cert": "26563",
+      "closed": "25-Jun-10",
+      "acquirer": "Premier American Bank, N.A.",
+      "fund": "10253"
+    },
+    {
+      "name": "Nevada Security Bank",
+      "city": "Reno",
+      "state": "NV",
+      "cert": "57110",
+      "closed": "18-Jun-10",
+      "acquirer": "Umpqua Bank",
+      "fund": "10250"
+    },
+    {
+      "name": "Washington First International Bank",
+      "city": "Seattle",
+      "state": "WA",
+      "cert": "32955",
+      "closed": "11-Jun-10",
+      "acquirer": "East West Bank",
+      "fund": "10249"
+    },
+    {
+      "name": "TierOne Bank",
+      "city": "Lincoln",
+      "state": "NE",
+      "cert": "29341",
+      "closed": "4-Jun-10",
+      "acquirer": "Great Western Bank",
+      "fund": "10248"
+    },
+    {
+      "name": "Arcola Homestead Savings Bank",
+      "city": "Arcola",
+      "state": "IL",
+      "cert": "31813",
+      "closed": "4-Jun-10",
+      "acquirer": "No Acquirer",
+      "fund": "10246"
+    },
+    {
+      "name": "First National Bank",
+      "city": "Rosedale",
+      "state": "MS",
+      "cert": "15814",
+      "closed": "4-Jun-10",
+      "acquirer": "The Jefferson Bank",
+      "fund": "10247"
+    },
+    {
+      "name": "Sun West Bank",
+      "city": "Las Vegas",
+      "state": "NV",
+      "cert": "34785",
+      "closed": "28-May-10",
+      "acquirer": "City National Bank",
+      "fund": "10245"
+    },
+    {
+      "name": "Granite Community Bank, NA",
+      "city": "Granite Bay",
+      "state": "CA",
+      "cert": "57315",
+      "closed": "28-May-10",
+      "acquirer": "Tri Counties Bank",
+      "fund": "10244"
+    },
+    {
+      "name": "Bank of Florida - Tampa",
+      "city": "Tampa",
+      "state": "FL",
+      "cert": "57814",
+      "closed": "28-May-10",
+      "acquirer": "EverBank",
+      "fund": "10243"
+    },
+    {
+      "name": "Bank of Florida - Southwest",
+      "city": "Naples",
+      "state": "FL",
+      "cert": "35106",
+      "closed": "28-May-10",
+      "acquirer": "EverBank",
+      "fund": "10242"
+    },
+    {
+      "name": "Bank of Florida - Southeast",
+      "city": "Fort Lauderdale",
+      "state": "FL",
+      "cert": "57360",
+      "closed": "28-May-10",
+      "acquirer": "EverBank",
+      "fund": "10241"
+    },
+    {
+      "name": "Pinehurst Bank",
+      "city": "Saint Paul",
+      "state": "MN",
+      "cert": "57735",
+      "closed": "21-May-10",
+      "acquirer": "Coulee Bank",
+      "fund": "10240"
+    },
+    {
+      "name": "Midwest Bank and Trust Company",
+      "city": "Elmwood Park",
+      "state": "IL",
+      "cert": "18117",
+      "closed": "14-May-10",
+      "acquirer": "FirstMerit Bank, N.A.",
+      "fund": "10236"
+    },
+    {
+      "name": "Southwest Community Bank",
+      "city": "Springfield",
+      "state": "MO",
+      "cert": "34255",
+      "closed": "14-May-10",
+      "acquirer": "Simmons First National Bank",
+      "fund": "10239"
+    },
+    {
+      "name": "New Liberty Bank",
+      "city": "Plymouth",
+      "state": "MI",
+      "cert": "35586",
+      "closed": "14-May-10",
+      "acquirer": "Bank of Ann Arbor",
+      "fund": "10237"
+    },
+    {
+      "name": "Satilla Community Bank",
+      "city": "Saint Marys",
+      "state": "GA",
+      "cert": "35114",
+      "closed": "14-May-10",
+      "acquirer": "Ameris Bank",
+      "fund": "10238"
+    },
+    {
+      "name": "1st Pacific Bank of California",
+      "city": "San Diego",
+      "state": "CA",
+      "cert": "35517",
+      "closed": "7-May-10",
+      "acquirer": "City National Bank",
+      "fund": "10232"
+    },
+    {
+      "name": "Towne Bank of Arizona",
+      "city": "Mesa",
+      "state": "AZ",
+      "cert": "57697",
+      "closed": "7-May-10",
+      "acquirer": "Commerce Bank of Arizona",
+      "fund": "10235"
+    },
+    {
+      "name": "Access Bank",
+      "city": "Champlin",
+      "state": "MN",
+      "cert": "16476",
+      "closed": "7-May-10",
+      "acquirer": "PrinsBank",
+      "fund": "10233"
+    },
+    {
+      "name": "The Bank of Bonifay",
+      "city": "Bonifay",
+      "state": "FL",
+      "cert": "14246",
+      "closed": "7-May-10",
+      "acquirer": "First Federal Bank of Florida",
+      "fund": "10234"
+    },
+    {
+      "name": "Frontier Bank",
+      "city": "Everett",
+      "state": "WA",
+      "cert": "22710",
+      "closed": "30-Apr-10",
+      "acquirer": "Union Bank, N.A.",
+      "fund": "10228"
+    },
+    {
+      "name": "BC National Banks",
+      "city": "Butler",
+      "state": "MO",
+      "cert": "17792",
+      "closed": "30-Apr-10",
+      "acquirer": "Community First Bank",
+      "fund": "10225"
+    },
+    {
+      "name": "Champion Bank",
+      "city": "Creve Coeur",
+      "state": "MO",
+      "cert": "58362",
+      "closed": "30-Apr-10",
+      "acquirer": "BankLiberty",
+      "fund": "10227"
+    },
+    {
+      "name": "CF Bancorp",
+      "city": "Port Huron",
+      "state": "MI",
+      "cert": "30005",
+      "closed": "30-Apr-10",
+      "acquirer": "First Michigan Bank",
+      "fund": "10226"
+    },
+    {
+      "name": "Westernbank Puerto Rico",
+      "city": "Mayaguez",
+      "state": "PR",
+      "cert": "31027",
+      "closed": "30-Apr-10",
+      "acquirer": "Banco Popular de Puerto Rico",
+      "fund": "10231"
+    },
+    {
+      "name": "R-G Premier Bank of Puerto Rico",
+      "city": "Hato Rey",
+      "state": "PR",
+      "cert": "32185",
+      "closed": "30-Apr-10",
+      "acquirer": "Scotiabank de Puerto Rico",
+      "fund": "10230"
+    },
+    {
+      "name": "Eurobank",
+      "city": "San Juan",
+      "state": "PR",
+      "cert": "27150",
+      "closed": "30-Apr-10",
+      "acquirer": "Oriental Bank and Trust",
+      "fund": "10229"
+    },
+    {
+      "name": "Wheatland Bank",
+      "city": "Naperville",
+      "state": "IL",
+      "cert": "58429",
+      "closed": "23-Apr-10",
+      "acquirer": "Wheaton Bank & Trust",
+      "fund": "10224"
+    },
+    {
+      "name": "Peotone Bank and Trust Company",
+      "city": "Peotone",
+      "state": "IL",
+      "cert": "10888",
+      "closed": "23-Apr-10",
+      "acquirer": "First Midwest Bank",
+      "fund": "10223"
+    },
+    {
+      "name": "Lincoln Park Savings Bank",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "30600",
+      "closed": "23-Apr-10",
+      "acquirer": "Northbrook Bank & Trust Company",
+      "fund": "10221"
+    },
+    {
+      "name": "New Century Bank",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "34821",
+      "closed": "23-Apr-10",
+      "acquirer": "MB Financial Bank, N.A.",
+      "fund": "10222"
+    },
+    {
+      "name": "Citizens Bank and Trust Company of Chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "34658",
+      "closed": "23-Apr-10",
+      "acquirer": "Republic Bank of Chicago",
+      "fund": "10220"
+    },
+    {
+      "name": "Broadway Bank",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "22853",
+      "closed": "23-Apr-10",
+      "acquirer": "MB Financial Bank, N.A.",
+      "fund": "10219"
+    },
+    {
+      "name": "Amcore Bank, National Association",
+      "city": "Rockford",
+      "state": "IL",
+      "cert": "3735",
+      "closed": "23-Apr-10",
+      "acquirer": "Harris N.A.",
+      "fund": "10218"
+    },
+    {
+      "name": "City Bank",
+      "city": "Lynnwood",
+      "state": "WA",
+      "cert": "21521",
+      "closed": "16-Apr-10",
+      "acquirer": "Whidbey Island Bank",
+      "fund": "10212"
+    },
+    {
+      "name": "Tamalpais Bank",
+      "city": "San Rafael",
+      "state": "CA",
+      "cert": "33493",
+      "closed": "16-Apr-10",
+      "acquirer": "Union Bank, N.A.",
+      "fund": "10217"
+    },
+    {
+      "name": "Innovative Bank",
+      "city": "Oakland",
+      "state": "CA",
+      "cert": "23876",
+      "closed": "16-Apr-10",
+      "acquirer": "Center Bank",
+      "fund": "10214"
+    },
+    {
+      "name": "Butler Bank",
+      "city": "Lowell",
+      "state": "MA",
+      "cert": "26619",
+      "closed": "16-Apr-10",
+      "acquirer": "People's United Bank",
+      "fund": "10211"
+    },
+    {
+      "name": "Riverside National Bank of Florida",
+      "city": "Fort Pierce",
+      "state": "FL",
+      "cert": "24067",
+      "closed": "16-Apr-10",
+      "acquirer": "TD Bank, N.A.",
+      "fund": "10216"
+    },
+    {
+      "name": "AmericanFirst Bank",
+      "city": "Clermont",
+      "state": "FL",
+      "cert": "57724",
+      "closed": "16-Apr-10",
+      "acquirer": "TD Bank, N.A.",
+      "fund": "10210"
+    },
+    {
+      "name": "First Federal Bank of North Florida",
+      "city": "Palatka",
+      "state": "FL",
+      "cert": "28886",
+      "closed": "16-Apr-10",
+      "acquirer": "TD Bank, N.A.",
+      "fund": "10213"
+    },
+    {
+      "name": "Lakeside Community Bank",
+      "city": "Sterling Heights",
+      "state": "MI",
+      "cert": "34878",
+      "closed": "16-Apr-10",
+      "acquirer": "No Acquirer",
+      "fund": "10215"
+    },
+    {
+      "name": "Beach First National Bank",
+      "city": "Myrtle Beach",
+      "state": "SC",
+      "cert": "34242",
+      "closed": "9-Apr-10",
+      "acquirer": "Bank of North Carolina",
+      "fund": "10209"
+    },
+    {
+      "name": "Desert Hills Bank",
+      "city": "Phoenix",
+      "state": "AZ",
+      "cert": "57060",
+      "closed": "26-Mar-10",
+      "acquirer": "New York Community Bank",
+      "fund": "10205"
+    },
+    {
+      "name": "Unity National Bank",
+      "city": "Cartersville",
+      "state": "GA",
+      "cert": "34678",
+      "closed": "26-Mar-10",
+      "acquirer": "Bank of the Ozarks",
+      "fund": "10208"
+    },
+    {
+      "name": "Key West Bank",
+      "city": "Key West",
+      "state": "FL",
+      "cert": "34684",
+      "closed": "26-Mar-10",
+      "acquirer": "Centennial Bank",
+      "fund": "10206"
+    },
+    {
+      "name": "McIntosh Commercial Bank",
+      "city": "Carrollton",
+      "state": "GA",
+      "cert": "57399",
+      "closed": "26-Mar-10",
+      "acquirer": "CharterBank",
+      "fund": "10207"
+    },
+    {
+      "name": "State Bank of Aurora",
+      "city": "Aurora",
+      "state": "MN",
+      "cert": "8221",
+      "closed": "19-Mar-10",
+      "acquirer": "Northern State Bank",
+      "fund": "10203"
+    },
+    {
+      "name": "First Lowndes Bank",
+      "city": "Fort Deposit",
+      "state": "AL",
+      "cert": "24957",
+      "closed": "19-Mar-10",
+      "acquirer": "First Citizens Bank",
+      "fund": "10204"
+    },
+    {
+      "name": "Bank of Hiawassee",
+      "city": "Hiawassee",
+      "state": "GA",
+      "cert": "10054",
+      "closed": "19-Mar-10",
+      "acquirer": "Citizens South Bank",
+      "fund": "10202"
+    },
+    {
+      "name": "Appalachian Community Bank",
+      "city": "Ellijay",
+      "state": "GA",
+      "cert": "33989",
+      "closed": "19-Mar-10",
+      "acquirer": "Community & Southern Bank",
+      "fund": "10199"
+    },
+    {
+      "name": "Advanta Bank Corp.",
+      "city": "Draper",
+      "state": "UT",
+      "cert": "33535",
+      "closed": "19-Mar-10",
+      "acquirer": "No Acquirer",
+      "fund": "10200"
+    },
+    {
+      "name": "Century Security Bank",
+      "city": "Duluth",
+      "state": "GA",
+      "cert": "58104",
+      "closed": "19-Mar-10",
+      "acquirer": "Bank of Upson",
+      "fund": "10198"
+    },
+    {
+      "name": "American National Bank",
+      "city": "Parma",
+      "state": "OH",
+      "cert": "18806",
+      "closed": "19-Mar-10",
+      "acquirer": "The National Bank and Trust Company",
+      "fund": "10201"
+    },
+    {
+      "name": "Statewide Bank",
+      "city": "Covington",
+      "state": "LA",
+      "cert": "29561",
+      "closed": "12-Mar-10",
+      "acquirer": "Home Bank",
+      "fund": "10196"
+    },
+    {
+      "name": "Old Southern Bank",
+      "city": "Orlando",
+      "state": "FL",
+      "cert": "58182",
+      "closed": "12-Mar-10",
+      "acquirer": "Centennial Bank",
+      "fund": "10197"
+    },
+    {
+      "name": "The Park Avenue Bank",
+      "city": "New York",
+      "state": "NY",
+      "cert": "27096",
+      "closed": "12-Mar-10",
+      "acquirer": "Valley National Bank",
+      "fund": "10195"
+    },
+    {
+      "name": "LibertyPointe Bank",
+      "city": "New York",
+      "state": "NY",
+      "cert": "58071",
+      "closed": "11-Mar-10",
+      "acquirer": "Valley National Bank",
+      "fund": "10194"
+    },
+    {
+      "name": "Centennial Bank",
+      "city": "Ogden",
+      "state": "UT",
+      "cert": "34430",
+      "closed": "5-Mar-10",
+      "acquirer": "No Acquirer",
+      "fund": "10193"
+    },
+    {
+      "name": "Waterfield Bank",
+      "city": "Germantown",
+      "state": "MD",
+      "cert": "34976",
+      "closed": "5-Mar-10",
+      "acquirer": "No Acquirer",
+      "fund": "10190"
+    },
+    {
+      "name": "Bank of Illinois",
+      "city": "Normal",
+      "state": "IL",
+      "cert": "9268",
+      "closed": "5-Mar-10",
+      "acquirer": "Heartland Bank and Trust Company",
+      "fund": "10191"
+    },
+    {
+      "name": "Sun American Bank",
+      "city": "Boca Raton",
+      "state": "FL",
+      "cert": "27126",
+      "closed": "5-Mar-10",
+      "acquirer": "First-Citizens Bank & Trust Company",
+      "fund": "10192"
+    },
+    {
+      "name": "Rainier Pacific Bank",
+      "city": "Tacoma",
+      "state": "WA",
+      "cert": "38129",
+      "closed": "26-Feb-10",
+      "acquirer": "Umpqua Bank",
+      "fund": "10189"
+    },
+    {
+      "name": "Carson River Community Bank",
+      "city": "Carson City",
+      "state": "NV",
+      "cert": "58352",
+      "closed": "26-Feb-10",
+      "acquirer": "Heritage Bank of Nevada",
+      "fund": "10188"
+    },
+    {
+      "name": "La Jolla Bank, FSB",
+      "city": "La Jolla",
+      "state": "CA",
+      "cert": "32423",
+      "closed": "19-Feb-10",
+      "acquirer": "OneWest Bank, FSB",
+      "fund": "10185"
+    },
+    {
+      "name": "George Washington Savings Bank",
+      "city": "Orland Park",
+      "state": "IL",
+      "cert": "29952",
+      "closed": "19-Feb-10",
+      "acquirer": "FirstMerit Bank, N.A.",
+      "fund": "10184"
+    },
+    {
+      "name": "The La Coste National Bank",
+      "city": "La Coste",
+      "state": "TX",
+      "cert": "3287",
+      "closed": "19-Feb-10",
+      "acquirer": "Community National Bank",
+      "fund": "10186"
+    },
+    {
+      "name": "Marco Community Bank",
+      "city": "Marco Island",
+      "state": "FL",
+      "cert": "57586",
+      "closed": "19-Feb-10",
+      "acquirer": "Mutual of Omaha Bank",
+      "fund": "10187"
+    },
+    {
+      "name": "1st American State Bank of Minnesota",
+      "city": "Hancock",
+      "state": "MN",
+      "cert": "15448",
+      "closed": "5-Feb-10",
+      "acquirer": "Community Development Bank, FSB",
+      "fund": "10183"
+    },
+    {
+      "name": "American Marine Bank",
+      "city": "Bainbridge Island",
+      "state": "WA",
+      "cert": "16730",
+      "closed": "29-Jan-10",
+      "acquirer": "Columbia State Bank",
+      "fund": "10178"
+    },
+    {
+      "name": "First Regional Bank",
+      "city": "Los Angeles",
+      "state": "CA",
+      "cert": "23011",
+      "closed": "29-Jan-10",
+      "acquirer": "First-Citizens Bank & Trust Company",
+      "fund": "10177"
+    },
+    {
+      "name": "Community Bank & Trust",
+      "city": "Cornelia",
+      "state": "GA",
+      "cert": "5702",
+      "closed": "29-Jan-10",
+      "acquirer": "SCBT National Association",
+      "fund": "10180"
+    },
+    {
+      "name": "Marshall Bank, N.A.",
+      "city": "Hallock",
+      "state": "MN",
+      "cert": "16133",
+      "closed": "29-Jan-10",
+      "acquirer": "United Valley Bank",
+      "fund": "10182"
+    },
+    {
+      "name": "Florida Community Bank",
+      "city": "Immokalee",
+      "state": "FL",
+      "cert": "5672",
+      "closed": "29-Jan-10",
+      "acquirer": "Premier American Bank, N.A.",
+      "fund": "10181"
+    },
+    {
+      "name": "First National Bank of Georgia",
+      "city": "Carrollton",
+      "state": "GA",
+      "cert": "16480",
+      "closed": "29-Jan-10",
+      "acquirer": "Community & Southern Bank",
+      "fund": "10179"
+    },
+    {
+      "name": "Columbia River Bank",
+      "city": "The Dalles",
+      "state": "OR",
+      "cert": "22469",
+      "closed": "22-Jan-10",
+      "acquirer": "Columbia State Bank",
+      "fund": "10176"
+    },
+    {
+      "name": "Evergreen Bank",
+      "city": "Seattle",
+      "state": "WA",
+      "cert": "20501",
+      "closed": "22-Jan-10",
+      "acquirer": "Umpqua Bank",
+      "fund": "10172"
+    },
+    {
+      "name": "Charter Bank",
+      "city": "Santa Fe",
+      "state": "NM",
+      "cert": "32498",
+      "closed": "22-Jan-10",
+      "acquirer": "Charter Bank",
+      "fund": "10175"
+    },
+    {
+      "name": "Bank of Leeton",
+      "city": "Leeton",
+      "state": "MO",
+      "cert": "8265",
+      "closed": "22-Jan-10",
+      "acquirer": "Sunflower Bank, N.A.",
+      "fund": "10174"
+    },
+    {
+      "name": "Premier American Bank",
+      "city": "Miami",
+      "state": "FL",
+      "cert": "57147",
+      "closed": "22-Jan-10",
+      "acquirer": "Premier American Bank, N.A.",
+      "fund": "10173"
+    },
+    {
+      "name": "Barnes Banking Company",
+      "city": "Kaysville",
+      "state": "UT",
+      "cert": "1252",
+      "closed": "15-Jan-10",
+      "acquirer": "No Acquirer",
+      "fund": "10171"
+    },
+    {
+      "name": "St. Stephen State Bank",
+      "city": "St. Stephen",
+      "state": "MN",
+      "cert": "17522",
+      "closed": "15-Jan-10",
+      "acquirer": "First State Bank of St. Joseph",
+      "fund": "10169"
+    },
+    {
+      "name": "Town Community Bank and Trust",
+      "city": "Antioch",
+      "state": "IL",
+      "cert": "34705",
+      "closed": "15-Jan-10",
+      "acquirer": "First American Bank",
+      "fund": "10170"
+    },
+    {
+      "name": "Horizon Bank",
+      "city": "Bellingham",
+      "state": "WA",
+      "cert": "22977",
+      "closed": "8-Jan-10",
+      "acquirer": "Washington Federal Savings and Loan Association",
+      "fund": "10168"
+    },
+    {
+      "name": "First Federal Bank of California, F.S.B.",
+      "city": "Santa Monica",
+      "state": "CA",
+      "cert": "28536",
+      "closed": "18-Dec-09",
+      "acquirer": "OneWest Bank, FSB",
+      "fund": "10167"
+    },
+    {
+      "name": "Imperial Capital Bank",
+      "city": "La Jolla",
+      "state": "CA",
+      "cert": "26348",
+      "closed": "18-Dec-09",
+      "acquirer": "City National Bank",
+      "fund": "10161"
+    },
+    {
+      "name": "Independent Bankers' Bank",
+      "city": "Springfield",
+      "state": "IL",
+      "cert": "26820",
+      "closed": "18-Dec-09",
+      "acquirer": "The Independent BankersBank (TIB)",
+      "fund": "10166"
+    },
+    {
+      "name": "New South Federal Savings Bank",
+      "city": "Irondale",
+      "state": "AL",
+      "cert": "32276",
+      "closed": "18-Dec-09",
+      "acquirer": "Beal Bank",
+      "fund": "10163"
+    },
+    {
+      "name": "Citizens State Bank",
+      "city": "New Baltimore",
+      "state": "MI",
+      "cert": "1006",
+      "closed": "18-Dec-09",
+      "acquirer": "No Acquirer",
+      "fund": "10162"
+    },
+    {
+      "name": "Peoples First Community Bank",
+      "city": "Panama City",
+      "state": "FL",
+      "cert": "32167",
+      "closed": "18-Dec-09",
+      "acquirer": "Hancock Bank",
+      "fund": "10165"
+    },
+    {
+      "name": "RockBridge Commercial Bank",
+      "city": "Atlanta",
+      "state": "GA",
+      "cert": "58315",
+      "closed": "18-Dec-09",
+      "acquirer": "No Acquirer",
+      "fund": "10164"
+    },
+    {
+      "name": "SolutionsBank",
+      "city": "Overland Park",
+      "state": "KS",
+      "cert": "4731",
+      "closed": "11-Dec-09",
+      "acquirer": "Arvest Bank",
+      "fund": "10160"
+    },
+    {
+      "name": "Valley Capital Bank, N.A.",
+      "city": "Mesa",
+      "state": "AZ",
+      "cert": "58399",
+      "closed": "11-Dec-09",
+      "acquirer": "Enterprise Bank & Trust",
+      "fund": "10159"
+    },
+    {
+      "name": "Republic Federal Bank, N.A.",
+      "city": "Miami",
+      "state": "FL",
+      "cert": "22846",
+      "closed": "11-Dec-09",
+      "acquirer": "1st United Bank",
+      "fund": "10158"
+    },
+    {
+      "name": "Greater Atlantic Bank",
+      "city": "Reston",
+      "state": "VA",
+      "cert": "32583",
+      "closed": "4-Dec-09",
+      "acquirer": "Sonabank",
+      "fund": "10156"
+    },
+    {
+      "name": "Benchmark Bank",
+      "city": "Aurora",
+      "state": "IL",
+      "cert": "10440",
+      "closed": "4-Dec-09",
+      "acquirer": "MB Financial Bank, N.A.",
+      "fund": "10154"
+    },
+    {
+      "name": "AmTrust Bank",
+      "city": "Cleveland",
+      "state": "OH",
+      "cert": "29776",
+      "closed": "4-Dec-09",
+      "acquirer": "New York Community Bank",
+      "fund": "10155"
+    },
+    {
+      "name": "The Tattnall Bank",
+      "city": "Reidsville",
+      "state": "GA",
+      "cert": "12080",
+      "closed": "4-Dec-09",
+      "acquirer": "Heritage Bank of the South",
+      "fund": "10153"
+    },
+    {
+      "name": "First Security National Bank",
+      "city": "Norcross",
+      "state": "GA",
+      "cert": "26290",
+      "closed": "4-Dec-09",
+      "acquirer": "State Bank and Trust Company",
+      "fund": "10157"
+    },
+    {
+      "name": "The Buckhead Community Bank",
+      "city": "Atlanta",
+      "state": "GA",
+      "cert": "34663",
+      "closed": "4-Dec-09",
+      "acquirer": "State Bank and Trust Company",
+      "fund": "10152"
+    },
+    {
+      "name": "Commerce Bank of Southwest Florida",
+      "city": "Fort Myers",
+      "state": "FL",
+      "cert": "58016",
+      "closed": "20-Nov-09",
+      "acquirer": "Central Bank",
+      "fund": "10151"
+    },
+    {
+      "name": "Pacific Coast National Bank",
+      "city": "San Clemente",
+      "state": "CA",
+      "cert": "57914",
+      "closed": "13-Nov-09",
+      "acquirer": "Sunwest Bank",
+      "fund": "10150"
+    },
+    {
+      "name": "Orion Bank",
+      "city": "Naples",
+      "state": "FL",
+      "cert": "22427",
+      "closed": "13-Nov-09",
+      "acquirer": "IBERIABANK",
+      "fund": "10149"
+    },
+    {
+      "name": "Century Bank, F.S.B.",
+      "city": "Sarasota",
+      "state": "FL",
+      "cert": "32267",
+      "closed": "13-Nov-09",
+      "acquirer": "IBERIABANK",
+      "fund": "10148"
+    },
+    {
+      "name": "United Commercial Bank",
+      "city": "San Francisco",
+      "state": "CA",
+      "cert": "32469",
+      "closed": "6-Nov-09",
+      "acquirer": "East West Bank",
+      "fund": "10147"
+    },
+    {
+      "name": "Gateway Bank of St. Louis",
+      "city": "St. Louis",
+      "state": "MO",
+      "cert": "19450",
+      "closed": "6-Nov-09",
+      "acquirer": "Central Bank of Kansas City",
+      "fund": "10146"
+    },
+    {
+      "name": "Prosperan Bank",
+      "city": "Oakdale",
+      "state": "MN",
+      "cert": "35074",
+      "closed": "6-Nov-09",
+      "acquirer": "Alerus Financial, N.A.",
+      "fund": "10143"
+    },
+    {
+      "name": "Home Federal Savings Bank",
+      "city": "Detroit",
+      "state": "MI",
+      "cert": "30329",
+      "closed": "6-Nov-09",
+      "acquirer": "Liberty Bank and Trust Company",
+      "fund": "10144"
+    },
+    {
+      "name": "United Security Bank",
+      "city": "Sparta",
+      "state": "GA",
+      "cert": "22286",
+      "closed": "6-Nov-09",
+      "acquirer": "Ameris Bank",
+      "fund": "10145"
+    },
+    {
+      "name": "North Houston Bank",
+      "city": "Houston",
+      "state": "TX",
+      "cert": "18776",
+      "closed": "30-Oct-09",
+      "acquirer": "U.S. Bank N.A.",
+      "fund": "10138"
+    },
+    {
+      "name": "Madisonville State Bank",
+      "city": "Madisonville",
+      "state": "TX",
+      "cert": "33782",
+      "closed": "30-Oct-09",
+      "acquirer": "U.S. Bank N.A.",
+      "fund": "10142"
+    },
+    {
+      "name": "Citizens National Bank",
+      "city": "Teague",
+      "state": "TX",
+      "cert": "25222",
+      "closed": "30-Oct-09",
+      "acquirer": "U.S. Bank N.A.",
+      "fund": "10141"
+    },
+    {
+      "name": "Park National Bank",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "11677",
+      "closed": "30-Oct-09",
+      "acquirer": "U.S. Bank N.A.",
+      "fund": "10140"
+    },
+    {
+      "name": "Pacific National Bank",
+      "city": "San Francisco",
+      "state": "CA",
+      "cert": "30006",
+      "closed": "30-Oct-09",
+      "acquirer": "U.S. Bank N.A.",
+      "fund": "10139"
+    },
+    {
+      "name": "California National Bank",
+      "city": "Los Angeles",
+      "state": "CA",
+      "cert": "34659",
+      "closed": "30-Oct-09",
+      "acquirer": "U.S. Bank N.A.",
+      "fund": "10134"
+    },
+    {
+      "name": "San Diego National Bank",
+      "city": "San Diego",
+      "state": "CA",
+      "cert": "23594",
+      "closed": "30-Oct-09",
+      "acquirer": "U.S. Bank N.A.",
+      "fund": "10135"
+    },
+    {
+      "name": "Community Bank of Lemont",
+      "city": "Lemont",
+      "state": "IL",
+      "cert": "35291",
+      "closed": "30-Oct-09",
+      "acquirer": "U.S. Bank N.A.",
+      "fund": "10137"
+    },
+    {
+      "name": "Bank USA, N.A.",
+      "city": "Phoenix",
+      "state": "AZ",
+      "cert": "32218",
+      "closed": "30-Oct-09",
+      "acquirer": "U.S. Bank N.A.",
+      "fund": "10136"
+    },
+    {
+      "name": "First DuPage Bank",
+      "city": "Westmont",
+      "state": "IL",
+      "cert": "35038",
+      "closed": "23-Oct-09",
+      "acquirer": "First Midwest Bank",
+      "fund": "10128"
+    },
+    {
+      "name": "Riverview Community Bank",
+      "city": "Otsego",
+      "state": "MN",
+      "cert": "57525",
+      "closed": "23-Oct-09",
+      "acquirer": "Central Bank",
+      "fund": "10133"
+    },
+    {
+      "name": "Bank of Elmwood",
+      "city": "Racine",
+      "state": "WI",
+      "cert": "18321",
+      "closed": "23-Oct-09",
+      "acquirer": "Tri City National Bank",
+      "fund": "10132"
+    },
+    {
+      "name": "Flagship National Bank",
+      "city": "Bradenton",
+      "state": "FL",
+      "cert": "35044",
+      "closed": "23-Oct-09",
+      "acquirer": "First Federal Bank of Florida",
+      "fund": "10129"
+    },
+    {
+      "name": "Hillcrest Bank Florida",
+      "city": "Naples",
+      "state": "FL",
+      "cert": "58336",
+      "closed": "23-Oct-09",
+      "acquirer": "Stonegate Bank",
+      "fund": "10131"
+    },
+    {
+      "name": "American United Bank",
+      "city": "Lawrenceville",
+      "state": "GA",
+      "cert": "57794",
+      "closed": "23-Oct-09",
+      "acquirer": "Ameris Bank",
+      "fund": "10127"
+    },
+    {
+      "name": "Partners Bank",
+      "city": "Naples",
+      "state": "FL",
+      "cert": "57959",
+      "closed": "23-Oct-09",
+      "acquirer": "Stonegate Bank",
+      "fund": "10130"
+    },
+    {
+      "name": "San Joaquin Bank",
+      "city": "Bakersfield",
+      "state": "CA",
+      "cert": "23266",
+      "closed": "16-Oct-09",
+      "acquirer": "Citizens Business Bank",
+      "fund": "10126"
+    },
+    {
+      "name": "Southern Colorado National Bank",
+      "city": "Pueblo",
+      "state": "CO",
+      "cert": "57263",
+      "closed": "2-Oct-09",
+      "acquirer": "Legacy Bank",
+      "fund": "10123"
+    },
+    {
+      "name": "Jennings State Bank",
+      "city": "Spring Grove",
+      "state": "MN",
+      "cert": "11416",
+      "closed": "2-Oct-09",
+      "acquirer": "Central Bank",
+      "fund": "10124"
+    },
+    {
+      "name": "Warren Bank",
+      "city": "Warren",
+      "state": "MI",
+      "cert": "34824",
+      "closed": "2-Oct-09",
+      "acquirer": "The Huntington National Bank",
+      "fund": "10125"
+    },
+    {
+      "name": "Georgian Bank",
+      "city": "Atlanta",
+      "state": "GA",
+      "cert": "57151",
+      "closed": "25-Sep-09",
+      "acquirer": "First Citizens Bank and Trust Company, Inc.",
+      "fund": "10122"
+    },
+    {
+      "name": "Irwin Union Bank, F.S.B.",
+      "city": "Louisville",
+      "state": "KY",
+      "cert": "57068",
+      "closed": "18-Sep-09",
+      "acquirer": "First Financial Bank, N.A.",
+      "fund": "10121"
+    },
+    {
+      "name": "Irwin Union Bank and Trust Company",
+      "city": "Columbus",
+      "state": "IN",
+      "cert": "10100",
+      "closed": "18-Sep-09",
+      "acquirer": "First Financial Bank, N.A.",
+      "fund": "10120"
+    },
+    {
+      "name": "Venture Bank",
+      "city": "Lacey",
+      "state": "WA",
+      "cert": "22868",
+      "closed": "11-Sep-09",
+      "acquirer": "First-Citizens Bank & Trust Company",
+      "fund": "10119"
+    },
+    {
+      "name": "Brickwell Community Bank",
+      "city": "Woodbury",
+      "state": "MN",
+      "cert": "57736",
+      "closed": "11-Sep-09",
+      "acquirer": "CorTrust Bank N.A.",
+      "fund": "10118"
+    },
+    {
+      "name": "Corus Bank, N.A.",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "13693",
+      "closed": "11-Sep-09",
+      "acquirer": "MB Financial Bank, N.A.",
+      "fund": "10117"
+    },
+    {
+      "name": "First State Bank",
+      "city": "Flagstaff",
+      "state": "AZ",
+      "cert": "34875",
+      "closed": "4-Sep-09",
+      "acquirer": "Sunwest Bank",
+      "fund": "10114"
+    },
+    {
+      "name": "Platinum Community Bank",
+      "city": "Rolling Meadows",
+      "state": "IL",
+      "cert": "35030",
+      "closed": "4-Sep-09",
+      "acquirer": "No Acquirer",
+      "fund": "10115"
+    },
+    {
+      "name": "Vantus Bank",
+      "city": "Sioux City",
+      "state": "IA",
+      "cert": "27732",
+      "closed": "4-Sep-09",
+      "acquirer": "Great Southern Bank",
+      "fund": "10116"
+    },
+    {
+      "name": "InBank",
+      "city": "Oak Forest",
+      "state": "IL",
+      "cert": "20203",
+      "closed": "4-Sep-09",
+      "acquirer": "MB Financial Bank, N.A.",
+      "fund": "10113"
+    },
+    {
+      "name": "First Bank of Kansas City",
+      "city": "Kansas City",
+      "state": "MO",
+      "cert": "25231",
+      "closed": "4-Sep-09",
+      "acquirer": "Great American Bank",
+      "fund": "10112"
+    },
+    {
+      "name": "Affinity Bank",
+      "city": "Ventura",
+      "state": "CA",
+      "cert": "27197",
+      "closed": "28-Aug-09",
+      "acquirer": "Pacific Western Bank",
+      "fund": "10110"
+    },
+    {
+      "name": "Mainstreet Bank",
+      "city": "Forest Lake",
+      "state": "MN",
+      "cert": "1909",
+      "closed": "28-Aug-09",
+      "acquirer": "Central Bank",
+      "fund": "10111"
+    },
+    {
+      "name": "Bradford Bank",
+      "city": "Baltimore",
+      "state": "MD",
+      "cert": "28312",
+      "closed": "28-Aug-09",
+      "acquirer": "Manufacturers and Traders Trust Company (M&T Bank)",
+      "fund": "10109"
+    },
+    {
+      "name": "Guaranty Bank",
+      "city": "Austin",
+      "state": "TX",
+      "cert": "32618",
+      "closed": "21-Aug-09",
+      "acquirer": "BBVA Compass",
+      "fund": "10105"
+    },
+    {
+      "name": "CapitalSouth Bank",
+      "city": "Birmingham",
+      "state": "AL",
+      "cert": "22130",
+      "closed": "21-Aug-09",
+      "acquirer": "IBERIABANK",
+      "fund": "10106"
+    },
+    {
+      "name": "First Coweta Bank",
+      "city": "Newnan",
+      "state": "GA",
+      "cert": "57702",
+      "closed": "21-Aug-09",
+      "acquirer": "United Bank",
+      "fund": "10108"
+    },
+    {
+      "name": "ebank",
+      "city": "Atlanta",
+      "state": "GA",
+      "cert": "34682",
+      "closed": "21-Aug-09",
+      "acquirer": "Stearns Bank, N.A.",
+      "fund": "10107"
+    },
+    {
+      "name": "Community Bank of Nevada",
+      "city": "Las Vegas",
+      "state": "NV",
+      "cert": "34043",
+      "closed": "14-Aug-09",
+      "acquirer": "No Acquirer",
+      "fund": "10100"
+    },
+    {
+      "name": "Community Bank of Arizona",
+      "city": "Phoenix",
+      "state": "AZ",
+      "cert": "57645",
+      "closed": "14-Aug-09",
+      "acquirer": "MidFirst Bank",
+      "fund": "10101"
+    },
+    {
+      "name": "Union Bank, National Association",
+      "city": "Gilbert",
+      "state": "AZ",
+      "cert": "34485",
+      "closed": "14-Aug-09",
+      "acquirer": "MidFirst Bank",
+      "fund": "10102"
+    },
+    {
+      "name": "Colonial Bank",
+      "city": "Montgomery",
+      "state": "AL",
+      "cert": "9609",
+      "closed": "14-Aug-09",
+      "acquirer": "Branch Banking & Trust Company, (BB&T)",
+      "fund": "10103"
+    },
+    {
+      "name": "Dwelling House Savings and Loan Association",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "cert": "31559",
+      "closed": "14-Aug-09",
+      "acquirer": "PNC Bank, N.A.",
+      "fund": "10104"
+    },
+    {
+      "name": "Community First Bank",
+      "city": "Prineville",
+      "state": "OR",
+      "cert": "23268",
+      "closed": "7-Aug-09",
+      "acquirer": "Home Federal Bank",
+      "fund": "10092"
+    },
+    {
+      "name": "Community National Bank of Sarasota County",
+      "city": "Venice",
+      "state": "FL",
+      "cert": "27183",
+      "closed": "7-Aug-09",
+      "acquirer": "Stearns Bank, N.A.",
+      "fund": "10099"
+    },
+    {
+      "name": "First State Bank",
+      "city": "Sarasota",
+      "state": "FL",
+      "cert": "27364",
+      "closed": "7-Aug-09",
+      "acquirer": "Stearns Bank, N.A.",
+      "fund": "10098"
+    },
+    {
+      "name": "Mutual Bank",
+      "city": "Harvey",
+      "state": "IL",
+      "cert": "18659",
+      "closed": "31-Jul-09",
+      "acquirer": "United Central Bank",
+      "fund": "10094"
+    },
+    {
+      "name": "First BankAmericano",
+      "city": "Elizabeth",
+      "state": "NJ",
+      "cert": "34270",
+      "closed": "31-Jul-09",
+      "acquirer": "Crown Bank",
+      "fund": "10097"
+    },
+    {
+      "name": "Peoples Community Bank",
+      "city": "West Chester",
+      "state": "OH",
+      "cert": "32288",
+      "closed": "31-Jul-09",
+      "acquirer": "First Financial Bank, N.A.",
+      "fund": "10096"
+    },
+    {
+      "name": "Integrity Bank",
+      "city": "Jupiter",
+      "state": "FL",
+      "cert": "57604",
+      "closed": "31-Jul-09",
+      "acquirer": "Stonegate Bank",
+      "fund": "10095"
+    },
+    {
+      "name": "First State Bank of Altus",
+      "city": "Altus",
+      "state": "OK",
+      "cert": "9873",
+      "closed": "31-Jul-09",
+      "acquirer": "Herring Bank",
+      "fund": "10093"
+    },
+    {
+      "name": "Security Bank of Jones County",
+      "city": "Gray",
+      "state": "GA",
+      "cert": "8486",
+      "closed": "24-Jul-09",
+      "acquirer": "State Bank and Trust Company",
+      "fund": "10088"
+    },
+    {
+      "name": "Security Bank of Houston County",
+      "city": "Perry",
+      "state": "GA",
+      "cert": "27048",
+      "closed": "24-Jul-09",
+      "acquirer": "State Bank and Trust Company",
+      "fund": "10087"
+    },
+    {
+      "name": "Security Bank of Bibb County",
+      "city": "Macon",
+      "state": "GA",
+      "cert": "27367",
+      "closed": "24-Jul-09",
+      "acquirer": "State Bank and Trust Company",
+      "fund": "10085"
+    },
+    {
+      "name": "Security Bank of North Metro",
+      "city": "Woodstock",
+      "state": "GA",
+      "cert": "57105",
+      "closed": "24-Jul-09",
+      "acquirer": "State Bank and Trust Company",
+      "fund": "10090"
+    },
+    {
+      "name": "Security Bank of North Fulton",
+      "city": "Alpharetta",
+      "state": "GA",
+      "cert": "57430",
+      "closed": "24-Jul-09",
+      "acquirer": "State Bank and Trust Company",
+      "fund": "10089"
+    },
+    {
+      "name": "Security Bank of Gwinnett County",
+      "city": "Suwanee",
+      "state": "GA",
+      "cert": "57346",
+      "closed": "24-Jul-09",
+      "acquirer": "State Bank and Trust Company",
+      "fund": "10086"
+    },
+    {
+      "name": "Waterford Village Bank",
+      "city": "Williamsville",
+      "state": "NY",
+      "cert": "58065",
+      "closed": "24-Jul-09",
+      "acquirer": "Evans Bank, N.A.",
+      "fund": "10091"
+    },
+    {
+      "name": "Temecula Valley Bank",
+      "city": "Temecula",
+      "state": "CA",
+      "cert": "34341",
+      "closed": "17-Jul-09",
+      "acquirer": "First-Citizens Bank & Trust Company",
+      "fund": "10082"
+    },
+    {
+      "name": "Vineyard Bank, National Association",
+      "city": "Rancho Cucamonga",
+      "state": "CA",
+      "cert": "23556",
+      "closed": "17-Jul-09",
+      "acquirer": "California Bank & Trust",
+      "fund": "10083"
+    },
+    {
+      "name": "BankFirst",
+      "city": "Sioux Falls",
+      "state": "SD",
+      "cert": "34103",
+      "closed": "17-Jul-09",
+      "acquirer": "Alerus Financial, N.A.",
+      "fund": "10081"
+    },
+    {
+      "name": "First Piedmont Bank",
+      "city": "Winder",
+      "state": "GA",
+      "cert": "34594",
+      "closed": "17-Jul-09",
+      "acquirer": "First American Bank and Trust Company",
+      "fund": "10084"
+    },
+    {
+      "name": "Bank of Wyoming",
+      "city": "Thermopolis",
+      "state": "WY",
+      "cert": "22754",
+      "closed": "10-Jul-09",
+      "acquirer": "Central Bank & Trust",
+      "fund": "10080"
+    },
+    {
+      "name": "Founders Bank",
+      "city": "Worth",
+      "state": "IL",
+      "cert": "18390",
+      "closed": "2-Jul-09",
+      "acquirer": "The PrivateBank and Trust Company",
+      "fund": "10074"
+    },
+    {
+      "name": "Millennium State Bank of Texas",
+      "city": "Dallas",
+      "state": "TX",
+      "cert": "57667",
+      "closed": "2-Jul-09",
+      "acquirer": "State Bank of Texas",
+      "fund": "10079"
+    },
+    {
+      "name": "First National Bank of Danville",
+      "city": "Danville",
+      "state": "IL",
+      "cert": "3644",
+      "closed": "2-Jul-09",
+      "acquirer": "First Financial Bank, N.A.",
+      "fund": "10078"
+    },
+    {
+      "name": "The Elizabeth State Bank",
+      "city": "Elizabeth",
+      "state": "IL",
+      "cert": "9262",
+      "closed": "2-Jul-09",
+      "acquirer": "Galena State Bank and Trust Company",
+      "fund": "10073"
+    },
+    {
+      "name": "Rock River Bank",
+      "city": "Oregon",
+      "state": "IL",
+      "cert": "15302",
+      "closed": "2-Jul-09",
+      "acquirer": "The Harvard State Bank",
+      "fund": "10075"
+    },
+    {
+      "name": "First State Bank of Winchester",
+      "city": "Winchester",
+      "state": "IL",
+      "cert": "11710",
+      "closed": "2-Jul-09",
+      "acquirer": "The First National Bank of Beardstown",
+      "fund": "10077"
+    },
+    {
+      "name": "The John Warner Bank",
+      "city": "Clinton",
+      "state": "IL",
+      "cert": "12093",
+      "closed": "2-Jul-09",
+      "acquirer": "State Bank of Lincoln",
+      "fund": "10076"
+    },
+    {
+      "name": "Mirae Bank",
+      "city": "Los Angeles",
+      "state": "CA",
+      "cert": "57332",
+      "closed": "26-Jun-09",
+      "acquirer": "Wilshire State Bank",
+      "fund": "10072"
+    },
+    {
+      "name": "MetroPacific Bank",
+      "city": "Irvine",
+      "state": "CA",
+      "cert": "57893",
+      "closed": "26-Jun-09",
+      "acquirer": "Sunwest Bank",
+      "fund": "10071"
+    },
+    {
+      "name": "Horizon Bank",
+      "city": "Pine City",
+      "state": "MN",
+      "cert": "9744",
+      "closed": "26-Jun-09",
+      "acquirer": "Stearns Bank, N.A.",
+      "fund": "10070"
+    },
+    {
+      "name": "Neighborhood Community Bank",
+      "city": "Newnan",
+      "state": "GA",
+      "cert": "35285",
+      "closed": "26-Jun-09",
+      "acquirer": "CharterBank",
+      "fund": "10069"
+    },
+    {
+      "name": "Community Bank of West Georgia",
+      "city": "Villa Rica",
+      "state": "GA",
+      "cert": "57436",
+      "closed": "26-Jun-09",
+      "acquirer": "No Acquirer",
+      "fund": "10068"
+    },
+    {
+      "name": "First National Bank of Anthony",
+      "city": "Anthony",
+      "state": "KS",
+      "cert": "4614",
+      "closed": "19-Jun-09",
+      "acquirer": "Bank of Kansas",
+      "fund": "10066"
+    },
+    {
+      "name": "Cooperative Bank",
+      "city": "Wilmington",
+      "state": "NC",
+      "cert": "27837",
+      "closed": "19-Jun-09",
+      "acquirer": "First Bank",
+      "fund": "10065"
+    },
+    {
+      "name": "Southern Community Bank",
+      "city": "Fayetteville",
+      "state": "GA",
+      "cert": "35251",
+      "closed": "19-Jun-09",
+      "acquirer": "United Community Bank",
+      "fund": "10067"
+    },
+    {
+      "name": "Bank of Lincolnwood",
+      "city": "Lincolnwood",
+      "state": "IL",
+      "cert": "17309",
+      "closed": "5-Jun-09",
+      "acquirer": "Republic Bank of Chicago",
+      "fund": "10064"
+    },
+    {
+      "name": "Citizens National Bank",
+      "city": "Macomb",
+      "state": "IL",
+      "cert": "5757",
+      "closed": "22-May-09",
+      "acquirer": "Morton Community Bank",
+      "fund": "10063"
+    },
+    {
+      "name": "Strategic Capital Bank",
+      "city": "Champaign",
+      "state": "IL",
+      "cert": "35175",
+      "closed": "22-May-09",
+      "acquirer": "Midland States Bank",
+      "fund": "10062"
+    },
+    {
+      "name": "BankUnited, FSB",
+      "city": "Coral Gables",
+      "state": "FL",
+      "cert": "32247",
+      "closed": "21-May-09",
+      "acquirer": "BankUnited",
+      "fund": "10061"
+    },
+    {
+      "name": "Westsound Bank",
+      "city": "Bremerton",
+      "state": "WA",
+      "cert": "34843",
+      "closed": "8-May-09",
+      "acquirer": "Kitsap Bank",
+      "fund": "10060"
+    },
+    {
+      "name": "America West Bank",
+      "city": "Layton",
+      "state": "UT",
+      "cert": "35461",
+      "closed": "1-May-09",
+      "acquirer": "Cache Valley Bank",
+      "fund": "10057"
+    },
+    {
+      "name": "Citizens Community Bank",
+      "city": "Ridgewood",
+      "state": "NJ",
+      "cert": "57563",
+      "closed": "1-May-09",
+      "acquirer": "North Jersey Community Bank",
+      "fund": "10058"
+    },
+    {
+      "name": "Silverton Bank, NA",
+      "city": "Atlanta",
+      "state": "GA",
+      "cert": "26535",
+      "closed": "1-May-09",
+      "acquirer": "No Acquirer",
+      "fund": "10059"
+    },
+    {
+      "name": "First Bank of Idaho",
+      "city": "Ketchum",
+      "state": "ID",
+      "cert": "34396",
+      "closed": "24-Apr-09",
+      "acquirer": "U.S. Bank, N.A.",
+      "fund": "10055"
+    },
+    {
+      "name": "First Bank of Beverly Hills",
+      "city": "Calabasas",
+      "state": "CA",
+      "cert": "32069",
+      "closed": "24-Apr-09",
+      "acquirer": "No Acquirer",
+      "fund": "10054"
+    },
+    {
+      "name": "Michigan Heritage Bank",
+      "city": "Farmington Hills",
+      "state": "MI",
+      "cert": "34369",
+      "closed": "24-Apr-09",
+      "acquirer": "Level One Bank",
+      "fund": "10056"
+    },
+    {
+      "name": "American Southern Bank",
+      "city": "Kennesaw",
+      "state": "GA",
+      "cert": "57943",
+      "closed": "24-Apr-09",
+      "acquirer": "Bank of North Georgia",
+      "fund": "10053"
+    },
+    {
+      "name": "Great Basin Bank of Nevada",
+      "city": "Elko",
+      "state": "NV",
+      "cert": "33824",
+      "closed": "17-Apr-09",
+      "acquirer": "Nevada State Bank",
+      "fund": "10051"
+    },
+    {
+      "name": "American Sterling Bank",
+      "city": "Sugar Creek",
+      "state": "MO",
+      "cert": "8266",
+      "closed": "17-Apr-09",
+      "acquirer": "Metcalf Bank",
+      "fund": "10052"
+    },
+    {
+      "name": "New Frontier Bank",
+      "city": "Greeley",
+      "state": "CO",
+      "cert": "34881",
+      "closed": "10-Apr-09",
+      "acquirer": "No Acquirer",
+      "fund": "10050"
+    },
+    {
+      "name": "Cape Fear Bank",
+      "city": "Wilmington",
+      "state": "NC",
+      "cert": "34639",
+      "closed": "10-Apr-09",
+      "acquirer": "First Federal Savings and Loan Association",
+      "fund": "10049"
+    },
+    {
+      "name": "Omni National Bank",
+      "city": "Atlanta",
+      "state": "GA",
+      "cert": "22238",
+      "closed": "27-Mar-09",
+      "acquirer": "No Acquirer",
+      "fund": "10048"
+    },
+    {
+      "name": "TeamBank, N.A.",
+      "city": "Paola",
+      "state": "KS",
+      "cert": "4754",
+      "closed": "20-Mar-09",
+      "acquirer": "Great Southern Bank",
+      "fund": "10046"
+    },
+    {
+      "name": "Colorado National Bank",
+      "city": "Colorado Springs",
+      "state": "CO",
+      "cert": "18896",
+      "closed": "20-Mar-09",
+      "acquirer": "Herring Bank",
+      "fund": "10045"
+    },
+    {
+      "name": "FirstCity Bank",
+      "city": "Stockbridge",
+      "state": "GA",
+      "cert": "18243",
+      "closed": "20-Mar-09",
+      "acquirer": "No Acquirer",
+      "fund": "10047"
+    },
+    {
+      "name": "Freedom Bank of Georgia",
+      "city": "Commerce",
+      "state": "GA",
+      "cert": "57558",
+      "closed": "6-Mar-09",
+      "acquirer": "Northeast Georgia Bank",
+      "fund": "10044"
+    },
+    {
+      "name": "Security Savings Bank",
+      "city": "Henderson",
+      "state": "NV",
+      "cert": "34820",
+      "closed": "27-Feb-09",
+      "acquirer": "Bank of Nevada",
+      "fund": "10043"
+    },
+    {
+      "name": "Heritage Community Bank",
+      "city": "Glenwood",
+      "state": "IL",
+      "cert": "20078",
+      "closed": "27-Feb-09",
+      "acquirer": "MB Financial Bank, N.A.",
+      "fund": "10042"
+    },
+    {
+      "name": "Silver Falls Bank",
+      "city": "Silverton",
+      "state": "OR",
+      "cert": "35399",
+      "closed": "20-Feb-09",
+      "acquirer": "Citizens Bank",
+      "fund": "10041"
+    },
+    {
+      "name": "Pinnacle Bank",
+      "city": "Beaverton",
+      "state": "OR",
+      "cert": "57342",
+      "closed": "13-Feb-09",
+      "acquirer": "Washington Trust Bank of Spokane",
+      "fund": "10040"
+    },
+    {
+      "name": "Corn Belt Bank and Trust Company",
+      "city": "Pittsfield",
+      "state": "IL",
+      "cert": "16500",
+      "closed": "13-Feb-09",
+      "acquirer": "The Carlinville National Bank",
+      "fund": "10037"
+    },
+    {
+      "name": "Riverside Bank of the Gulf Coast",
+      "city": "Cape Coral",
+      "state": "FL",
+      "cert": "34563",
+      "closed": "13-Feb-09",
+      "acquirer": "TIB Bank",
+      "fund": "10038"
+    },
+    {
+      "name": "Sherman County Bank",
+      "city": "Loup City",
+      "state": "NE",
+      "cert": "5431",
+      "closed": "13-Feb-09",
+      "acquirer": "Heritage Bank",
+      "fund": "10039"
+    },
+    {
+      "name": "County Bank",
+      "city": "Merced",
+      "state": "CA",
+      "cert": "22574",
+      "closed": "6-Feb-09",
+      "acquirer": "Westamerica Bank",
+      "fund": "10034"
+    },
+    {
+      "name": "Alliance Bank",
+      "city": "Culver City",
+      "state": "CA",
+      "cert": "23124",
+      "closed": "6-Feb-09",
+      "acquirer": "California Bank & Trust",
+      "fund": "10035"
+    },
+    {
+      "name": "FirstBank Financial Services",
+      "city": "McDonough",
+      "state": "GA",
+      "cert": "57017",
+      "closed": "6-Feb-09",
+      "acquirer": "Regions Bank",
+      "fund": "10036"
+    },
+    {
+      "name": "Ocala National Bank",
+      "city": "Ocala",
+      "state": "FL",
+      "cert": "26538",
+      "closed": "30-Jan-09",
+      "acquirer": "CenterState Bank of Florida, N.A.",
+      "fund": "10032"
+    },
+    {
+      "name": "Suburban Federal Savings Bank",
+      "city": "Crofton",
+      "state": "MD",
+      "cert": "30763",
+      "closed": "30-Jan-09",
+      "acquirer": "Bank of Essex",
+      "fund": "10033"
+    },
+    {
+      "name": "MagnetBank",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "cert": "58001",
+      "closed": "30-Jan-09",
+      "acquirer": "No Acquirer",
+      "fund": "10031"
+    },
+    {
+      "name": "1st Centennial Bank",
+      "city": "Redlands",
+      "state": "CA",
+      "cert": "33025",
+      "closed": "23-Jan-09",
+      "acquirer": "First California Bank",
+      "fund": "10030"
+    },
+    {
+      "name": "Bank of Clark County",
+      "city": "Vancouver",
+      "state": "WA",
+      "cert": "34959",
+      "closed": "16-Jan-09",
+      "acquirer": "Umpqua Bank",
+      "fund": "10029"
+    },
+    {
+      "name": "National Bank of Commerce",
+      "city": "Berkeley",
+      "state": "IL",
+      "cert": "19733",
+      "closed": "16-Jan-09",
+      "acquirer": "Republic Bank of Chicago",
+      "fund": "10028"
+    },
+    {
+      "name": "Sanderson State Bank",
+      "city": "Sanderson",
+      "state": "TX",
+      "cert": "11568",
+      "closed": "12-Dec-08",
+      "acquirer": "The Pecos County State Bank",
+      "fund": "10026"
+    },
+    {
+      "name": "Haven Trust Bank",
+      "city": "Duluth",
+      "state": "GA",
+      "cert": "35379",
+      "closed": "12-Dec-08",
+      "acquirer": "Branch Banking & Trust Company, (BB&T)",
+      "fund": "10027"
+    },
+    {
+      "name": "First Georgia Community Bank",
+      "city": "Jackson",
+      "state": "GA",
+      "cert": "34301",
+      "closed": "5-Dec-08",
+      "acquirer": "United Bank",
+      "fund": "10025"
+    },
+    {
+      "name": "PFF Bank & Trust",
+      "city": "Pomona",
+      "state": "CA",
+      "cert": "28344",
+      "closed": "21-Nov-08",
+      "acquirer": "U.S. Bank, N.A.",
+      "fund": "10024"
+    },
+    {
+      "name": "Downey Savings and Loan Association, F.A.",
+      "city": "Newport Beach",
+      "state": "CA",
+      "cert": "30968",
+      "closed": "21-Nov-08",
+      "acquirer": "U.S. Bank, N.A.",
+      "fund": "10023"
+    },
+    {
+      "name": "The Community Bank",
+      "city": "Loganville",
+      "state": "GA",
+      "cert": "16490",
+      "closed": "21-Nov-08",
+      "acquirer": "Bank of Essex",
+      "fund": "10022"
+    },
+    {
+      "name": "Security Pacific Bank",
+      "city": "Los Angeles",
+      "state": "CA",
+      "cert": "23595",
+      "closed": "7-Nov-08",
+      "acquirer": "Pacific Western Bank",
+      "fund": "10020"
+    },
+    {
+      "name": "Franklin Bank, SSB",
+      "city": "Houston",
+      "state": "TX",
+      "cert": "26870",
+      "closed": "7-Nov-08",
+      "acquirer": "Prosperity Bank",
+      "fund": "10021"
+    },
+    {
+      "name": "Freedom Bank",
+      "city": "Bradenton",
+      "state": "FL",
+      "cert": "57930",
+      "closed": "31-Oct-08",
+      "acquirer": "Fifth Third Bank",
+      "fund": "10019"
+    },
+    {
+      "name": "Alpha Bank & Trust",
+      "city": "Alpharetta",
+      "state": "GA",
+      "cert": "58241",
+      "closed": "24-Oct-08",
+      "acquirer": "Stearns Bank, N.A.",
+      "fund": "10018"
+    },
+    {
+      "name": "Meridian Bank",
+      "city": "Eldred",
+      "state": "IL",
+      "cert": "13789",
+      "closed": "10-Oct-08",
+      "acquirer": "National Bank",
+      "fund": "10017"
+    },
+    {
+      "name": "Main Street Bank",
+      "city": "Northville",
+      "state": "MI",
+      "cert": "57654",
+      "closed": "10-Oct-08",
+      "acquirer": "Monroe Bank & Trust",
+      "fund": "10016"
+    },
+    {
+      "name": "Washington Mutual Bank (Including its subsidiary Washington Mutual Bank FSB)",
+      "city": "Henderson",
+      "state": "NV",
+      "cert": "32633",
+      "closed": "25-Sep-08",
+      "acquirer": "JP Morgan Chase Bank",
+      "fund": "10015"
+    },
+    {
+      "name": "Ameribank",
+      "city": "Northfork",
+      "state": "WV",
+      "cert": "6782",
+      "closed": "19-Sep-08",
+      "acquirer": "The Citizens Savings Bank ********** Pioneer Community Bank, Inc.",
+      "fund": "10014"
+    },
+    {
+      "name": "Silver State Bank",
+      "city": "Henderson",
+      "state": "NV",
+      "cert": "34194",
+      "closed": "5-Sep-08",
+      "acquirer": "Nevada State Bank",
+      "fund": "10013"
+    },
+    {
+      "name": "Integrity Bank",
+      "city": "Alpharetta",
+      "state": "GA",
+      "cert": "35469",
+      "closed": "29-Aug-08",
+      "acquirer": "Regions Bank",
+      "fund": "10012"
+    },
+    {
+      "name": "The Columbian Bank and Trust Company",
+      "city": "Topeka",
+      "state": "KS",
+      "cert": "22728",
+      "closed": "22-Aug-08",
+      "acquirer": "Citizens Bank & Trust",
+      "fund": "10011"
+    },
+    {
+      "name": "First Priority Bank",
+      "city": "Bradenton",
+      "state": "FL",
+      "cert": "57523",
+      "closed": "1-Aug-08",
+      "acquirer": "SunTrust Bank",
+      "fund": "10010"
+    },
+    {
+      "name": "First Heritage Bank, NA",
+      "city": "Newport Beach",
+      "state": "CA",
+      "cert": "57961",
+      "closed": "25-Jul-08",
+      "acquirer": "Mutual of Omaha Bank",
+      "fund": "10009"
+    },
+    {
+      "name": "First National Bank of Nevada",
+      "city": "Reno",
+      "state": "NV",
+      "cert": "27011",
+      "closed": "25-Jul-08",
+      "acquirer": "Mutual of Omaha Bank",
+      "fund": "10008"
+    },
+    {
+      "name": "IndyMac Bank",
+      "city": "Pasadena",
+      "state": "CA",
+      "cert": "29730",
+      "closed": "11-Jul-08",
+      "acquirer": "OneWest Bank, FSB",
+      "fund": "10007"
+    },
+    {
+      "name": "First Integrity Bank, NA",
+      "city": "Staples",
+      "state": "MN",
+      "cert": "12736",
+      "closed": "30-May-08",
+      "acquirer": "First International Bank and Trust",
+      "fund": "10006"
+    },
+    {
+      "name": "ANB Financial, NA",
+      "city": "Bentonville",
+      "state": "AR",
+      "cert": "33901",
+      "closed": "9-May-08",
+      "acquirer": "Pulaski Bank and Trust Company",
+      "fund": "10005"
+    },
+    {
+      "name": "Hume Bank",
+      "city": "Hume",
+      "state": "MO",
+      "cert": "1971",
+      "closed": "7-Mar-08",
+      "acquirer": "Security Bank",
+      "fund": "10004"
+    },
+    {
+      "name": "Douglass National Bank",
+      "city": "Kansas City",
+      "state": "MO",
+      "cert": "24660",
+      "closed": "25-Jan-08",
+      "acquirer": "Liberty Bank and Trust Company",
+      "fund": "10003"
+    },
+    {
+      "name": "Miami Valley Bank",
+      "city": "Lakeview",
+      "state": "OH",
+      "cert": "16848",
+      "closed": "4-Oct-07",
+      "acquirer": "The Citizens Banking Company",
+      "fund": "10002"
+    },
+    {
+      "name": "NetBank",
+      "city": "Alpharetta",
+      "state": "GA",
+      "cert": "32575",
+      "closed": "28-Sep-07",
+      "acquirer": "ING DIRECT",
+      "fund": "10001"
+    },
+    {
+      "name": "Metropolitan Savings Bank",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "cert": "35353",
+      "closed": "2-Feb-07",
+      "acquirer": "Allegheny Valley Bank of Pittsburgh",
+      "fund": "10000"
+    },
+    {
+      "name": "Bank of Ephraim",
+      "city": "Ephraim",
+      "state": "UT",
+      "cert": "1249",
+      "closed": "25-Jun-04",
+      "acquirer": "Far West Bank",
+      "fund": "4665"
+    },
+    {
+      "name": "Reliance Bank",
+      "city": "White Plains",
+      "state": "NY",
+      "cert": "26778",
+      "closed": "19-Mar-04",
+      "acquirer": "Union State Bank",
+      "fund": "4664"
+    },
+    {
+      "name": "Guaranty National Bank of Tallahassee",
+      "city": "Tallahassee",
+      "state": "FL",
+      "cert": "26838",
+      "closed": "12-Mar-04",
+      "acquirer": "Hancock Bank of Florida",
+      "fund": "4663"
+    },
+    {
+      "name": "Dollar Savings Bank",
+      "city": "Newark",
+      "state": "NJ",
+      "cert": "31330",
+      "closed": "14-Feb-04",
+      "acquirer": "No Acquirer",
+      "fund": "6006"
+    },
+    {
+      "name": "Pulaski Savings Bank",
+      "city": "Philadelphia",
+      "state": "PA",
+      "cert": "27203",
+      "closed": "14-Nov-03",
+      "acquirer": "Earthstar Bank",
+      "fund": "4662"
+    },
+    {
+      "name": "First National Bank of Blanchardville",
+      "city": "Blanchardville",
+      "state": "WI",
+      "cert": "11639",
+      "closed": "9-May-03",
+      "acquirer": "The Park Bank",
+      "fund": "4661"
+    },
+    {
+      "name": "Southern Pacific Bank",
+      "city": "Torrance",
+      "state": "CA",
+      "cert": "27094",
+      "closed": "7-Feb-03",
+      "acquirer": "Beal Bank",
+      "fund": "4660"
+    },
+    {
+      "name": "Farmers Bank & Trust of Cheneyville",
+      "city": "Cheneyville",
+      "state": "LA",
+      "cert": "16445",
+      "closed": "17-Dec-02",
+      "acquirer": "Sabine State Bank & Trust",
+      "fund": "4659"
+    },
+    {
+      "name": "Bank of Alamo",
+      "city": "Alamo",
+      "state": "TN",
+      "cert": "9961",
+      "closed": "8-Nov-02",
+      "acquirer": "No Acquirer",
+      "fund": "4658"
+    },
+    {
+      "name": "AmTrade International Bank",
+      "city": "Atlanta",
+      "state": "GA",
+      "cert": "33784",
+      "closed": "30-Sep-02",
+      "acquirer": "No Acquirer",
+      "fund": "4657"
+    },
+    {
+      "name": "Universal Federal Savings Bank",
+      "city": "Chicago",
+      "state": "IL",
+      "cert": "29355",
+      "closed": "27-Jun-02",
+      "acquirer": "Chicago Community Bank",
+      "fund": "6005"
+    },
+    {
+      "name": "Connecticut Bank of Commerce",
+      "city": "Stamford",
+      "state": "CT",
+      "cert": "19183",
+      "closed": "26-Jun-02",
+      "acquirer": "Hudson United Bank",
+      "fund": "4656"
+    },
+    {
+      "name": "New Century Bank",
+      "city": "Shelby Township",
+      "state": "MI",
+      "cert": "34979",
+      "closed": "28-Mar-02",
+      "acquirer": "No Acquirer",
+      "fund": "4655"
+    },
+    {
+      "name": "Net First National Bank",
+      "city": "Boca Raton",
+      "state": "FL",
+      "cert": "26652",
+      "closed": "1-Mar-02",
+      "acquirer": "Bank Leumi USA",
+      "fund": "4654"
+    },
+    {
+      "name": "NextBank, NA",
+      "city": "Phoenix",
+      "state": "AZ",
+      "cert": "22314",
+      "closed": "7-Feb-02",
+      "acquirer": "No Acquirer",
+      "fund": "4653"
+    },
+    {
+      "name": "Oakwood Deposit Bank Co.",
+      "city": "Oakwood",
+      "state": "OH",
+      "cert": "8966",
+      "closed": "1-Feb-02",
+      "acquirer": "The State Bank & Trust Company",
+      "fund": "4652"
+    },
+    {
+      "name": "Bank of Sierra Blanca",
+      "city": "Sierra Blanca",
+      "state": "TX",
+      "cert": "22002",
+      "closed": "18-Jan-02",
+      "acquirer": "The Security State Bank of Pecos",
+      "fund": "4651"
+    },
+    {
+      "name": "Hamilton Bank, N.A.",
+      "city": "Miami",
+      "state": "FL",
+      "cert": "24382",
+      "closed": "11-Jan-02",
+      "acquirer": "Israel Discount Bank of New York",
+      "fund": "4650"
+    },
+    {
+      "name": "Sinclair National Bank",
+      "city": "Gravette",
+      "state": "AR",
+      "cert": "34248",
+      "closed": "7-Sep-01",
+      "acquirer": "Delta Trust & Bank",
+      "fund": "4649"
+    },
+    {
+      "name": "Superior Bank, FSB",
+      "city": "Hinsdale",
+      "state": "IL",
+      "cert": "32646",
+      "closed": "27-Jul-01",
+      "acquirer": "Superior Federal, FSB",
+      "fund": "6004"
+    },
+    {
+      "name": "Malta National Bank",
+      "city": "Malta",
+      "state": "OH",
+      "cert": "6629",
+      "closed": "3-May-01",
+      "acquirer": "North Valley Bank",
+      "fund": "4648"
+    },
+    {
+      "name": "First Alliance Bank & Trust Co.",
+      "city": "Manchester",
+      "state": "NH",
+      "cert": "34264",
+      "closed": "2-Feb-01",
+      "acquirer": "Southern New Hampshire Bank & Trust",
+      "fund": "4647"
+    },
+    {
+      "name": "The National State Bank of Metropolis",
+      "city": "Metropolis",
+      "state": "IL",
+      "cert": "3815",
+      "closed": "14-Dec-00",
+      "acquirer": "Banterra Bank of Marion",
+      "fund": "4646"
+    },
+    {
+      "name": "Bank of Honolulu",
+      "city": "Honolulu",
+      "state": "HI",
+      "cert": "21029",
+      "closed": "13-Oct-00",
+      "acquirer": "Bank of the Orient",
+      "fund": "4645"
+    }
+  ]
+}
