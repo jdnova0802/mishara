@@ -764,6 +764,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/exception.json",
         "/.well-known/uk.json",
         "/.well-known/inc.json",
+        "/.well-known/began.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -2614,6 +2615,7 @@ def well_known_gate():
             "exception": f"{advertised_url()}/.well-known/exception.json",
             "uk": f"{advertised_url()}/.well-known/uk.json",
             "inc": f"{advertised_url()}/.well-known/inc.json",
+            "began": f"{advertised_url()}/.well-known/began.json",
             "house": f"{advertised_url()}/.well-known/house.json",
             "ceded": f"{advertised_url()}/.well-known/ceded.json",
             "object": f"{advertised_url()}/.well-known/object.json",
@@ -2640,6 +2642,7 @@ def well_known_gate():
             "exception_lookup": f"{advertised_url()}/v1/exception",
             "uk_lookup": f"{advertised_url()}/v1/uk",
             "inc_lookup": f"{advertised_url()}/v1/inc",
+            "began_lookup": f"{advertised_url()}/v1/began",
             "house_lookup": f"{advertised_url()}/v1/house",
             "ceded_lookup": f"{advertised_url()}/v1/ceded",
             "object_lookup": f"{advertised_url()}/v1/object",
@@ -3013,6 +3016,14 @@ def _inc():
     except ImportError:
         import inc as inc_mod
     return inc_mod
+
+
+def _began():
+    try:
+        from gate import began as began_mod
+    except ImportError:
+        import began as began_mod
+    return began_mod
 
 
 def _desk():
@@ -3901,6 +3912,41 @@ def inc_check():
     body = _inc().lookup(ident)
     if body.get("word"):
         body = _inc().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/began.json")
+def well_known_began():
+    return jsonify(_began().head(advertised_url()))
+
+
+@app.route("/began")
+def began_page():
+    began_mod = _began()
+    box = began_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = began_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("began.html", box=box)
+
+
+@app.route("/v1/began")
+def began_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _began().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/began/check", methods=["POST"])
+def began_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _began().lookup(ident)
+    if body.get("word"):
+        body = _began().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9754,6 +9800,7 @@ def sitemap():
         "/exception",
         "/uk",
         "/inc",
+        "/began",
         "/house",
         "/ceded",
         "/object",
@@ -9782,6 +9829,7 @@ def sitemap():
         "/.well-known/exception.json",
         "/.well-known/uk.json",
         "/.well-known/inc.json",
+        "/.well-known/began.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -9918,6 +9966,7 @@ def llms_txt():
         f"- GLEIF reporting exception vs FDIC parent (EXCEPTION/NAMED, not the Golden Copy, not a credit score): {advertised_url()}/exception",
         f"- UK provider (OpenAI Help vs EU Terms, MATCH/MISMATCH, not a catalog, not a credit score): {advertised_url()}/uk",
         f"- Stripe, Inc. vs LLC (Financial Connections leftover Inc, MATCH/MISMATCH, not a catalog, not a credit score): {advertised_url()}/inc",
+        f"- Google Cloud header vs addendum (MATCH/MISMATCH, not a status dashboard, not a credit score): {advertised_url()}/began",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
         f"- Object (one paste as nodes and edges, not the receipt hop graph, not a credit score): {advertised_url()}/object",
@@ -10544,6 +10593,23 @@ def openapi_full():
                 "/v1/inc/check": {
                     "post": {
                         "summary": "Stripe, Inc. versus Stripe, LLC. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/began.json": {
+                    "get": {
+                        "summary": "Google Cloud header start vs addendum start. MATCH or MISMATCH. Not a status dashboard. Not a credit score."
+                    }
+                },
+                "/v1/began": {
+                    "get": {
+                        "summary": "Began clock ?q=J5ia5t9p3g9Q5Wi7r8Ev. Unique header 07:42 vs addendum 07:41 is MISMATCH.",
+                        "security": [],
+                    }
+                },
+                "/v1/began/check": {
+                    "post": {
+                        "summary": "Google Cloud header versus addendum start. Not a credit score.",
                         "security": [],
                     }
                 },

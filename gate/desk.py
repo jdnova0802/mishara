@@ -12,7 +12,7 @@ from typing import Any
 SPEC = "gate-file-v1"
 SCOPE = (
     "One paste against the live hashed books: QUSFI, CRIN, JDX, IID, G-SIB, "
-    "IRES, NY Fed primary dealers, FDIC failed banks, CHIPS, CHAPS, Basel 0% MDBs, QUSFI control tree, GLEIF ultimate parent, FDIC vs GLEIF parent mismatch, CHIPS vs FDIC failed, QUSFI vs keep pulse, OCC open vs QUSFI, GLEIF LEI clock, GLEIF reporting exception vs FDIC parent, OpenAI Help vs EU Terms UK provider, Stripe Inc vs LLC. Each row is that "
+    "IRES, NY Fed primary dealers, FDIC failed banks, CHIPS, CHAPS, Basel 0% MDBs, QUSFI control tree, GLEIF ultimate parent, FDIC vs GLEIF parent mismatch, CHIPS vs FDIC failed, QUSFI vs keep pulse, OCC open vs QUSFI, GLEIF LEI clock, GLEIF reporting exception vs FDIC parent, OpenAI Help vs EU Terms UK provider, Stripe Inc vs LLC, Google Cloud header vs addendum. Each row is that "
     "book's word. Ambiguous is HALT, not a pick-list. Unmatched is NOT ON BOOK, "
     "not a finding that the name is safe. Not a credit score."
 )
@@ -51,6 +51,7 @@ BOOKS: tuple[tuple[str, str, str], ...] = (
     ("exception", "GLEIF exception vs FDIC", "/exception"),
     ("uk", "OpenAI Help vs EU Terms", "/uk"),
     ("inc", "Stripe Inc vs LLC", "/inc"),
+    ("began", "Google header vs addendum", "/began"),
 )
 
 
@@ -79,6 +80,7 @@ def _load(name: str):
         from gate import open as open_mod
         from gate import uk as uk_mod
         from gate import inc as inc_mod
+        from gate import began as began_mod
     except ImportError:
         import chaps
         import chips
@@ -101,6 +103,7 @@ def _load(name: str):
         import open as open_mod
         import uk as uk_mod
         import inc as inc_mod
+        import began as began_mod
     return {
         "qusfi": qusfi,
         "crin": crin,
@@ -123,6 +126,7 @@ def _load(name: str):
         "exception": exception_mod,
         "uk": uk_mod,
         "inc": inc_mod,
+        "began": began_mod,
     }[name]
 
 
