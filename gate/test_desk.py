@@ -8,7 +8,7 @@ import unittest
 
 os.environ.setdefault("GATE_DEV_MODE", "1")
 os.environ.setdefault("GATE_SECRET_KEY", "test-secret")
-os.environ["GATE_DB_PATH"] = os.path.join(tempfile.gettempdir(), "gate-test-desk.db")
+os.environ["GATE_DB_PATH"] = os.path.join(tempfile.gettempdir(), "gate-test-file.db")
 os.environ.pop("RENDER_EXTERNAL_URL", None)
 os.environ.pop("RENDER_EXTERNAL_HOSTNAME", None)
 
