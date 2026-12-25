@@ -749,6 +749,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/iid.json",
         "/.well-known/gsib.json",
         "/.well-known/ires.json",
+        "/.well-known/pdeal.json",
         "/.well-known/keep.json",
         "/.well-known/finding/ccb-svo.json",
         "/.well-known/security.txt",
@@ -2567,6 +2568,7 @@ def well_known_gate():
             "iid": f"{advertised_url()}/.well-known/iid.json",
             "gsib": f"{advertised_url()}/.well-known/gsib.json",
             "ires": f"{advertised_url()}/.well-known/ires.json",
+            "pdeal": f"{advertised_url()}/.well-known/pdeal.json",
             "keep": f"{advertised_url()}/.well-known/keep.json",
             "qusfi_lookup": f"{advertised_url()}/v1/qusfi",
             "crin_lookup": f"{advertised_url()}/v1/crin",
@@ -2574,6 +2576,7 @@ def well_known_gate():
             "iid_lookup": f"{advertised_url()}/v1/iid",
             "gsib_lookup": f"{advertised_url()}/v1/gsib",
             "ires_lookup": f"{advertised_url()}/v1/ires",
+            "pdeal_lookup": f"{advertised_url()}/v1/pdeal",
             "deny_registry": f"{advertised_url()}/.well-known/deny-registry.json",
             "clear": f"{advertised_url()}/clear",
             "clear_json": f"{advertised_url()}/.well-known/clear.json",
@@ -2823,6 +2826,14 @@ def _ires():
     except ImportError:
         import ires as ires_mod
     return ires_mod
+
+
+def _pdeal():
+    try:
+        from gate import pdeal as pdeal_mod
+    except ImportError:
+        import pdeal as pdeal_mod
+    return pdeal_mod
 
 
 @app.route("/.well-known/qusfi.json")
@@ -3154,6 +3165,41 @@ def ires_check():
     body = _ires().lookup(ident)
     if body.get("word"):
         body = _ires().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/pdeal.json")
+def well_known_pdeal():
+    return jsonify(_pdeal().head(advertised_url()))
+
+
+@app.route("/pdeal")
+def pdeal_page():
+    pdeal_mod = _pdeal()
+    box = pdeal_mod.public_box(request.args.get("q") or "")
+    if box.get("ran") and box.get("word"):
+        box = pdeal_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("pdeal.html", box=box)
+
+
+@app.route("/v1/pdeal")
+def pdeal_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _pdeal().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/pdeal/check", methods=["POST"])
+def pdeal_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _pdeal().lookup(ident)
+    if body.get("word"):
+        body = _pdeal().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -8804,6 +8850,7 @@ def sitemap():
         "/iid",
         "/gsib",
         "/ires",
+        "/pdeal",
         "/signature",
         "/.well-known/signature-audit.json",
         "/.well-known/finding/ccb-svo.json",
@@ -8813,6 +8860,7 @@ def sitemap():
         "/.well-known/iid.json",
         "/.well-known/gsib.json",
         "/.well-known/ires.json",
+        "/.well-known/pdeal.json",
         "/.well-known/keep.json",
         "/.well-known/security.txt",
         "/.well-known/cl7-handoff.json",
@@ -8930,6 +8978,7 @@ def llms_txt():
         f"- IID lookup (NAIC Quarterly Listing of Alien Insurers, surplus lines NRRA / Model 870, not a rating): {advertised_url()}/iid",
         f"- G-SIB lookup (FSB 2026 list, extra CET1 from 1 Jan 2028, not a credit score): {advertised_url()}/gsib",
         f"- IRES lookup (FSB 2026 insurers subject to resolution planning, not a G-SII, not a credit score): {advertised_url()}/ires",
+        f"- Primary dealer lookup (NY Fed list, NatWest withdrew 16 Oct 2026, not a credit score): {advertised_url()}/pdeal",
         f"- CL7 AIS/ECDIS handoff Seal: {advertised_url()}/cl7-handoff",
         f"- Stair (occupied egress — we will not weld): {advertised_url()}/stair",
         f"- DSP Reject (§ 202.1104 14-day report): {advertised_url()}/dsp-reject",
@@ -9297,6 +9346,23 @@ def openapi_full():
                 "/v1/ires/check": {
                     "post": {
                         "summary": "Insurer name. Off the hashed FSB resolution book is HALT. Not a G-SII. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/pdeal.json": {
+                    "get": {
+                        "summary": "NY Fed primary-dealer list hash. NatWest withdrew 16 Oct 2026. Not a credit score."
+                    }
+                },
+                "/v1/pdeal": {
+                    "get": {
+                        "summary": "Primary dealer lookup ?q=Jefferies. On the hashed NY Fed list, or HALT. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/v1/pdeal/check": {
+                    "post": {
+                        "summary": "Dealer name. Off the hashed NY Fed primary-dealer list is HALT. Not a credit score.",
                         "security": [],
                     }
                 },
