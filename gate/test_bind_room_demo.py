@@ -136,13 +136,18 @@ class BindRoomDemoTests(unittest.TestCase):
     def test_cmdk_includes_vertical_alias(self):
         res = self.client.get("/")
         self.assertEqual(res.status_code, 200)
-        self.assertIn(b'try \xe2\x80\x9cvertical\xe2\x80\x9d', res.data)
-        self.assertIn(b"Verticals / industries", res.data)
-        self.assertIn(b'href="/verticals"', res.data)
-        self.assertIn(b"animal_welfare", res.data)
+        self.assertIn(b"Paste a name, or jump", res.data)
         self.assertIn(b">Verticals</a>", res.data)
+        self.assertIn(b">File</a>", res.data)
         self.assertIn(b"See industries", res.data)
         self.assertNotIn(b">Bind demo</a>", res.data)
+        js = self.client.get("/static/cmdk.js")
+        self.assertEqual(js.status_code, 200)
+        self.assertIn(b"Verticals / industries", js.data)
+        self.assertIn(b'href: "/verticals"', js.data)
+        self.assertIn(b"animal_welfare", js.data)
+        self.assertIn(b'href: "/file"', js.data)
+        self.assertIn(b'group: "desk"', js.data)
 
     def test_verticals_and_industries_urls_are_the_picker(self):
         bounced = self.client.get("/industries", follow_redirects=False)
