@@ -754,6 +754,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/chips.json",
         "/.well-known/chaps.json",
         "/.well-known/mdb.json",
+        "/.well-known/house.json",
         "/.well-known/file.json",
         "/.well-known/keep.json",
         "/.well-known/finding/ccb-svo.json",
@@ -2578,6 +2579,7 @@ def well_known_gate():
             "chips": f"{advertised_url()}/.well-known/chips.json",
             "chaps": f"{advertised_url()}/.well-known/chaps.json",
             "mdb": f"{advertised_url()}/.well-known/mdb.json",
+            "house": f"{advertised_url()}/.well-known/house.json",
             "file": f"{advertised_url()}/.well-known/file.json",
             "keep": f"{advertised_url()}/.well-known/keep.json",
             "qusfi_lookup": f"{advertised_url()}/v1/qusfi",
@@ -2591,6 +2593,7 @@ def well_known_gate():
             "chips_lookup": f"{advertised_url()}/v1/chips",
             "chaps_lookup": f"{advertised_url()}/v1/chaps",
             "mdb_lookup": f"{advertised_url()}/v1/mdb",
+            "house_lookup": f"{advertised_url()}/v1/house",
             "file_lookup": f"{advertised_url()}/v1/file",
             "deny_registry": f"{advertised_url()}/.well-known/deny-registry.json",
             "clear": f"{advertised_url()}/clear",
@@ -2889,6 +2892,14 @@ def _desk():
     except ImportError:
         import desk as desk_mod
     return desk_mod
+
+
+def _house():
+    try:
+        from gate import house as house_mod
+    except ImportError:
+        import house as house_mod
+    return house_mod
 
 
 @app.route("/.well-known/qusfi.json")
@@ -3395,6 +3406,65 @@ def mdb_check():
     body = _mdb().lookup(ident)
     if body.get("word"):
         body = _mdb().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/house.json")
+def well_known_house():
+    return jsonify(_house().head(advertised_url()))
+
+
+@app.route("/house")
+def house_page():
+    house_mod = _house()
+    seat = (request.args.get("seat") or "").strip()
+    if not seat:
+        seat = house_mod.mint_seat()
+        return redirect(url_for("house_page", seat=seat))
+    action = (request.args.get("action") or "check").strip().lower()
+    q = request.args.get("q") or ""
+    box = house_mod.public_box(seat, q, action)
+    if box.get("word"):
+        box = house_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("house.html", box=box)
+
+
+@app.route("/v1/house")
+def house_lookup():
+    house_mod = _house()
+    seat = (request.args.get("seat") or "").strip()
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = house_mod.lookup(seat, ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/house/put", methods=["POST"])
+def house_put():
+    house_mod = _house()
+    payload = request.get_json(silent=True) or {}
+    seat = str(payload.get("seat") or "").strip()
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = house_mod.put(seat, ident)
+    if body.get("word"):
+        body = house_mod.stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/house/check", methods=["POST"])
+def house_check():
+    house_mod = _house()
+    payload = request.get_json(silent=True) or {}
+    seat = str(payload.get("seat") or "").strip()
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = house_mod.lookup(seat, ident)
+    if body.get("word"):
+        body = house_mod.stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9085,6 +9155,7 @@ def sitemap():
         "/chips",
         "/chaps",
         "/mdb",
+        "/house",
         "/file",
         "/signature",
         "/.well-known/signature-audit.json",
@@ -9100,6 +9171,7 @@ def sitemap():
         "/.well-known/chips.json",
         "/.well-known/chaps.json",
         "/.well-known/mdb.json",
+        "/.well-known/house.json",
         "/.well-known/file.json",
         "/.well-known/keep.json",
         "/.well-known/security.txt",
@@ -9223,6 +9295,7 @@ def llms_txt():
         f"- CHIPS lookup (The Clearing House high-value USD participants, not a credit score): {advertised_url()}/chips",
         f"- CHAPS lookup (Bank of England high-value sterling participants, not a credit score): {advertised_url()}/chaps",
         f"- 0% MDB lookup (Basel CRE20.14 footnote 8, IDB Invest from 30 Nov 2026, not a credit score): {advertised_url()}/mdb",
+        f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Desk file (one paste across the live hashed books, not a credit score): {advertised_url()}/file",
         f"- CL7 AIS/ECDIS handoff Seal: {advertised_url()}/cl7-handoff",
         f"- Stair (occupied egress — we will not weld): {advertised_url()}/stair",
@@ -9676,6 +9749,29 @@ def openapi_full():
                 "/v1/mdb/check": {
                     "post": {
                         "summary": "MDB name. 0% risk-weight eligible is ON LIST. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/house.json": {
+                    "get": {
+                        "summary": "This desk's house head. QUSFI ON LIST is not enough. Not a credit score."
+                    }
+                },
+                "/v1/house": {
+                    "get": {
+                        "summary": "House lookup ?seat=&q=. On this desk is ON HOUSE. Off this desk is HALT even if QUSFI is ON LIST.",
+                        "security": [],
+                    }
+                },
+                "/v1/house/put": {
+                    "post": {
+                        "summary": "Put a unique QUSFI ON LIST issuer on this seat. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/v1/house/check": {
+                    "post": {
+                        "summary": "Check a name against this desk's house. Not a credit score.",
                         "security": [],
                     }
                 },
