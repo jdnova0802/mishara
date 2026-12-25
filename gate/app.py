@@ -745,6 +745,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/rail-truth.json",
         "/.well-known/qusfi.json",
         "/.well-known/crin.json",
+        "/.well-known/jdx.json",
         "/.well-known/keep.json",
         "/.well-known/finding/ccb-svo.json",
         "/.well-known/security.txt",
@@ -2559,9 +2560,11 @@ def well_known_gate():
             "rail_truth": f"{advertised_url()}/.well-known/rail-truth.json",
             "qusfi": f"{advertised_url()}/.well-known/qusfi.json",
             "crin": f"{advertised_url()}/.well-known/crin.json",
+            "jdx": f"{advertised_url()}/.well-known/jdx.json",
             "keep": f"{advertised_url()}/.well-known/keep.json",
             "qusfi_lookup": f"{advertised_url()}/v1/qusfi",
             "crin_lookup": f"{advertised_url()}/v1/crin",
+            "jdx_lookup": f"{advertised_url()}/v1/jdx",
             "deny_registry": f"{advertised_url()}/.well-known/deny-registry.json",
             "clear": f"{advertised_url()}/clear",
             "clear_json": f"{advertised_url()}/.well-known/clear.json",
@@ -2781,6 +2784,14 @@ def _crin():
     return crin_mod
 
 
+def _jdx():
+    try:
+        from gate import jdx as jdx_mod
+    except ImportError:
+        import jdx as jdx_mod
+    return jdx_mod
+
+
 @app.route("/.well-known/qusfi.json")
 def well_known_qusfi():
     return jsonify(_qusfi().head(advertised_url()))
@@ -2948,6 +2959,63 @@ def crin_check():
     )
     if body.get("word"):
         body = _crin().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/jdx.json")
+def well_known_jdx():
+    return jsonify(_jdx().head(advertised_url()))
+
+
+@app.route("/jdx")
+def jdx_page():
+    jdx_mod = _jdx()
+    box = jdx_mod.public_box(
+        request.args.get("q") or "",
+        request.args.get("cls") or "",
+        request.args.get("collateral") or "",
+    )
+    if box.get("ran") and box.get("word"):
+        box = jdx_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("jdx.html", box=box)
+
+
+@app.route("/v1/jdx")
+def jdx_lookup():
+    ident = (
+        request.args.get("q")
+        or request.args.get("id")
+        or request.args.get("jurisdiction")
+        or ""
+    ).strip()
+    body = _jdx().lookup(
+        ident,
+        cls=request.args.get("cls") or None,
+        collateral=request.args.get("collateral") or None,
+    )
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/jdx/check", methods=["POST"])
+def jdx_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(
+        payload.get("q")
+        or payload.get("id")
+        or payload.get("jurisdiction")
+        or ""
+    ).strip()
+    body = _jdx().lookup(
+        ident,
+        cls=str(payload.get("cls") or payload.get("class") or "") or None,
+        collateral=str(payload.get("collateral") or "") or None,
+    )
+    if body.get("word"):
+        body = _jdx().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -8594,11 +8662,13 @@ def sitemap():
         "/finding/ccb",
         "/qusfi",
         "/crin",
+        "/jdx",
         "/signature",
         "/.well-known/signature-audit.json",
         "/.well-known/finding/ccb-svo.json",
         "/.well-known/qusfi.json",
         "/.well-known/crin.json",
+        "/.well-known/jdx.json",
         "/.well-known/keep.json",
         "/.well-known/security.txt",
         "/.well-known/cl7-handoff.json",
@@ -8712,6 +8782,7 @@ def llms_txt():
         f"- Nacha False Pretenses (Phase 1 Mar 20 2026 / Phase 2 practical Jun 22 2026): {advertised_url()}/nacha-false-pretenses",
         f"- QUSFI lookup (Model 785 LOC issuers, not a bank score): {advertised_url()}/qusfi",
         f"- CRIN lookup (Model 785/786 reciprocal 0% vs certified reduced collateral, not a rating): {advertised_url()}/crin",
+        f"- JDX lookup (NAIC Reciprocal Jurisdiction book, 2026-17-L perimeter, not a rating, proposal not in force): {advertised_url()}/jdx",
         f"- CL7 AIS/ECDIS handoff Seal: {advertised_url()}/cl7-handoff",
         f"- Stair (occupied egress — we will not weld): {advertised_url()}/stair",
         f"- DSP Reject (§ 202.1104 14-day report): {advertised_url()}/dsp-reject",
@@ -8991,6 +9062,11 @@ def openapi_full():
                         "summary": "CRIN passport lists. Reciprocal 0% collateral vs certified reduced. Not a rating."
                     }
                 },
+                "/.well-known/jdx.json": {
+                    "get": {
+                        "summary": "Reciprocal and Qualified Jurisdiction PDF hashes. 2026-17-L perimeter. Not a rating. Proposal not in force."
+                    }
+                },
                 "/.well-known/keep.json": {
                     "get": {
                         "summary": "Nisaba keep: live copy must name the current QUSFI month, not a stale one."
@@ -9011,6 +9087,18 @@ def openapi_full():
                 "/v1/crin/check": {
                     "post": {
                         "summary": "CRIN + named state. Off book, expired, or not passported in that state is HALT. Not a rating.",
+                        "security": [],
+                    }
+                },
+                "/v1/jdx": {
+                    "get": {
+                        "summary": "JDX lookup ?q=Cayman+Islands. Reciprocal book or HALT. Bermuda class required. Not a rating.",
+                        "security": [],
+                    }
+                },
+                "/v1/jdx/check": {
+                    "post": {
+                        "summary": "JDX + optional Bermuda class and collateral words. Non-reciprocal is HALT. Proposal 2026-17-L is not in force.",
                         "security": [],
                     }
                 },

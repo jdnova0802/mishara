@@ -27,6 +27,7 @@ jobs:
         run: |
           python3 test_qusfi.py -v
           python3 test_crin.py -v
+          python3 test_jdx.py -v
           python3 test_keep.py -v
           python3 test_live_surface.py -v
           python3 test_medium_features.py -v
