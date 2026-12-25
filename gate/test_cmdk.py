@@ -38,6 +38,7 @@ class CmdkTests(unittest.TestCase):
         js = self.client.get("/static/cmdk.js").get_data(as_text=True)
         self.assertIn("/file?q=", js)
         self.assertIn('href: "/open"', js)
+        self.assertIn('href: "/lei"', js)
         self.assertIn('href: "/house"', js)
         self.assertIn('href: "/chips"', js)
         self.assertIn('group: "findings"', js)

@@ -12,7 +12,7 @@ from typing import Any
 SPEC = "gate-file-v1"
 SCOPE = (
     "One paste against the live hashed books: QUSFI, CRIN, JDX, IID, G-SIB, "
-    "IRES, NY Fed primary dealers, FDIC failed banks, CHIPS, CHAPS, Basel 0% MDBs, QUSFI control tree, GLEIF ultimate parent, FDIC vs GLEIF parent mismatch, CHIPS vs FDIC failed, QUSFI vs keep pulse, OCC open vs QUSFI. Each row is that "
+    "IRES, NY Fed primary dealers, FDIC failed banks, CHIPS, CHAPS, Basel 0% MDBs, QUSFI control tree, GLEIF ultimate parent, FDIC vs GLEIF parent mismatch, CHIPS vs FDIC failed, QUSFI vs keep pulse, OCC open vs QUSFI, GLEIF LEI clock. Each row is that "
     "book's word. Ambiguous is HALT, not a pick-list. Unmatched is NOT ON BOOK, "
     "not a finding that the name is safe. Not a credit score."
 )
@@ -47,6 +47,7 @@ BOOKS: tuple[tuple[str, str, str], ...] = (
     ("conflict", "CHIPS vs FDIC failed", "/conflict"),
     ("stale", "QUSFI vs keep pulse", "/stale"),
     ("open", "OCC open vs QUSFI", "/open"),
+    ("lei", "GLEIF LEI clock", "/lei"),
 )
 
 
@@ -70,6 +71,7 @@ def _load(name: str):
             stale,
             tree,
         )
+        from gate import lei as lei_mod
         from gate import open as open_mod
     except ImportError:
         import chaps
@@ -88,6 +90,7 @@ def _load(name: str):
         import qusfi
         import stale
         import tree
+        import lei as lei_mod
         import open as open_mod
     return {
         "qusfi": qusfi,
@@ -107,6 +110,7 @@ def _load(name: str):
         "conflict": conflict,
         "stale": stale,
         "open": open_mod,
+        "lei": lei_mod,
     }[name]
 
 
@@ -147,6 +151,8 @@ def _row_word(found: dict[str, Any]) -> str:
         "STALE",
         "UNPROBED",
         "OPEN",
+        "ISSUED",
+        "LAPSED",
         "HALT",
         "NOT ON BOOK",
     }:
@@ -161,7 +167,7 @@ def _row_word(found: dict[str, Any]) -> str:
 
 
 def _row_halt(word: str) -> bool:
-    return word in {"HALT", "OFF LIST", "MISMATCH", "CONFLICT", "STALE", "OPEN"}
+    return word in {"HALT", "OFF LIST", "MISMATCH", "CONFLICT", "STALE", "OPEN", "LAPSED"}
 
 
 def lookup(ident: str) -> dict[str, Any]:
@@ -186,7 +192,7 @@ def lookup(ident: str) -> dict[str, Any]:
         halt = _row_halt(word)
         if halt:
             halt_n += 1
-        if word in {"ON LIST", "ON TREE", "ON PARENT", "MATCH", "CLEAR", "CURRENT", "UNPROBED"}:
+        if word in {"ON LIST", "ON TREE", "ON PARENT", "MATCH", "CLEAR", "CURRENT", "UNPROBED", "ISSUED"}:
             on_n += 1
         inst = found.get("institution") or {}
         body["rows"].append(

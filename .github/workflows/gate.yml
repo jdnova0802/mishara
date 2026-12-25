@@ -42,6 +42,7 @@ jobs:
           python3 test_conflict.py -v
           python3 test_stale.py -v
           python3 test_open.py -v
+          python3 test_lei.py -v
           python3 test_house.py -v
           python3 test_ceded.py -v
           python3 test_object.py -v

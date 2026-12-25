@@ -760,6 +760,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/conflict.json",
         "/.well-known/stale.json",
         "/.well-known/open.json",
+        "/.well-known/lei.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -2606,6 +2607,7 @@ def well_known_gate():
             "conflict": f"{advertised_url()}/.well-known/conflict.json",
             "stale": f"{advertised_url()}/.well-known/stale.json",
             "open": f"{advertised_url()}/.well-known/open.json",
+            "lei": f"{advertised_url()}/.well-known/lei.json",
             "house": f"{advertised_url()}/.well-known/house.json",
             "ceded": f"{advertised_url()}/.well-known/ceded.json",
             "object": f"{advertised_url()}/.well-known/object.json",
@@ -2628,6 +2630,7 @@ def well_known_gate():
             "conflict_lookup": f"{advertised_url()}/v1/conflict",
             "stale_lookup": f"{advertised_url()}/v1/stale",
             "open_lookup": f"{advertised_url()}/v1/open",
+            "lei_lookup": f"{advertised_url()}/v1/lei",
             "house_lookup": f"{advertised_url()}/v1/house",
             "ceded_lookup": f"{advertised_url()}/v1/ceded",
             "object_lookup": f"{advertised_url()}/v1/object",
@@ -2969,6 +2972,14 @@ def _open():
     except ImportError:
         import open as open_mod
     return open_mod
+
+
+def _lei():
+    try:
+        from gate import lei as lei_mod
+    except ImportError:
+        import lei as lei_mod
+    return lei_mod
 
 
 def _desk():
@@ -3717,6 +3728,41 @@ def open_check():
     body = _open().lookup(ident)
     if body.get("word"):
         body = _open().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/lei.json")
+def well_known_lei():
+    return jsonify(_lei().head(advertised_url()))
+
+
+@app.route("/lei")
+def lei_page():
+    lei_mod = _lei()
+    box = lei_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = lei_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("lei.html", box=box)
+
+
+@app.route("/v1/lei")
+def lei_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _lei().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/lei/check", methods=["POST"])
+def lei_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _lei().lookup(ident)
+    if body.get("word"):
+        body = _lei().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9566,6 +9612,7 @@ def sitemap():
         "/conflict",
         "/stale",
         "/open",
+        "/lei",
         "/house",
         "/ceded",
         "/object",
@@ -9590,6 +9637,7 @@ def sitemap():
         "/.well-known/conflict.json",
         "/.well-known/stale.json",
         "/.well-known/open.json",
+        "/.well-known/lei.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -9722,6 +9770,7 @@ def llms_txt():
         f"- CHIPS vs FDIC failed (finding, not a new list, not a credit score): {advertised_url()}/conflict",
         f"- QUSFI vs keep pulse (CURRENT/STALE/UNPROBED, not ingest, not a credit score): {advertised_url()}/stale",
         f"- OCC open vs QUSFI (OPEN/CLEAR, not the OCC dump, not a credit score): {advertised_url()}/open",
+        f"- GLEIF LEI clock (ISSUED/LAPSED, not the Golden Copy, not a credit score): {advertised_url()}/lei",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
         f"- Object (one paste as nodes and edges, not the receipt hop graph, not a credit score): {advertised_url()}/object",
@@ -10280,6 +10329,23 @@ def openapi_full():
                 "/v1/open/check": {
                     "post": {
                         "summary": "Open OCC institution action versus QUSFI. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/lei.json": {
+                    "get": {
+                        "summary": "QUSFI paste vs GLEIF registrationStatus. ISSUED or LAPSED. Not the Golden Copy. Not a credit score."
+                    }
+                },
+                "/v1/lei": {
+                    "get": {
+                        "summary": "LEI clock ?q=JPMorgan. Unique ON LIST with ISSUED is ISSUED. Peapack Private Bank is LAPSED.",
+                        "security": [],
+                    }
+                },
+                "/v1/lei/check": {
+                    "post": {
+                        "summary": "GLEIF registrationStatus versus QUSFI. Not a credit score.",
                         "security": [],
                     }
                 },
