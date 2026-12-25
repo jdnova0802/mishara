@@ -36,12 +36,14 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         data = r.get_json()
         self.assertEqual(data["spec"], "gate-file-v1")
-        self.assertEqual(len(data["books"]), 14)
+        self.assertEqual(len(data["books"]), 16)
         self.assertIn("chips", data["books"])
         self.assertIn("mdb", data["books"])
         self.assertIn("tree", data["books"])
         self.assertIn("parent", data["books"])
         self.assertIn("mismatch", data["books"])
+        self.assertIn("conflict", data["books"])
+        self.assertIn("stale", data["books"])
         sm = self.client.get("/sitemap.xml").get_data(as_text=True)
         self.assertIn("/file", sm)
 
@@ -56,6 +58,8 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(_row(named, "tree")["word"], "ON TREE")
         self.assertEqual(_row(named, "parent")["word"], "ON PARENT")
         self.assertEqual(_row(named, "mismatch")["word"], "MATCH")
+        self.assertEqual(_row(named, "conflict")["word"], "CLEAR")
+        self.assertEqual(_row(named, "stale")["word"], "UNPROBED")
         self.assertEqual(_row(named, "jdx")["word"], "NOT ON BOOK")
         self.assertEqual(_row(named, "pdeal")["word"], "ON LIST")
         world = desk.lookup("World Bank")
@@ -92,7 +96,7 @@ class DeskTests(unittest.TestCase):
         body = self.client.post("/v1/file/check", json={"q": "0002"}).get_json()
         self.assertTrue(body.get("event_id"))
         self.assertTrue(body.get("receipt_hash"))
-        self.assertEqual(len(body["rows"]), 14)
+        self.assertEqual(len(body["rows"]), 16)
 
 
 if __name__ == "__main__":

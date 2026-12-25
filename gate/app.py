@@ -757,6 +757,8 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/tree.json",
         "/.well-known/parent.json",
         "/.well-known/mismatch.json",
+        "/.well-known/conflict.json",
+        "/.well-known/stale.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -2600,6 +2602,8 @@ def well_known_gate():
             "tree": f"{advertised_url()}/.well-known/tree.json",
             "parent": f"{advertised_url()}/.well-known/parent.json",
             "mismatch": f"{advertised_url()}/.well-known/mismatch.json",
+            "conflict": f"{advertised_url()}/.well-known/conflict.json",
+            "stale": f"{advertised_url()}/.well-known/stale.json",
             "house": f"{advertised_url()}/.well-known/house.json",
             "ceded": f"{advertised_url()}/.well-known/ceded.json",
             "object": f"{advertised_url()}/.well-known/object.json",
@@ -2619,6 +2623,8 @@ def well_known_gate():
             "tree_lookup": f"{advertised_url()}/v1/tree",
             "parent_lookup": f"{advertised_url()}/v1/parent",
             "mismatch_lookup": f"{advertised_url()}/v1/mismatch",
+            "conflict_lookup": f"{advertised_url()}/v1/conflict",
+            "stale_lookup": f"{advertised_url()}/v1/stale",
             "house_lookup": f"{advertised_url()}/v1/house",
             "ceded_lookup": f"{advertised_url()}/v1/ceded",
             "object_lookup": f"{advertised_url()}/v1/object",
@@ -2936,6 +2942,22 @@ def _mismatch():
     except ImportError:
         import mismatch as mismatch_mod
     return mismatch_mod
+
+
+def _conflict():
+    try:
+        from gate import conflict as conflict_mod
+    except ImportError:
+        import conflict as conflict_mod
+    return conflict_mod
+
+
+def _stale():
+    try:
+        from gate import stale as stale_mod
+    except ImportError:
+        import stale as stale_mod
+    return stale_mod
 
 
 def _desk():
@@ -3579,6 +3601,76 @@ def mismatch_check():
     body = _mismatch().lookup(ident)
     if body.get("word"):
         body = _mismatch().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/conflict.json")
+def well_known_conflict():
+    return jsonify(_conflict().head(advertised_url()))
+
+
+@app.route("/conflict")
+def conflict_page():
+    conflict_mod = _conflict()
+    box = conflict_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = conflict_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("conflict.html", box=box)
+
+
+@app.route("/v1/conflict")
+def conflict_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _conflict().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/conflict/check", methods=["POST"])
+def conflict_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _conflict().lookup(ident)
+    if body.get("word"):
+        body = _conflict().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/stale.json")
+def well_known_stale():
+    return jsonify(_stale().head(advertised_url()))
+
+
+@app.route("/stale")
+def stale_page():
+    stale_mod = _stale()
+    box = stale_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = stale_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("stale.html", box=box)
+
+
+@app.route("/v1/stale")
+def stale_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _stale().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/stale/check", methods=["POST"])
+def stale_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _stale().lookup(ident)
+    if body.get("word"):
+        body = _stale().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9425,6 +9517,8 @@ def sitemap():
         "/tree",
         "/parent",
         "/mismatch",
+        "/conflict",
+        "/stale",
         "/house",
         "/ceded",
         "/object",
@@ -9446,6 +9540,8 @@ def sitemap():
         "/.well-known/tree.json",
         "/.well-known/parent.json",
         "/.well-known/mismatch.json",
+        "/.well-known/conflict.json",
+        "/.well-known/stale.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -9575,6 +9671,8 @@ def llms_txt():
         f"- Control tree (bounded QUSFI × FDIC RSSD parent, not the whole NIC dump, not a credit score): {advertised_url()}/tree",
         f"- Ultimate parent (bounded GLEIF hop, not the Golden Copy, not a credit score): {advertised_url()}/parent",
         f"- Parent mismatch (FDIC high holder vs GLEIF ultimate, not a new list, not a credit score): {advertised_url()}/mismatch",
+        f"- CHIPS vs FDIC failed (finding, not a new list, not a credit score): {advertised_url()}/conflict",
+        f"- QUSFI vs keep pulse (CURRENT/STALE/UNPROBED, not ingest, not a credit score): {advertised_url()}/stale",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
         f"- Object (one paste as nodes and edges, not the receipt hop graph, not a credit score): {advertised_url()}/object",
@@ -10082,6 +10180,40 @@ def openapi_full():
                 "/v1/mismatch/check": {
                     "post": {
                         "summary": "FDIC high holder versus GLEIF ultimate parent. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/conflict.json": {
+                    "get": {
+                        "summary": "CHIPS participant vs FDIC failed. Finding, not a list. Not a credit score."
+                    }
+                },
+                "/v1/conflict": {
+                    "get": {
+                        "summary": "CHIPS vs failed ?q=JPMorgan. Unique answers that are not both true is CLEAR.",
+                        "security": [],
+                    }
+                },
+                "/v1/conflict/check": {
+                    "post": {
+                        "summary": "CHIPS versus FDIC failed. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/stale.json": {
+                    "get": {
+                        "summary": "QUSFI paste vs keep pulse PDF hash. Not ingest. Not a credit score."
+                    }
+                },
+                "/v1/stale": {
+                    "get": {
+                        "summary": "Pulse vs bound ?q=JPMorgan. CURRENT, STALE, or UNPROBED.",
+                        "security": [],
+                    }
+                },
+                "/v1/stale/check": {
+                    "post": {
+                        "summary": "QUSFI versus keep pulse. Not a credit score.",
                         "security": [],
                     }
                 },
