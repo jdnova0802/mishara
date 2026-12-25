@@ -719,7 +719,8 @@ class BindRoomFlaskTests(unittest.TestCase):
         for phrase in ("collateral", "duty to defend", "binder authority"):
             self.assertIn(phrase, lowered, phrase)
         self.assertIn("naic svo list of qualified u.s. financial institutions", lowered)
-        self.assertIn("september 30, 2026", lowered)
+        self.assertIn("november 30, 2026", lowered)
+        self.assertNotIn("september 30, 2026", lowered)
         self.assertIn("china construction bank does not appear", lowered)
         self.assertIn("december 31, 2025", lowered)
         self.assertIn(
