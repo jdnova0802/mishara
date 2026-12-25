@@ -752,6 +752,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/pdeal.json",
         "/.well-known/fail.json",
         "/.well-known/chips.json",
+        "/.well-known/chaps.json",
         "/.well-known/file.json",
         "/.well-known/keep.json",
         "/.well-known/finding/ccb-svo.json",
@@ -2574,6 +2575,7 @@ def well_known_gate():
             "pdeal": f"{advertised_url()}/.well-known/pdeal.json",
             "fail": f"{advertised_url()}/.well-known/fail.json",
             "chips": f"{advertised_url()}/.well-known/chips.json",
+            "chaps": f"{advertised_url()}/.well-known/chaps.json",
             "file": f"{advertised_url()}/.well-known/file.json",
             "keep": f"{advertised_url()}/.well-known/keep.json",
             "qusfi_lookup": f"{advertised_url()}/v1/qusfi",
@@ -2585,6 +2587,7 @@ def well_known_gate():
             "pdeal_lookup": f"{advertised_url()}/v1/pdeal",
             "fail_lookup": f"{advertised_url()}/v1/fail",
             "chips_lookup": f"{advertised_url()}/v1/chips",
+            "chaps_lookup": f"{advertised_url()}/v1/chaps",
             "file_lookup": f"{advertised_url()}/v1/file",
             "deny_registry": f"{advertised_url()}/.well-known/deny-registry.json",
             "clear": f"{advertised_url()}/clear",
@@ -2859,6 +2862,14 @@ def _chips():
     except ImportError:
         import chips as chips_mod
     return chips_mod
+
+
+def _chaps():
+    try:
+        from gate import chaps as chaps_mod
+    except ImportError:
+        import chaps as chaps_mod
+    return chaps_mod
 
 
 def _desk():
@@ -3303,6 +3314,41 @@ def chips_check():
     body = _chips().lookup(ident)
     if body.get("word"):
         body = _chips().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/chaps.json")
+def well_known_chaps():
+    return jsonify(_chaps().head(advertised_url()))
+
+
+@app.route("/chaps")
+def chaps_page():
+    chaps_mod = _chaps()
+    box = chaps_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = chaps_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("chaps.html", box=box)
+
+
+@app.route("/v1/chaps")
+def chaps_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _chaps().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/chaps/check", methods=["POST"])
+def chaps_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _chaps().lookup(ident)
+    if body.get("word"):
+        body = _chaps().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -8991,6 +9037,7 @@ def sitemap():
         "/pdeal",
         "/fail",
         "/chips",
+        "/chaps",
         "/file",
         "/signature",
         "/.well-known/signature-audit.json",
@@ -9004,6 +9051,7 @@ def sitemap():
         "/.well-known/pdeal.json",
         "/.well-known/fail.json",
         "/.well-known/chips.json",
+        "/.well-known/chaps.json",
         "/.well-known/file.json",
         "/.well-known/keep.json",
         "/.well-known/security.txt",
@@ -9125,6 +9173,7 @@ def llms_txt():
         f"- Primary dealer lookup (NY Fed list, NatWest withdrew 16 Oct 2026, not a credit score): {advertised_url()}/pdeal",
         f"- Failed-bank lookup (FDIC Failed Bank List, closed charter is HALT, not a credit score): {advertised_url()}/fail",
         f"- CHIPS lookup (The Clearing House high-value USD participants, not a credit score): {advertised_url()}/chips",
+        f"- CHAPS lookup (Bank of England high-value sterling participants, not a credit score): {advertised_url()}/chaps",
         f"- Desk file (one paste across the live hashed books, not a credit score): {advertised_url()}/file",
         f"- CL7 AIS/ECDIS handoff Seal: {advertised_url()}/cl7-handoff",
         f"- Stair (occupied egress — we will not weld): {advertised_url()}/stair",
@@ -9544,6 +9593,23 @@ def openapi_full():
                 "/v1/chips/check": {
                     "post": {
                         "summary": "CHIPS routing number or name. Direct participant is ON LIST. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/chaps.json": {
+                    "get": {
+                        "summary": "CHAPS participant hash. Direct sterling HVPS settler. Not a credit score."
+                    }
+                },
+                "/v1/chaps": {
+                    "get": {
+                        "summary": "CHAPS lookup ?q=Modulr. On the hashed Bank of England book is ON LIST. Off or not unique is HALT.",
+                        "security": [],
+                    }
+                },
+                "/v1/chaps/check": {
+                    "post": {
+                        "summary": "CHAPS name. Direct participant is ON LIST. Not a credit score.",
                         "security": [],
                     }
                 },

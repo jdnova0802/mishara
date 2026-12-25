@@ -1,0 +1,166 @@
+{
+  "spec": "gate-chaps-lists-v1",
+  "as_of": "2026-08-17",
+  "title": "CHAPS direct participants",
+  "scope": "Bank of England CHAPS direct participants. High-value sterling. A unique name on the hashed book is ON LIST. Off the book or not unique is HALT. Not a credit score. Not a CHIPS USD check. Not a QUSFI LOC check.",
+  "sources": {
+    "page": "https://www.bankofengland.co.uk/payments/chaps",
+    "names_sha256": "69f6f5557996b64a13f7616f2e17850303f7867b65867fc721793422f15eaf08"
+  },
+  "banks": [
+    {
+      "name": "Banco Santander, S.A. (London branch)"
+    },
+    {
+      "name": "Banking Circle, S.A. (London branch)"
+    },
+    {
+      "name": "Bank of America N.A. (London branch)"
+    },
+    {
+      "name": "Bank of China Limited (London branch)"
+    },
+    {
+      "name": "Bank of England"
+    },
+    {
+      "name": "Bank of New York Mellon (London branch)"
+    },
+    {
+      "name": "Bank of Scotland plc (part of the Lloyds Banking Group)"
+    },
+    {
+      "name": "Barclays International (a trading name of Barclays Bank plc, part of the Barclays Group)"
+    },
+    {
+      "name": "Barclays UK (a trading name of Barclays Bank UK plc, part of the Barclays Group)"
+    },
+    {
+      "name": "BNP Paribas SA (London branch)"
+    },
+    {
+      "name": "Citibank N.A. (London branch)"
+    },
+    {
+      "name": "ClearBank Limited"
+    },
+    {
+      "name": "CLS Bank International (an Edge Act Bank based in New York)"
+    },
+    {
+      "name": "Clydesdale (a trading name of Nationwide Building Society)"
+    },
+    {
+      "name": "Danske Bank (a trading name of Northern Bank Limited, part of the Danske Bank Group)"
+    },
+    {
+      "name": "Deutsche Bank AG (London branch)"
+    },
+    {
+      "name": "Euroclear Bank SA/NV (Brussels Head Office)"
+    },
+    {
+      "name": "Fnality UK Limited"
+    },
+    {
+      "name": "Goldman Sachs Bank USA (London branch)"
+    },
+    {
+      "name": "Handelsbanken plc (a UK subsidiary of Svenska Handelsbanken AB)"
+    },
+    {
+      "name": "HSBC Bank plc (part of the HSBC Group)"
+    },
+    {
+      "name": "HSBC UK Bank plc (part of the HSBC Group)"
+    },
+    {
+      "name": "iFAST Global Bank Limited"
+    },
+    {
+      "name": "ING Bank N.V. (Amsterdam Head Office)"
+    },
+    {
+      "name": "J.P. Morgan Chase Bank N.A. (London branch)"
+    },
+    {
+      "name": "LCH Limited"
+    },
+    {
+      "name": "Lloyds Bank plc (part of the Lloyds Banking Group)"
+    },
+    {
+      "name": "Modulr FS Limited"
+    },
+    {
+      "name": "National Westminster Bank plc (part of the NatWest Group)"
+    },
+    {
+      "name": "Northern Trust Company (London branch)"
+    },
+    {
+      "name": "Royal Bank of Scotland plc (part of the NatWest Group)"
+    },
+    {
+      "name": "Santander UK plc (part of the Banco Santander Group)"
+    },
+    {
+      "name": "Societe Generale (Paris Head Office)"
+    },
+    {
+      "name": "Standard Chartered Bank plc"
+    },
+    {
+      "name": "State Street Bank and Trust Company (London branch)"
+    },
+    {
+      "name": "The Co-operative Bank plc"
+    },
+    {
+      "name": "TSB Bank plc"
+    },
+    {
+      "name": "UBS AG (London branch)"
+    },
+    {
+      "name": "US Bank Europe DAC (UK branch)"
+    },
+    {
+      "name": "Virgin Money (a trading name of Nationwide Building Society)"
+    }
+  ],
+  "aliases": {
+    "NATWEST": "National Westminster Bank plc (part of the NatWest Group)",
+    "RBS": "Royal Bank of Scotland plc (part of the NatWest Group)",
+    "MODULR": "Modulr FS Limited",
+    "JPM": "J.P. Morgan Chase Bank N.A. (London branch)",
+    "JPMORGAN": "J.P. Morgan Chase Bank N.A. (London branch)",
+    "CLS": "CLS Bank International (an Edge Act Bank based in New York)",
+    "LCH": "LCH Limited",
+    "CLEARBANK": "ClearBank Limited",
+    "FNALITY": "Fnality UK Limited",
+    "IFAST": "iFAST Global Bank Limited",
+    "TSB": "TSB Bank plc",
+    "COOP": "The Co-operative Bank plc",
+    "COOPERATIVE": "The Co-operative Bank plc",
+    "BOE": "Bank of England",
+    "BANKOFENGLAND": "Bank of England",
+    "DEUTSCHE": "Deutsche Bank AG (London branch)",
+    "GOLDMAN": "Goldman Sachs Bank USA (London branch)",
+    "NORTHERNTRUST": "Northern Trust Company (London branch)",
+    "STATESTREET": "State Street Bank and Trust Company (London branch)",
+    "STANCHAR": "Standard Chartered Bank plc",
+    "STANDARDCHARTERED": "Standard Chartered Bank plc",
+    "UBS": "UBS AG (London branch)",
+    "SOCGEN": "Societe Generale (Paris Head Office)",
+    "CITI": "Citibank N.A. (London branch)",
+    "BNY": "Bank of New York Mellon (London branch)",
+    "BOA": "Bank of America N.A. (London branch)",
+    "BANKINGCIRCLE": "Banking Circle, S.A. (London branch)",
+    "EUROCLEAR": "Euroclear Bank SA/NV (Brussels Head Office)",
+    "ING": "ING Bank N.V. (Amsterdam Head Office)",
+    "DANSKE": "Danske Bank (a trading name of Northern Bank Limited, part of the Danske Bank Group)",
+    "HANDELSBANKEN": "Handelsbanken plc (a UK subsidiary of Svenska Handelsbanken AB)",
+    "USBANK": "US Bank Europe DAC (UK branch)"
+  }
+}
