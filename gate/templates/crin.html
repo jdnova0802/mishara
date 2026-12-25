@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}CRIN check — paste the reinsurer taking surplus credit{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste a reciprocal or certified reinsurer id or name and the US state taking credit. Passport and unexpired, or HALT. Not a score. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · Model 785 / 786 collateral · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the reinsurer on the cession</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">Reciprocal on the dated CRIN book, passported in the named state, unexpired: 0% collateral. Certified: reduced. Off the book, expired, or not passported here: HALT. Not a rating. QUSFI is the LOC issuer. This is whether collateral is due at all.</p>
+
+  <form method="get" action="{{ url_for('crin_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Reinsurer — RJ / CR / AA number or legal name</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="RJ-1320178 or AXA S.A." style="width:100%; padding:0.65rem 0.75rem; margin-bottom:0.9rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <label for="state" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">US state taking statutory credit</label>
+    <input id="state" name="state" value="{{ box.state }}" required autocomplete="off" placeholder="NY" maxlength="2" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Check the book</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }}{% if box.result.qualified_via %} via {{ box.result.qualified_via }}{% endif %}{% if box.result.collateral %} · collateral {{ box.result.collateral }}{% endif %} · list dated {{ box.current_as_of }}</p>
+    {% if box.result.claim or box.claim %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% elif box.word == "ON LIST" and box.result.qualified_via == "reciprocal" %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">Passported reciprocal on the hashed book in this state. Model 785: 0% collateral for statutory credit. Not a rating.</p>
+    {% elif box.word == "ON LIST" %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">Certified on the hashed book in this state. Reduced collateral, not zero. Not a rating.</p>
+    {% endif %}
+    {% if box.result.institution %}
+    <p style="color: var(--muted); font-size: 0.9rem;">{{ box.result.institution.name }} · {{ box.result.institution.id }} · until {{ box.result.institution.until }}</p>
+    {% if box.result.institution.states %}
+    <p style="color: var(--muted); font-size: 0.9rem;">Passport states: {{ box.result.institution.states|join(', ') }}</p>
+    {% elif box.result.reciprocal %}
+    <p style="color: var(--muted); font-size: 0.9rem;">Passport states: none on this row</p>
+    {% endif %}
+    {% endif %}
+    {% if box.result.id %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;"><a href="{{ url_for('crin_lookup', id=box.result.id, state=box.state) }}">JSON</a></p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>Blank state is HALT. Passport is per state.</li>
+    <li>Not a fraud finding. Not a credit score. QUSFI remains the LOC issuer book.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('qusfi_page') }}">QUSFI LOC check</a>.
+    <a href="/.well-known/crin.json">Signed list head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}

@@ -744,6 +744,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/clear.json",
         "/.well-known/rail-truth.json",
         "/.well-known/qusfi.json",
+        "/.well-known/crin.json",
         "/.well-known/keep.json",
         "/.well-known/finding/ccb-svo.json",
         "/.well-known/security.txt",
@@ -2557,8 +2558,10 @@ def well_known_gate():
             "canary_report": f"{advertised_url()}/v1/canary/bypass",
             "rail_truth": f"{advertised_url()}/.well-known/rail-truth.json",
             "qusfi": f"{advertised_url()}/.well-known/qusfi.json",
+            "crin": f"{advertised_url()}/.well-known/crin.json",
             "keep": f"{advertised_url()}/.well-known/keep.json",
             "qusfi_lookup": f"{advertised_url()}/v1/qusfi",
+            "crin_lookup": f"{advertised_url()}/v1/crin",
             "deny_registry": f"{advertised_url()}/.well-known/deny-registry.json",
             "clear": f"{advertised_url()}/clear",
             "clear_json": f"{advertised_url()}/.well-known/clear.json",
@@ -2770,6 +2773,14 @@ def _qusfi():
     return qusfi_mod
 
 
+def _crin():
+    try:
+        from gate import crin as crin_mod
+    except ImportError:
+        import crin as crin_mod
+    return crin_mod
+
+
 @app.route("/.well-known/qusfi.json")
 def well_known_qusfi():
     return jsonify(_qusfi().head(advertised_url()))
@@ -2882,6 +2893,64 @@ def qusfi_receipt_json():
         receipt_row=row, public_url=advertised_url()
     )
     return jsonify(payload)
+
+
+@app.route("/.well-known/crin.json")
+def well_known_crin():
+    return jsonify(_crin().head(advertised_url()))
+
+
+@app.route("/crin")
+def crin_page():
+    crin_mod = _crin()
+    box = crin_mod.public_box(
+        request.args.get("q") or "",
+        request.args.get("state") or "",
+    )
+    if box.get("ran") and box.get("word"):
+        box = crin_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("crin.html", box=box)
+
+
+@app.route("/v1/crin")
+def crin_lookup():
+    ident = (
+        request.args.get("id")
+        or request.args.get("rj")
+        or request.args.get("cr")
+        or request.args.get("alien")
+        or ""
+    ).strip()
+    name = (request.args.get("name") or "").strip()
+    state = (request.args.get("state") or "").strip()
+    as_of = (request.args.get("as_of") or "").strip() or None
+    body = _crin().lookup(ident, state=state or None, name=name or None, as_of=as_of)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/crin/check", methods=["POST"])
+def crin_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(
+        payload.get("id")
+        or payload.get("rj")
+        or payload.get("cr")
+        or payload.get("alien")
+        or ""
+    ).strip()
+    body = _crin().lookup(
+        ident,
+        state=str(payload.get("state") or "") or None,
+        name=str(payload.get("name") or "") or None,
+        as_of=str(payload.get("as_of") or "") or None,
+    )
+    if body.get("word"):
+        body = _crin().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
 
 
 @app.route("/v1/rail-truth")
@@ -8524,10 +8593,12 @@ def sitemap():
         "/.well-known/nacha-false-pretenses.json",
         "/finding/ccb",
         "/qusfi",
+        "/crin",
         "/signature",
         "/.well-known/signature-audit.json",
         "/.well-known/finding/ccb-svo.json",
         "/.well-known/qusfi.json",
+        "/.well-known/crin.json",
         "/.well-known/keep.json",
         "/.well-known/security.txt",
         "/.well-known/cl7-handoff.json",
@@ -8640,6 +8711,7 @@ def llms_txt():
         f"- FedNow/RTP Pre-push (FPC May 15 2026): {advertised_url()}/fednow-prepush",
         f"- Nacha False Pretenses (Phase 1 Mar 20 2026 / Phase 2 practical Jun 22 2026): {advertised_url()}/nacha-false-pretenses",
         f"- QUSFI lookup (Model 785 LOC issuers, not a bank score): {advertised_url()}/qusfi",
+        f"- CRIN lookup (Model 785/786 reciprocal 0% vs certified reduced collateral, not a rating): {advertised_url()}/crin",
         f"- CL7 AIS/ECDIS handoff Seal: {advertised_url()}/cl7-handoff",
         f"- Stair (occupied egress — we will not weld): {advertised_url()}/stair",
         f"- DSP Reject (§ 202.1104 14-day report): {advertised_url()}/dsp-reject",
@@ -8914,6 +8986,11 @@ def openapi_full():
                         "summary": "QUSFI list dates + PDF hashes. Model 785 LOC issuers, not a bank score."
                     }
                 },
+                "/.well-known/crin.json": {
+                    "get": {
+                        "summary": "CRIN passport lists. Reciprocal 0% collateral vs certified reduced. Not a rating."
+                    }
+                },
                 "/.well-known/keep.json": {
                     "get": {
                         "summary": "Nisaba keep: live copy must name the current QUSFI month, not a stale one."
@@ -8922,6 +8999,18 @@ def openapi_full():
                 "/v1/qusfi": {
                     "get": {
                         "summary": "QUSFI lookup ?aba=26014685. Current vs prior list. Grandfather is Model 786 §11A(3).",
+                        "security": [],
+                    }
+                },
+                "/v1/crin": {
+                    "get": {
+                        "summary": "CRIN lookup ?id=RJ-1320178&state=NY. Reciprocal 0% or certified reduced. Blank state is HALT.",
+                        "security": [],
+                    }
+                },
+                "/v1/crin/check": {
+                    "post": {
+                        "summary": "CRIN + named state. Off book, expired, or not passported in that state is HALT. Not a rating.",
                         "security": [],
                     }
                 },
