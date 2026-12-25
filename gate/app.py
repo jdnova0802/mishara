@@ -755,6 +755,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/chaps.json",
         "/.well-known/mdb.json",
         "/.well-known/house.json",
+        "/.well-known/ceded.json",
         "/.well-known/file.json",
         "/.well-known/keep.json",
         "/.well-known/finding/ccb-svo.json",
@@ -2580,6 +2581,7 @@ def well_known_gate():
             "chaps": f"{advertised_url()}/.well-known/chaps.json",
             "mdb": f"{advertised_url()}/.well-known/mdb.json",
             "house": f"{advertised_url()}/.well-known/house.json",
+            "ceded": f"{advertised_url()}/.well-known/ceded.json",
             "file": f"{advertised_url()}/.well-known/file.json",
             "keep": f"{advertised_url()}/.well-known/keep.json",
             "qusfi_lookup": f"{advertised_url()}/v1/qusfi",
@@ -2594,6 +2596,7 @@ def well_known_gate():
             "chaps_lookup": f"{advertised_url()}/v1/chaps",
             "mdb_lookup": f"{advertised_url()}/v1/mdb",
             "house_lookup": f"{advertised_url()}/v1/house",
+            "ceded_lookup": f"{advertised_url()}/v1/ceded",
             "file_lookup": f"{advertised_url()}/v1/file",
             "deny_registry": f"{advertised_url()}/.well-known/deny-registry.json",
             "clear": f"{advertised_url()}/clear",
@@ -2900,6 +2903,14 @@ def _house():
     except ImportError:
         import house as house_mod
     return house_mod
+
+
+def _ceded():
+    try:
+        from gate import ceded as ceded_mod
+    except ImportError:
+        import ceded as ceded_mod
+    return ceded_mod
 
 
 @app.route("/.well-known/qusfi.json")
@@ -3465,6 +3476,65 @@ def house_check():
     body = house_mod.lookup(seat, ident)
     if body.get("word"):
         body = house_mod.stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/ceded.json")
+def well_known_ceded():
+    return jsonify(_ceded().head(advertised_url()))
+
+
+@app.route("/ceded")
+def ceded_page():
+    ceded_mod = _ceded()
+    seat = (request.args.get("seat") or "").strip()
+    if not seat:
+        seat = ceded_mod.mint_seat()
+        return redirect(url_for("ceded_page", seat=seat))
+    action = (request.args.get("action") or "check").strip().lower()
+    q = request.args.get("q") or ""
+    box = ceded_mod.public_box(seat, q, action)
+    if box.get("word"):
+        box = ceded_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("ceded.html", box=box)
+
+
+@app.route("/v1/ceded")
+def ceded_lookup():
+    ceded_mod = _ceded()
+    seat = (request.args.get("seat") or "").strip()
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = ceded_mod.lookup(seat, ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/ceded/put", methods=["POST"])
+def ceded_put():
+    ceded_mod = _ceded()
+    payload = request.get_json(silent=True) or {}
+    seat = str(payload.get("seat") or "").strip()
+    ident = str(payload.get("q") or payload.get("id") or payload.get("state") or "").strip()
+    body = ceded_mod.put(seat, ident)
+    if body.get("word"):
+        body = ceded_mod.stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/ceded/check", methods=["POST"])
+def ceded_check():
+    ceded_mod = _ceded()
+    payload = request.get_json(silent=True) or {}
+    seat = str(payload.get("seat") or "").strip()
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = ceded_mod.lookup(seat, ident)
+    if body.get("word"):
+        body = ceded_mod.stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9156,6 +9226,7 @@ def sitemap():
         "/chaps",
         "/mdb",
         "/house",
+        "/ceded",
         "/file",
         "/signature",
         "/.well-known/signature-audit.json",
@@ -9172,6 +9243,7 @@ def sitemap():
         "/.well-known/chaps.json",
         "/.well-known/mdb.json",
         "/.well-known/house.json",
+        "/.well-known/ceded.json",
         "/.well-known/file.json",
         "/.well-known/keep.json",
         "/.well-known/security.txt",
@@ -9296,6 +9368,7 @@ def llms_txt():
         f"- CHAPS lookup (Bank of England high-value sterling participants, not a credit score): {advertised_url()}/chaps",
         f"- 0% MDB lookup (Basel CRE20.14 footnote 8, IDB Invest from 30 Nov 2026, not a credit score): {advertised_url()}/mdb",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
+        f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
         f"- Desk file (one paste across the live hashed books, not a credit score): {advertised_url()}/file",
         f"- CL7 AIS/ECDIS handoff Seal: {advertised_url()}/cl7-handoff",
         f"- Stair (occupied egress — we will not weld): {advertised_url()}/stair",
@@ -9772,6 +9845,29 @@ def openapi_full():
                 "/v1/house/check": {
                     "post": {
                         "summary": "Check a name against this desk's house. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/ceded.json": {
+                    "get": {
+                        "summary": "This ceding desk's states. CRIN ON LIST in another state is not enough. Not a credit score."
+                    }
+                },
+                "/v1/ceded": {
+                    "get": {
+                        "summary": "Ceded lookup ?seat=&q=. Passported in this desk's states is ON DESK. Else HALT.",
+                        "security": [],
+                    }
+                },
+                "/v1/ceded/put": {
+                    "post": {
+                        "summary": "Put a US state this ceding desk writes. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/v1/ceded/check": {
+                    "post": {
+                        "summary": "Check a CRIN name against this desk's states. Not a credit score.",
                         "security": [],
                     }
                 },
