@@ -756,6 +756,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/mdb.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
+        "/.well-known/object.json",
         "/.well-known/file.json",
         "/.well-known/keep.json",
         "/.well-known/finding/ccb-svo.json",
@@ -2582,6 +2583,7 @@ def well_known_gate():
             "mdb": f"{advertised_url()}/.well-known/mdb.json",
             "house": f"{advertised_url()}/.well-known/house.json",
             "ceded": f"{advertised_url()}/.well-known/ceded.json",
+            "object": f"{advertised_url()}/.well-known/object.json",
             "file": f"{advertised_url()}/.well-known/file.json",
             "keep": f"{advertised_url()}/.well-known/keep.json",
             "qusfi_lookup": f"{advertised_url()}/v1/qusfi",
@@ -2597,6 +2599,7 @@ def well_known_gate():
             "mdb_lookup": f"{advertised_url()}/v1/mdb",
             "house_lookup": f"{advertised_url()}/v1/house",
             "ceded_lookup": f"{advertised_url()}/v1/ceded",
+            "object_lookup": f"{advertised_url()}/v1/object",
             "file_lookup": f"{advertised_url()}/v1/file",
             "deny_registry": f"{advertised_url()}/.well-known/deny-registry.json",
             "clear": f"{advertised_url()}/clear",
@@ -2911,6 +2914,14 @@ def _ceded():
     except ImportError:
         import ceded as ceded_mod
     return ceded_mod
+
+
+def _object():
+    try:
+        from gate import obj as object_mod
+    except ImportError:
+        import obj as object_mod
+    return object_mod
 
 
 @app.route("/.well-known/qusfi.json")
@@ -3535,6 +3546,41 @@ def ceded_check():
     body = ceded_mod.lookup(seat, ident)
     if body.get("word"):
         body = ceded_mod.stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/object.json")
+def well_known_object():
+    return jsonify(_object().head(advertised_url()))
+
+
+@app.route("/object")
+def object_page():
+    object_mod = _object()
+    box = object_mod.public_box(request.args.get("q") or "")
+    if box.get("word"):
+        box = object_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("object.html", box=box)
+
+
+@app.route("/v1/object")
+def object_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _object().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/object/check", methods=["POST"])
+def object_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _object().lookup(ident)
+    if body.get("word"):
+        body = _object().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9227,6 +9273,7 @@ def sitemap():
         "/mdb",
         "/house",
         "/ceded",
+        "/object",
         "/file",
         "/signature",
         "/.well-known/signature-audit.json",
@@ -9244,6 +9291,7 @@ def sitemap():
         "/.well-known/mdb.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
+        "/.well-known/object.json",
         "/.well-known/file.json",
         "/.well-known/keep.json",
         "/.well-known/security.txt",
@@ -9369,6 +9417,7 @@ def llms_txt():
         f"- 0% MDB lookup (Basel CRE20.14 footnote 8, IDB Invest from 30 Nov 2026, not a credit score): {advertised_url()}/mdb",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
+        f"- Object (one paste as nodes and edges, not the receipt hop graph, not a credit score): {advertised_url()}/object",
         f"- Desk file (one paste across the live hashed books, not a credit score): {advertised_url()}/file",
         f"- CL7 AIS/ECDIS handoff Seal: {advertised_url()}/cl7-handoff",
         f"- Stair (occupied egress — we will not weld): {advertised_url()}/stair",
@@ -9868,6 +9917,23 @@ def openapi_full():
                 "/v1/ceded/check": {
                     "post": {
                         "summary": "Check a CRIN name against this desk's states. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/object.json": {
+                    "get": {
+                        "summary": "One paste as an object with a node per live book. Not the receipt hop graph. Not a credit score."
+                    }
+                },
+                "/v1/object": {
+                    "get": {
+                        "summary": "Object lookup ?q=JPMorgan. Center node plus edges to each hashed book.",
+                        "security": [],
+                    }
+                },
+                "/v1/object/check": {
+                    "post": {
+                        "summary": "Build the object and stamp a receipt. Not a credit score.",
                         "security": [],
                     }
                 },
