@@ -1,8 +1,18 @@
 # Outbound sent tally
 
-**Target:** **10 touches** Monday (10/10 cut — Palomar restored via Brandon Loyd).  
-**Bump days** count toward the day’s total (short nudges = touches).  
-**Rule:** log the same day you send. If the day’s count ≠ planned on a send day, write **GAP** in Notes — don’t discover it two days later.
+**Current cadence: 2 / 2 / 1** (locked 2026-12-20). Kill the Monday 10-pack.
+
+| Slot | When | What |
+|------|------|------|
+| **2 new** | Thu (off day). If Thu is a holiday, slide to Fri. | Named desk + one public cite + Reply **BIND** ($1,750). Paste: `PASTE_WEEK_221.md` |
+| **2 bumps** | Fri | Last week’s two new if silent. One short nudge, then kill. Week 1 of this cadence: **0 bumps** — do not resurrect burned desks to fill the 2. |
+| **1 LinkedIn** | Thu or Fri | Named exec only. Not a second email to the same person. |
+
+**Rule:** log the same day you send. If the week’s count ≠ 2+2+1 (or 2+0+1 on week 1), write **GAP** in Notes — don’t discover it two days later.
+
+**This week (2026-12-21):** Sent Mon 12/21 ET — Gorgias `legal@` + Trisura `tsic.programs@` + LinkedIn Connect pending Gary Hall (`linkedin.com/in/gary-hall-7a132113`). No InMail on top. Week 1 bumps = 0.
+
+**Next send (week 2):** Mon **2026-12-28** morning ET (seven days after week 1). Paste: `PASTE_WEEK_221.md`. 2 new (Erik Soria `erik.soria@ledgebrook.com` + Paul Jewell `pjewell@bhvn-ins.com`) + 1 bump (Trisura if silent) + LinkedIn Neil McConachie (Connect **with note**). **Do not bump Gorgias.** **ALIRT YE2022 CCB table is burned** (Home State, Old American, Ag Workers, Concert, Root, AMIC, Accelerant, Southlake, UAIC — do not recycle). Search Sent before any new To:. Do not InMail Gary. Do not email Gage on top of Soria. Do not email `hello@bhvn-ins.com` or `info@pinioninsurance.com`. Do not wait until 2027-01-05.
 
 ## How to log
 
@@ -15,28 +25,34 @@ One row per calendar day you touch desks.
 | 2026-09-26 | Bump (Fri) | 0 | 0 | _TBD_ | _TBD_ | same four | Fill when sent |
 | 2026-09-29 | Send (Mon) | 4 | 6 | 0 | **planned 10** | Plan A 4 + Plan B 6 (named desks) | SEND — PASTE 10/10 · Fri bump 2026-10-03 |
 | 2026-10-03 | Bump (Fri) | 0 | 0 | _TBD_ | _TBD_ | silent desks from Mon | Short bump template in PASTE |
+| 2026-12-21 | Send (Mon) | 2 | 0 | 0 | **2 + LI** | Gorgias legal@, Trisura tsic.programs@, Gary Hall Connect | BIND $1,750. Connect pending — do not InMail. Week 1 no bumps. |
 
 ## Running check (update weekly)
 
-| Week of | Send-day target | Actual send-day total | Gap? |
-|---------|-----------------|----------------------|------|
-| 2026-09-22 | 10 (Tue) | 4 | YES (−6) |
-| 2026-09-29 | 10 (Mon) | _TBD_ | |
+| Week of | Plan | Actual | Gap? |
+|---------|------|--------|------|
+| 2026-09-22 | 10 (Tue) | 4 | YES (−6) — old 10-pack |
+| 2026-09-29 | 10 (Mon) | _TBD_ | old 10-pack |
+| 2026-12-22 | 2+0+1 (Mon 12/21) | 2 emails + Connect pending | no bumps week 1; no InMail |
+| 2026-12-28 | 2+1+1 (Mon 12/28) | _not yet_ | ALIRT table burned; new = Stonehaven/Soria + Bridgehaven/Jewell; LI = Pinion/McConachie; Trisura bump if silent |
 
-## Cadence reminder
+## Cadence reminder (retired 10-pack)
+
+Old Monday 10 + Fri bump docs stay in the folder for history. Do not send them.
 
 | Format | Pace | Example |
 |--------|------|---------|
-| **Plan A** | 2–4 / send day | Named desk + verified cite (docket / Artemis with number) |
-| **Plan B** | rest to hit 10 | One public pain line + REVIEW CTA — no deep dig |
-| **Bumps** | Fri after Tue wave | Short nudge only — still log count |
+| **2 new** | Thu (or Fri if holiday) | Named desk + cite + BIND |
+| **2 bumps** | Fri | Last week’s silent new only |
+| **1 LinkedIn** | same week | Named exec; not a re-email |
 
 Draft sources:
-- Canonical Monday paste → `PASTE_MONDAY_DILIGENCE_EMAILS.md` (10/10 cut)
-- Plan A backup four → `BACKUP_WAVE_72H_DILIGENCE.md`
-- Plan B six → `PLAN_B_FAST_6.md`
+- Current week paste → `PASTE_WEEK_221.md`
+- Retired: `PASTE_MONDAY_DILIGENCE_EMAILS.md` · `BACKUP_WAVE_72H_DILIGENCE.md` · `PLAN_B_FAST_6.md` · `PASTE_ALIRT_CCB_LOC_BATCH.md` (bodies still “free 72h / REVIEW” — do not fire)
 
 ## Do not reuse
 
-Already burned (do not recount as “new”):  
-Buckle · SteadPoint · 1970 · Everspan · Porch · Incline · Clear Blue · Gallagher · (once sent) Sutton · MS Transverse · Aon Re · Palomar · Fortegra · Great Divide.
+Already burned (do not recount as “new”; email **Gary Hall / AMIC** is burned — LinkedIn only):  
+Buckle · SteadPoint · 1970 · Everspan · Porch · Incline · Clear Blue · Gallagher · (once sent) Sutton · MS Transverse · Aon Re · Palomar · Fortegra · Great Divide · Gary Hall (email) · Gorgias legal@ · Trisura tsic.programs@ · **Home State / Jennifer Davis** (`jendavis@homestate.net` — thread Nov 30 + Dec 4 2026). Redpoint/McClellan = Incline cluster, treat as burned.
+
+**ALIRT YE2022 CCB / county-mutual cluster — entire table burned, not one leftover row:** Home State · Old American County Mutual · Ag Workers · Concert Specialty · Root · AMIC · Accelerant · Southlake · UAIC · plus any other named ALIRT CCB-LOC desk. Do not pull the next president off that PDF.
