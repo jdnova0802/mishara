@@ -751,6 +751,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/ires.json",
         "/.well-known/pdeal.json",
         "/.well-known/fail.json",
+        "/.well-known/pecos.json",
         "/.well-known/chips.json",
         "/.well-known/chaps.json",
         "/.well-known/mdb.json",
@@ -2603,6 +2604,7 @@ def well_known_gate():
             "ires": f"{advertised_url()}/.well-known/ires.json",
             "pdeal": f"{advertised_url()}/.well-known/pdeal.json",
             "fail": f"{advertised_url()}/.well-known/fail.json",
+            "pecos": f"{advertised_url()}/.well-known/pecos.json",
             "chips": f"{advertised_url()}/.well-known/chips.json",
             "chaps": f"{advertised_url()}/.well-known/chaps.json",
             "mdb": f"{advertised_url()}/.well-known/mdb.json",
@@ -2631,6 +2633,7 @@ def well_known_gate():
             "ires_lookup": f"{advertised_url()}/v1/ires",
             "pdeal_lookup": f"{advertised_url()}/v1/pdeal",
             "fail_lookup": f"{advertised_url()}/v1/fail",
+            "pecos_lookup": f"{advertised_url()}/v1/pecos",
             "chips_lookup": f"{advertised_url()}/v1/chips",
             "chaps_lookup": f"{advertised_url()}/v1/chaps",
             "mdb_lookup": f"{advertised_url()}/v1/mdb",
@@ -2915,6 +2918,14 @@ def _fail():
     except ImportError:
         import fail as fail_mod
     return fail_mod
+
+
+def _pecos():
+    try:
+        from gate import pecos as pecos_mod
+    except ImportError:
+        import pecos as pecos_mod
+    return pecos_mod
 
 
 def _chips():
@@ -3468,6 +3479,41 @@ def fail_check():
     body = _fail().lookup(ident)
     if body.get("word"):
         body = _fail().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/pecos.json")
+def well_known_pecos():
+    return jsonify(_pecos().head(advertised_url()))
+
+
+@app.route("/pecos")
+def pecos_page():
+    pecos_mod = _pecos()
+    box = pecos_mod.public_box(request.args.get("q") or "")
+    if box.get("ran") and box.get("word"):
+        box = pecos_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("pecos.html", box=box)
+
+
+@app.route("/v1/pecos")
+def pecos_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _pecos().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/pecos/check", methods=["POST"])
+def pecos_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _pecos().lookup(ident)
+    if body.get("word"):
+        body = _pecos().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9833,6 +9879,7 @@ def sitemap():
         "/ires",
         "/pdeal",
         "/fail",
+        "/pecos",
         "/chips",
         "/chaps",
         "/mdb",
@@ -9863,6 +9910,7 @@ def sitemap():
         "/.well-known/ires.json",
         "/.well-known/pdeal.json",
         "/.well-known/fail.json",
+        "/.well-known/pecos.json",
         "/.well-known/chips.json",
         "/.well-known/chaps.json",
         "/.well-known/mdb.json",
@@ -10001,6 +10049,7 @@ def llms_txt():
         f"- IRES lookup (FSB 2026 insurers subject to resolution planning, not a G-SII, not a credit score): {advertised_url()}/ires",
         f"- Primary dealer lookup (NY Fed list, NatWest withdrew 16 Oct 2026, not a credit score): {advertised_url()}/pdeal",
         f"- Failed-bank lookup (FDIC Failed Bank List, closed charter is HALT, not a credit score): {advertised_url()}/fail",
+        f"- PECOS × LEIE sieve (chain PAC is DROP, residue is last-mile never UNPAID, not a fraud search): {advertised_url()}/pecos",
         f"- CHIPS lookup (The Clearing House high-value USD participants, not a credit score): {advertised_url()}/chips",
         f"- CHAPS lookup (Bank of England high-value sterling participants, not a credit score): {advertised_url()}/chaps",
         f"- 0% MDB lookup (Basel CRE20.14 footnote 8, IDB Invest from 30 Nov 2026, not a credit score): {advertised_url()}/mdb",
@@ -10421,6 +10470,23 @@ def openapi_full():
                 "/v1/fail/check": {
                     "post": {
                         "summary": "FDIC name or cert. Closed is HALT. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/pecos.json": {
+                    "get": {
+                        "summary": "PECOS × LEIE sieve hash. Chain PAC is DROP. Residue is never UNPAID."
+                    }
+                },
+                "/v1/pecos": {
+                    "get": {
+                        "summary": "Sieve lookup ?q=PACCHAIN. DROP or RESIDUE. Not a fraud search.",
+                        "security": [],
+                    }
+                },
+                "/v1/pecos/check": {
+                    "post": {
+                        "summary": "PAC, CCN, or owner. Residue is last-mile, never UNPAID.",
                         "security": [],
                     }
                 },
