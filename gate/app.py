@@ -751,6 +751,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/ires.json",
         "/.well-known/pdeal.json",
         "/.well-known/fail.json",
+        "/.well-known/far405.json",
         "/.well-known/chips.json",
         "/.well-known/chaps.json",
         "/.well-known/mdb.json",
@@ -2602,6 +2603,7 @@ def well_known_gate():
             "ires": f"{advertised_url()}/.well-known/ires.json",
             "pdeal": f"{advertised_url()}/.well-known/pdeal.json",
             "fail": f"{advertised_url()}/.well-known/fail.json",
+            "far405": f"{advertised_url()}/.well-known/far405.json",
             "chips": f"{advertised_url()}/.well-known/chips.json",
             "chaps": f"{advertised_url()}/.well-known/chaps.json",
             "mdb": f"{advertised_url()}/.well-known/mdb.json",
@@ -2629,6 +2631,7 @@ def well_known_gate():
             "ires_lookup": f"{advertised_url()}/v1/ires",
             "pdeal_lookup": f"{advertised_url()}/v1/pdeal",
             "fail_lookup": f"{advertised_url()}/v1/fail",
+            "far405_lookup": f"{advertised_url()}/v1/far405",
             "chips_lookup": f"{advertised_url()}/v1/chips",
             "chaps_lookup": f"{advertised_url()}/v1/chaps",
             "mdb_lookup": f"{advertised_url()}/v1/mdb",
@@ -2912,6 +2915,14 @@ def _fail():
     except ImportError:
         import fail as fail_mod
     return fail_mod
+
+
+def _far405():
+    try:
+        from gate import far405 as far405_mod
+    except ImportError:
+        import far405 as far405_mod
+    return far405_mod
 
 
 def _chips():
@@ -3457,6 +3468,41 @@ def fail_check():
     body = _fail().lookup(ident)
     if body.get("word"):
         body = _fail().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/far405.json")
+def well_known_far405():
+    return jsonify(_far405().head(advertised_url()))
+
+
+@app.route("/far405")
+def far405_page():
+    far405_mod = _far405()
+    box = far405_mod.public_box(request.args.get("q") or "")
+    if box.get("ran") and box.get("word"):
+        box = far405_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("far405.html", box=box)
+
+
+@app.route("/v1/far405")
+def far405_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _far405().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/far405/check", methods=["POST"])
+def far405_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _far405().lookup(ident)
+    if body.get("word"):
+        body = _far405().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9787,6 +9833,7 @@ def sitemap():
         "/ires",
         "/pdeal",
         "/fail",
+        "/far405",
         "/chips",
         "/chaps",
         "/mdb",
@@ -9816,6 +9863,7 @@ def sitemap():
         "/.well-known/ires.json",
         "/.well-known/pdeal.json",
         "/.well-known/fail.json",
+        "/.well-known/far405.json",
         "/.well-known/chips.json",
         "/.well-known/chaps.json",
         "/.well-known/mdb.json",
@@ -9953,6 +10001,7 @@ def llms_txt():
         f"- IRES lookup (FSB 2026 insurers subject to resolution planning, not a G-SII, not a credit score): {advertised_url()}/ires",
         f"- Primary dealer lookup (NY Fed list, NatWest withdrew 16 Oct 2026, not a credit score): {advertised_url()}/pdeal",
         f"- Failed-bank lookup (FDIC Failed Bank List, closed charter is HALT, not a credit score): {advertised_url()}/fail",
+        f"- FAR 9.405 ownership-tie (virtual-office collision is HALT, not GAO same-UEI, not a fraud finding): {advertised_url()}/far405",
         f"- CHIPS lookup (The Clearing House high-value USD participants, not a credit score): {advertised_url()}/chips",
         f"- CHAPS lookup (Bank of England high-value sterling participants, not a credit score): {advertised_url()}/chaps",
         f"- 0% MDB lookup (Basel CRE20.14 footnote 8, IDB Invest from 30 Nov 2026, not a credit score): {advertised_url()}/mdb",
@@ -10372,6 +10421,23 @@ def openapi_full():
                 "/v1/fail/check": {
                     "post": {
                         "summary": "FDIC name or cert. Closed is HALT. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/far405.json": {
+                    "get": {
+                        "summary": "FAR 9.405 ownership-tie head. Virtual-office overlap is HALT. Same-UEI is GAO-26-107466, not this product."
+                    }
+                },
+                "/v1/far405": {
+                    "get": {
+                        "summary": "Ownership-tie lookup ?q=WADZBN1EZ4S6. Unique virtual-office collision is HALT. Off book is not a pass.",
+                        "security": [],
+                    }
+                },
+                "/v1/far405/check": {
+                    "post": {
+                        "summary": "SAM exclusion versus a different paid UEI. Not a fraud finding. Not GAO same-UEI.",
                         "security": [],
                     }
                 },
