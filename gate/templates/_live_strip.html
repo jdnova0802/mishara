@@ -1,6 +1,6 @@
 <div class="live-strip{% if extra_class %} {{ extra_class }}{% endif %}" role="status" aria-label="Live evidence">
   <span class="badge">Evidence head</span>
-  <span class="status-row"><span class="status-dot ok" aria-hidden="true"></span>{{ live.tree_size }} leaves</span>
+  <span class="status-row" title="Public log of signed checks — not a stock ticker"><span class="status-dot ok" aria-hidden="true"></span>{{ live.tree_size }} signed checks</span>
   <code>{{ live.root_short }}</code>
   {% if live.timestamp %}
   <time datetime="{{ live.timestamp }}">{{ live.timestamp[:19]|replace('T', ' ') }} UTC</time>
@@ -17,6 +17,13 @@
     data-target="{{ live.next_mass_iso }}"
     data-live="{{ '1' if live.sunday_utc else '0' }}"
   >Next Sunday UTC {{ live.next_sunday_utc }}</span>
+  {% endif %}
+  {% if live.keep_word %}
+  <span class="status-row" title="Dated QUSFI hash. Not a live ingest of the list.">
+    <span class="status-dot {% if live.keep_match == false %}halt{% else %}ok{% endif %}" aria-hidden="true"></span>
+    {{ live.keep_word }}
+  </span>
+  <a href="/.well-known/keep.json">keep.json</a>
   {% endif %}
   <a href="/.well-known/evidence-head.json">evidence-head.json</a>
 </div>

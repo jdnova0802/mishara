@@ -267,6 +267,13 @@ def issue_receipt(
         "prev_receipt_hash": prev_receipt_hash,
         "canonical_receipt_json": canonical_json,
     }
+    try:
+        from gate import signature_audit as signature_audit_mod
+    except ImportError:
+        import signature_audit as signature_audit_mod
+    ml_sig = signature_audit_mod.sign_ml_dsa(receipt_hash.encode("utf-8"))
+    if ml_sig:
+        out["receipt_signature_ml_dsa"] = ml_sig
     if signing_required() and not sig:
         out["unsigned_halt"] = True
     return out
@@ -274,7 +281,11 @@ def issue_receipt(
 
 
 def receipt_to_public_payload(
-    *, receipt_row: dict, canonical_receipt_json: str | None = None, public_url: str | None = None
+    *,
+    receipt_row: dict,
+    canonical_receipt_json: str | None = None,
+    public_url: str | None = None,
+    lineage_rows: list | None = None,
 ) -> dict:
     # Gate does not publish full hop; only the canonical receipt fields are used.
     # canonical_receipt_json may be supplied if you want the client to recompute the hash.
@@ -343,6 +354,9 @@ def receipt_to_public_payload(
 
     if canonical_receipt_json:
         payload["canonical_receipt_json"] = canonical_receipt_json
+    ml_sig = receipt_row.get("receipt_signature_ml_dsa")
+    if ml_sig:
+        payload["receipt_signature_ml_dsa"] = ml_sig
 
     try:
         from gate import counterfactual as counterfactual_mod
@@ -356,5 +370,71 @@ def receipt_to_public_payload(
         except ImportError:
             import inhabitant as inhabitant_mod
         payload = inhabitant_mod.attach_to_receipt_payload(payload, receipt_row, public_url)
+    payload["dfir"] = dfir_envelope(receipt_row, payload)
+    try:
+        from gate import v1 as v1_mod
+    except ImportError:
+        import v1 as v1_mod
+    payload["finality"] = v1_mod.for_receipt(receipt_row)
+    try:
+        from gate import challenge as challenge_mod
+    except ImportError:
+        import challenge as challenge_mod
+    payload["challenge"] = challenge_mod.attach_to_receipt(receipt_row)
+    try:
+        from gate import standing as standing_mod
+    except ImportError:
+        import standing as standing_mod
+    payload["standing"] = standing_mod.attach(receipt_row, lineage_rows or [receipt_row])
+    payload["responsible_identity"] = payload["standing"]["responsible_identity"]
     return payload
+
+
+def _reason_dateline(receipt_row: dict, reason_text: str | None) -> str:
+    """Item 90 — wire-copy dateline on public reason text. Does not rewrite reason_text."""
+    try:
+        from gate import wire as wire_mod
+    except ImportError:
+        import wire as wire_mod
+
+    hop = receipt_row.get("hop") if isinstance(receipt_row.get("hop"), dict) else {}
+    state = str(hop.get("state") or hop.get("jurisdiction") or "").strip()
+    place = state.upper() if state else "NEW YORK"
+    source = "Gate"
+    when = receipt_row.get("created_at")
+    return wire_mod.dateline(jurisdiction=place, source=source, when=when, text=reason_text or "")
+
+
+def dfir_envelope(receipt_row: dict, payload: dict) -> dict:
+    """Items 69–73 as labeled fields on the *public* payload, not the signed body."""
+    try:
+        from gate import dfir as dfir_mod
+    except ImportError:
+        import dfir as dfir_mod
+
+    reason = None
+    if isinstance(receipt_row.get("hop"), dict):
+        reason = receipt_row["hop"].get("reason") or receipt_row["hop"].get("epoch_reason")
+    classified = dfir_mod.classify_reason(reason)
+    public_url = ""
+    if isinstance(payload, dict):
+        public_url = str(payload.get("public_url") or payload.get("verify_url") or "")
+    anchor = dfir_mod.durable_anchor(receipt_row, public_url)
+    return {
+        "spec": dfir_mod.SPEC,
+        "event_id": receipt_row.get("id"),
+        "agent_key_id": receipt_row.get("receipt_public_key_fingerprint"),
+        "payload_hash_sha256": receipt_row.get("receipt_hash"),
+        "capture_mode": "gate_bind_event",
+        "engine_build_hash": os.getenv("RENDER_GIT_COMMIT") or os.getenv("GATE_ENGINE_BUILD_HASH"),
+        "payload_format": "gate-receipt-payload-v1",
+        "chain_of_handlers": dfir_mod.chain_of_handlers(receipt_row),
+        "reason_code": classified["reason_code"],
+        "reason_text": classified["reason_text"],
+        "reason_dateline": _reason_dateline(receipt_row, classified["reason_text"]),
+        "reason_raw": classified["raw"],
+        "ledger_position": anchor["ledger_position"],
+        "durable_anchor": anchor,
+        "in_signed_canonical": False,
+    }
 

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Ultimate parent — GLEIF hop on the QUSFI tree{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste a QUSFI name. Unique GLEIF ultimate parent, or HALT if not unique. Not the Golden Copy. Not a credit score. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · GLEIF ultimate parent · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the charter. Read the ultimate parent.</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">Hop 2 on the bounded tree. Not the GLEIF Golden Copy. Only QUSFI charters with an ISSUED LEI and a reported ultimate parent. Ambiguous is HALT. Off this join is NOT ON BOOK, not a finding that the name has no parent. Not a credit score.</p>
+
+  <form method="get" action="{{ url_for('parent_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Name, ABA, RSSD, cert, or LEI</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="JPMorgan or Agribank" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Read the parent</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }} · join dated {{ box.current_as_of }}</p>
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% if box.result.institution %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">
+      Charter <strong>{{ box.result.institution.name }}</strong>
+      · LEI <code>{{ box.result.institution.lei }}</code>
+      · ultimate parent {{ box.result.institution.parent_name }}
+      · parent LEI <code>{{ box.result.institution.parent_lei }}</code>
+    </p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>JPMorgan Chase Bank is ON PARENT with JPMORGAN CHASE &amp; CO. Two Morgan Stanley charters collapse to one parent. Agribank is NOT ON BOOK. National is HALT.</li>
+    <li>Not a fraud finding. Not a credit score. Does not rate the name.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('mismatch_page') }}">Parent mismatch</a>.
+    <a href="{{ url_for('tree_page') }}">Control tree</a>.
+    <a href="{{ url_for('qusfi_page') }}">QUSFI LOC check</a>.
+    <a href="{{ url_for('file_page') }}">Desk file</a>.
+    <a href="/.well-known/parent.json">Signed join head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}

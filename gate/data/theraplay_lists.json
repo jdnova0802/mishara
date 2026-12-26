@@ -1,0 +1,54 @@
+{
+  "spec": "gate-theraplay-lists-v1",
+  "as_of": "2026-12-26",
+  "score": 8,
+  "scope": "Finding, not a list: one Arkansas Medicaid billing NPI, HHS paid dollars after an authorized official's LEIE exclusion date, and whether that NPI stays payable. Disbursements in the public file are not a verdict. Not a fraud finding. Not a catalog. Not a credit score.",
+  "shared_halt_aliases": [
+    "Thera-Play",
+    "Theraplay",
+    "THERA PLAY",
+    "therapy",
+    "Oliver",
+    "Erin"
+  ],
+  "nodes": [
+    {
+      "id": "paid",
+      "label": "THERA-PLAY PEDIATRICS",
+      "word": "OPEN",
+      "npi": "1851558738",
+      "aliases": [
+        "1851558738",
+        "THERA-PLAY PEDIATRICS",
+        "THERAPLAY PEDIATRICS",
+        "Thera-Play Pediatrics",
+        "Theraplay Pediatrics",
+        "THERA PLAY PEDIATRICS",
+        "800123516",
+        "1821125196",
+        "Erin Byrd Oliver",
+        "Erin B. Oliver",
+        "Erin B Oliver",
+        "Erin Oliver"
+      ]
+    },
+    {
+      "id": "unpaid",
+      "label": "THERA-PLAY PEDIATRIC SERVICES",
+      "word": "UNPAID",
+      "npi": "1104165307",
+      "aliases": [
+        "1104165307",
+        "THERA-PLAY PEDIATRIC SERVICES",
+        "Thera-Play Pediatric Services",
+        "THERA PLAY PEDIATRIC SERVICES",
+        "811027629"
+      ]
+    }
+  ],
+  "sources": {
+    "join_sha256": "a1ebb3a3586bcf8dbbf0a7db4a138cb91db7e98d96efcd2495d77bf650e4f105",
+    "parquet_sha256": "f646d426126638dd0177cb14a86bfe7d7e9ed6b081a3e1c270bfe5070fb3fb94",
+    "parquet_rows": 238015729
+  }
+}

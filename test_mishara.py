@@ -56,6 +56,20 @@ class MisharaProductsTest(unittest.TestCase):
         self.assertIn("Demand Pack", text)
         self.assertIn("Advocate Bundle", text)
 
+    def test_home_leads_with_receipt_not_price(self):
+        text = self.c.get("/").get_data(as_text=True)
+        punch = text.find("The AI already said no.")
+        cta = text.find("Get Harm Receipt")
+        price = text.find("$99")
+        flow = text.find('id="flow"')
+        products = text.find('id="products"')
+        self.assertNotEqual(punch, -1)
+        self.assertLess(punch, price)
+        self.assertLess(cta, price)
+        self.assertLess(flow, products)
+        self.assertNotIn("Gate welds", text)
+        self.assertIn("Get a receipt a stranger can check", text)
+
     def _submit(self):
         with mock.patch.object(app, "velaru_classify", return_value=(FAKE_VELARU, None)):
             with mock.patch.object(
@@ -79,8 +93,29 @@ class MisharaProductsTest(unittest.TestCase):
         self.assertTrue(data["ok"])
         self.assertEqual(data["product"]["id"], "harm_receipt")
         self.assertEqual(data["receipt"]["hash"], "testhash001abc")
-        self.assertIn("verify_url", data["receipt"])
+        self.assertEqual(
+            data["receipt"]["verify_url"],
+            "https://velaru.xyz/verify?entry_id=testhash001abc",
+        )
+        self.assertEqual(data["receipt"]["verify_url"].count("entry_id="), 1)
         self.assertEqual(self.c.get(f"/receipt/{data['receipt']['hash']}").status_code, 200)
+
+    def test_verify_url_does_not_double_entry_id(self):
+        hashed = "49412921bc7fce489496147c05dc03706e3a7c9598a5781ccd49a36ea3ea6787"
+        already = f"https://velaru.xyz/verify?entry_id={hashed}"
+        self.assertEqual(app.stranger_verify_url(already, hashed), already)
+        self.assertEqual(app.stranger_verify_url(already, hashed).count("entry_id="), 1)
+        self.assertEqual(
+            app.stranger_verify_url("https://velaru.xyz/verify", hashed),
+            f"https://velaru.xyz/verify?entry_id={hashed}",
+        )
+        self.assertEqual(
+            app.stranger_verify_url(f"https://velaru.xyz/verify?entry_id={hashed}?entry_id={hashed}", hashed),
+            already,
+        )
+        extra = app.stranger_verify_url("https://velaru.xyz/verify?lang=en", hashed)
+        self.assertIn("lang=en", extra)
+        self.assertEqual(extra.count("entry_id="), 1)
 
     def test_demand_pack_dev_checkout_and_letter(self):
         receipt = self._submit().get_json()["receipt"]

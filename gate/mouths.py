@@ -446,6 +446,37 @@ def evaluate_fednow_prepush(body: dict) -> dict[str, Any]:
             cite="U.S. Faster Payments Council — Instant Payments Fraud Dispute Resolution (May 15, 2026)",
             source=src,
         )
+    name_number = str(body.get("name_number") or body.get("pnv_result") or "").strip().lower()
+    ucc = "https://www.law.cornell.edu/ucc/4a/4A-207"
+    pnv = (
+        "https://www.frbservices.org/financial-services/multiservice-solutions/"
+        "payee-name-verification/"
+    )
+    if name_number in {"mismatch_known", "mismatch", "conflict", "no_match"}:
+        return _pack(
+            "gate-fednow-prepush-v1",
+            "NEVER",
+            "Name and account number are known to identify different persons. "
+            "UCC 4A-207(b)(2): a bank that knows the conflict may not rely on the number. "
+            "FedDetect Payee Name Verification is rail-agnostic; this mouth does not call FedLine.",
+            rail=rail,
+            cite="UCC § 4A-207; FedDetect Payee Name Verification (rail-agnostic)",
+            source=ucc,
+            pnv=pnv,
+            name_number="mismatch_known",
+        )
+    if name_number not in {"match", "yes"}:
+        return _pack(
+            "gate-fednow-prepush-v1",
+            "HOLD",
+            "Name vs account number is unknown. 4A-207 lets a bank rely on the number "
+            "unless it knows they conflict. Unknown is not a match. Not a fraud score.",
+            rail=rail,
+            cite="UCC § 4A-207(b)(1); FedDetect Payee Name Verification",
+            source=ucc,
+            pnv=pnv,
+            name_number="unknown",
+        )
     if first_time == "yes":
         return _pack(
             "gate-fednow-prepush-v1",
@@ -466,10 +497,18 @@ def evaluate_fednow_prepush(body: dict) -> dict[str, Any]:
     )
 
 
+NACHA_PHASE = {
+    "phase1_effective": "2026-03-20",
+    "phase2_rule_date": "2026-06-19",
+    "phase2_practical_effective": "2026-06-22",
+}
+
+
 def evaluate_nacha_false_pretenses(body: dict) -> dict[str, Any]:
     """ACH credit under Nacha False Pretenses risk — sibling of Scenario 3.
 
-    Cite: Nacha Risk Management Phase 1 (Mar 20, 2026) / Phase 2 (Jun 19, 2026).
+    Cite: Nacha Risk Management Phase 1 (Mar 20, 2026) / Phase 2 (rule Jun 19, 2026;
+    practical Jun 22, 2026 — next banking day after the Jun 19 holiday).
     Monitoring duty — not a mandatory pre-push Never rule; Gate still fail-closes on blank.
     """
     src = "https://www.nacha.org/news/new-nacha-risk-management-rules-now-effect"
@@ -481,8 +520,9 @@ def evaluate_nacha_false_pretenses(body: dict) -> dict[str, Any]:
             "gate-nacha-false-pretenses-v1",
             "HOLD",
             "Name the role: ODFI, RDFI, or Originator. Empty is not a no.",
-            cite="Nacha Risk Management — False Pretenses (Phase 1 Mar 20 2026 / Phase 2 Jun 19 2026)",
+            cite="Nacha Risk Management — False Pretenses (Phase 1 Mar 20 2026 / Phase 2 practical Jun 22 2026)",
             source=src,
+            **NACHA_PHASE,
         )
     if suspected not in ("yes", "no") or who_checked not in ("yes", "no"):
         return _pack(
@@ -490,7 +530,7 @@ def evaluate_nacha_false_pretenses(body: dict) -> dict[str, Any]:
             "HOLD",
             "Need: False Pretenses suspected?, who/what/payee sealed? Unknown fails closed.",
             role=role,
-            cite="Nacha Risk Management — False Pretenses (Phase 1 Mar 20 2026 / Phase 2 Jun 19 2026)",
+            cite="Nacha Risk Management — False Pretenses (Phase 1 Mar 20 2026 / Phase 2 practical Jun 22 2026)",
             source=src,
         )
     if suspected == "yes" and who_checked != "yes":
@@ -499,7 +539,7 @@ def evaluate_nacha_false_pretenses(body: dict) -> dict[str, Any]:
             "NEVER",
             "False Pretenses suspected (identity / authority / account ownership lie) without sealed who/what/payee.",
             role=role,
-            cite="Nacha Risk Management — False Pretenses (Phase 1 Mar 20 2026 / Phase 2 Jun 19 2026)",
+            cite="Nacha Risk Management — False Pretenses (Phase 1 Mar 20 2026 / Phase 2 practical Jun 22 2026)",
             source=src,
             definition=(
                 "Inducement by misrepresenting identity, association/authority, "
@@ -512,7 +552,7 @@ def evaluate_nacha_false_pretenses(body: dict) -> dict[str, Any]:
             "HOLD",
             "Suspected False Pretenses with a sealed check on file — human review before ACH credit.",
             role=role,
-            cite="Nacha Risk Management — False Pretenses (Phase 1 Mar 20 2026 / Phase 2 Jun 19 2026)",
+            cite="Nacha Risk Management — False Pretenses (Phase 1 Mar 20 2026 / Phase 2 practical Jun 22 2026)",
             source=src,
         )
     return _pack(
@@ -520,7 +560,7 @@ def evaluate_nacha_false_pretenses(body: dict) -> dict[str, Any]:
         "CLEAR",
         "No False Pretenses flag and who/what/payee sealed — may this ACH credit proceed under that seal.",
         role=role,
-        cite="Nacha Risk Management — False Pretenses (Phase 1 Mar 20 2026 / Phase 2 Jun 19 2026)",
+        cite="Nacha Risk Management — False Pretenses (Phase 1 Mar 20 2026 / Phase 2 practical Jun 22 2026)",
         source=src,
         note="Nacha requires risk-based monitoring; it does not itself mandate a pre-posting Never.",
     )
@@ -961,9 +1001,9 @@ MOUTHS = (
         "brand": "FedNow Pre-push",
         "lede": "May this irrevocable FedNow or RTP credit-push proceed?",
         "legend": (
-            ("CLEAR", "Payee sealed, not first-time, no fraud flag."),
-            ("NEVER", "Suspected fraud or no sealed payee — do not push."),
-            ("HOLD", "First-time payee or missing fields. Fail closed."),
+            ("CLEAR", "Payee sealed, name matches number, not first-time, no fraud flag."),
+            ("NEVER", "Suspected fraud, unsealed payee, or known name≠number (4A-207)."),
+            ("HOLD", "First-time payee, unknown name/number, or missing fields. Fail closed."),
         ),
         "words": ["CLEAR", "NEVER", "HOLD"],
         "submit": "Ask",
@@ -1004,10 +1044,22 @@ MOUTHS = (
                     {"id": "no", "label": "No"},
                 ],
             },
+            {
+                "name": "name_number",
+                "label": "Payee name vs account number?",
+                "type": "chips",
+                "options": [
+                    {"id": "match", "label": "Match"},
+                    {"id": "mismatch_known", "label": "Known mismatch"},
+                    {"id": "unknown", "label": "Unknown"},
+                ],
+            },
         ],
         "source": (
-            "U.S. Faster Payments Council — Instant Payments Fraud Dispute Resolution "
-            "Guiding Principles (May 15, 2026). Directional — not a Fed order."
+            "UCC § 4A-207 misdescription of beneficiary; FedDetect Payee Name Verification "
+            "(rail-agnostic). FedNow PNV-via-API was described as near-term on 30 Jun 2026 — "
+            "this mouth does not call FedLine. FPC Instant Payments Fraud Dispute Resolution "
+            "(May 15, 2026) is directional, not a Fed order."
         ),
         "source_url": (
             "https://fasterpaymentscouncil.org/blog/17139/"
@@ -1063,9 +1115,13 @@ MOUTHS = (
         ],
         "source": (
             "Nacha Risk Management — False Pretenses. Phase 1 live Mar 20 2026; "
-            "Phase 2 Jun 19 2026. Monitoring duty — not itself a pre-push mandate."
+            "Phase 2 rule date Jun 19 2026, practical effective Jun 22 2026 "
+            "(next banking day). Monitoring duty — not itself a pre-push mandate."
         ),
         "source_url": "https://www.nacha.org/news/new-nacha-risk-management-rules-now-effect",
+        "phase1_effective": "2026-03-20",
+        "phase2_rule_date": "2026-06-19",
+        "phase2_practical_effective": "2026-06-22",
     },
     {
         "id": "cl7-handoff",
@@ -1239,6 +1295,12 @@ def evaluate(mid: str, body: dict) -> dict[str, Any]:
     }[mid]
     raw_body = body if isinstance(body, dict) else {}
     result = fn(raw_body)
+    if mid == "nacha-false-pretenses" and isinstance(result, dict):
+        result.setdefault("phase1_effective", NACHA_PHASE["phase1_effective"])
+        result.setdefault("phase2_rule_date", NACHA_PHASE["phase2_rule_date"])
+        result.setdefault(
+            "phase2_practical_effective", NACHA_PHASE["phase2_practical_effective"]
+        )
     # Strip PII-ish free text from scope inputs — flags/chips only.
     safe_inputs = {
         k: v
@@ -1305,7 +1367,7 @@ def manifest(mid: str, public_url: str) -> dict[str, Any]:
     if not m:
         return {"error": "unknown_mouth"}
     base = _base(public_url)
-    return {
+    out = {
         "spec": m["spec"],
         "name": m["title"],
         "promise": m["lede"],
@@ -1315,3 +1377,8 @@ def manifest(mid: str, public_url: str) -> dict[str, Any]:
         "source": m.get("source"),
         "their_production": False,
     }
+    for key in ("phase1_effective", "phase2_rule_date", "phase2_practical_effective"):
+        if m.get(key):
+            out[key] = m[key]
+    return out
+

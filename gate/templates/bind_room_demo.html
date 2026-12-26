@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+{% block title %}Bind Room demo{% endblock %}
+{% block meta %}
+<meta name="description" content="Pick a vertical. Unknown domains do not become Insurance. Each check has a real description.">
+{% endblock %}
+{% block content %}
+<div class="container section">
+  <p class="audience-tag">Industries · verticals</p>
+  <h1>Pick an industry. Run the room.</h1>
+  <p class="audience-sub">Pick a vertical. Step 1 is that vertical’s act — hiring is not a GL bind, IACUC is not a PAS premium, fleet is not a treaty. A random <code class="inline">?domain=</code> returns 400 — it does not fall through to Insurance.</p>
+  {% if domain_error %}
+  <div class="card" style="border-color: var(--danger); margin-bottom: 1.5rem;">
+    <p><strong>Unknown domain.</strong> {{ domain_error }}</p>
+    <p class="audience-sub" style="margin-top: 0.5rem;">Allowed: {{ allowed|join(', ') }}</p>
+  </div>
+  {% endif %}
+  <label for="company">Operator / company</label>
+  <input id="company" type="text" value="Demo operator" style="margin: 0.4rem 0 1.25rem; padding: 0.5rem; max-width: 24rem; width: 100%;">
+  <div class="grid-2" id="domain-grid" style="margin-bottom: 1.5rem;">
+    {% for d in domains %}
+    <button type="button" class="domain-btn{% if d.id == selected %} active{% endif %}" data-domain="{{ d.id }}">
+      <strong>{{ d.label }}</strong>
+      <span>{{ d.chokepoint }}</span>
+    </button>
+    {% endfor %}
+  </div>
+  <p><button type="button" class="btn btn-primary" id="run-btn">Hear this vertical</button></p>
+  <div id="walk" class="walk" hidden>
+    <p class="audience-tag" id="walk-domain"></p>
+    <article class="card walk-step" id="step1-card">
+      <p class="walk-kicker">Step 1 of 4</p>
+      <h2 id="step1-title"></h2>
+      <pre id="step1" class="walk-json"></pre>
+    </article>
+    <article class="card walk-step" id="step2-card" hidden>
+      <p class="walk-kicker">Step 2 of 4 · pattern</p>
+      <h2>Signal</h2>
+      <pre id="step2" class="walk-json"></pre>
+    </article>
+    <article class="card walk-step" id="step3-card" hidden>
+      <p class="walk-kicker">Step 3 of 4 · gate</p>
+      <h2 id="step3-title"></h2>
+      <pre id="step3" class="walk-json"></pre>
+    </article>
+    <article class="card walk-step" id="step4-card" hidden>
+      <p class="walk-kicker">Step 4 of 4 · verify</p>
+      <h2>Stranger verify</h2>
+      <pre id="step4" class="walk-json"></pre>
+    </article>
+  </div>
+  <div id="outcome" class="card" style="margin-top: 1.5rem; display: none;"></div>
+  <p id="hearback-wrap" style="display: none; margin-top: 1rem;">
+    <button type="button" class="btn btn-primary" id="confirm-btn">Confirm hearback</button>
+    <span id="hearback-msg" class="audience-sub">Gate paraphrases first. Confirm it heard you.</span>
+  </p>
+  <p id="undo-wrap" style="display: none; margin-top: 1rem;">
+    <button type="button" class="btn" id="undo-btn">UNDO</button>
+    <span id="undo-msg" class="audience-sub">Pre-V1 window. Removed the instant the threshold is crossed.</span>
+  </p>
+  <div id="lenses" style="margin-top: 1rem;"></div>
+</div>
+<style>
+.domain-btn { text-align: left; padding: 0.85rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; border-radius: 8px; }
+.domain-btn strong { display: block; }
+.domain-btn span { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 0.25rem; }
+.domain-btn.active { border-color: var(--accent); }
+.walk { margin-top: 1.5rem; display: grid; gap: 1rem; }
+.walk-kicker { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 0.35rem; }
+.walk-step h2 { margin: 0 0 0.75rem; font-size: 1.15rem; }
+.walk-json { margin: 0; overflow: auto; font-size: 0.85rem; }
+.lens { padding: 0.65rem 0; border-bottom: 1px solid var(--border); }
+.lens .desc { color: var(--muted); font-size: 0.9rem; }
+</style>
+<script>
+(function () {
+  var selected = {{ (selected or "")|tojson }};
+  var catalog = {{ domains|tojson }};
+  var runUrl = {{ url_for("bind_room_demo_run")|tojson }};
+  var byId = {};
+  catalog.forEach(function (d) { byId[d.id] = d; });
+  function paintAttempt(id) {
+    var spec = byId[id];
+    var walk = document.getElementById("walk");
+    if (!spec || !spec.attempt) {
+      walk.hidden = true;
+      return;
+    }
+    walk.hidden = false;
+    document.getElementById("walk-domain").textContent = spec.label;
+    document.getElementById("step1-title").textContent = spec.attempt_title;
+    document.getElementById("step1").textContent = JSON.stringify(spec.attempt, null, 2);
+    document.getElementById("step2-card").hidden = true;
+    document.getElementById("step3-card").hidden = true;
+    document.getElementById("step4-card").hidden = true;
+    document.getElementById("lenses").innerHTML = "";
+  }
+  document.querySelectorAll(".domain-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      selected = btn.getAttribute("data-domain");
+      document.querySelectorAll(".domain-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-domain") === selected);
+      });
+      history.replaceState(null, "", "/demo/bind-room?domain=" + encodeURIComponent(selected));
+      paintAttempt(selected);
+    });
+  });
+  if (selected) paintAttempt(selected);
+  function paintRun(data) {
+    document.getElementById("walk").hidden = false;
+    document.getElementById("walk-domain").textContent = data.domain_label || "";
+    document.getElementById("step1-title").textContent = data.attempt_title || "";
+    document.getElementById("step1").textContent = JSON.stringify(data.step1_json || data.attempt, null, 2);
+    document.getElementById("step2").textContent = JSON.stringify(data.step2_json, null, 2);
+    document.getElementById("step2-card").hidden = false;
+    document.getElementById("step3-title").textContent = data.chokepoint || "Gate";
+    document.getElementById("step3").textContent = JSON.stringify(data.step3_json, null, 2);
+    document.getElementById("step3-card").hidden = false;
+    var step4 = (data.steps || []).filter(function (s) { return s.n === 4; })[0];
+    document.getElementById("step4").textContent = JSON.stringify((step4 && step4.payload) || { verify_url: (data.proof || {}).verify_url, domain: data.domain }, null, 2);
+    document.getElementById("step4-card").hidden = false;
+  }
+  document.getElementById("undo-btn").addEventListener("click", async function () {
+    var wrap = document.getElementById("undo-wrap");
+    var msg = document.getElementById("undo-msg");
+    var res = await fetch("/v1/v1/undo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        event_id: wrap.getAttribute("data-event"),
+        vertical: wrap.getAttribute("data-vertical"),
+        remaining_seconds: 300
+      })
+    });
+    var body = await res.json();
+    if (!res.ok || !body.ok) {
+      wrap.style.display = "none";
+      msg.textContent = body.plain || body.error || "UNDO closed.";
+      return;
+    }
+    wrap.style.display = "none";
+    msg.textContent = "UNDONE " + (body.event_id || "");
+    document.getElementById("outcome").textContent += " · UNDONE";
+  });
+  document.getElementById("confirm-btn").addEventListener("click", async function () {
+    var wrap = document.getElementById("hearback-wrap");
+    var res = await fetch("/demo/bind-room/confirm", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        domain: selected,
+        company: (document.getElementById("company").value || "").trim(),
+        confirm_token: wrap.getAttribute("data-token")
+      })
+    });
+    var data = await res.json();
+    var outcome = document.getElementById("outcome");
+    if (!res.ok || !data.ok) {
+      outcome.textContent = data.plain || data.error || "hearback mismatch";
+      return;
+    }
+    wrap.style.display = "none";
+    outcome.textContent = data.domain_label + " · confirmed · gated=" + data.gated + " · " + data.session_id;
+    paintRun(data);
+  });
+  document.getElementById("run-btn").addEventListener("click", async function () {
+    var btn = this;
+    btn.disabled = true;
+    var outcome = document.getElementById("outcome");
+    outcome.style.display = "block";
+    outcome.textContent = "Running…";
+    try {
+      if (!selected) {
+        throw new Error("Pick a vertical first. This room does not default the run to Insurance.");
+      }
+      var res = await fetch(runUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          domain: selected,
+          company: (document.getElementById("company").value || "").trim()
+        })
+      });
+      var data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.message || data.error || "run failed");
+      }
+      var hb = data.hearback || {};
+      outcome.textContent = (hb.paraphrase || (data.domain_label + " · " + data.chokepoint)) + " · gated=" + data.gated;
+      var hbWrap = document.getElementById("hearback-wrap");
+      if (hb.confirm_token && !data.gated) {
+        hbWrap.style.display = "block";
+        hbWrap.setAttribute("data-token", hb.confirm_token);
+        document.getElementById("hearback-msg").textContent = hb.paraphrase || "";
+      } else {
+        hbWrap.style.display = "none";
+      }
+      var undoWrap = document.getElementById("undo-wrap");
+      var gate = data.step3_json || {};
+      if (gate.undo_open) {
+        undoWrap.style.display = "block";
+        undoWrap.setAttribute("data-event", data.session_id);
+        undoWrap.setAttribute("data-vertical", data.domain);
+        document.getElementById("undo-msg").textContent = "Pre-V1 window. V1-distance=" + gate.v1_distance + ".";
+      } else {
+        undoWrap.style.display = "none";
+      }
+      paintRun(data);
+      var lenses = document.getElementById("lenses");
+      lenses.innerHTML = "";
+      (data.domain_lenses || []).forEach(function (l) {
+        var title = (l.profile && l.profile.title) || "";
+        var desc = (l.profile && l.profile.description) || "";
+        var d = document.createElement("div");
+        d.className = "lens";
+        var h = document.createElement("strong");
+        h.textContent = (l.ok ? "✓ " : "· ") + l.lens + (title ? " — " + title : "");
+        var p = document.createElement("div");
+        p.className = "desc";
+        p.textContent = desc;
+        d.appendChild(h);
+        d.appendChild(p);
+        lenses.appendChild(d);
+      });
+    } catch (e) {
+      outcome.textContent = "Error: " + (e.message || e);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+{% endblock %}

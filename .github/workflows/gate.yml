@@ -25,5 +25,59 @@ jobs:
         env:
           GATE_DEV_MODE: "1"
         run: |
+          python3 test_qusfi.py -v
+          python3 test_crin.py -v
+          python3 test_jdx.py -v
+          python3 test_iid.py -v
+          python3 test_gsib.py -v
+          python3 test_ires.py -v
+          python3 test_pdeal.py -v
+          python3 test_fail.py -v
+          python3 test_chips.py -v
+          python3 test_chaps.py -v
+          python3 test_mdb.py -v
+          python3 test_tree.py -v
+          python3 test_parent.py -v
+          python3 test_mismatch.py -v
+          python3 test_conflict.py -v
+          python3 test_stale.py -v
+          python3 test_open.py -v
+          python3 test_lei.py -v
+          python3 test_exception.py -v
+          python3 test_house.py -v
+          python3 test_ceded.py -v
+          python3 test_object.py -v
+          python3 test_desk.py -v
+          python3 test_cmdk.py -v
+          python3 test_keep.py -v
           python3 test_live_surface.py -v
+          python3 test_medium_features.py -v
+          python3 test_large_surfaces.py -v
+          python3 test_vertical_surfaces.py -v
+          python3 test_agent_bureau.py -v
+          python3 test_precedence_custody.py -v
+          python3 test_live_map.py -v
+          python3 test_dfir_verify.py -v
+          python3 test_frontend_motif.py -v
+          python3 test_wire_ticker.py -v
+          python3 test_v1_finality.py -v
+          python3 test_dogfood_xss.py -v
+          python3 test_challenge.py -v
+          python3 test_standing.py -v
+          python3 test_gotham.py -v
+          python3 test_interlock.py -v
+          python3 test_grounded.py -v
+          python3 test_step_up.py -v
+          python3 test_ledger_cal.py -v
+          python3 test_tns.py -v
+          python3 test_kudurru.py -v
+          python3 test_case_file.py -v
+          python3 test_campaign.py -v
+          python3 test_opsec_honey.py -v
+          python3 test_inbound_ido.py -v
+          python3 test_stix_export.py -v
+          python3 test_tlog_c2pa.py -v
+          python3 test_desk_ui.py -v
+          python3 test_atlas.py -v
+          python3 test_link_graph.py -v
           python3 -m unittest test_listings.X402FacilitatorUnlockTests test_listings.RedTeamHardeningTests test_listings.X402AuditWireTests test_listings.BuyerCredibilityTests test_listings.TrackRecordTests -v

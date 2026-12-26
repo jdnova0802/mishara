@@ -63,7 +63,8 @@ class LiveSurfaceTests(unittest.TestCase):
         self.assertNotIn(b"See a blocked bind", home.data)
         self.assertNotIn(b"Book Bind Room", home.data)
         self.assertEqual(home.data.count(b"btn-primary"), 1)
-        self.assertIn(b"Open Bind Room", home.data)
+        self.assertIn(b"See industries", home.data)
+        self.assertIn(b"Bind Room pack", home.data)
         self.assertIn(b"Why the CGL does not cover it", home.data)
         self.assertIn(b"data-receipt-lookup", home.data)
         self.assertIn(b"data-merkle-strip", home.data)
@@ -190,6 +191,25 @@ class LiveSurfaceTests(unittest.TestCase):
         )
         self.assertEqual(leaked.get_json()["verdict"], "invalid")
         self.assertIn("bad_public_key", leaked.get_json()["reasons"])
+
+    def test_verify_explains_in_plain_english_and_keeps_id_jump(self):
+        bare = self.client.get("/verify")
+        self.assertEqual(bare.status_code, 200)
+        self.assertIn(b"Check a receipt yourself", bare.data)
+        self.assertNotIn(b"digital diplomatics", bare.data)
+        self.assertNotIn(b"PERFORMATIVE", bare.data)
+        self.assertNotIn(b"felicity", bare.data)
+
+        slash = self.client.get("/verify/")
+        self.assertEqual(slash.status_code, 200)
+
+        with_q = self.client.get("/verify?r=evt-floor-1")
+        self.assertEqual(with_q.status_code, 302)
+        self.assertEqual(with_q.headers["Location"], "https://velaru.xyz/verify?r=evt-floor-1")
+
+        pricing = self.client.get("/pricing")
+        self.assertEqual(pricing.status_code, 200)
+        self.assertIn(b'href="https://velaru.xyz/verify"', pricing.data)
 
 
 if __name__ == "__main__":

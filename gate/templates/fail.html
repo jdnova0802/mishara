@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Failed-bank check — paste the FDIC name or cert{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste an FDIC cert or bank name. On the hashed Failed Bank List the charter is closed: HALT. Not on the book is not a pass. Not a credit score. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · FDIC Failed Bank List · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the bank or cert</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">On the hashed FDIC Failed Bank List: that insured charter is closed. HALT for treating it as a living issuer. Off the book is not a finding that the name is safe. Not a credit score. QUSFI is whether a living name can issue a Model 785 LOC. This is whether the FDIC already closed it.</p>
+
+  <form method="get" action="{{ url_for('fail_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Bank name or FDIC cert</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="59017 or United Fidelity" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Check the book</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }}{% if box.result.institution %} · cert {{ box.result.institution.cert }} · closed {{ box.result.institution.closed }}{% endif %} · list dated {{ box.current_as_of }}</p>
+    {% if box.result.claim or box.claim %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% endif %}
+    {% if box.result.institution %}
+    <p style="color: var(--muted); font-size: 0.9rem;">{{ box.result.institution.name }} · {{ box.result.institution.city }}, {{ box.result.institution.state }}{% if box.result.institution.acquirer %} · acquired by {{ box.result.institution.acquirer }}{% endif %}</p>
+    {% endif %}
+    {% if box.result.id %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;"><a href="{{ url_for('fail_lookup', q=box.result.id) }}">JSON</a></p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>United Fidelity Bank, fsb closed 27 November 2026. First Republic Bank closed 1 May 2023. Silicon Valley Bank closed 10 March 2023.</li>
+    <li>Not a fraud finding. Not a credit score. Does not rate living banks. QUSFI remains the LOC issuer book.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('qusfi_page') }}">QUSFI LOC check</a>.
+    <a href="{{ url_for('gsib_page') }}">G-SIB extra CET1</a>.
+    <a href="{{ url_for('pdeal_page') }}">NY Fed primary dealers</a>.
+    <a href="{{ url_for('chips_page') }}">CHIPS HVPS</a>.
+    <a href="/.well-known/fail.json">Signed list head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}

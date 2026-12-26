@@ -123,7 +123,7 @@
     </div>
 
     <div class="i-word" id="word" aria-live="polite"></div>
-    <p class="i-meta" id="meta">Dogfood works now. Real cards need Stripe Dashboard → Issuing for agents → own business, then GATE_ISSUING_ENABLED=1 + webhook.</p>
+    <p class="i-meta" id="meta">NEVER mints a signed receipt. This browser checks that signature. It does not trust the button.</p>
     <pre class="i-code" id="out" hidden></pre>
 
     <ol class="i-steps">
@@ -140,6 +140,107 @@
   const word = document.getElementById("word");
   const meta = document.getElementById("meta");
   const out = document.getElementById("out");
+
+  var VERIFY_WORD = {
+    invalid_signature: "UNSIGNED",
+    jwks_fetch_failed: "UNCHECKED",
+    key_not_found: "UNCHECKED",
+    malformed_receipt: "SHAPE",
+    browser_crypto: "UNCHECKED",
+    mouth_fetch_failed: "UNCHECKED"
+  };
+
+  function logVerify(reason, detail) {
+    var row = { spec: "gate-issuing-verify", reason: reason };
+    if (detail) row.detail = String(detail);
+    if (reason === "verified") console.info(row);
+    else console.warn(row);
+    word.dataset.reason = reason;
+    return reason;
+  }
+
+  function b64urlToBytes(s) {
+    var pad = String(s).replace(/-/g, "+").replace(/_/g, "/");
+    while (pad.length % 4) pad += "=";
+    var bin = atob(pad);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function failVerify(reason, plain, detail) {
+    logVerify(reason, detail);
+    return { ok: false, reason: reason, plain: plain };
+  }
+
+  async function verifyReceipt(jwt) {
+    var parts = String(jwt || "").split(".");
+    if (parts.length !== 3) {
+      return failVerify("malformed_receipt", "Receipt was not a signed token.");
+    }
+    var header;
+    var payload;
+    try {
+      header = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[0])));
+      payload = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[1])));
+    } catch (err) {
+      return failVerify("malformed_receipt", "Receipt was not a signed token.", err);
+    }
+    if (!header || !header.kid) {
+      return failVerify("malformed_receipt", "Receipt was not a signed token.");
+    }
+    var jwksRes;
+    try {
+      jwksRes = await fetch("/.well-known/prefinality-jwks.json", { cache: "no-store" });
+    } catch (err) {
+      return failVerify("jwks_fetch_failed", "Key set did not load. Not a tamper signal.", err);
+    }
+    if (!jwksRes.ok) {
+      return failVerify("jwks_fetch_failed", "Key set did not load. Not a tamper signal.", jwksRes.status);
+    }
+    var jwks;
+    try {
+      jwks = await jwksRes.json();
+    } catch (err) {
+      return failVerify("jwks_fetch_failed", "Key set did not load. Not a tamper signal.", err);
+    }
+    var key = (jwks.keys || []).find(function (k) {
+      return k.kid === header.kid && k.crv === "Ed25519" && k.x;
+    });
+    if (!key) {
+      return failVerify("key_not_found", "No published key matches this receipt. Not a tamper signal.", header.kid);
+    }
+    var ok;
+    try {
+      var cryptoKey = await crypto.subtle.importKey(
+        "raw",
+        b64urlToBytes(key.x),
+        { name: "Ed25519" },
+        false,
+        ["verify"]
+      );
+      ok = await crypto.subtle.verify(
+        { name: "Ed25519" },
+        cryptoKey,
+        b64urlToBytes(parts[2]),
+        new TextEncoder().encode(parts[0] + "." + parts[1])
+      );
+    } catch (err) {
+      return failVerify("browser_crypto", "This browser could not check the signature. Not a tamper signal.", err);
+    }
+    if (!ok) {
+      return failVerify("invalid_signature", "Signature did not hold against the published key.");
+    }
+    logVerify("verified", header.kid);
+    return {
+      ok: true,
+      reason: "verified",
+      dec: payload.dec,
+      demo: payload.demo === true || key.gate_key_class === "demo",
+      plain: ""
+    };
+  }
+
   async function fire(forceBreach) {
     word.className = "i-word";
     word.textContent = "…";
@@ -153,21 +254,38 @@
         body: JSON.stringify({ force_breach: !!forceBreach, agent_id: "dogfood_agent", max_amount: "50.00" }),
       });
       const j = await r.json();
-      const approved = !!j.approved;
-      word.textContent = approved ? "GO" : "NEVER";
-      word.classList.add(approved ? "go" : "no");
       const g = j.gate || {};
-      meta.innerHTML = (g.verify_url
-        ? 'Verify: <a href="' + g.verify_url + '" rel="noopener">' + g.verify_url + "</a> · "
-        : "") +
-        (j.elapsed_ms != null ? j.elapsed_ms + "ms" : "") +
-        (j.within_stripe_timeout === false ? " · OVER 2s TIMEOUT" : "");
+      let signed;
+      try {
+        signed = await verifyReceipt(g.receipt);
+      } catch (err) {
+        signed = failVerify("browser_crypto", "This browser could not check the signature. Not a tamper signal.", err);
+      }
+      const signedNo = signed.ok && signed.dec === "NO_GO";
+      const signedGo = signed.ok && signed.dec === "GO";
+      if (signedNo) {
+        word.textContent = "NEVER";
+        word.classList.add("no");
+      } else if (signedGo) {
+        word.textContent = "GO";
+        word.classList.add("go");
+      } else {
+        word.textContent = VERIFY_WORD[signed.reason] || "UNCHECKED";
+        if (signed.reason === "invalid_signature") word.classList.add("no");
+      }
+      var line = signed.ok
+        ? "Signed in this browser. Decision on the receipt: " + signed.dec + "."
+        : signed.plain;
+      if (signed.ok && signed.demo) line += " Demo receipt. Not a live card.";
+      if (j.elapsed_ms != null) line += " " + j.elapsed_ms + "ms.";
+      if (j.within_stripe_timeout === false) line += " Over the 2s window.";
+      meta.textContent = line;
       out.hidden = false;
       out.textContent = JSON.stringify(j, null, 2);
     } catch (e) {
-      word.textContent = "NEVER";
-      word.classList.add("no");
-      meta.textContent = String(e);
+      logVerify("mouth_fetch_failed", e);
+      word.textContent = "UNCHECKED";
+      meta.textContent = "The demo did not answer. Not a tamper signal.";
     }
   }
   document.getElementById("dogfood-go").addEventListener("click", function () { fire(false); });

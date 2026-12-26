@@ -33,22 +33,37 @@
     "name": "Nisaba LLC",
     "url": "{{ gate_public_url }}",
     "description": "Stops an agent before it binds coverage or sends money, and leaves a receipt anyone can open.",
-    "brand": {"@type": "Brand", "name": "Gate"}
+    "brand": {"@type": "Brand", "name": "Gate"},
+    "founder": {
+      "@type": "Person",
+      "name": "Demond Davis",
+      "url": "https://www.linkedin.com/in/demond-davis-0b513b2ab"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/velaru",
+      "https://www.linkedin.com/in/demond-davis-0b513b2ab"
+    ]
   }
   </script>
 </head>
-<body>
-  <nav>
+<body{% block body_attrs %}{% endblock %}>
+  <nav class="site-nav">
     <div class="inner">
       <a href="{{ url_for('index') }}" class="logo">Gate</a>
       <div class="nav-links">
-        <a href="{{ url_for('index') }}">Overview</a>
-        <a href="{{ url_for('pricing') }}">Pricing</a>
-        <a href="{{ url_for('docs') }}">Docs</a>
+        <a href="{{ url_for('file_page') }}"{% if request.path.startswith('/file') %} aria-current="page"{% endif %}>File</a>
+        <a href="{{ url_for('index') }}" class="nav-mid">Overview</a>
+        <a href="{{ url_for('pricing') }}" class="nav-mid">Pricing</a>
+        <a href="{{ url_for('docs') }}" class="nav-mid">Docs</a>
+        <a href="{{ url_for('liquidations_page') }}" class="nav-quiet">Liquidations</a>
+        <a href="{{ url_for('verticals_page') }}" class="nav-quiet" data-cmdk-aliases="vertical verticals industry industries bind-room bind demo reinsurance fleet grid counsel clinical board">Verticals</a>
         <a href="https://velaru.xyz/verify" target="_blank" rel="noopener">Verify</a>
         {% if session.get('account_id') %}
           <a href="{{ url_for('logout') }}">Log out</a>
         {% endif %}
+        <button type="button" class="nav-jump" data-cmdk-open aria-haspopup="dialog" aria-controls="cmdk">
+          Jump <kbd class="nav-jump-key" data-cmdk-hotkey>Ctrl+K</kbd>
+        </button>
       </div>
     </div>
   </nav>
@@ -71,8 +86,45 @@
       {% include "_live_strip.html" %}
     </div>
     <div class="container footer-links">
-      Nisaba LLC ·
-      <a href="{{ url_for('bind_room') }}">Bind Room</a> ·
+      Nisaba LLC · Demond Davis ·
+      <a href="https://www.linkedin.com/in/demond-davis-0b513b2ab" rel="noopener">LinkedIn</a> ·
+      <a href="https://www.linkedin.com/company/velaru" rel="noopener">Company</a> ·
+      <a href="{{ url_for('qusfi_page') }}">QUSFI check</a> ·
+      <a href="{{ url_for('finding_ccb_page') }}">QUSFI finding</a> ·
+      <a href="{{ url_for('verticals_page') }}">Verticals</a> ·
+      <a href="{{ url_for('bind_room') }}">Bind Room pack</a> ·
+      <a href="{{ url_for('check_page') }}">Check</a> ·
+      <a href="{{ url_for('doors_page') }}">Doors</a> ·
+      <a href="{{ url_for('trust_claims') }}">Claims</a> ·
+      <a href="{{ url_for('chain_page') }}">Chain</a> ·
+      <a href="{{ url_for('custody_graph_page') }}">Graph</a> ·
+      <a href="{{ url_for('gate_rules_page') }}">Rules</a> ·
+      <a href="{{ url_for('restraint_map_page') }}">Map</a> ·
+      <a href="{{ url_for('v1_gauge_page') }}">V1</a> ·
+      <a href="{{ url_for('counter_case_page') }}">Counter-case</a> ·
+      <a href="{{ url_for('harm_page') }}">Harm</a> ·
+      <a href="{{ url_for('freshness_page') }}">Freshness</a> ·
+      <a href="{{ url_for('standing_page') }}">Standing</a> ·
+      <a href="{{ url_for('cdpi_board_page') }}">Board</a> ·
+      <a href="{{ url_for('exposure_page') }}">Exposure</a> ·
+      <a href="{{ url_for('sandbox_page') }}">Sandbox</a> ·
+      <a href="{{ url_for('companion_page') }}">Companion</a> ·
+      <a href="{{ url_for('dating_page') }}">Dating</a> ·
+      <a href="{{ url_for('ticker_page') }}">Ticker</a> ·
+      <a href="{{ url_for('wire_page') }}">Wire</a> ·
+      <a href="{{ url_for('legit_page') }}">Legit</a> ·
+      <a href="{{ url_for('worker_page') }}">Worker</a> ·
+      <a href="{{ url_for('wati_page') }}">WATI</a> ·
+      <a href="{{ url_for('radar_page') }}">Radar</a> ·
+      <a href="{{ url_for('parametric_page') }}">Parametric</a> ·
+      <a href="{{ url_for('agents_page') }}">Agents</a> ·
+      <a href="{{ url_for('cdpi_page') }}">CDPI</a> ·
+      <a href="{{ url_for('disputes_page') }}">Disputes</a> ·
+      <a href="{{ url_for('zk_page') }}">ZK</a> ·
+      <a href="{{ url_for('precedence_page') }}">Precedence</a> ·
+      <a href="{{ url_for('custody_page') }}">Custody</a> ·
+      <a href="{{ url_for('trust_corrections') }}">Corrections</a> ·
+      <a href="{{ url_for('mandate_registry') }}">Mandate registry</a> ·
       <a href="{{ url_for('operator_page') }}">Operator</a> ·
       <a href="{{ url_for('trust') }}">Trust</a> ·
       <a href="{{ url_for('record_page') }}">Record</a> ·
@@ -109,5 +161,15 @@
     setInterval(tick, 1000);
   })();
   </script>
+  <div id="cmdk" hidden>
+    <div class="cmdk-scrim" data-cmdk-close></div>
+    <div class="cmdk-panel" role="dialog" aria-modal="true" aria-labelledby="cmdk-title">
+      <p id="cmdk-title" class="cmdk-kicker">Desk jump</p>
+      <input id="cmdk-input" type="search" placeholder="Paste a name, or jump" autocomplete="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list">
+      <div id="cmdk-list" class="cmdk-list" role="listbox"></div>
+      <p class="cmdk-foot"><span>Enter files the paste</span><span>Esc closes</span></p>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='cmdk.js') }}" defer></script>
 </body>
 </html>

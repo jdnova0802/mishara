@@ -616,6 +616,15 @@ def confirm_unlock_paid_via_stripe(token: str, session_id: str | None = None) ->
     return True
 
 
+def stranger_verify_url(verify_base: str, receipt_hash: str) -> str:
+    """One entry_id. Velaru often already puts it on verify_url."""
+    base = (verify_base or "").strip() or VELARU_VERIFY
+    parsed = urllib.parse.urlparse(base)
+    kept = [(k, v) for k, v in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True) if k != "entry_id"]
+    kept.append(("entry_id", receipt_hash))
+    return urllib.parse.urlunparse(parsed._replace(query=urllib.parse.urlencode(kept)))
+
+
 def extract_velaru_receipt(
     velaru_data: dict,
     platform: str,
@@ -655,7 +664,7 @@ def extract_velaru_receipt(
         "harm_type": harm_type,
         "harm_label": harm["label"],
         "incident_date": incident_date,
-        "verify_url": f"{verify_base}?entry_id={receipt_hash}",
+        "verify_url": stranger_verify_url(verify_base, receipt_hash),
         "permalink": velaru_data.get("permalink"),
         "rfc3161_authority": velaru_data.get("rfc3161_authority"),
         "anchor_status": velaru_data.get("anchor_status"),

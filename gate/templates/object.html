@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Object — one paste, nodes and edges{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste a name or number. It becomes one object with a node per hashed book. Not a credit score. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 44rem;">
+  <p class="museum-flag">Public object · one paste · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">This paste is one object</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">Not a list. Not the receipt hop graph. One box. A center node and an edge to each live book. The object id is what Bind Room can bill against. Not a credit score.</p>
+
+  <form method="get" action="{{ url_for('object_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Name or number</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="JPMorgan or 0002" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Build the object</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }} · {{ box.on_list_nodes }} on list · {{ box.halt_nodes }} halt</p>
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% if box.object_id %}
+    <p style="color: var(--muted); font-size: 0.85rem; word-break: break-all;">Object <code>{{ box.object_id }}</code></p>
+    {% endif %}
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin: 1rem 0; align-items:center;">
+      <span style="border:1px solid var(--text); border-radius:999px; padding:0.4rem 0.75rem; font-size:0.85rem;">{{ box.q }}</span>
+      {% for node in box.nodes if node.kind == "book" %}
+      <a href="{{ node.path }}?q={{ box.q|urlencode }}" style="text-decoration:none; border:1px solid var(--border); border-radius:999px; padding:0.4rem 0.75rem; font-size:0.8rem; color: var(--text); {% if node.word == 'HALT' %}border-color:#c45;{% elif node.word == 'ON LIST' %}border-color: var(--accent, #7ee0c3);{% endif %}">{{ node.label }} · {{ node.word }}</a>
+      {% endfor %}
+    </div>
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>/graph is receipt hops. This page is the paste as an object against the live books.</li>
+    <li>Not a fraud finding. Not a credit score. Does not rate the name.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('file_page') }}">Desk file</a>.
+    <a href="{{ url_for('house_page') }}">This desk's house</a>.
+    <a href="{{ url_for('ceded_page') }}">Ceded states</a>.
+    <a href="/.well-known/object.json">Signed head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}

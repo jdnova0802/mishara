@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}QUSFI check — paste the bank on the letter{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste a Schedule F or LOC bank name or ABA. Unique hashed match or HALT. Not a score. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · Model 785 / 786 · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the bank on the letter</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">A standby LOC is a bank claim. The book is the issuing or confirming bank on the dated QUSFI list. A name has to uniquely match one hashed label. Ambiguous is HALT, not a score. Blank confirmer is not BLOCK.</p>
+
+  <form method="get" action="{{ url_for('qusfi_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Issuer — ABA or legal name</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="China Construction Bank Corporation, New York Branch" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:0.9rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <label for="confirmer" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Confirmer — optional. Blank is not BLOCK.</label>
+    <input id="confirmer" name="confirmer" value="{{ box.confirmer_q }}" autocomplete="off" placeholder="ABA or name if a US confirmer is named" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <p style="color: var(--muted); font-size: 0.85rem; margin: 0 0 0.5rem;">How did this arrive? Blank leaves the book word. A PDF is not delivery.</p>
+    <div style="margin-bottom: 1rem; font-size: 0.92rem; line-height: 1.7;">
+      <label style="display:block;"><input type="radio" name="channel" value="pdf" {% if box.channel == "pdf" %}checked{% endif %}> Counterparty PDF / email copy</label>
+      <label style="display:block;"><input type="radio" name="channel" value="phone" {% if box.channel == "phone" %}checked{% endif %}> Phone or email on the letterhead</label>
+      <label style="display:block;"><input type="radio" name="channel" value="mt799" {% if box.channel == "mt799" %}checked{% endif %}> MT799 / “PDF of a SWIFT”</label>
+      <label style="display:block;"><input type="radio" name="channel" value="advised_mt760_via_own_bank" {% if box.channel == "advised_mt760_via_own_bank" %}checked{% endif %}> MT760 advised by our own bank</label>
+    </div>
+    <p style="color: var(--muted); font-size: 0.85rem; margin: 0 0 0.5rem;">Evergreen notice on the face. Blank leaves the book word. Under 30 days is HALT (Model 786 §13).</p>
+    <div style="margin-bottom: 1rem; font-size: 0.92rem; line-height: 1.7;">
+      <label style="display:block;"><input type="radio" name="evergreen" value="ok" {% if box.evergreen == "ok" %}checked{% endif %}> ≥ 30 days written notice</label>
+      <label style="display:block;"><input type="radio" name="evergreen" value="short" {% if box.evergreen == "short" %}checked{% endif %}> Shorter than 30 days / missing evergreen</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Check the book</button>
+  </form>
+
+  <form method="post" action="{{ url_for('qusfi_page') }}" style="margin: 1.5rem 0;">
+    <label for="part4" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Schedule F Part 4 — paste rows (ABA, name, amount). Not a PDF. Cap 40.</label>
+    <textarea id="part4" name="part4" rows="6" autocomplete="off" placeholder="26014685	China Construction Bank Corporation, New York Branch	1000000" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:0.9rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:0.9rem;">{{ box.part4 or "" }}</textarea>
+    <button type="submit" class="btn btn-ghost">Check Part 4 rows</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }}{% if box.result.qualified_via == "confirmer" %} via confirmer{% endif %} · list dated {{ box.current_as_of }}</p>
+    {% if box.result.channel and box.result.reason %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.reason }}</p>
+    {% elif box.result and box.result.claim %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim }}</p>
+    {% elif box.result and box.result.reason %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.reason }}</p>
+    {% elif box.word == "ON LIST" and box.result.qualified_via == "confirmer" %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">Issuer is off the current list. Named confirmer is on it. Model 786 §13: issued <em>or</em> confirmed by a qualified USFI.</p>
+    {% elif box.word == "ON LIST" %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">Issuer is on the current hashed list. This is not a bank rating. Confirm still has to come from the bank, not the counterparty PDF.</p>
+    {% endif %}
+    {% if box.result.list_word %}
+    <p style="color: var(--muted); font-size: 0.9rem;">Book still: {{ box.result.list_word }} · a dead channel does not change the dated list.</p>
+    {% endif %}
+    {% if box.channel == "advised_mt760_via_own_bank" or box.channel == "mt760" %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">Channel is an MT760 advised through the beneficiary’s own bank. That is the allowed confirm. The book is still the dated list.</p>
+    {% endif %}
+    {% if box.result.current and box.result.current.institution %}
+    <p style="color: var(--muted); font-size: 0.9rem;">Current label: {{ box.result.current.institution.label }} · ABA {{ box.result.id }}</p>
+    {% elif box.result.prior and box.result.prior.institution %}
+    <p style="color: var(--muted); font-size: 0.9rem;">Prior label ({{ box.prior_as_of }}): {{ box.result.prior.institution.label }} · ABA {{ box.result.id }}</p>
+    {% endif %}
+    {% if box.result.qualified_via == "confirmer" and box.result.confirmer.current and box.result.confirmer.current.institution %}
+    <p style="color: var(--muted); font-size: 0.9rem;">Confirmer: {{ box.result.confirmer.current.institution.label }} · ABA {{ box.result.confirmer.id }}</p>
+    {% endif %}
+    {% if box.result.name_resolve and box.result.name_resolve.candidates %}
+    <p style="margin-top: 0.75rem;">More than one hashed label matched. That is HALT. Not a pick-list.</p>
+    {% endif %}
+    {% if box.result.successor %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.successor.claim }}</p>
+    <p style="color: var(--muted); font-size: 0.9rem;">Successor ABA {{ box.result.successor.successor_aba }} · {{ box.result.successor.event }} · {{ box.result.successor.effective }}{% if box.result.successor.source %} · <a href="{{ box.result.successor.source }}">8-K</a>{% endif %}</p>
+    {% endif %}
+    {% if box.result.not_a_claim %}
+    <p style="margin-top: 0.75rem; color: var(--muted);">{{ box.result.not_a_claim }}</p>
+    {% endif %}
+    {% if box.result.id %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;"><a href="{{ url_for('qusfi_lookup', aba=box.result.id) }}">JSON</a></p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}. No letter uploaded.</p>
+    {% endif %}
+    {% if box.rows %}
+    <p style="margin-top: 0.75rem;">{{ box.halt_count }} HALT of {{ box.row_count }} Part 4 rows.</p>
+    <ul class="check-list">
+      {% for row in box.rows %}
+      <li>{{ row.word }} · {{ row.q }}{% if row.reason %} — {{ row.reason }}{% endif %}{% if row.successor %} — {{ row.successor.claim }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>{{ box.blank_confirmer }}</li>
+    <li>{{ box.grandfather }}</li>
+    <li>Not a fraud finding. Not a credit score. Phone or email-on-the-instrument confirm is HALT.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('finding_ccb_page') }}">CCB New York ABA 26014685</a> is the worked example.
+    <a href="/.well-known/qusfi.json">Signed list head</a>.
+    <a href="{{ url_for('crin_page') }}">CRIN collateral passport</a>.
+    <a href="{{ url_for('jdx_page') }}">JDX reciprocal jurisdiction</a>.
+    <a href="{{ url_for('iid_page') }}">IID surplus lines alien</a>.
+    <a href="{{ url_for('gsib_page') }}">G-SIB extra CET1</a>.
+    <a href="{{ url_for('ires_page') }}">IRES insurer resolution</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}

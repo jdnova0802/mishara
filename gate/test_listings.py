@@ -157,6 +157,8 @@ class ManifestTests(unittest.TestCase):
                 "pas_bind_check",
                 "policycenter_pre_bind",
                 "mga_authority",
+                "prefinality_evaluate",
+                "verify_receipt",
             },
         )
 
@@ -675,6 +677,8 @@ class BindRoomFlaskTests(unittest.TestCase):
     def test_bind_room_page(self):
         r = self.client.get("/bind-room")
         self.assertEqual(r.status_code, 200)
+        self.assertIn(b"bank", r.data)
+        self.assertIn(b"/qusfi", r.data)
         self.assertIn(b"Officer pack", r.data)
         self.assertIn(b"data-settlement-clock", r.data)
         self.assertIn(b"No open receipt in the 60-minute window", r.data)
@@ -714,6 +718,18 @@ class BindRoomFlaskTests(unittest.TestCase):
         lowered = first.lower()
         for phrase in ("collateral", "duty to defend", "binder authority"):
             self.assertIn(phrase, lowered, phrase)
+        self.assertIn("naic svo list of qualified u.s. financial institutions", lowered)
+        self.assertIn("november 30, 2026", lowered)
+        self.assertNotIn("september 30, 2026", lowered)
+        self.assertIn("china construction bank does not appear", lowered)
+        self.assertIn("december 31, 2025", lowered)
+        self.assertIn(
+            "next evergreen/renewal cannot support surplus credit",
+            lowered,
+        )
+        self.assertIn("model 786", lowered)
+        self.assertNotIn("bank confirmation of the letter", lowered)
+        self.assertNotIn("call to confirm", lowered)
         for noun in ("mouth", "peg-out", "weld", "prefinality"):
             self.assertNotIn(noun, lowered, noun)
 
@@ -2001,7 +2017,8 @@ class OperatorInvoiceTests(unittest.TestCase):
         self.assertNotIn(">Family</a>", chrome)
         self.assertNotIn(">Stack</a>", chrome)
         self.assertNotIn(">Status</a>", chrome)
-        self.assertIn("Open Bind Room", home)
+        self.assertIn("See industries", home)
+        self.assertIn("Bind Room pack", home)
         pricing = self.client.get("/pricing").get_data(as_text=True)
         self.assertIn("Install the stop", pricing)
         self.assertIn("This is Gate", pricing)
@@ -3996,7 +4013,15 @@ class TrackRecordTests(unittest.TestCase):
         self.assertIn("/v1/evidence-watch/register", watch.get("register") or "")
         cadence = self.client.get("/.well-known/red-team.json").get_json()
         self.assertEqual(cadence["cadence"], "monthly")
-        self.assertEqual(cadence["next"], "2026-10-24")
+        self.assertIsNone(cadence["next"])
+        self.assertEqual(cadence["last_published"], "2026-09-24")
+        self.assertEqual(cadence["missed"], "2026-10-24")
+        self.assertIn("was not published", cadence["missed_note"])
+        record = self.client.get("/record").get_data(as_text=True)
+        self.assertIn("Not a contracted SLA.", record)
+        self.assertIn("No red-team result has been added since the 24 Sep 2026 pass.", record)
+        self.assertNotIn("Next: 2026-10-24", record)
+        self.assertIn("deposit on the $3,500 assessment", self.client.get("/bind-room").get_data(as_text=True))
 
     def test_consistency_old_root_mismatch_fails(self):
         r = self.client.get(
@@ -4322,4 +4347,34 @@ class X402FacilitatorUnlockTests(unittest.TestCase):
         body = r.get_json() or {}
         self.assertIn("facilitator_ready", body.get("x402") or {})
         self.assertIsInstance((body.get("x402") or {}).get("facilitator_ready"), bool)
+        x402 = body.get("x402") or {}
+        self.assertIn("gaps", x402)
+        self.assertIn("dogfood", x402)
+        self.assertTrue(str(x402.get("dogfood") or "").endswith("/demo/x402/agent"))
+
+    def test_x402_mouth_manifest_and_dogfood_go(self):
+        wk = self.client.get("/.well-known/x402-mouth.json")
+        self.assertEqual(wk.status_code, 200)
+        m = wk.get_json() or {}
+        self.assertEqual(m.get("spec"), "gate-x402-agent-demo-v1")
+        self.assertIn("x402_config", m)
+        page = self.client.get("/x402-mouth")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"Agent pay", page.data)
+        r = self.client.post("/demo/x402/agent", json={})
+        self.assertEqual(r.status_code, 200)
+        body = r.get_json() or {}
+        self.assertEqual(body.get("spec"), "gate-x402-agent-demo-v1")
+        self.assertTrue(body.get("demo"))
+        self.assertFalse(body.get("money_real"))
+        self.assertEqual(body.get("decision"), "GO")
+        self.assertIn("evaluation", body)
+        self.assertIn("foundation_pitch", body)
+
+    def test_x402_dogfood_force_breach_nogo(self):
+        r = self.client.post("/demo/x402/agent", json={"force_breach": True})
+        self.assertEqual(r.status_code, 200)
+        body = r.get_json() or {}
+        self.assertEqual(body.get("decision"), "NO_GO")
+        self.assertTrue(body.get("halt"))
 

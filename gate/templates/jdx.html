@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}JDX check — paste the assuming jurisdiction{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste the assuming jurisdiction or a CRIN reinsurer. Reciprocal on the hashed NAIC book, or HALT. Not a score. Proposal 2026-17-L is not in force. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · Reciprocal jurisdiction book · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the assuming jurisdiction</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">Reciprocal on the hashed NAIC Reciprocal Jurisdiction list: outside the 2026-17-L recapture-charge perimeter. Cayman, Barbados, and any other name not on that list: HALT. Qualified is not Reciprocal. Bermuda needs a class. The proposal is not in force. This is the list, not a rating. CRIN is the company passport. This is the jurisdiction.</p>
+
+  <form method="get" action="{{ url_for('jdx_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Jurisdiction, or CRIN id / legal name</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="Cayman Islands or RJ-1320178" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:0.9rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <label for="cls" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Bermuda class — required on Bermuda. Blank class is HALT.</label>
+    <input id="cls" name="cls" value="{{ box.cls }}" autocomplete="off" placeholder="E or 3A" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:0.9rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <label for="collateral" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Collateral offered as recapture offset — optional. LOC / XOL / guarantee named on a HALT is still not qualifying offset.</label>
+    <input id="collateral" name="collateral" value="{{ box.collateral }}" autocomplete="off" placeholder="letter of credit" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Check the book</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }}{% if box.result.qualified_via %} via {{ box.result.qualified_via }}{% endif %}{% if box.result.jurisdiction %} · {{ box.result.jurisdiction }}{% endif %} · list dated {{ box.current_as_of }}</p>
+    {% if box.result.claim or box.claim %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% elif box.word == "ON LIST" %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">On the hashed Reciprocal Jurisdiction list. Outside the 2026-17-L recapture-charge perimeter. That proposal is not in force. Not a rating.</p>
+    {% endif %}
+    {% if box.result.institution %}
+    <p style="color: var(--muted); font-size: 0.9rem;">{{ box.result.institution.name }}{% if box.result.institution.via %} · {{ box.result.institution.via }}{% endif %}{% if box.result.class %} · class {{ box.result.class }}{% endif %}</p>
+    {% endif %}
+    {% if box.result.jurisdiction %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;"><a href="{{ url_for('jdx_lookup', q=box.result.jurisdiction, cls=box.cls, collateral=box.collateral) }}">JSON</a></p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>Bermuda without a class is HALT. Cayman and Barbados are not on the reciprocal book.</li>
+    <li>Not a fraud finding. Not a credit score. Does not compute a recapture factor. CRIN remains the company passport.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('crin_page') }}">CRIN company passport</a>.
+    <a href="{{ url_for('iid_page') }}">IID surplus lines alien</a>.
+    <a href="{{ url_for('gsib_page') }}">G-SIB extra CET1</a>.
+    <a href="{{ url_for('ires_page') }}">IRES insurer resolution</a>.
+    <a href="{{ url_for('qusfi_page') }}">QUSFI LOC check</a>.
+    <a href="/.well-known/jdx.json">Signed list head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}

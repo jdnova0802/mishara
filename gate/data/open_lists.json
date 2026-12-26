@@ -1,0 +1,128 @@
+{
+  "spec": "gate-open-lists-v1",
+  "as_of": "2026-09-21",
+  "qusfi_as_of": "2026-11-30",
+  "scope": "Bounded OCC open institution enforcement actions uniquely joined to the current hashed QUSFI book. Individual actions and terminated actions are not on this join. Unique QUSFI ON LIST with an open OCC action is OPEN. Unique QUSFI with no open action is CLEAR. Ambiguous is HALT. Off QUSFI is NOT ON BOOK. Not a credit score. Not the OCC dump.",
+  "source_url": "https://occ.gov/about/policies/occ-enforcement-actions-09212026.csv",
+  "count": 5,
+  "sources": {
+    "csv_sha256": "295d6ee004e4e13af3bc9f442cf8ef7de9cd5d20645a63260cb54a468f0d9315",
+    "charter_sha256": "a5af4f55cc385552dceb450e3229ece2f78b49ef9e1a585389c2f579be0771e4",
+    "qusfi_id_sha256": "6cca24a3d50eec7d296f6113a751de127be6a1429763e2551a821f81da44ef2f"
+  },
+  "nodes": [
+    {
+      "qusfi_id": "104000016",
+      "qusfi_label": "First National Bank of Omaha Omaha, NE",
+      "actions": [
+        {
+          "type_code": "REST",
+          "type": "C&D or PC&D Requiring Restitution",
+          "start": "2016-08-18",
+          "docket": "AA-EC-2015-71",
+          "charter": "209",
+          "location": "Omaha, NE",
+          "occ_name": "First National Bank of Omaha"
+        }
+      ],
+      "charter": "209",
+      "occ_name": "First National Bank of Omaha",
+      "latest_start": "2016-08-18",
+      "latest_type": "REST"
+    },
+    {
+      "qusfi_id": "11075150",
+      "qusfi_label": "Santander Bank, National Association Boston, MA",
+      "actions": [
+        {
+          "type_code": "REST",
+          "type": "C&D or PC&D Requiring Restitution",
+          "start": "2015-03-26",
+          "docket": "AA-EC-2015-03",
+          "charter": "25022",
+          "location": "Wilmington, DE",
+          "occ_name": "Santander Bank, National Association"
+        }
+      ],
+      "charter": "25022",
+      "occ_name": "Santander Bank, National Association",
+      "latest_start": "2015-03-26",
+      "latest_type": "REST"
+    },
+    {
+      "qusfi_id": "122016066",
+      "qusfi_label": "City National Bank Beverly Hills, CA",
+      "actions": [
+        {
+          "type_code": "GLBA",
+          "type": "GLBA Agreement",
+          "start": "2023-06-04",
+          "docket": "",
+          "charter": "14695",
+          "location": "Los Angeles, CA",
+          "occ_name": "City National Bank"
+        },
+        {
+          "type_code": "C&D",
+          "type": "Cease-and-Desist Order (C&D) or Personal Cease-and-Desist Order (PC&D)",
+          "start": "2024-01-31",
+          "docket": "AA-ENF-2024-08",
+          "charter": "14695",
+          "location": "Los Angeles, CA",
+          "occ_name": "City National Bank"
+        }
+      ],
+      "charter": "14695",
+      "occ_name": "City National Bank",
+      "latest_start": "2024-01-31",
+      "latest_type": "C&D"
+    },
+    {
+      "qusfi_id": "21000089",
+      "qusfi_label": "Citibank N A New York, NY",
+      "actions": [
+        {
+          "type_code": "REST",
+          "type": "C&D or PC&D Requiring Restitution",
+          "start": "2015-07-20",
+          "docket": "AA-EC-2015-52",
+          "charter": "1461",
+          "location": "Sioux Falls, SD",
+          "occ_name": "Citibank, N.A."
+        }
+      ],
+      "charter": "1461",
+      "occ_name": "Citibank, N.A.",
+      "latest_start": "2015-07-20",
+      "latest_type": "REST"
+    },
+    {
+      "qusfi_id": "43000096",
+      "qusfi_label": "PNC Bank National Association Pittsburgh, PA",
+      "actions": [
+        {
+          "type_code": "REST",
+          "type": "C&D or PC&D Requiring Restitution",
+          "start": "2013-02-28",
+          "docket": "AA-EC-11-17",
+          "charter": "1316",
+          "location": "Wilmington, DE",
+          "occ_name": "PNC Bank, National Association"
+        },
+        {
+          "type_code": "REST",
+          "type": "C&D or PC&D Requiring Restitution",
+          "start": "2014-10-06",
+          "docket": "AA-EC-2014-77",
+          "charter": "1316",
+          "location": "Wilmington, DE",
+          "occ_name": "PNC Bank, National Association"
+        }
+      ],
+      "charter": "1316",
+      "occ_name": "PNC Bank, National Association",
+      "latest_start": "2014-10-06",
+      "latest_type": "REST"
+    }
+  ]
+}

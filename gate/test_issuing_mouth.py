@@ -126,7 +126,24 @@ class IssuingMouthTests(unittest.TestCase):
         self.assertEqual(m.get_json()["spec"], "gate-issuing-mouth-v1")
         page = self.client.get("/issuing-mouth")
         self.assertEqual(page.status_code, 200)
-        self.assertIn(b"Auth mouth", page.data)
+        text = page.get_data(as_text=True)
+        self.assertIn("Auth mouth", text)
+        self.assertIn("/.well-known/prefinality-jwks.json", text)
+        self.assertIn('name: "Ed25519"', text)
+        self.assertIn("Signed in this browser", text)
+        self.assertNotIn("word.textContent = approved ? \"GO\" : \"NEVER\"", text)
+        for reason in (
+            "invalid_signature",
+            "jwks_fetch_failed",
+            "key_not_found",
+            "malformed_receipt",
+        ):
+            self.assertIn(reason, text)
+        self.assertIn('invalid_signature: "UNSIGNED"', text)
+        self.assertIn('jwks_fetch_failed: "UNCHECKED"', text)
+        self.assertIn('key_not_found: "UNCHECKED"', text)
+        self.assertIn('malformed_receipt: "SHAPE"', text)
+        self.assertIn("gate-issuing-verify", text)
 
     def test_health_lists_issuing_mouth(self):
         h = self.client.get("/health")

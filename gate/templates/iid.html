@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}IID check — paste the alien insurer or Lloyd's syndicate{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste an NAIC alien id, company name, or Lloyd's syndicate. On the hashed Quarterly Listing, or HALT. Surplus lines eligibility. Not a score. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · IID Quarterly Listing · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the alien insurer or Lloyd's syndicate</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">On the hashed NAIC Quarterly Listing of Alien Insurers: surplus lines eligible under NRRA / Model 870. Off the book, deleted this edition, or not unique: HALT. Not a rating. CRIN is the reinsurance passport. JDX is the jurisdiction. This is whether a non-U.S. name can take surplus lines premium.</p>
+
+  <form method="get" action="{{ url_for('iid_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">AA number, legal name, or syndicate number</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="AA-1344102 or 1987" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Check the book</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }}{% if box.result.qualified_via %} via {{ box.result.qualified_via }}{% endif %} · list dated {{ box.current_as_of }} · edition {{ box.edition }}</p>
+    {% if box.result.claim or box.claim %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% elif box.word == "ON LIST" %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">On the hashed IID Quarterly Listing. Surplus lines eligible under NRRA / Model 870. Not an endorsement. Not a rating.</p>
+    {% endif %}
+    {% if box.result.institution %}
+    <p style="color: var(--muted); font-size: 0.9rem;">{{ box.result.institution.name }} · {{ box.result.institution.id }}{% if box.result.institution.syndicate %} · syndicate {{ box.result.institution.syndicate }}{% endif %} · {{ box.result.institution.domicile }}</p>
+    {% endif %}
+    {% if box.result.id %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;"><a href="{{ url_for('iid_lookup', q=box.result.id) }}">JSON</a></p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>Lloyd's syndicate #1110 (R&amp;Q) was deleted this edition. That is HALT.</li>
+    <li>Not a fraud finding. Not a credit score. Barbados on this book is surplus lines eligibility, not reciprocal-jurisdiction status.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('crin_page') }}">CRIN company passport</a>.
+    <a href="{{ url_for('jdx_page') }}">JDX reciprocal jurisdiction</a>.
+    <a href="{{ url_for('qusfi_page') }}">QUSFI LOC check</a>.
+    <a href="{{ url_for('gsib_page') }}">G-SIB extra CET1</a>.
+    <a href="{{ url_for('ires_page') }}">IRES insurer resolution</a>.
+    <a href="/.well-known/iid.json">Signed list head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}
