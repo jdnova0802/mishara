@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}PECOS × LEIE sieve — paste the PAC, CCN, or owner{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste a PAC ID, CCN, or owner name. Chain PAC is DROP. Residue is last-mile, never UNPAID. Off the extract is not a pass. Not a fraud search. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · PECOS × LEIE sieve · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the PAC, CCN, or owner</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">Hashed extract of the CMS 855A All Owners × OIG LEIE filter. One PAC on more than three CCNs is DROP. Residue is last-mile: the filter does not say UNPAID and does not confirm same-person. Off the extract is not a finding that the name is clear. Not a put-in-a-name fraud box. Not a credit score.</p>
+
+  <form method="get" action="{{ url_for('pecos_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">PAC ID, CCN, or owner name</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="PACCHAIN or Prudence Walker" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Check the sieve</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }}{% if box.result.institution %} · {{ box.result.institution.id }} · {{ box.result.institution.kind }}{% endif %} · extract dated {{ box.current_as_of }}</p>
+    {% if box.result.claim or box.claim %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% endif %}
+    {% if box.result.institution %}
+    <p style="color: var(--muted); font-size: 0.9rem;">{{ box.result.institution.name }} · {{ box.result.institution.role }} · PAC CCNs {{ box.result.institution.n_ccn_pac }}</p>
+    {% endif %}
+    {% if box.result.id %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;"><a href="{{ url_for('pecos_lookup', q=box.result.id) }}">JSON</a></p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <ul class="check-list">
+    <li>{{ box.name_rule }}</li>
+    <li>PACCHAIN / John Mitchell is DROP (five CCNs, one PAC). Prudence Walker / 335001 is RESIDUE, not UNPAID.</li>
+    <li>Not a fraud finding. Not a credit score. Same-person stays manual. Medicaid ownership-tie is not this page.</li>
+  </ul>
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="{{ url_for('fail_page') }}">Failed-bank check</a>.
+    <a href="{{ url_for('file_page') }}">Desk file</a>.
+    <a href="/.well-known/pecos.json">Signed list head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}
