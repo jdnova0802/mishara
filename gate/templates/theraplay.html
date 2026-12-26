@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Thera-Play payable check — Arkansas Medicaid{% endblock %}
+{% block meta %}
+<meta name="description" content="THERA-PLAY PEDIATRICS NPI 1851558738. $7,936,421.78 disbursed March 2019 through December 2024 after the authorized official's LEIE date. Not a fraud finding. Score 8. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public receipt · score {{ box.score }} · Arkansas OMIG · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">{{ box.receipt.headline_paid_display }} disbursed to THERA-PLAY PEDIATRICS after the authorized official’s exclusion date</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">Those dollars are disbursements in the public HHS file, not a verdict. Not a fraud finding. The next decision is whether the clinic stays payable while Erin Byrd Oliver remains excluded. <a href="{{ box.receipt.buyer.duty_url }}">{{ box.receipt.buyer.duty }}</a> requires the state to check exclusion status of owners, agents, and managing employees and to check the LEIE at least monthly.</p>
+
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word or 'OPEN' }}{% if box.word == 'UNPAID' %} · unpaid NPI {{ box.receipt.unpaid.npi }}{% elif box.word != 'NOT ON BOOK' and box.word != 'HALT' %} · paid NPI {{ box.receipt.paid.npi }}{% endif %} · score {{ box.score }} · file through December 2024</p>
+    {% if box.q %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.claim }}</p>
+    {% else %}
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.claim }}</p>
+    {% endif %}
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+
+  <h2 style="font-size: 1.1rem;">Paid entity</h2>
+  <ul class="check-list">
+    <li><a href="{{ box.receipt.paid.nppes }}">THERA-PLAY PEDIATRICS, NPI {{ box.receipt.paid.npi }}</a>. Authorized official {{ box.receipt.paid.ao_name }}, title {{ box.receipt.paid.ao_title }}. Mailing {{ box.receipt.paid.mailing }}. Fax {{ box.receipt.paid.fax }}. Last updated {{ box.receipt.paid.last_updated }}. Status {{ box.receipt.paid.status }}.</li>
+    <li><a href="{{ box.receipt.paid.sos_url }}">Arkansas filing {{ box.receipt.paid.sos_filing }}</a>, {{ box.receipt.paid.sos_name }}, {{ box.receipt.paid.sos_status }}, filed {{ box.receipt.paid.sos_filed }}. Officers on the <a href="{{ box.receipt.paid.sos_detail }}">details page</a>: president and registered agent {{ box.receipt.paid.sos_president }}. Tax preparer {{ box.receipt.paid.sos_tax }}. The SOS officer list does not name Erin Oliver. The public tie on the paid NPI is the NPPES authorized-official record.</li>
+  </ul>
+
+  <h2 style="font-size: 1.1rem;">Dollar figure</h2>
+  <ul class="check-list">
+    <li>Headline {{ box.receipt.headline_paid_display }}, {{ box.receipt.headline_lines }} claim lines, {{ box.receipt.window }}. <a href="{{ box.receipt.parquet_url }}">Current HHS Medicaid Provider Spending parquet</a> (SHA-256 <code>{{ box.receipt.parquet_sha256 }}</code>, {{ box.receipt.parquet_rows }} rows). Query: <code>{{ box.receipt.query }}</code>. Exclusion date {{ box.receipt.exclusion_date }}, so February 2019 stays out of the headline. February 2019 alone is ${{ box.receipt.february_2019_paid }}. Months before March 2019 sum to ${{ box.receipt.before_march_2019_paid }}.</li>
+    <li>Full-file total on the same current file, {{ box.receipt.full_file_window }}: ${{ box.receipt.full_file_paid }}, {{ box.receipt.full_file_lines }} claim lines. Not the headline.</li>
+    <li>Older February 2026 extract reprints as about $8.06 million (${{ box.receipt.older_extract_paid }}, {{ box.receipt.older_extract_lines }} claims). On that extract, March 2019 through December 2024 is ${{ box.receipt.older_extract_post }}. <a href="{{ box.receipt.older_parquet_url }}">Older extract copy</a>.</li>
+  </ul>
+
+  <h2 style="font-size: 1.1rem;">Exclusion and authorized-official tie</h2>
+  <ul class="check-list">
+    <li><a href="{{ box.receipt.excluded.leie }}">LEIE</a>: {{ box.receipt.excluded.name }}, NPI {{ box.receipt.excluded.npi }}, exclusion {{ box.receipt.excluded.excl_date }}, reinstatement {{ box.receipt.excluded.rein_date }}, type {{ box.receipt.excluded.excl_type }}, {{ box.receipt.excluded.leie_city }}. LEIE street {{ box.receipt.excluded.leie_street }}.</li>
+    <li><a href="{{ box.receipt.excluded.nppes }}">Individual NPPES {{ box.receipt.excluded.npi }}</a>. Mailing {{ box.receipt.excluded.mailing }}. Fax {{ box.receipt.excluded.fax }}. That mailing address and fax match NPI {{ box.receipt.paid.npi }}.</li>
+    <li><a href="{{ box.receipt.excluded.ar_excl }}">Arkansas DHS exclusion download</a>, retrieved 26 December 2026: {{ box.receipt.excluded.ar_row }}. Thera-Play is not on that list.</li>
+  </ul>
+
+  <h2 style="font-size: 1.1rem;">Second registration (unpaid)</h2>
+  <ul class="check-list">
+    <li><a href="{{ box.receipt.unpaid.nppes }}">{{ box.receipt.unpaid.name }}, NPI {{ box.receipt.unpaid.npi }}</a>. Authorized official {{ box.receipt.unpaid.ao_name }}, title {{ box.receipt.unpaid.ao_title }}. Phone {{ box.receipt.unpaid.phone }}. Fax {{ box.receipt.unpaid.fax }}. Address {{ box.receipt.unpaid.address }}. Enumerated and last updated {{ box.receipt.unpaid.last_updated }}. Status {{ box.receipt.unpaid.status }}.</li>
+    <li><a href="{{ box.receipt.unpaid.sos_url }}">Arkansas filing {{ box.receipt.unpaid.sos_filing }}</a>, {{ box.receipt.unpaid.sos_name }}, {{ box.receipt.unpaid.sos_status }}, filed {{ box.receipt.unpaid.sos_filed }}. <a href="{{ box.receipt.unpaid.sos_detail }}">Details</a>: registered agent and incorporator {{ box.receipt.unpaid.sos_agent }}. Manager {{ box.receipt.unpaid.sos_manager }}. Principal address {{ box.receipt.unpaid.sos_principal }}.</li>
+    <li>This NPI has {{ box.receipt.unpaid.spending_rows }} rows in the current spending file, as billing NPI and as servicing NPI. Paid-entity count stays at one.</li>
+    <li>The current <a href="{{ box.receipt.clinic.url }}">clinic page</a> uses the LLC phone and fax: Springdale clinic {{ box.receipt.clinic.springdale }}, phone {{ box.receipt.clinic.phone }}, fax {{ box.receipt.clinic.fax }}.</li>
+  </ul>
+
+  <h2 style="font-size: 1.1rem;">December 26, 2026 directory listing</h2>
+  <ul class="check-list">
+    <li><a href="{{ box.receipt.directory.url }}">ARMedicaid provider search</a>. Search terms: {{ box.receipt.directory.search }}. Retrieved {{ box.receipt.directory.retrieved }}: {{ box.receipt.directory.row }}. The details page prints no NPI and no Medicaid ID. {{ box.receipt.directory.search_thera_play }}. The address and fax match the clinic page. The directory phone is the Fort Smith number on that same clinic page ({{ box.receipt.clinic.fort_smith_phone }}).</li>
+  </ul>
+
+  <h2 style="font-size: 1.1rem;">Buyer</h2>
+  <ul class="check-list">
+    <li>{{ box.receipt.buyer.name }}, {{ box.receipt.buyer.address }}, {{ box.receipt.buyer.phone }}. {{ box.receipt.buyer.decision }}</li>
+    <li><a href="{{ box.receipt.buyer.quarterly }}">OMIG quarterly report, 1 July 2026, Exhibit H.13</a>, listed on the <a href="{{ box.receipt.buyer.quarterly_listing }}">legislative meeting packet</a>: {{ box.receipt.buyer.audits_completed }} audits completed, {{ box.receipt.buyer.investigations_opened }} investigations opened, {{ box.receipt.buyer.investigations_closed }} investigations closed, {{ box.receipt.buyer.fraud_referrals }} fraud referrals, ${{ box.receipt.buyer.identified }} identified. It does not name Thera-Play.</li>
+  </ul>
+
+  <h2 style="font-size: 1.1rem;">Limits</h2>
+  <ul class="check-list">
+    {% for item in box.receipt.limits %}
+    <li>{{ item }}</li>
+    {% endfor %}
+    <li>{{ box.name_rule }} Agribank is NOT ON BOOK. Thera-Play alone is HALT. NPI 1104165307 is UNPAID.</li>
+  </ul>
+
+  <form method="get" action="{{ url_for('theraplay_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">Name or NPI on this join</label>
+    <input id="q" name="q" value="{{ box.q }}" autocomplete="off" placeholder="1851558738 or Agribank" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Check this join</button>
+  </form>
+
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="/.well-known/theraplay.json">Signed join head</a>.
+    <a href="{{ url_for('file_page') }}">Desk file</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}

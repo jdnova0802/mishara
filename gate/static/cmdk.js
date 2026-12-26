@@ -30,6 +30,7 @@
     { href: "/uk", title: "UK provider Help vs Terms", aliases: "uk openai opco ireland help terms provider mismatch", group: "findings", hint: "MATCH or MISMATCH" },
     { href: "/inc", title: "Stripe Inc vs LLC", aliases: "stripe inc llc financial connections link conversion leftover", group: "findings", hint: "MATCH or MISMATCH" },
     { href: "/began", title: "Google header vs addendum", aliases: "google gcp incident began clock 0742 0741 j5ia5t9p3g9q5wi7r8ev", group: "findings", hint: "MATCH or MISMATCH" },
+    { href: "/theraplay", title: "Thera-Play payable check", aliases: "theraplay thera-play oliver arkansas medicaid omig leie npi 1851558738", group: "findings", hint: "OPEN score 8" },
     { href: "/crin", title: "CRIN passport", aliases: "crin reinsurer reciprocal certified collateral 785 786", group: "books" },
     { href: "/jdx", title: "JDX reciprocal", aliases: "jdx cayman barbados bermuda reciprocal recapture 2026-17-L", group: "books" },
     { href: "/iid", title: "IID alien insurers", aliases: "iid alien lloyds syndicate surplus lines quarterly listing 870", group: "books" },

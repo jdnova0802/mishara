@@ -765,6 +765,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/uk.json",
         "/.well-known/inc.json",
         "/.well-known/began.json",
+        "/.well-known/theraplay.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -2616,6 +2617,7 @@ def well_known_gate():
             "uk": f"{advertised_url()}/.well-known/uk.json",
             "inc": f"{advertised_url()}/.well-known/inc.json",
             "began": f"{advertised_url()}/.well-known/began.json",
+            "theraplay": f"{advertised_url()}/.well-known/theraplay.json",
             "house": f"{advertised_url()}/.well-known/house.json",
             "ceded": f"{advertised_url()}/.well-known/ceded.json",
             "object": f"{advertised_url()}/.well-known/object.json",
@@ -2643,6 +2645,7 @@ def well_known_gate():
             "uk_lookup": f"{advertised_url()}/v1/uk",
             "inc_lookup": f"{advertised_url()}/v1/inc",
             "began_lookup": f"{advertised_url()}/v1/began",
+            "theraplay_lookup": f"{advertised_url()}/v1/theraplay",
             "house_lookup": f"{advertised_url()}/v1/house",
             "ceded_lookup": f"{advertised_url()}/v1/ceded",
             "object_lookup": f"{advertised_url()}/v1/object",
@@ -3024,6 +3027,14 @@ def _began():
     except ImportError:
         import began as began_mod
     return began_mod
+
+
+def _theraplay():
+    try:
+        from gate import theraplay as theraplay_mod
+    except ImportError:
+        import theraplay as theraplay_mod
+    return theraplay_mod
 
 
 def _desk():
@@ -3947,6 +3958,41 @@ def began_check():
     body = _began().lookup(ident)
     if body.get("word"):
         body = _began().stamp_receipt(body, public_url=advertised_url())
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/.well-known/theraplay.json")
+def well_known_theraplay():
+    return jsonify(_theraplay().head(advertised_url()))
+
+
+@app.route("/theraplay")
+def theraplay_page():
+    theraplay_mod = _theraplay()
+    box = theraplay_mod.public_box(request.args.get("q") or "")
+    if box.get("q") and box.get("word"):
+        box = theraplay_mod.stamp_receipt(box, public_url=advertised_url())
+    return render_template("theraplay.html", box=box)
+
+
+@app.route("/v1/theraplay")
+def theraplay_lookup():
+    ident = (request.args.get("q") or request.args.get("id") or "").strip()
+    body = _theraplay().lookup(ident)
+    if body.get("error"):
+        return jsonify(body), 400
+    return jsonify(body)
+
+
+@app.route("/v1/theraplay/check", methods=["POST"])
+def theraplay_check():
+    payload = request.get_json(silent=True) or {}
+    ident = str(payload.get("q") or payload.get("id") or "").strip()
+    body = _theraplay().lookup(ident)
+    if body.get("word"):
+        body = _theraplay().stamp_receipt(body, public_url=advertised_url())
     if body.get("error"):
         return jsonify(body), 400
     return jsonify(body)
@@ -9801,6 +9847,7 @@ def sitemap():
         "/uk",
         "/inc",
         "/began",
+        "/theraplay",
         "/house",
         "/ceded",
         "/object",
@@ -9830,6 +9877,7 @@ def sitemap():
         "/.well-known/uk.json",
         "/.well-known/inc.json",
         "/.well-known/began.json",
+        "/.well-known/theraplay.json",
         "/.well-known/house.json",
         "/.well-known/ceded.json",
         "/.well-known/object.json",
@@ -9967,6 +10015,7 @@ def llms_txt():
         f"- UK provider (OpenAI Help vs EU Terms, MATCH/MISMATCH, not a catalog, not a credit score): {advertised_url()}/uk",
         f"- Stripe, Inc. vs LLC (Financial Connections leftover Inc, MATCH/MISMATCH, not a catalog, not a credit score): {advertised_url()}/inc",
         f"- Google Cloud header vs addendum (MATCH/MISMATCH, not a status dashboard, not a credit score): {advertised_url()}/began",
+        f"- Thera-Play payable check (Arkansas Medicaid disbursements after AO exclusion, score 8, not a fraud finding): {advertised_url()}/theraplay",
         f"- House (this desk's names, QUSFI ON LIST is not enough, not a credit score): {advertised_url()}/house",
         f"- Ceded desk (this company's states, CRIN ON LIST in another state is not enough, not a credit score): {advertised_url()}/ceded",
         f"- Object (one paste as nodes and edges, not the receipt hop graph, not a credit score): {advertised_url()}/object",
@@ -10610,6 +10659,23 @@ def openapi_full():
                 "/v1/began/check": {
                     "post": {
                         "summary": "Google Cloud header versus addendum start. Not a credit score.",
+                        "security": [],
+                    }
+                },
+                "/.well-known/theraplay.json": {
+                    "get": {
+                        "summary": "Thera-Play payable check. OPEN or UNPAID. Disbursements, not a verdict. Not a fraud finding."
+                    }
+                },
+                "/v1/theraplay": {
+                    "get": {
+                        "summary": "Thera-Play ?q=1851558738. Unique paid NPI is OPEN. Unique unpaid NPI 1104165307 is UNPAID.",
+                        "security": [],
+                    }
+                },
+                "/v1/theraplay/check": {
+                    "post": {
+                        "summary": "Arkansas Medicaid payable join. Not a fraud finding.",
                         "security": [],
                     }
                 },

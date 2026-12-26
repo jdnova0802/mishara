@@ -43,6 +43,7 @@ class CmdkTests(unittest.TestCase):
         self.assertIn('href: "/uk"', js)
         self.assertIn('href: "/inc"', js)
         self.assertIn('href: "/began"', js)
+        self.assertIn('href: "/theraplay"', js)
         self.assertIn('href: "/house"', js)
         self.assertIn('href: "/chips"', js)
         self.assertIn('group: "findings"', js)
