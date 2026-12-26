@@ -1,6 +1,6 @@
 # Outbound sent tally
 
-**Current cadence: 2 / 2 / 1** (locked 2026-12-20). Kill the Monday 10-pack.
+**Current cadence: 2 / 2 / 1** (locked 2026-12-20). Kill the Monday 10-pack. **Exception week of 2026-12-28: 4 new + 1 bump + 1 LI** (pull-forward). Standing 2-2-1 resumes the week after.
 
 | Slot | When | What |
 |------|------|------|
@@ -12,7 +12,7 @@
 
 **This week (2026-12-21):** Sent Mon 12/21 ET — Gorgias `legal@` + Trisura `tsic.programs@` + LinkedIn Connect pending Gary Hall (`linkedin.com/in/gary-hall-7a132113`). No InMail on top. Week 1 bumps = 0.
 
-**Next send (week 2):** Mon **2026-12-28** morning ET (seven days after week 1). Paste: `PASTE_WEEK_221.md`. 2 new (Erik Soria `erik.soria@ledgebrook.com` + Paul Jewell `pjewell@bhvn-ins.com`) + 1 bump (Trisura if silent) + LinkedIn Neil McConachie (Connect **with note**). **Do not bump Gorgias.** **ALIRT YE2022 CCB table is burned** (Home State, Old American, Ag Workers, Concert, Root, AMIC, Accelerant, Southlake, UAIC — do not recycle). Search Sent before any new To:. Do not InMail Gary. Do not email Gage on top of Soria. Do not email `hello@bhvn-ins.com` or `info@pinioninsurance.com`. Do not wait until 2027-01-05.
+**Next send (week 2):** Mon **2026-12-28** morning ET. Paste: `PASTE_WEEK_221.md`. **4 new** (pull-forward — do not wait for two binds): Erik Soria `erik.soria@ledgebrook.com` + Paul Jewell `pjewell@bhvn-ins.com` + Hadron `programs@hadroninsurance.com` (named Reeder in body; **do not guess personal**) + Lisa Binnie `Lisa.Binnie@james-river-group.com` + 1 bump (Trisura if silent) + LinkedIn Neil McConachie (Connect **with note**). **Do not bump Gorgias.** **ALIRT YE2022 CCB table is burned** (Home State, Old American, Ag Workers, Concert, Root, AMIC, Accelerant, Southlake, UAIC — do not recycle). Search Sent before any new To:. Do not InMail Gary. Do not email Gage on top of Soria. Do not email `hello@bhvn-ins.com`, `contact@hadroninsurance.com`, or `info@pinioninsurance.com`. Do not wait until 2027-01-05. Standing 2-2-1 resumes the week after; next two bumps = first two silent of these four.
 
 ## How to log
 
@@ -34,7 +34,7 @@ One row per calendar day you touch desks.
 | 2026-09-22 | 10 (Tue) | 4 | YES (−6) — old 10-pack |
 | 2026-09-29 | 10 (Mon) | _TBD_ | old 10-pack |
 | 2026-12-22 | 2+0+1 (Mon 12/21) | 2 emails + Connect pending | no bumps week 1; no InMail |
-| 2026-12-28 | 2+1+1 (Mon 12/28) | _not yet_ | ALIRT table burned; new = Stonehaven/Soria + Bridgehaven/Jewell; LI = Pinion/McConachie; Trisura bump if silent |
+| 2026-12-28 | 4+1+1 (Mon 12/28) | _not yet_ | pull-forward of four; new = Soria + Jewell + Hadron programs@ + Binnie; LI = Pinion/McConachie; Trisura bump if silent |
 
 ## Cadence reminder (retired 10-pack)
 
