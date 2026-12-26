@@ -1,0 +1,30 @@
+{
+  "spec": "gate-pecos-lists-v1",
+  "as_of": "2026-12-26",
+  "title": "PECOS \u00d7 LEIE sieve extract",
+  "scope": "Hashed extract of the PECOS All Owners \u00d7 LEIE sieve. Chain PAC is DROP. Residue is last-mile, never UNPAID. Off the extract is not a pass. Not a name-in, fraud-out box. Not a credit score.",
+  "sources": {
+    "module": "gate/pecos_leie.py",
+    "cms_owners": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities",
+    "leie": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+    "names_sha256": "481a9372826367396ea04b2f10856c374430c4351f476336fb526c92db454c79"
+  },
+  "rows": [
+    {
+      "id": "PACCHAIN",
+      "name": "JOHN MITCHELL",
+      "word": "DROP",
+      "kind": "pac_ccn_cap",
+      "n_ccn_pac": 5,
+      "role": "CORPORATE OFFICER"
+    },
+    {
+      "id": "335001",
+      "name": "PRUDENCE WALKER",
+      "word": "RESIDUE",
+      "kind": "last_mile",
+      "n_ccn_pac": 1,
+      "role": "5% OR GREATER DIRECT OWNERSHIP INTEREST"
+    }
+  ]
+}
