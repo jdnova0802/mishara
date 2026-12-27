@@ -2713,6 +2713,10 @@ def well_known_gate():
             "issuing_mouth_json": f"{advertised_url()}/.well-known/issuing-mouth.json",
             "issuing_dogfood": f"{advertised_url()}/demo/issuing/mouth",
             "issuing_webhook": f"{advertised_url()}/v1/issuing/authorization",
+            "issuing_worker": f"{advertised_url()}/sdk/issuing/worker.mjs",
+            "audit_pack": f"{advertised_url()}/v1/export/audit-pack",
+            "stripe_dispute_bundle": f"{advertised_url()}/v1/export/stripe-dispute",
+            "snapshot_lint": f"{advertised_url()}/.well-known/snapshot-lint.json",
             "spend_mandate": f"{advertised_url()}/.well-known/spend-mandate.json",
             "spend_mandate_demo_bind": f"{advertised_url()}/demo/mandate/bind",
             "regulator": f"{advertised_url()}/regulator",
@@ -7888,6 +7892,12 @@ def issuing_authorization_webhook():
         snap = issuing_snapshot_mod.require_signed()
         if not snap.get("ok"):
             return _issuing_webhook_response({"approved": False}, 200)
+        try:
+            from gate import snapshot_lint as snapshot_lint_mod
+        except ImportError:
+            import snapshot_lint as snapshot_lint_mod
+        if snapshot_lint_mod.evaluate().get("open"):
+            return _issuing_webhook_response({"approved": False}, 200)
         with issuing_snapshot_mod.webhook_guard():
             out = issuing_mouth_mod.decide(auth, evaluate_fn=_eval_dev)
         try:
@@ -7896,6 +7906,7 @@ def issuing_authorization_webhook():
                 decision="ALLOW" if out.get("approved") else "BLOCK",
                 hop={
                     "rail": "issuing",
+                    "authorization_id": auth.get("id") if isinstance(auth, dict) else None,
                     "stripe_payload_hash": issuing_snapshot_mod.hash_stripe_payload(auth),
                     "policy_version_hash": snap.get("policy_version_hash"),
                 },
@@ -7927,6 +7938,12 @@ def issuing_authorization_webhook():
     snap = issuing_snapshot_mod.require_signed()
     if not snap.get("ok"):
         return _issuing_webhook_response({"approved": False}, 200)
+    try:
+        from gate import snapshot_lint as snapshot_lint_mod
+    except ImportError:
+        import snapshot_lint as snapshot_lint_mod
+    if snapshot_lint_mod.evaluate().get("open"):
+        return _issuing_webhook_response({"approved": False}, 200)
     with issuing_snapshot_mod.webhook_guard():
         out = issuing_mouth_mod.decide(auth if isinstance(auth, dict) else {}, evaluate_fn=_eval)
     try:
@@ -7935,6 +7952,7 @@ def issuing_authorization_webhook():
             decision="ALLOW" if out.get("approved") else "BLOCK",
             hop={
                 "rail": "issuing",
+                "authorization_id": auth.get("id") if isinstance(auth, dict) else None,
                 "stripe_payload_hash": issuing_snapshot_mod.hash_stripe_payload(auth),
                 "policy_version_hash": snap.get("policy_version_hash"),
             },
@@ -8564,6 +8582,102 @@ def sdk_prefinality_wrap():
         abort(404)
     with open(path, "r", encoding="utf-8") as fh:
         return Response(fh.read(), mimetype="text/javascript")
+
+
+@app.route("/sdk/issuing/worker.mjs")
+def sdk_issuing_worker():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sdk", "issuing", "worker.mjs")
+    if not os.path.isfile(path):
+        abort(404)
+    with open(path, "r", encoding="utf-8") as fh:
+        return Response(fh.read(), mimetype="text/javascript")
+
+
+def _parse_export_bound(raw: str | None, *, end: bool = False):
+    from datetime import datetime, timezone
+
+    s = (raw or "").strip()
+    if not s:
+        return None
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    if len(s) == 10 and s[4] == "-" and s[7] == "-":
+        s = s + ("T23:59:59+00:00" if end else "T00:00:00+00:00")
+    try:
+        dt = datetime.fromisoformat(s)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
+
+
+@app.route("/v1/export/audit-pack")
+def export_audit_pack():
+    try:
+        from gate import audit_export as audit_export_mod
+    except ImportError:
+        import audit_export as audit_export_mod
+
+    start = _parse_export_bound(request.args.get("from") or request.args.get("start"))
+    end = _parse_export_bound(request.args.get("to") or request.args.get("end"), end=True)
+    if start is None or end is None:
+        return jsonify(
+            {
+                "spec": audit_export_mod.AUDIT_SPEC,
+                "error": "range_required",
+                "plain": "from and to (ISO-8601 or YYYY-MM-DD) are required.",
+            }
+        ), 400
+    if end < start:
+        return jsonify({"spec": audit_export_mod.AUDIT_SPEC, "error": "range_inverted"}), 400
+    blob = audit_export_mod.audit_pack(
+        db.list_bind_events_chronological(limit=10000),
+        start=start,
+        end=end,
+        public_url=advertised_url(),
+    )
+    name = f"gate-audit-pack-{start.date().isoformat()}_{end.date().isoformat()}.zip"
+    return Response(
+        blob,
+        mimetype="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{name}"'},
+    )
+
+
+@app.route("/v1/export/stripe-dispute")
+@app.route("/v1/export/stripe-dispute/<event_id>")
+def export_stripe_dispute(event_id: str | None = None):
+    try:
+        from gate import audit_export as audit_export_mod
+    except ImportError:
+        import audit_export as audit_export_mod
+
+    eid = (event_id or request.args.get("event_id") or "").strip()
+    if not eid:
+        return jsonify(
+            {
+                "spec": audit_export_mod.DISPUTE_SPEC,
+                "error": "event_id_required",
+            }
+        ), 400
+    bundle = audit_export_mod.dispute_bundle(
+        db.list_bind_events_chronological(limit=10000),
+        eid,
+        public_url=advertised_url(),
+    )
+    if not bundle.get("ok"):
+        return jsonify(bundle), 404
+    return jsonify(bundle)
+
+
+@app.route("/.well-known/snapshot-lint.json")
+def well_known_snapshot_lint():
+    try:
+        from gate import snapshot_lint as snapshot_lint_mod
+    except ImportError:
+        import snapshot_lint as snapshot_lint_mod
+    return jsonify(snapshot_lint_mod.evaluate())
 
 
 @app.route("/scanner")
@@ -11084,6 +11198,24 @@ def openapi_full():
                 "/v1/signing-custody": {
                     "get": {"summary": "Item 142 — single-admin online key, named honestly.", "security": []},
                     "post": {"summary": "Record a ceremony. Cannot flip hsm or quorum.", "security": []},
+                },
+                "/v1/export/audit-pack": {
+                    "get": {
+                        "summary": "SOC2/ISO-42001-style zip of receipts + Merkle proofs for from/to. Not a certificate.",
+                        "security": [],
+                    }
+                },
+                "/v1/export/stripe-dispute": {
+                    "get": {
+                        "summary": "One receipt + inclusion proof for card-network chargeback evidence.",
+                        "security": [],
+                    }
+                },
+                "/sdk/issuing/worker.mjs": {
+                    "get": {
+                        "summary": "Drop-in Cloudflare Worker for issuing_authorization.request.",
+                        "security": [],
+                    }
                 },
                 "/v1/campaigns": {
                     "get": {"summary": "Clusters + causal reviews. hard_binding false.", "security": []},
