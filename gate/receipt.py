@@ -213,7 +213,11 @@ def public_key_b64() -> str | None:
 
 
 def hash_payload(obj: Any) -> str:
-    return hashlib.sha256(_canonical_json(obj).encode("utf-8")).hexdigest()
+    try:
+        from gate import jcs as jcs_mod
+    except ImportError:
+        import jcs as jcs_mod
+    return hashlib.sha256(jcs_mod.dumps(obj).encode("utf-8")).hexdigest()
 
 
 def _live_merkle_root() -> str:

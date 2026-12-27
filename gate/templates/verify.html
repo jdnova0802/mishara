@@ -31,6 +31,9 @@
     <p class="proof-plain">Stripe payload <code data-sign-stripe>—</code></p>
     <p class="proof-plain">Policy version <code data-sign-policy>—</code></p>
     <p class="proof-plain">Merkle root <code data-sign-merkle>—</code></p>
+    <p class="proof-word" data-external-word>—</p>
+    <p class="proof-plain" data-external-plain>External STH is a GitHub repo Gate does not serve. UNCONFIGURED until GATE_EXTERNAL_WITNESS_REPO is set.</p>
+    <p class="proof-plain">Policy ruleset <code data-policy-hash>—</code> · <a data-policy-href href="/policies/">/policies/{hash}</a></p>
     <p class="proof-plain">Signing fingerprint <code data-build-fp>—</code></p>
     <p class="proof-plain">Process <a href="/.well-known/build.json">/.well-known/build.json</a> · JWKS <a href="/.well-known/prefinality-jwks.json">prefinality-jwks.json</a> · keys <a href="/.well-known/receipt-keys.json">receipt-keys.json</a> · head <a href="/.well-known/evidence-head.json">evidence-head.json</a></p>
     <p class="proof-plain">GitHub head log <a data-anchor-blob rel="noopener" target="_blank" href="https://github.com/jdnova0802/mishara/blob/HEAD/gate/anchors/merkle_root.json">gate/anchors/merkle_root.json</a></p>
@@ -81,7 +84,17 @@ document.addEventListener("DOMContentLoaded", () => {
   Promise.all([
     fetch("/.well-known/build.json").then((r) => r.json()),
     fetch("/.well-known/evidence-head.json").then((r) => r.json()),
-  ]).then(async ([b, head]) => {
+    fetch("/.well-known/external-sth.json").then((r) => r.json()).catch(() => null),
+  ]).then(async ([b, head, ext]) => {
+    if (ext) {
+      const extW = document.querySelector("[data-external-word]");
+      const extP = document.querySelector("[data-external-plain]");
+      if (extW) {
+        extW.textContent = ext.word || "—";
+        extW.className = "proof-word " + (ext.valid ? "authorize" : (ext.word === "UNCONFIGURED" ? "late" : "broken"));
+      }
+      if (extP) extP.textContent = ext.plain || "";
+    }
     const el = document.querySelector("[data-build-fp]");
     if (el) el.textContent = b.receipt_key_fingerprint || "unsigned";
     if (b.consistency) setConsistency(b.consistency);
@@ -190,6 +203,21 @@ document.addEventListener("DOMContentLoaded", () => {
         if (stripeEl) stripeEl.textContent = sign.stripe_payload_hash || "—";
         if (policyEl) policyEl.textContent = sign.policy_version_hash || "—";
         if (merkleEl) merkleEl.textContent = sign.merkle_root || "—";
+        const ext = body.external_witness || {};
+        const extW = document.querySelector("[data-external-word]");
+        const extP = document.querySelector("[data-external-plain]");
+        if (extW) {
+          extW.textContent = ext.word || "—";
+          const ok = ext.word === "MATCH" || ext.word === "STALE";
+          const miss = ext.word === "UNCONFIGURED" || ext.word === "UNCHECKED";
+          extW.className = "proof-word " + (ok ? "authorize" : (miss ? "late" : "broken"));
+        }
+        if (extP) extP.textContent = ext.plain || "";
+        const pol = sign.policy_version_hash || "";
+        const polH = document.querySelector("[data-policy-hash]");
+        const polA = document.querySelector("[data-policy-href]");
+        if (polH) polH.textContent = pol || "—";
+        if (polA && pol) polA.href = "/policies/" + encodeURIComponent(pol);
         if (body.untrusted) {
           hashEl.textContent = "UNTRUSTED";
           hashEl.className = "proof-word broken";
