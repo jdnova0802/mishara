@@ -204,8 +204,10 @@ class LiveSurfaceTests(unittest.TestCase):
         self.assertEqual(slash.status_code, 200)
 
         with_q = self.client.get("/verify?r=evt-floor-1")
-        self.assertEqual(with_q.status_code, 302)
-        self.assertEqual(with_q.headers["Location"], "https://velaru.xyz/verify?r=evt-floor-1")
+        self.assertEqual(with_q.status_code, 200)
+        self.assertIn(b"MATCH", with_q.data)
+        self.assertIn(b"/.well-known/build.json", with_q.data)
+        self.assertIn(b"live_proof.js", with_q.data)
 
         pricing = self.client.get("/pricing")
         self.assertEqual(pricing.status_code, 200)

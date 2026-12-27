@@ -707,8 +707,8 @@ footer a { color: var(--muted); }
   margin: 0.35rem 0;
   min-height: 1.4em;
 }
-.proof-word.holds, .proof-word.authorize { color: var(--success); }
-.proof-word.decline, .proof-word.broken, .proof-word.block { color: var(--danger); }
+.proof-word.holds, .proof-word.authorize, .proof-word.match { color: var(--success); }
+.proof-word.decline, .proof-word.broken, .proof-word.block, .proof-word.mismatch { color: var(--danger); }
 .proof-word.late { color: #fbbf24; }
 .proof-word.missing { color: var(--muted); }
 .proof-plain { color: var(--muted); font-size: 0.9rem; }
