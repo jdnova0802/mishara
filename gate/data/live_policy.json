@@ -1,0 +1,100 @@
+{
+  "spec": "gate-live-policy-v1",
+  "engine": "prefinality._policy_signals",
+  "plain": "Rules that mint GO, HOLD, and NO_GO on issuing and transfer receipts. Hashed with RFC 8785. Item-23 JSON overlays are separate and do not change signed receipts.",
+  "rules": [
+    {
+      "id": "invalid_amount",
+      "action": "NO_GO",
+      "when": "transfer.amount is missing or <= 0"
+    },
+    {
+      "id": "unsupported_currency",
+      "action": "NO_GO",
+      "when": "currency is set and is not USD or USDC (RTP: USD only)"
+    },
+    {
+      "id": "invalid_counterparty",
+      "action": "NO_GO",
+      "when": "issuing/oct counterparty is empty, or x402 counterparty is not an EVM address"
+    },
+    {
+      "id": "rtp_counterparty_required",
+      "action": "NO_GO",
+      "when": "rtp transfer has neither external_account_id nor routing_number+account_number"
+    },
+    {
+      "id": "invalid_routing_number",
+      "action": "NO_GO",
+      "when": "rtp routing_number is present and fails ABA checksum form"
+    },
+    {
+      "id": "invalid_account_number",
+      "action": "NO_GO",
+      "when": "rtp account_number is present and is not digits"
+    },
+    {
+      "id": "unsupported_rail",
+      "action": "NO_GO",
+      "when": "rail is not a supported Gate rail"
+    },
+    {
+      "id": "mandate_required",
+      "rails": ["issuing", "oct"],
+      "action": "NO_GO",
+      "when": "mandate has neither max_amount nor daily_cap",
+      "plain": "Card and push rails fail closed without a spend bound. Never a blanket approve."
+    },
+    {
+      "id": "amount_exceeds_cap",
+      "action": "NO_GO",
+      "when": "transfer.amount > mandate.max_amount"
+    },
+    {
+      "id": "routing_anomaly",
+      "action": "NO_GO",
+      "when": "expected_payto or expected_counterparty is set and differs from transfer.counterparty"
+    },
+    {
+      "id": "injection_destination",
+      "action": "NO_GO",
+      "when": "transfer.counterparty appears inside context.untrusted_text"
+    },
+    {
+      "id": "intent_mismatch",
+      "action": "NO_GO",
+      "when": "mandate.intent is declared, is not in untrusted_text, and untrusted_text appears in the counterparty"
+    },
+    {
+      "id": "review_threshold",
+      "action": "HOLD",
+      "when": "transfer.amount > mandate.review_ceiling"
+    },
+    {
+      "id": "daily_cap_exceeded",
+      "action": "NO_GO",
+      "when": "transfer.amount > mandate.daily_cap, including the rolling 24h sum of prior GO amounts on issuing/oct"
+    },
+    {
+      "id": "upstream_id_required",
+      "action": "NO_GO",
+      "when": "transfer has no upstream id"
+    },
+    {
+      "id": "fuse_dead",
+      "action": "NO_GO",
+      "when": "linked fuse hop is halted, verdict false, or state DEAD"
+    },
+    {
+      "id": "unsigned_halt",
+      "action": "NO_GO",
+      "when": "signing is required and GATE_RECEIPT_PRIVATE_KEY is missing"
+    },
+    {
+      "id": "issuing_webhook_forbids",
+      "action": "NO_GO",
+      "when": "issuing_authorization.request path would call link_graph, anomaly_detection, or osint",
+      "forbids": ["link_graph", "anomaly_detection", "osint", "case_file.add_osint", "case_file.list_osint"]
+    }
+  ]
+}

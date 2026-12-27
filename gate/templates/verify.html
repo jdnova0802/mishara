@@ -32,7 +32,8 @@
     <p class="proof-plain">Policy version <code data-sign-policy>—</code></p>
     <p class="proof-plain">Merkle root <code data-sign-merkle>—</code></p>
     <p class="proof-word" data-external-word>—</p>
-    <p class="proof-plain" data-external-plain>External STH is a GitHub repo Gate does not serve. UNCONFIGURED until GATE_EXTERNAL_WITNESS_REPO is set.</p>
+    <p class="proof-plain" data-external-plain>External STH is a GitHub copy this host does not serve. MATCH means the live Merkle root equals that copy.</p>
+    <p class="proof-plain">External blob <a data-external-blob rel="noopener" target="_blank" href="https://github.com/jdnova0802/mishara/blob/gate-sth/sth.json">gate-sth/sth.json</a></p>
     <p class="proof-plain">Policy ruleset <code data-policy-hash>—</code> · <a data-policy-href href="/policies/">/policies/{hash}</a></p>
     <p class="proof-plain">Signing fingerprint <code data-build-fp>—</code></p>
     <p class="proof-plain">Process <a href="/.well-known/build.json">/.well-known/build.json</a> · JWKS <a href="/.well-known/prefinality-jwks.json">prefinality-jwks.json</a> · keys <a href="/.well-known/receipt-keys.json">receipt-keys.json</a> · head <a href="/.well-known/evidence-head.json">evidence-head.json</a></p>
@@ -94,7 +95,15 @@ document.addEventListener("DOMContentLoaded", () => {
         extW.className = "proof-word " + (ext.valid ? "authorize" : (ext.word === "UNCONFIGURED" ? "late" : "broken"));
       }
       if (extP) extP.textContent = ext.plain || "";
+      const extA = document.querySelector("[data-external-blob]");
+      if (extA && ext.blob_url) extA.href = ext.blob_url;
     }
+    fetch("/v1/policy-transcript").then((r) => r.json()).then((p) => {
+      const polH = document.querySelector("[data-policy-hash]");
+      const polA = document.querySelector("[data-policy-href]");
+      if (polH) polH.textContent = p.policy_hash || "—";
+      if (polA && p.policy_hash) polA.href = "/policies/" + encodeURIComponent(p.policy_hash);
+    }).catch(() => {});
     const el = document.querySelector("[data-build-fp]");
     if (el) el.textContent = b.receipt_key_fingerprint || "unsigned";
     if (b.consistency) setConsistency(b.consistency);
@@ -213,6 +222,8 @@ document.addEventListener("DOMContentLoaded", () => {
           extW.className = "proof-word " + (ok ? "authorize" : (miss ? "late" : "broken"));
         }
         if (extP) extP.textContent = ext.plain || "";
+        const extA = document.querySelector("[data-external-blob]");
+        if (extA && ext.blob_url) extA.href = ext.blob_url;
         const pol = sign.policy_version_hash || "";
         const polH = document.querySelector("[data-policy-hash]");
         const polA = document.querySelector("[data-policy-href]");

@@ -35,17 +35,42 @@ def put(rules: list[dict[str, Any]], digest: str) -> Path:
     return dest
 
 
+def _live_bundle() -> dict[str, Any] | None:
+    path = Path(__file__).resolve().parent / "data" / "live_policy.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    rules = data.get("rules") if isinstance(data, dict) else None
+    if not isinstance(rules, list) or not rules:
+        return None
+    digest = hash_rules(rules)
+    return {
+        "spec": SPEC,
+        "policy_version_hash": digest,
+        "canonical": "RFC8785",
+        "engine": data.get("engine"),
+        "plain": data.get("plain"),
+        "rules": rules,
+    }
+
+
 def get(digest: str) -> dict[str, Any] | None:
     digest = (digest or "").strip().lower()
     if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
         return None
     dest = _dir() / f"{digest}.json"
-    if not dest.exists():
-        return None
-    try:
-        data = json.loads(dest.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return None
+    data = None
+    if dest.exists():
+        try:
+            data = json.loads(dest.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            data = None
+        if isinstance(data, dict) and data.get("rules"):
+            return data
+    live = _live_bundle()
+    if live and live["policy_version_hash"] == digest:
+        return live
     return data if isinstance(data, dict) else None
 
 

@@ -17,6 +17,7 @@ os.environ["GATE_BACKUP_KEY"] = base64.b64encode(os.urandom(32)).decode("ascii")
 os.environ["GATE_BACKUP_STATE"] = os.path.join(tempfile.gettempdir(), "gate-test-backup-state.json")
 os.environ["GATE_POLICY_REGISTRY_DIR"] = os.path.join(tempfile.gettempdir(), "gate-test-policies")
 os.environ.pop("GATE_EXTERNAL_WITNESS_REPO", None)
+os.environ["GATE_EXTERNAL_WITNESS_AUTOPUSH"] = "0"
 os.environ.pop("GATE_SNAPSHOT_LINT_PATH", None)
 
 try:
@@ -79,6 +80,22 @@ class CorrectnessTests(unittest.TestCase):
         missing = self.client.get("/policies/" + ("ab" * 32))
         self.assertEqual(missing.status_code, 404)
 
+    def test_live_policy_is_not_empty(self):
+        rules = policy_transcript.live_rules()
+        self.assertGreater(len(rules), 0)
+        ids = {str(r.get("id")) for r in rules if isinstance(r, dict)}
+        self.assertIn("mandate_required", ids)
+        self.assertIn("amount_exceeds_cap", ids)
+        digest = policy_transcript.policy_hash()
+        rec = policy_registry.get(digest)
+        self.assertTrue(rec and rec.get("rules"))
+        r = self.client.get(f"/policies/{digest}")
+        self.assertEqual(r.status_code, 200)
+        body = r.get_json()
+        self.assertGreater(len(body["rules"]), 0)
+        self.assertEqual(body["spec"], "gate-policy-registry-v1")
+        self.assertEqual(body["policy_version_hash"], digest)
+
     def test_issuing_retry_does_not_grow_tree(self):
         auth = mouth.dogfood_authorization(amount_cents=500, max_amount="50.00")
         auth["id"] = "iauth_dedupe_one"
@@ -115,10 +132,19 @@ class CorrectnessTests(unittest.TestCase):
         self.assertTrue(st["configured"])
 
     def test_external_sth_unconfigured(self):
-        g = external_witness.glance(live_root="aa" * 32, live_size=0)
-        self.assertEqual(g["word"], "UNCONFIGURED")
-        page = self.client.get("/.well-known/external-sth.json").get_json()
-        self.assertEqual(page["word"], "UNCONFIGURED")
+        with mock.patch.dict(os.environ, {"GATE_EXTERNAL_WITNESS_REPO": ""}, clear=False):
+            g = external_witness.glance(live_root="aa" * 32, live_size=0)
+            self.assertEqual(g["word"], "UNCONFIGURED")
+        self.assertEqual(external_witness.repo(), "jdnova0802/mishara")
+        self.assertEqual(external_witness.ref(), "gate-sth")
+        with mock.patch.object(
+            external_witness,
+            "fetch",
+            return_value={"heads": [{"root_hash": "aa" * 32, "tree_size": 0}]},
+        ):
+            matched = external_witness.glance(live_root="aa" * 32, live_size=0)
+        self.assertEqual(matched["word"], "MATCH")
+        self.assertIn("gate-sth", matched.get("blob_url") or "")
         with mock.patch.object(
             external_witness,
             "fetch",

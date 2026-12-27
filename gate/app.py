@@ -8778,7 +8778,10 @@ def policy_by_hash(digest: str):
     rec = policy_registry_mod.get(digest)
     if not rec:
         return jsonify({"spec": policy_registry_mod.SPEC, "error": "unknown_policy"}), 404
-    return jsonify(rec)
+    return Response(
+        json.dumps(rec, indent=2, sort_keys=False) + "\n",
+        mimetype="application/json",
+    )
 
 
 @app.route("/scanner")
