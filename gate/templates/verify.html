@@ -9,7 +9,7 @@
   {% include "_desk_nav.html" %}
   <p class="desk-kicker">Stranger check · item 150 inclusion</p>
   <h1>Check a receipt yourself</h1>
-  <p class="audience-sub">You do not log in. Three binaries: hash match, Merkle inclusion, no leaf. Fingerprint is the published receipt key — not a key named inside the receipt.</p>
+  <p class="audience-sub">You do not log in. Hash match, Merkle inclusion, no leaf. Root check fetches GitHub, not this host. Fingerprint is the published receipt key — not a key named inside the receipt.</p>
   <section class="proof-widget" data-receipt-lookup data-verify-desk>
     <div class="proof-row">
       <input data-receipt-id type="text" maxlength="64" placeholder="paste an event id" autocomplete="off" spellcheck="false" aria-label="Event id">
@@ -18,9 +18,12 @@
     <p class="proof-word" data-hash-word aria-live="polite">—</p>
     <p class="proof-word" data-receipt-word></p>
     <p class="proof-plain" data-receipt-plain></p>
-    <p class="proof-empty" data-receipt-empty>No id pasted. Cold visit = empty.</p>
+    <p class="proof-empty" data-receipt-empty>No id pasted. Cold visit = empty. Root check still runs.</p>
+    <p class="proof-word" data-anchor-word>—</p>
+    <p class="proof-plain" data-anchor-plain></p>
     <p class="proof-plain">Signing fingerprint <code data-build-fp>—</code></p>
     <p class="proof-plain">Process <a href="/.well-known/build.json">/.well-known/build.json</a> · JWKS <a href="/.well-known/prefinality-jwks.json">prefinality-jwks.json</a> · head <a href="/.well-known/evidence-head.json">evidence-head.json</a></p>
+    <p class="proof-plain">GitHub snapshot <a data-anchor-blob rel="noopener" target="_blank" href="https://github.com/jdnova0802/mishara/blob/HEAD/gate/anchors/merkle_root.json">gate/anchors/merkle_root.json</a></p>
     <p class="proof-plain"><a href="/v1/verify">/v1/verify</a> · inclusion <code>/.well-known/receipt/&lt;id&gt;/proof.json</code></p>
   </section>
   <p style="margin-top:1rem"><a class="btn btn-ghost" href="{{ velaru_verify }}">Velaru paste tool</a></p>
@@ -28,10 +31,48 @@
 <script src="{{ url_for('static', filename='live_proof.js') }}" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  fetch("/.well-known/build.json").then((r) => r.json()).then((b) => {
+  const wordEl = document.querySelector("[data-anchor-word]");
+  const plainEl = document.querySelector("[data-anchor-plain]");
+  const blobEl = document.querySelector("[data-anchor-blob]");
+  function setAnchor(word, cls, plain) {
+    if (wordEl) {
+      wordEl.textContent = word;
+      wordEl.className = "proof-word " + (cls || "");
+    }
+    if (plainEl) plainEl.textContent = plain;
+  }
+  Promise.all([
+    fetch("/.well-known/build.json").then((r) => r.json()),
+    fetch("/.well-known/evidence-head.json").then((r) => r.json()),
+  ]).then(async ([b, head]) => {
     const el = document.querySelector("[data-build-fp]");
     if (el) el.textContent = b.receipt_key_fingerprint || "unsigned";
-  }).catch(() => {});
+    const loc = b.root_anchor || {};
+    if (blobEl && loc.github_blob) blobEl.href = loc.github_blob;
+    const rawUrl = loc.github_raw;
+    if (!rawUrl) {
+      setAnchor("UNCHECKED", "missing", "No GitHub commit SHA for the snapshot file yet.");
+      return;
+    }
+    let remote;
+    try {
+      const rr = await fetch(rawUrl);
+      if (!rr.ok) throw new Error("github");
+      remote = await rr.json();
+    } catch (err) {
+      setAnchor("UNCHECKED", "missing", "Could not fetch the snapshot from GitHub. Open the blob link.");
+      return;
+    }
+    const live = (head && head.root_hash) || b.merkle_root;
+    const committed = remote.root_hash;
+    if (live && committed && live === committed) {
+      setAnchor("ANCHORED", "authorize", "Live evidence head matches the GitHub snapshot.");
+    } else {
+      setAnchor("STALE", "late", "Live tree and GitHub snapshot differ. Tree grew or was rewritten after that commit.");
+    }
+  }).catch(() => {
+    setAnchor("UNCHECKED", "missing", "Could not load process identity.");
+  });
   const params = new URLSearchParams(window.location.search);
   const id = (params.get("event_id") || params.get("r") || params.get("hop") || "").trim();
   const input = document.querySelector("[data-receipt-id]");
