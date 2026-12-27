@@ -1,0 +1,11 @@
+{
+  "heads": [
+    {
+      "as_of": "2026-12-27T14:09:10+00:00",
+      "root_hash": "8fa9dc80ca24ccd61bc7715c7d20ff000644fb07179db9eb28a7af55052512cf",
+      "tree_size": 0
+    }
+  ],
+  "plain": "Append-only signed tree heads. Not Gate's origin host.",
+  "spec": "gate-external-sth-v1"
+}
