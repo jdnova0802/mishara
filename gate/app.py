@@ -916,7 +916,7 @@ def _harden_buyer_surface(resp):
             "img-src 'self' data: https:; "
             "connect-src 'self' https://www.google-analytics.com "
             "https://www.googletagmanager.com https://velaru.xyz https://*.velaru.xyz "
-            "https://checkout.stripe.com; "
+            "https://checkout.stripe.com https://raw.githubusercontent.com; "
             "frame-src https://js.stripe.com https://checkout.stripe.com"
         ),
     )

@@ -35,6 +35,13 @@ class BuildIdentityTests(unittest.TestCase):
         self.assertTrue(body["jwks"].endswith("/.well-known/prefinality-jwks.json"))
         self.assertTrue(body["verify"].endswith("/verify"))
         self.assertIn("does not rotate item 142", body["plain"])
+        loc = body["root_anchor"]
+        self.assertEqual(loc["host"], "github.com")
+        self.assertEqual(loc["path"], "gate/anchors/merkle_root.json")
+        self.assertIn("live_matches_anchor", loc)
+        self.assertIn("Not a Base transaction", loc["plain"])
+        if loc.get("github_raw"):
+            self.assertIn("raw.githubusercontent.com", loc["github_raw"])
 
     def test_gate_manifest_points_at_build(self):
         gate = self.client.get("/.well-known/gate.json").get_json()
@@ -46,8 +53,11 @@ class BuildIdentityTests(unittest.TestCase):
         self.assertEqual(page.status_code, 200)
         self.assertIn(b"MATCH", page.data)
         self.assertIn(b"MISMATCH", page.data)
+        self.assertIn(b"ANCHORED", page.data)
+        self.assertIn(b"STALE", page.data)
         self.assertIn(b"/v1/verify", page.data)
         self.assertIn(b"proof.json", page.data)
+        self.assertIn("raw.githubusercontent.com", page.headers.get("Content-Security-Policy", ""))
         self.assertNotIn(b"digital diplomatics", page.data)
 
     def test_snapshot_does_not_claim_hsm(self):
@@ -58,6 +68,7 @@ class BuildIdentityTests(unittest.TestCase):
         self.assertEqual(snap["merkle_root"], "abc")
         self.assertFalse(snap["hsm"])
         self.assertFalse(snap["their_production"])
+        self.assertFalse(snap["root_anchor"]["live_matches_anchor"])
 
 
 if __name__ == "__main__":
