@@ -9,7 +9,7 @@
   {% include "_desk_nav.html" %}
   <p class="desk-kicker">Stranger check · item 150 inclusion</p>
   <h1>Check a receipt yourself</h1>
-  <p class="audience-sub">You do not log in. Hash match, Merkle inclusion, no leaf. Root check fetches GitHub, not this host. Fingerprint is the published receipt key — not a key named inside the receipt.</p>
+  <p class="audience-sub">You do not log in. Hash match, Merkle inclusion, no leaf. Root log is append-only on GitHub: CONSISTENT, DIVERGED, or STALE. Fingerprint is the published receipt key — not a key named inside the receipt.</p>
   <section class="proof-widget" data-receipt-lookup data-verify-desk>
     <div class="proof-row">
       <input data-receipt-id type="text" maxlength="64" placeholder="paste an event id" autocomplete="off" spellcheck="false" aria-label="Event id">
@@ -23,7 +23,7 @@
     <p class="proof-plain" data-anchor-plain></p>
     <p class="proof-plain">Signing fingerprint <code data-build-fp>—</code></p>
     <p class="proof-plain">Process <a href="/.well-known/build.json">/.well-known/build.json</a> · JWKS <a href="/.well-known/prefinality-jwks.json">prefinality-jwks.json</a> · head <a href="/.well-known/evidence-head.json">evidence-head.json</a></p>
-    <p class="proof-plain">GitHub snapshot <a data-anchor-blob rel="noopener" target="_blank" href="https://github.com/jdnova0802/mishara/blob/HEAD/gate/anchors/merkle_root.json">gate/anchors/merkle_root.json</a></p>
+    <p class="proof-plain">GitHub head log <a data-anchor-blob rel="noopener" target="_blank" href="https://github.com/jdnova0802/mishara/blob/HEAD/gate/anchors/merkle_root.json">gate/anchors/merkle_root.json</a></p>
     <p class="proof-plain"><a href="/v1/verify">/v1/verify</a> · inclusion <code>/.well-known/receipt/&lt;id&gt;/proof.json</code></p>
   </section>
   <p style="margin-top:1rem"><a class="btn btn-ghost" href="{{ velaru_verify }}">Velaru paste tool</a></p>
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (blobEl && loc.github_blob) blobEl.href = loc.github_blob;
     const rawUrl = loc.github_raw;
     if (!rawUrl) {
-      setAnchor("UNCHECKED", "missing", "No GitHub commit SHA for the snapshot file yet.");
+      setAnchor("UNCHECKED", "missing", "No GitHub commit SHA for the head log yet.");
       return;
     }
     let remote;
@@ -60,16 +60,55 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!rr.ok) throw new Error("github");
       remote = await rr.json();
     } catch (err) {
-      setAnchor("UNCHECKED", "missing", "Could not fetch the snapshot from GitHub. Open the blob link.");
+      setAnchor("UNCHECKED", "missing", "Could not fetch the head log from GitHub. Open the blob link.");
       return;
     }
-    const live = (head && head.root_hash) || b.merkle_root;
-    const committed = remote.root_hash;
-    if (live && committed && live === committed) {
-      setAnchor("ANCHORED", "authorize", "Live evidence head matches the GitHub snapshot.");
-    } else {
-      setAnchor("STALE", "late", "Live tree and GitHub snapshot differ. Tree grew or was rewritten after that commit.");
+    const heads = Array.isArray(remote.heads) && remote.heads.length
+      ? remote.heads
+      : (remote.root_hash ? [{ root_hash: remote.root_hash, tree_size: remote.tree_size }] : []);
+    let mono = heads.length > 0;
+    for (let i = 1; i < heads.length; i++) {
+      const a = Number(heads[i - 1].tree_size);
+      const bsz = Number(heads[i].tree_size);
+      if (!(bsz >= a)) { mono = false; break; }
+      if (bsz === a && heads[i].root_hash !== heads[i - 1].root_hash) { mono = false; break; }
     }
+    if (!mono) {
+      setAnchor("DIVERGED", "broken", "GitHub log shrank or rewrote a head at the same tree size.");
+      return;
+    }
+    const last = heads[heads.length - 1] || {};
+    const live = (head && head.root_hash) || b.merkle_root;
+    const liveSize = (head && head.tree_size);
+    const committed = last.root_hash;
+    const lastSize = Number(last.tree_size);
+    if (liveSize != null && liveSize < lastSize) {
+      setAnchor("DIVERGED", "broken", "Live tree is smaller than the last GitHub head.");
+      return;
+    }
+    if (live && committed && live === committed) {
+      setAnchor("CONSISTENT", "authorize", "Live evidence head matches the latest GitHub head. Log did not shrink.");
+      return;
+    }
+    if (liveSize != null && liveSize > lastSize) {
+      try {
+        const cq = "/.well-known/evidence-consistency.json?old_size=" + encodeURIComponent(String(lastSize))
+          + "&old_root=" + encodeURIComponent(committed || "");
+        const cr = await fetch(cq);
+        const proof = await cr.json();
+        if (proof.cached_old_root_matches && proof.new_root === live && proof.valid) {
+          setAnchor("CONSISTENT", "authorize", "Live tree grew. GitHub head is still a prefix.");
+          return;
+        }
+        if (proof.cached_old_root_matches === false || proof.valid === false) {
+          setAnchor("DIVERGED", "broken", "Live tree is not a consistent append of the GitHub head.");
+          return;
+        }
+      } catch (err) { /* fall through to STALE */ }
+      setAnchor("STALE", "late", "Live tree grew past the GitHub log. Prefix not checked.");
+      return;
+    }
+    setAnchor("DIVERGED", "broken", "Same tree size, different root than the GitHub head.");
   }).catch(() => {
     setAnchor("UNCHECKED", "missing", "Could not load process identity.");
   });

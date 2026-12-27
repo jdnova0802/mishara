@@ -53,8 +53,12 @@ class BuildIdentityTests(unittest.TestCase):
         self.assertEqual(page.status_code, 200)
         self.assertIn(b"MATCH", page.data)
         self.assertIn(b"MISMATCH", page.data)
-        self.assertIn(b"ANCHORED", page.data)
+        self.assertIn(b"CONSISTENT", page.data)
+        self.assertIn(b"DIVERGED", page.data)
         self.assertIn(b"STALE", page.data)
+        loc = self.client.get("/.well-known/build.json").get_json()["root_anchor"]
+        self.assertTrue(loc.get("log_monotonic"))
+        self.assertGreaterEqual(int(loc.get("heads_count") or 0), 1)
         self.assertIn(b"/v1/verify", page.data)
         self.assertIn(b"proof.json", page.data)
         self.assertIn("raw.githubusercontent.com", page.headers.get("Content-Security-Policy", ""))

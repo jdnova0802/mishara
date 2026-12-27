@@ -1,8 +1,7 @@
-"""GitHub-committed Merkle root snapshot."""
+"""GitHub-committed append-only Merkle head log."""
 from __future__ import annotations
 
 import hashlib
-import json
 import os
 import sys
 import tempfile
@@ -18,41 +17,109 @@ import root_anchor  # noqa: E402
 
 
 class RootAnchorTests(unittest.TestCase):
-    def test_committed_file_is_empty_tree(self):
+    def test_committed_file_is_empty_tree_log(self):
         rec = root_anchor.load()
         empty = hashlib.sha256(b"gate-evidence-empty").hexdigest()
-        self.assertEqual(rec["root_hash"], empty)
-        self.assertEqual(rec["root_hash"], evidence_log.EMPTY_LEAF.hex())
-        self.assertEqual(rec["tree_size"], 0)
-        self.assertIn("GitHub", rec["plain"])
-        self.assertIn("Not a Base", rec["plain"])
+        heads = root_anchor.heads_from(rec)
+        self.assertEqual(rec["spec"], "gate-merkle-root-log-v1")
+        self.assertEqual(heads[0]["root_hash"], empty)
+        self.assertEqual(heads[0]["root_hash"], evidence_log.EMPTY_LEAF.hex())
+        self.assertEqual(heads[0]["tree_size"], 0)
+        self.assertTrue(root_anchor.log_monotonic(heads))
+        self.assertIn("Never delete a head", rec["plain"])
 
-    def test_locator_matches_when_live_equals_file(self):
+    def test_legacy_snapshot_wraps_as_one_head(self):
+        wrapped = root_anchor.heads_from(
+            {"spec": "gate-merkle-root-anchor-v1", "root_hash": "ab" * 32, "tree_size": 0}
+        )
+        self.assertEqual(len(wrapped), 1)
+        self.assertEqual(wrapped[0]["root_hash"], "ab" * 32)
+
+    def test_locator_consistent_when_live_equals_latest(self):
         rec = root_anchor.load()
-        loc = root_anchor.locator(live_root=rec["root_hash"], live_size=0)
+        last = root_anchor.latest(rec)
+        loc = root_anchor.locator(live_root=last["root_hash"], live_size=0)
         self.assertTrue(loc["live_matches_anchor"])
-        self.assertEqual(loc["host"], "github.com")
+        self.assertTrue(loc["log_monotonic"])
+        self.assertEqual(loc["word"], "CONSISTENT")
         self.assertEqual(loc["path"], "gate/anchors/merkle_root.json")
-        self.assertIn("Not a Base transaction", loc["plain"])
 
-    def test_locator_stale_when_live_differs(self):
-        loc = root_anchor.locator(live_root="ab" * 32, live_size=9)
-        self.assertFalse(loc["live_matches_anchor"])
-        self.assertEqual(loc["live_tree_size"], 9)
+    def test_score_stale_when_live_grew(self):
+        rec = root_anchor.load()
+        last = root_anchor.latest(rec)
+        self.assertEqual(
+            root_anchor.score(live_root="ab" * 32, live_size=3, rec=rec),
+            "STALE",
+        )
+        loc = root_anchor.locator(live_root=last["root_hash"], live_size=9)
+        self.assertEqual(loc["word"], "STALE")
 
-    def test_write_snapshot_round_trip(self):
+    def test_score_diverged_on_shrink_or_rewrite(self):
+        rec = {
+            "heads": [
+                {"tree_size": 0, "root_hash": "aa" * 32},
+                {"tree_size": 2, "root_hash": "bb" * 32},
+            ]
+        }
+        self.assertEqual(
+            root_anchor.score(live_root="cc" * 32, live_size=1, rec=rec),
+            "DIVERGED",
+        )
+        self.assertEqual(
+            root_anchor.score(live_root="cc" * 32, live_size=2, rec=rec),
+            "DIVERGED",
+        )
+        broken = {
+            "heads": [
+                {"tree_size": 2, "root_hash": "aa" * 32},
+                {"tree_size": 1, "root_hash": "bb" * 32},
+            ]
+        }
+        self.assertFalse(root_anchor.log_monotonic(root_anchor.heads_from(broken)))
+        self.assertEqual(
+            root_anchor.score(live_root="bb" * 32, live_size=1, rec=broken),
+            "DIVERGED",
+        )
+
+    def test_append_grows_and_refuses_rewrite(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "merkle_root.json"
-            written = root_anchor.write_snapshot(
-                root_hash="cd" * 32,
-                tree_size=2,
+            first = root_anchor.append_head(
+                root_hash="aa" * 32,
+                tree_size=0,
                 path=path,
                 as_of="2026-12-27T12:30:00+00:00",
             )
-            self.assertEqual(written["tree_size"], 2)
-            self.assertIsNone(written["preimage"])
-            back = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual(back["root_hash"], "cd" * 32)
+            self.assertTrue(first["ok"])
+            grew = root_anchor.append_head(
+                root_hash="bb" * 32,
+                tree_size=2,
+                path=path,
+            )
+            self.assertTrue(grew["ok"])
+            self.assertEqual(len(grew["heads"]), 2)
+            self.assertEqual(grew["heads"][1]["prev_root_hash"], "aa" * 32)
+            rewrite = root_anchor.append_head(
+                root_hash="cc" * 32,
+                tree_size=2,
+                path=path,
+            )
+            self.assertFalse(rewrite["ok"])
+            self.assertEqual(rewrite["word"], "DIVERGED")
+            shrink = root_anchor.append_head(
+                root_hash="aa" * 32,
+                tree_size=0,
+                path=path,
+            )
+            self.assertFalse(shrink["ok"])
+            same = root_anchor.append_head(
+                root_hash="bb" * 32,
+                tree_size=2,
+                path=path,
+            )
+            self.assertTrue(same.get("noop"))
+            back = root_anchor.load(path)
+            self.assertEqual(len(back["heads"]), 2)
 
 
 if __name__ == "__main__":
