@@ -6,15 +6,19 @@ Silence is the channel. Cold email + LinkedIn Connect to carrier/MGA inboxes is 
 
 | Product | Shelf they open | What we have |
 |---|---|---|
-| Issuing mouth | Stripe App Marketplace (Dashboard install). Review ~4 business days. One app per account. [Publish](https://docs.stripe.com/stripe-apps/publish-app). | Live webhook on *our* account. Not listed. No `stripe-app.json`. |
+| Issuing mouth | Not Marketplace-as-wire. Realtime `issuing_authorization.request` is one synchronous URL the **account owner** pastes in Dashboard → Settings → Issuing. [Stripe](https://docs.stripe.com/issuing/controls/real-time-authorizations). A Stripe App is a Dashboard panel + async events on installers — it does **not** become that endpoint. | Live webhook on *our* account only. Other cards still require that paste. |
 | Bind Room | MGAA supplier directory / PAS vendors (Applied, SSP, Covernet). They do not buy $1,750 from a president's personal inbox. | Live `/bind-room`. No supplier listing. |
 | Agent inbound | `/.well-known/ard.json` + Neuronto (Sep 2026). | Built. Did not produce humans. Do not rebuild. |
 
-**Do this week (Issuing — enterable shelf)**
+**Do this week**
 
 1. Do not send the 2026-12-28 2-2-1 pack.
-2. Wrap the live Issuing mouth as a Stripe App other Issuing accounts can install (their Dashboard, their cards, our authorize/decline + receipt).
-3. Submit the Marketplace listing. English, no "Stripe"/"app" in the name, 300×300 icon, privacy URL, test credentials, screenshots with no real cardholder data.
-4. Do not fill the tally with new carrier emails so the week looks full.
+2. Do not spend the week shipping a Stripe App as if install puts third-party auths through Gate. That claim is false. Listing would be discoverability/credibility only; the buyer still pastes the Issuing settings URL themselves.
+3. Do not fill the tally with new carrier emails so the week looks full.
 
 Bind stays a billed SKU if someone replies BIND. It is not the acquisition channel.
+
+**Two real wires (neither is Marketplace install)**
+
+- Same-account paste: they set realtime authorization to `https://gate.velaru.xyz/v1/issuing/authorization`. One-at-a-time, high trust. App listing does not skip this.
+- Connect Issuing: they issue as Custom connected accounts of Nisaba (platform KYC + loss liability; they do not keep a normal Stripe Dashboard). Then the **platform** webhook can sit in front of those cards. That is a card program, not a Marketplace listing — and a Connect platform cannot publish a Marketplace app.
