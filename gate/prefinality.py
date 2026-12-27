@@ -728,6 +728,31 @@ def jwks() -> dict:
                     "gate_key_class": "demo",
                 }
             )
+    try:
+        from gate import key_rotation as key_rotation_mod
+    except ImportError:
+        import key_rotation as key_rotation_mod
+    seen = {k.get("kid") for k in keys}
+    for row in key_rotation_mod.keys():
+        pub = (row.get("public_key_b64") or "").strip()
+        kid = (row.get("fingerprint") or "").strip()
+        if not pub or not kid or kid in seen:
+            continue
+        raw = receipt_mod._b64decode_raw(pub)
+        if not raw:
+            continue
+        keys.append(
+            {
+                "kty": "OKP",
+                "crv": "Ed25519",
+                "kid": kid,
+                "x": _b64url(raw),
+                "use": "sig",
+                "alg": "EdDSA",
+                "gate_key_status": "revoked" if row.get("revoked") else (row.get("status") or "retired"),
+            }
+        )
+        seen.add(kid)
     return {"keys": keys}
 
 

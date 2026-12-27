@@ -9,7 +9,7 @@
   {% include "_desk_nav.html" %}
   <p class="desk-kicker">Stranger check · item 150 inclusion</p>
   <h1>Check a receipt yourself</h1>
-  <p class="audience-sub">You do not log in. Hash match, Merkle inclusion, no leaf. Root log is append-only on GitHub: CONSISTENT, DIVERGED, or STALE. Fingerprint is the published receipt key — not a key named inside the receipt.</p>
+  <p class="audience-sub">You do not log in. Hash match, Merkle inclusion, no leaf. Root log is append-only on GitHub: CONSISTENT, DIVERGED, or STALE. Pasting an event id also shows whether today's root is an RFC 9162-style extension of a GitHub-published prior root. A revoked receipt key after its declared tree size is UNTRUSTED, not MATCH. Fingerprint is the published receipt key — not a key named inside the receipt.</p>
   <section class="proof-widget" data-receipt-lookup data-verify-desk>
     <div class="proof-row">
       <input data-receipt-id type="text" maxlength="64" placeholder="paste an event id" autocomplete="off" spellcheck="false" aria-label="Event id">
@@ -21,8 +21,11 @@
     <p class="proof-empty" data-receipt-empty>No id pasted. Cold visit = empty. Root check still runs.</p>
     <p class="proof-word" data-anchor-word>—</p>
     <p class="proof-plain" data-anchor-plain></p>
+    <p class="proof-word" data-consistency-word>—</p>
+    <p class="proof-plain" data-consistency-plain>This log's root grew consistently from the root published on the GitHub prior date — no history was rewritten. Paste an event id to fill the date and hash.</p>
+    <p class="proof-plain">Prior root <code data-consistency-hash>—</code> · <a data-consistency-proof href="/.well-known/evidence-consistency.json">evidence-consistency.json</a></p>
     <p class="proof-plain">Signing fingerprint <code data-build-fp>—</code></p>
-    <p class="proof-plain">Process <a href="/.well-known/build.json">/.well-known/build.json</a> · JWKS <a href="/.well-known/prefinality-jwks.json">prefinality-jwks.json</a> · head <a href="/.well-known/evidence-head.json">evidence-head.json</a></p>
+    <p class="proof-plain">Process <a href="/.well-known/build.json">/.well-known/build.json</a> · JWKS <a href="/.well-known/prefinality-jwks.json">prefinality-jwks.json</a> · keys <a href="/.well-known/receipt-keys.json">receipt-keys.json</a> · head <a href="/.well-known/evidence-head.json">evidence-head.json</a></p>
     <p class="proof-plain">GitHub head log <a data-anchor-blob rel="noopener" target="_blank" href="https://github.com/jdnova0802/mishara/blob/HEAD/gate/anchors/merkle_root.json">gate/anchors/merkle_root.json</a></p>
     <p class="proof-plain"><a href="/v1/verify">/v1/verify</a> · inclusion <code>/.well-known/receipt/&lt;id&gt;/proof.json</code></p>
   </section>
@@ -34,6 +37,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const wordEl = document.querySelector("[data-anchor-word]");
   const plainEl = document.querySelector("[data-anchor-plain]");
   const blobEl = document.querySelector("[data-anchor-blob]");
+  function setConsistency(c) {
+    const w = document.querySelector("[data-consistency-word]");
+    const p = document.querySelector("[data-consistency-plain]");
+    const h = document.querySelector("[data-consistency-hash]");
+    const a = document.querySelector("[data-consistency-proof]");
+    if (!c) return;
+    if (w) {
+      w.textContent = c.word || "—";
+      w.className = "proof-word " + (c.valid ? "authorize" : "broken");
+    }
+    if (p) p.textContent = c.plain || "";
+    if (h) h.textContent = c.prior_root_hash || "—";
+    if (a && c.proof_url) a.href = c.proof_url;
+  }
   function setAnchor(word, cls, plain) {
     if (wordEl) {
       wordEl.textContent = word;
@@ -47,6 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ]).then(async ([b, head]) => {
     const el = document.querySelector("[data-build-fp]");
     if (el) el.textContent = b.receipt_key_fingerprint || "unsigned";
+    if (b.consistency) setConsistency(b.consistency);
     const loc = b.root_anchor || {};
     if (blobEl && loc.github_blob) blobEl.href = loc.github_blob;
     const rawUrl = loc.github_raw;
@@ -142,6 +160,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (res.status === 404 || body.error === "not_found") {
           hashEl.textContent = "";
           hashEl.className = "proof-word";
+          return;
+        }
+        if (body.consistency) setConsistency(body.consistency);
+        if (body.untrusted) {
+          hashEl.textContent = "UNTRUSTED";
+          hashEl.className = "proof-word broken";
           return;
         }
         const ok = body.hash_matches && body.signature_ok;

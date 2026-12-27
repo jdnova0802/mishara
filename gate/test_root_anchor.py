@@ -121,6 +121,36 @@ class RootAnchorTests(unittest.TestCase):
             back = root_anchor.load(path)
             self.assertEqual(len(back["heads"]), 2)
 
+    def test_consistency_glance_grew_from_github_empty(self):
+        leaves = ["aa" * 32, "bb" * 32]
+        live = evidence_log.merkle_root(leaves)
+        glance = root_anchor.consistency_glance(
+            live_root=live,
+            live_size=2,
+            leaves=leaves,
+            public_url="https://gate.example",
+        )
+        self.assertEqual(glance["word"], "GREW")
+        self.assertTrue(glance["valid"])
+        self.assertIn("grew consistently from the root published on 2026-12-27", glance["plain"])
+        self.assertIn("no history was rewritten", glance["plain"])
+        self.assertIn("evidence-consistency.json?old_size=0", glance["proof_url"])
+        held = root_anchor.consistency_glance(
+            live_root=evidence_log.merkle_root([]),
+            live_size=0,
+            leaves=[],
+            public_url="https://gate.example",
+        )
+        self.assertEqual(held["word"], "HELD")
+        self.assertTrue(held["valid"])
+        bad = root_anchor.consistency_glance(
+            live_root="cc" * 32,
+            live_size=2,
+            leaves=leaves,
+        )
+        self.assertEqual(bad["word"], "DIVERGED")
+        self.assertFalse(bad["valid"])
+
 
 if __name__ == "__main__":
     unittest.main()

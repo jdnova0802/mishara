@@ -99,7 +99,12 @@ def durable_anchor(receipt_row: dict[str, Any], public_url: str) -> dict[str, An
     }
 
 
-def public_verify(receipt_row: dict[str, Any], *, public_url: str) -> dict[str, Any]:
+def public_verify(
+    receipt_row: dict[str, Any],
+    *,
+    public_url: str,
+    rows: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     payload = receipt_mod.receipt_to_public_payload(receipt_row=receipt_row, public_url=public_url)
     canonical = payload.get("canonical_receipt")
     recomputed = None
@@ -111,6 +116,44 @@ def public_verify(receipt_row: dict[str, Any], *, public_url: str) -> dict[str, 
         receipt_hash=str(claimed or ""),
         signature_b64=receipt_row.get("receipt_signature"),
     )
+    leaf_index = None
+    leaves: list[str] = []
+    live_root = None
+    live_size = None
+    if rows is not None:
+        try:
+            from gate import evidence_log as evidence_log_mod
+            from gate import root_anchor as root_anchor_mod
+            from gate import key_rotation as key_rotation_mod
+        except ImportError:
+            import evidence_log as evidence_log_mod
+            import root_anchor as root_anchor_mod
+            import key_rotation as key_rotation_mod
+        leaves = evidence_log_mod.log_from_rows(rows)
+        live_root = evidence_log_mod.merkle_root(leaves)
+        live_size = len(leaves)
+        if claimed and claimed in leaves:
+            leaf_index = leaves.index(claimed)
+        key_status = key_rotation_mod.trust(
+            fingerprint=receipt_row.get("receipt_public_key_fingerprint"),
+            leaf_index=leaf_index,
+        )
+        consistency = root_anchor_mod.consistency_glance(
+            live_root=live_root,
+            live_size=live_size,
+            leaves=leaves,
+            public_url=public_url,
+        )
+    else:
+        consistency = None
+        try:
+            from gate import key_rotation as key_rotation_mod
+        except ImportError:
+            import key_rotation as key_rotation_mod
+        key_status = key_rotation_mod.trust(
+            fingerprint=receipt_row.get("receipt_public_key_fingerprint"),
+            leaf_index=None,
+        )
     try:
         from gate import assumptions as assumptions_mod
     except ImportError:
@@ -119,8 +162,9 @@ def public_verify(receipt_row: dict[str, Any], *, public_url: str) -> dict[str, 
     assumption_claim = assumptions_mod.from_row(
         receipt_row, hash_matches=hash_matches, signature_ok=bool(sig_ok)
     )
-    verified = bool(assumption_claim.get("ok") and assumption_claim.get("verified"))
-    return {
+    untrusted = key_status == "untrusted"
+    verified = bool(assumption_claim.get("ok") and assumption_claim.get("verified")) and not untrusted
+    out = {
         "spec": VERIFY_SPEC,
         "event_id": receipt_row.get("id"),
         "claimed_hash": claimed,
@@ -128,6 +172,9 @@ def public_verify(receipt_row: dict[str, Any], *, public_url: str) -> dict[str, 
         "hash_matches": hash_matches,
         "signature_ok": sig_ok,
         "verified": verified,
+        "key_status": key_status,
+        "untrusted": untrusted,
+        "leaf_index": leaf_index,
         "under_assumptions": assumption_claim.get("under_assumptions"),
         "assumption_claim": assumption_claim,
         "key_source": "gate_published_env",
@@ -135,7 +182,12 @@ def public_verify(receipt_row: dict[str, Any], *, public_url: str) -> dict[str, 
         "payload": payload,
         "plain": (
             "Hash is re-derived from the canonical object. Signature is checked with "
-            "the published Gate key, not a key named inside the receipt. "
+            "the published Gate key or a retired key in the rotation log, not a key named inside the receipt. "
+            "A revoked key after its declared tree size is UNTRUSTED, even if the bytes still verify. "
+            "Does not rotate item 142. "
             "verified: true also requires a named assumption set (item 122)."
         ),
     }
+    if consistency is not None:
+        out["consistency"] = consistency
+    return out

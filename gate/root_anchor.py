@@ -99,6 +99,97 @@ def log_monotonic(heads: list[dict[str, Any]]) -> bool:
     return True
 
 
+def prior_head(heads: list[dict[str, Any]], *, live_size: int | None) -> dict[str, Any] | None:
+    """GitHub STH a later root must extend. Last head strictly smaller than live, else first."""
+    if not heads:
+        return None
+    try:
+        n = int(live_size) if live_size is not None else None
+    except (TypeError, ValueError):
+        n = None
+    prior = None
+    if n is not None:
+        for head in heads:
+            sz = _size(head)
+            if sz is not None and sz < n:
+                prior = head
+    return prior if prior is not None else heads[0]
+
+
+def consistency_glance(
+    *,
+    live_root: str | None,
+    live_size: int | None,
+    leaves: list[str] | None,
+    public_url: str = "",
+) -> dict[str, Any]:
+    """RFC 9162-shaped prefix check against a GitHub-published prior STH."""
+    try:
+        from gate import evidence_log as evidence_log_mod
+    except ImportError:
+        import evidence_log as evidence_log_mod
+
+    rec = load()
+    items = heads_from(rec)
+    loc = locator(live_root=live_root, live_size=live_size)
+    base = (public_url or "").rstrip("/")
+    if not items:
+        return {
+            "word": "UNCHECKED",
+            "valid": False,
+            "plain": "No GitHub-published prior root yet.",
+        }
+    prior = prior_head(items, live_size=live_size) or {}
+    prior_n = _size(prior) or 0
+    prior_root = (prior.get("root_hash") or "").strip()
+    as_of = str(prior.get("as_of") or "")
+    date = as_of[:10] if as_of else "unknown date"
+    proof = evidence_log_mod.consistency_proof(prior_n, list(leaves or []))
+    matches_prior = proof.get("old_root") == prior_root
+    matches_live = proof.get("new_root") == (live_root or "")
+    valid = bool(proof.get("valid") and matches_prior and matches_live)
+    try:
+        live_n = int(live_size) if live_size is not None else 0
+    except (TypeError, ValueError):
+        live_n = 0
+    grew = live_n > prior_n
+    if valid and grew:
+        word = "GREW"
+        sentence = (
+            f"This log's root grew consistently from the root published on {date} "
+            "— no history was rewritten."
+        )
+    elif valid:
+        word = "HELD"
+        sentence = f"Live root is still the root published on {date} — no history was rewritten."
+    else:
+        word = "DIVERGED"
+        sentence = "Live tree is not a consistent append of the GitHub-published prior root."
+    proof_path = (
+        f"/.well-known/evidence-consistency.json?old_size={prior_n}&old_root={prior_root}"
+    )
+    return {
+        "word": word,
+        "valid": valid,
+        "grew": grew,
+        "prior_as_of": as_of,
+        "prior_root_hash": prior_root,
+        "prior_tree_size": prior_n,
+        "live_root_hash": live_root,
+        "live_tree_size": live_n,
+        "old_root": proof.get("old_root"),
+        "new_root": proof.get("new_root"),
+        "proof_url": f"{base}{proof_path}" if base else proof_path,
+        "github_blob": loc.get("github_blob"),
+        "leaves": f"{base}/.well-known/evidence-leaves.json" if base else "/.well-known/evidence-leaves.json",
+        "recompute": (
+            "merkle(leaves[:old_size]) == prior_root_hash AND merkle(leaves) == live_root_hash. "
+            "Leaves are hashes only at evidence-leaves.json."
+        ),
+        "plain": f"{sentence} Prior {(prior_root or '')[:16]}… tree_size {prior_n}.",
+    }
+
+
 def score(*, live_root: str | None, live_size: int | None, rec: dict[str, Any] | None = None) -> str:
     items = heads_from(rec if rec is not None else load())
     if not log_monotonic(items):
