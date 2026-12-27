@@ -661,6 +661,11 @@ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 def init():
     db.init_db()
+    try:
+        from gate import encrypted_backup as encrypted_backup_mod
+    except ImportError:
+        import encrypted_backup as encrypted_backup_mod
+    encrypted_backup_mod.start_scheduler()
 
 
 @app.before_request
@@ -7877,131 +7882,102 @@ def issuing_authorization_webhook():
     payload = request.data
     sig = request.headers.get("Stripe-Signature", "")
     secret = issuing_mouth_mod.webhook_secret()
+    try:
+        from gate import issuing_commit as issuing_commit_mod
+        from gate import issuing_sig as issuing_sig_mod
+    except ImportError:
+        import issuing_commit as issuing_commit_mod
+        import issuing_sig as issuing_sig_mod
 
-    # Dogfood / local: unsigned JSON authorization object when GATE_DEV_MODE=1
+    def _eval_live(evaluate_body: dict) -> dict:
+        return run_prefinality_evaluate(evaluate_body, account_id=None)
+
+    def _eval_dev(evaluate_body: dict) -> dict:
+        return run_prefinality_evaluate(evaluate_body, account_id=None, demo=True)
+
     if not secret and GATE_DEV_MODE:
         body = request.get_json(silent=True) or {}
         auth = body.get("data", {}).get("object") if isinstance(body.get("data"), dict) else body
         if not isinstance(auth, dict):
             return _issuing_webhook_response({"error": "authorization object required"}, 400)
-        try:
-            from gate import issuing_dedup as issuing_dedup_mod
-        except ImportError:
-            import issuing_dedup as issuing_dedup_mod
         etype = str(body.get("type") or "")
-        if etype and (
-            issuing_dedup_mod.skip_event_type(etype)
-            or etype != issuing_dedup_mod.REQUEST_TYPE
-        ):
-            return _issuing_webhook_response({"received": True, "ignored": etype}, 200)
-
-        def _eval_dev(evaluate_body: dict) -> dict:
-            return run_prefinality_evaluate(evaluate_body, account_id=None, demo=True)
-
-        try:
-            from gate import issuing_snapshot as issuing_snapshot_mod
-        except ImportError:
-            import issuing_snapshot as issuing_snapshot_mod
-        snap = issuing_snapshot_mod.require_signed()
-        if not snap.get("ok"):
-            return _issuing_webhook_response({"approved": False}, 200)
-        try:
-            from gate import snapshot_lint as snapshot_lint_mod
-        except ImportError:
-            import snapshot_lint as snapshot_lint_mod
-        if snapshot_lint_mod.evaluate().get("open"):
-            return _issuing_webhook_response({"approved": False}, 200)
-        try:
-            from gate import issuing_dedup as issuing_dedup_mod
-        except ImportError:
-            import issuing_dedup as issuing_dedup_mod
         stripe_event_id = str(body.get("id") or "") if isinstance(body, dict) else ""
-        prior = issuing_dedup_mod.find(
-            auth_id=issuing_dedup_mod.authorization_id(auth),
+        rec = issuing_commit_mod.handle(
+            auth=auth,
             stripe_event_id=stripe_event_id,
+            etype=etype or "issuing_authorization.request",
+            evaluate_fn=_eval_dev,
         )
-        if prior:
-            return _issuing_webhook_response({"approved": bool(prior.get("approved"))}, 200)
-        with issuing_snapshot_mod.webhook_guard():
-            out = issuing_mouth_mod.decide(auth, evaluate_fn=_eval_dev)
-        try:
-            issuing_dedup_mod.record_leaf(
-                auth=auth if isinstance(auth, dict) else {},
-                stripe_event_id=stripe_event_id,
-                approved=bool(out.get("approved")),
-                hop={
-                    "rail": "issuing",
-                    "authorization_id": auth.get("id") if isinstance(auth, dict) else None,
-                    "stripe_event_id": stripe_event_id or None,
-                    "stripe_payload_hash": issuing_snapshot_mod.hash_stripe_payload(auth),
-                    "policy_version_hash": snap.get("policy_version_hash"),
-                },
-            )
-        except Exception:
-            pass
-        return _issuing_webhook_response(out["stripe_response"], 200)
+        return _issuing_webhook_response(rec["stripe_response"], 200)
 
     if not secret:
         return _issuing_webhook_response({"error": "issuing webhook not configured"}, 500)
     try:
-        event = stripe.Webhook.construct_event(payload, sig, secret)
+        event = issuing_sig_mod.construct_event(payload, sig, secret)
     except (ValueError, stripe.error.SignatureVerificationError):
         return _issuing_webhook_response({"error": "invalid signature"}, 400)
 
     etype = event.get("type") or ""
-    try:
-        from gate import issuing_dedup as issuing_dedup_mod
-    except ImportError:
-        import issuing_dedup as issuing_dedup_mod
-    if issuing_dedup_mod.skip_event_type(etype) or etype != "issuing_authorization.request":
-        return _issuing_webhook_response({"received": True, "ignored": etype}, 200)
-
-    auth = event["data"]["object"]
-
-    def _eval(evaluate_body: dict) -> dict:
-        return run_prefinality_evaluate(evaluate_body, account_id=None)
-
-    try:
-        from gate import issuing_snapshot as issuing_snapshot_mod
-    except ImportError:
-        import issuing_snapshot as issuing_snapshot_mod
-    snap = issuing_snapshot_mod.require_signed()
-    if not snap.get("ok"):
-        return _issuing_webhook_response({"approved": False}, 200)
-    try:
-        from gate import snapshot_lint as snapshot_lint_mod
-    except ImportError:
-        import snapshot_lint as snapshot_lint_mod
-    if snapshot_lint_mod.evaluate().get("open"):
-        return _issuing_webhook_response({"approved": False}, 200)
-    stripe_event_id = str(event.get("id") or "")
-    prior = issuing_dedup_mod.find(
-        auth_id=issuing_dedup_mod.authorization_id(auth),
-        stripe_event_id=stripe_event_id,
+    obj = (event.get("data") or {}).get("object") if isinstance(event.get("data"), dict) else {}
+    rec = issuing_commit_mod.handle(
+        auth=obj if isinstance(obj, dict) else {},
+        stripe_event_id=str(event.get("id") or ""),
+        etype=etype,
+        evaluate_fn=_eval_live,
     )
-    if prior:
-        return _issuing_webhook_response({"approved": bool(prior.get("approved"))}, 200)
-    with issuing_snapshot_mod.webhook_guard():
-        out = issuing_mouth_mod.decide(auth if isinstance(auth, dict) else {}, evaluate_fn=_eval)
+    return _issuing_webhook_response(rec["stripe_response"], 200)
+
+
+@app.route("/.well-known/issuing-commit.json")
+def well_known_issuing_commit():
     try:
-        issuing_dedup_mod.record_leaf(
-            auth=auth if isinstance(auth, dict) else {},
-            stripe_event_id=stripe_event_id,
-            approved=bool(out.get("approved")),
-            hop={
-                "rail": "issuing",
-                "authorization_id": auth.get("id") if isinstance(auth, dict) else None,
-                "stripe_event_id": stripe_event_id or None,
-                "stripe_payload_hash": issuing_snapshot_mod.hash_stripe_payload(auth),
-                "policy_version_hash": snap.get("policy_version_hash"),
-            },
+        from gate import issuing_commit as issuing_commit_mod
+        from gate import issuing_shadow as issuing_shadow_mod
+    except ImportError:
+        import issuing_commit as issuing_commit_mod
+        import issuing_shadow as issuing_shadow_mod
+    return jsonify({**issuing_commit_mod.persist_engine(), "shadow": issuing_shadow_mod.glance()})
+
+
+@app.route("/v1/issuing/shadow")
+def issuing_shadow_glance():
+    try:
+        from gate import issuing_shadow as issuing_shadow_mod
+    except ImportError:
+        import issuing_shadow as issuing_shadow_mod
+    return jsonify(issuing_shadow_mod.glance())
+
+
+@app.route("/v1/desk/promote", methods=["POST"])
+def desk_promote_api():
+    try:
+        from gate import desk_promote as desk_promote_mod
+    except ImportError:
+        import desk_promote as desk_promote_mod
+    body = request.get_json(silent=True) or {}
+    return jsonify(
+        desk_promote_mod.promote(
+            case_id=str(body.get("case_id") or ""),
+            rule=body.get("rule") if isinstance(body.get("rule"), dict) else None,
+            note=str(body.get("note") or ""),
         )
-    except Exception:
-        pass
-    # Stripe realtime auth expects the webhook HTTP body to be the decision,
-    # plus a Stripe-Version header. Without the header the reason_message is
-    # "Invalid Stripe API version: " and the charge is closed as webhook_error.
-    return _issuing_webhook_response(out["stripe_response"], 200)
+    )
+
+
+@app.route("/v1/issuing/halt", methods=["POST"])
+def issuing_post_auth_halt():
+    try:
+        from gate import post_auth_halt as post_auth_halt_mod
+    except ImportError:
+        import post_auth_halt as post_auth_halt_mod
+    body = request.get_json(silent=True) or {}
+    return jsonify(
+        post_auth_halt_mod.record(
+            authorization_id=str(body.get("authorization_id") or ""),
+            case_id=str(body.get("case_id") or ""),
+            reason=str(body.get("reason") or "desk_flag"),
+        )
+    )
 
 
 @app.route("/v1/issuing/authorization/<authorization_id>", methods=["GET"])
@@ -8777,7 +8753,25 @@ def policy_by_hash(digest: str):
         import policy_registry as policy_registry_mod
     rec = policy_registry_mod.get(digest)
     if not rec:
+        accept = request.headers.get("Accept") or ""
+        if "text/html" in accept and not request.path.startswith("/v1/") and request.args.get("format") != "json":
+            return render_template(
+                "policy_registry.html",
+                rec={"spec": policy_registry_mod.SPEC, "policy_version_hash": digest, "rules": [], "plain": "unknown_policy"},
+                json_href=request.path + "?format=json",
+            ), 404
         return jsonify({"spec": policy_registry_mod.SPEC, "error": "unknown_policy"}), 404
+    accept = request.headers.get("Accept") or ""
+    if (
+        "text/html" in accept
+        and not request.path.startswith("/v1/")
+        and request.args.get("format") != "json"
+    ):
+        return render_template(
+            "policy_registry.html",
+            rec=rec,
+            json_href=request.path + "?format=json",
+        )
     return Response(
         json.dumps(rec, indent=2, sort_keys=False) + "\n",
         mimetype="application/json",
@@ -9064,6 +9058,16 @@ def _mcp_call_tool(name: str, arguments: dict):
         if keyed:
             db.increment_usage(row["account_id"], "hops")
         return data
+    if name == "attach_intent":
+        try:
+            from gate import intent_context as intent_context_mod
+        except ImportError:
+            import intent_context as intent_context_mod
+        return intent_context_mod.attach(
+            agent_id=str(arguments.get("agent_id") or ""),
+            stated_intent=str(arguments.get("stated_intent") or ""),
+            prompt=str(arguments.get("prompt") or ""),
+        )
     if name == "prefinality_evaluate":
         blocked = fields.pii_error(arguments)
         if blocked:
@@ -9706,7 +9710,11 @@ def billing_webhook():
     if not STRIPE_WEBHOOK_SECRET:
         return jsonify({"error": "webhook not configured"}), 500
     try:
-        event = stripe.Webhook.construct_event(payload, sig, STRIPE_WEBHOOK_SECRET)
+        try:
+            from gate import issuing_sig as issuing_sig_mod
+        except ImportError:
+            import issuing_sig as issuing_sig_mod
+        event = issuing_sig_mod.construct_event(payload, sig, STRIPE_WEBHOOK_SECRET)
     except (ValueError, stripe.error.SignatureVerificationError):
         return jsonify({"error": "invalid signature"}), 400
 

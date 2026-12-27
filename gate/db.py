@@ -1122,24 +1122,39 @@ def approved_amount_in_window(
     with db() as conn:
         _ensure_prefinality_table(conn)
         if exclude_authorization_id:
-            row = conn.execute(
-                """SELECT COALESCE(SUM(amount), 0) AS total FROM prefinality_evaluations
+            rows = conn.execute(
+                """SELECT authorization_id, amount FROM prefinality_evaluations
                    WHERE agent_id = ? AND rail = ? AND decision = 'GO'
                      AND amount IS NOT NULL AND created_at >= ?
                      AND (authorization_id IS NULL OR authorization_id != ?)""",
                 (aid, rail, since, exclude_authorization_id),
-            ).fetchone()
+            ).fetchall()
         else:
-            row = conn.execute(
-                """SELECT COALESCE(SUM(amount), 0) AS total FROM prefinality_evaluations
+            rows = conn.execute(
+                """SELECT authorization_id, amount FROM prefinality_evaluations
                    WHERE agent_id = ? AND rail = ? AND decision = 'GO'
                      AND amount IS NOT NULL AND created_at >= ?""",
                 (aid, rail, since),
-            ).fetchone()
+            ).fetchall()
+    total = 0.0
     try:
-        return float(row["total"] or 0.0)
-    except (TypeError, ValueError, KeyError):
-        return 0.0
+        from gate import issuing_settle as issuing_settle_mod
+    except ImportError:
+        try:
+            import issuing_settle as issuing_settle_mod
+        except ImportError:
+            issuing_settle_mod = None
+    for row in rows:
+        amt = float(row["amount"] or 0)
+        auth_id = str(row["authorization_id"] or "")
+        if issuing_settle_mod and auth_id:
+            adj = issuing_settle_mod.adjustment(auth_id)
+            if adj == -1.0:
+                continue
+            if adj:
+                amt = adj if adj > 0 else max(0.0, amt + adj)
+        total += max(0.0, amt)
+    return total
 
 
 def _ensure_x402_payments_table(conn) -> None:

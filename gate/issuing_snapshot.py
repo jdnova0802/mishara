@@ -19,6 +19,7 @@ except ImportError:
 
 SPEC = "gate-issuing-snapshot-v1"
 WEBHOOK_FLAG = "GATE_ISSUING_WEBHOOK_ACTIVE"
+_CACHE: dict[str, Any] = {"snap": None, "at": 0.0}
 FORBIDDEN = (
     "link_graph",
     "anomaly_detection",
@@ -70,11 +71,26 @@ def build() -> dict[str, Any]:
     }
 
 
+def invalidate() -> None:
+    """Card/cardholder updates must not wait for the next scheduled rebuild."""
+    _CACHE["snap"] = None
+    _CACHE["at"] = 0.0
+
+
 def require_signed() -> dict[str, Any]:
+    import time
+
+    now = time.monotonic()
+    cached = _CACHE.get("snap")
+    if isinstance(cached, dict) and now - float(_CACHE.get("at") or 0) < 30:
+        return cached
     snap = build()
     if not snap.get("ok"):
         snap["ok"] = False
         snap["error"] = "snapshot_unsigned"
+    else:
+        _CACHE["snap"] = snap
+        _CACHE["at"] = now
     return snap
 
 

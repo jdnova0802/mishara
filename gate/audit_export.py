@@ -90,6 +90,28 @@ def audit_pack(
             "evidence-head.json",
             json.dumps(head, indent=2, sort_keys=True),
         )
+        try:
+            from gate import external_witness as external_witness_mod
+            from gate import policy_registry as policy_registry_mod
+            from gate import policy_transcript as policy_transcript_mod
+        except ImportError:
+            import external_witness as external_witness_mod
+            import policy_registry as policy_registry_mod
+            import policy_transcript as policy_transcript_mod
+        digest = policy_transcript_mod.policy_hash()
+        rules = policy_registry_mod.get(digest) or {}
+        zf.writestr("policy.json", json.dumps(rules, indent=2, sort_keys=True))
+        zf.writestr(
+            "witness.json",
+            json.dumps(
+                external_witness_mod.glance(
+                    live_root=str(head.get("root_hash") or ""),
+                    live_size=int(head.get("tree_size") or 0),
+                ),
+                indent=2,
+                sort_keys=True,
+            ),
+        )
         for row in selected:
             eid = str(row.get("id") or "")
             payload = receipt_mod.receipt_to_public_payload(

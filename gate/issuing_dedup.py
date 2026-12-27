@@ -5,6 +5,7 @@ issuing_authorization.created / .updated must not mint a second leaf.
 """
 from __future__ import annotations
 
+import os
 import sqlite3
 from typing import Any
 
@@ -35,6 +36,20 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
             ON issuing_leaves(stripe_event_id)
             WHERE stripe_event_id IS NOT NULL AND stripe_event_id != '';
         """
+    )
+    cols = {row[1] for row in conn.execute("PRAGMA table_info(issuing_leaves)").fetchall()}
+    for name, decl in (
+        ("leaf_index", "INTEGER"),
+        ("payload_hash", "TEXT"),
+        ("policy_hash", "TEXT"),
+        ("reason", "TEXT"),
+    ):
+        if name not in cols:
+            conn.execute(f"ALTER TABLE issuing_leaves ADD COLUMN {name} {decl}")
+    conn.execute(
+        """CREATE UNIQUE INDEX IF NOT EXISTS idx_issuing_leaf_index
+           ON issuing_leaves(leaf_index)
+           WHERE leaf_index IS NOT NULL"""
     )
 
 
@@ -120,8 +135,14 @@ def record_leaf(
     stripe_event_id: str | None,
     approved: bool,
     hop: dict[str, Any],
+    sign_after_persist: bool = True,
 ) -> dict[str, Any]:
-    """Insert at most one Merkle leaf for this authorization."""
+    """Persist the leaf (payload_hash + policy_hash + monotonic index) first.
+
+    Signing the receipt happens after that SQLite WAL commit when
+    sign_after_persist is True. AUTHORIZE must not return before this insert
+    has committed.
+    """
     auth_id = authorization_id(auth)
     hit = find(auth_id=auth_id, stripe_event_id=stripe_event_id or "")
     if hit:
@@ -136,6 +157,12 @@ def record_leaf(
     decision = "ALLOW" if approved else "BLOCK"
     created_at = db_mod.utc_now()
     stripe_event_id = (stripe_event_id or "").strip() or None
+    if (os.getenv("GATE_ISSUING_FORCE_LOG_FAIL") or "").strip() in ("1", "true"):
+        raise RuntimeError("forced_log_fail")
+    hop = hop if isinstance(hop, dict) else {}
+    payload_hash = str(hop.get("stripe_payload_hash") or "")
+    policy_hash = str(hop.get("policy_version_hash") or "")
+    reason = str(hop.get("reason") or "")
 
     try:
         from gate import clock as clock_mod
@@ -146,69 +173,81 @@ def record_leaf(
 
     with db_mod.db() as conn:
         ensure_schema(conn)
+        conn.execute("PRAGMA synchronous=FULL")
+        row = conn.execute(
+            "SELECT COALESCE(MAX(leaf_index), 0) AS m FROM issuing_leaves"
+        ).fetchone()
+        leaf_index = int(row["m"] if row else 0) + 1
         try:
             conn.execute(
                 """INSERT INTO issuing_leaves
-                   (authorization_id, stripe_event_id, bind_event_id, approved, created_at)
-                   VALUES (?, ?, ?, ?, ?)""",
+                   (authorization_id, stripe_event_id, bind_event_id, approved, created_at,
+                    leaf_index, payload_hash, policy_hash, reason)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
                     auth_id,
                     stripe_event_id,
                     bind_id,
                     1 if approved else 0,
                     created_at,
+                    leaf_index,
+                    payload_hash or None,
+                    policy_hash or None,
+                    reason or None,
                 ),
             )
         except sqlite3.IntegrityError:
             existing = find(auth_id=auth_id, stripe_event_id=stripe_event_id or "")
             return existing or {"ok": False, "replay": True, "spec": SPEC}
 
-        prev = conn.execute(
-            "SELECT receipt_hash FROM bind_events ORDER BY created_at DESC LIMIT 1"
-        ).fetchone()
-        prev_receipt_hash = prev["receipt_hash"] if prev and prev["receipt_hash"] else None
-        hop = clock_mod.attach(
-            hop, started_at=created_at, decision=decision, acted=None
-        )
-        issued = receipt_mod.issue_receipt(
-            event_id=bind_id,
-            fuse_id="issuing",
-            job_id=None,
-            decision=decision,
-            acted=None,
-            verify_url=None,
-            created_at=created_at,
-            hop=hop,
-            prev_receipt_hash=prev_receipt_hash,
-        )
-        if issued.get("unsigned_halt"):
-            raise RuntimeError(
-                "receipt_unsigned_halt: GATE_RECEIPT_PRIVATE_KEY required outside GATE_DEV_MODE"
+    if sign_after_persist:
+        with db_mod.db() as conn:
+            prev = conn.execute(
+                "SELECT receipt_hash FROM bind_events ORDER BY created_at DESC LIMIT 1"
+            ).fetchone()
+            prev_receipt_hash = prev["receipt_hash"] if prev and prev["receipt_hash"] else None
+            hop = clock_mod.attach(
+                hop, started_at=created_at, decision=decision, acted=None
             )
-        conn.execute(
-            """INSERT INTO bind_events
-               (id, account_id, fuse_id, job_id, decision, acted, verify_url, hop_json,
-                prev_receipt_hash, receipt_hash, receipt_signature, receipt_public_key_fingerprint,
-                created_at, charge_id, receipt_signature_ml_dsa)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            (
-                bind_id,
-                None,
-                "issuing",
-                None,
-                decision,
-                None,
-                None,
-                json.dumps(hop),
-                prev_receipt_hash,
-                issued.get("receipt_hash"),
-                issued.get("receipt_signature"),
-                issued.get("receipt_public_key_fingerprint"),
-                created_at,
-                None,
-                issued.get("receipt_signature_ml_dsa"),
-            ),
-        )
+            issued = receipt_mod.issue_receipt(
+                event_id=bind_id,
+                fuse_id="issuing",
+                job_id=None,
+                decision=decision,
+                acted=None,
+                verify_url=None,
+                created_at=created_at,
+                hop=hop,
+                prev_receipt_hash=prev_receipt_hash,
+            )
+            if issued.get("unsigned_halt"):
+                raise RuntimeError(
+                    "receipt_unsigned_halt: GATE_RECEIPT_PRIVATE_KEY required outside GATE_DEV_MODE"
+                )
+            conn.execute(
+                """INSERT INTO bind_events
+                   (id, account_id, fuse_id, job_id, decision, acted, verify_url, hop_json,
+                    prev_receipt_hash, receipt_hash, receipt_signature, receipt_public_key_fingerprint,
+                    created_at, charge_id, receipt_signature_ml_dsa)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    bind_id,
+                    None,
+                    "issuing",
+                    None,
+                    decision,
+                    None,
+                    None,
+                    json.dumps(hop),
+                    prev_receipt_hash,
+                    issued.get("receipt_hash"),
+                    issued.get("receipt_signature"),
+                    issued.get("receipt_public_key_fingerprint"),
+                    created_at,
+                    None,
+                    issued.get("receipt_signature_ml_dsa"),
+                ),
+            )
     return {
         "ok": True,
         "replay": False,
@@ -217,4 +256,8 @@ def record_leaf(
         "stripe_event_id": stripe_event_id,
         "bind_event_id": bind_id,
         "approved": bool(approved),
+        "leaf_index": leaf_index,
+        "payload_hash": payload_hash or None,
+        "policy_hash": policy_hash or None,
+        "reason": reason or None,
     }

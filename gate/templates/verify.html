@@ -10,30 +10,55 @@
   <p class="desk-kicker">Stranger check · item 150 inclusion</p>
   <h1>Check a receipt yourself</h1>
   {% if unanchored %}
-  <p class="proof-word late" data-unanchored-banner>{{ unanchored.word }}</p>
-  <p class="proof-plain">{{ unanchored.plain }} Elapsed since root last changed: <span data-unanchored-elapsed>—</span></p>
+  <article class="status-card is-caveat">
+    <p class="status-kicker">Host mode</p>
+    <p class="proof-word late" data-unanchored-banner>{{ unanchored.word }}</p>
+    <p class="proof-plain">{{ unanchored.plain }} Elapsed since root last changed: <span data-unanchored-elapsed>—</span></p>
+    <p class="status-caveat">Green MATCH or CONSISTENT below is still this host’s log. It is not a public timestamp.</p>
+  </article>
   {% endif %}
-  <p class="audience-sub">You do not log in. Hash match, Merkle inclusion, no leaf. Root log is append-only on GitHub: CONSISTENT, DIVERGED, or STALE. Pasting an event id also shows whether today's root is an RFC 9162-style extension of a GitHub-published prior root. A revoked receipt key after its declared tree size is UNTRUSTED, not MATCH. Fingerprint is the published receipt key — not a key named inside the receipt.</p>
+  <p class="audience-sub">You do not log in. Hash match, Merkle inclusion, no leaf. Root log is append-only on GitHub: CONSISTENT, GREW, DIVERGED, or STALE. A revoked receipt key after its declared tree size is UNTRUSTED, not MATCH. Fingerprint is the published receipt key — not a key named inside the receipt.</p>
   <section class="proof-widget" data-receipt-lookup data-verify-desk>
     <div class="proof-row">
       <input data-receipt-id type="text" maxlength="64" placeholder="paste an event id" autocomplete="off" spellcheck="false" aria-label="Event id">
       <button type="button" class="btn btn-ghost" data-receipt-go>Check</button>
     </div>
-    <p class="proof-word" data-hash-word aria-live="polite">—</p>
-    <p class="proof-word" data-receipt-word></p>
-    <p class="proof-plain" data-receipt-plain></p>
-    <p class="proof-empty" data-receipt-empty>No id pasted. Cold visit = empty. Root check still runs.</p>
-    <p class="proof-word" data-anchor-word>—</p>
-    <p class="proof-plain" data-anchor-plain></p>
-    <p class="proof-word" data-consistency-word>—</p>
-    <p class="proof-plain" data-consistency-plain>This log's root grew consistently from the root published on the GitHub prior date — no history was rewritten. Paste an event id to fill the date and hash.</p>
-    <p class="proof-plain">Prior root <code data-consistency-hash>—</code> · <a data-consistency-proof href="/.well-known/evidence-consistency.json">evidence-consistency.json</a></p>
+    <div class="status-stack">
+      <article class="status-card" data-card="verdict">
+        <p class="status-kicker">Receipt</p>
+        <p class="proof-word" data-hash-word aria-live="polite">—</p>
+        <p class="status-guarantee" data-hash-guarantee>Paste an event id. MATCH here is hash and signature against this host’s log — not an external timestamp.</p>
+        <p class="proof-word" data-receipt-word></p>
+        <p class="proof-plain" data-receipt-plain></p>
+        <p class="proof-empty" data-receipt-empty>No id pasted. Cold visit = empty. Root check still runs.</p>
+        <p class="status-caveat" data-inline-unanchored hidden>Unanchored — Local-Only Mode. This green result is internally consistent with the local log. It is not time-stamped or tamper-evident off this host.</p>
+      </article>
+      <article class="status-card" data-card="anchor">
+        <p class="status-kicker">GitHub head log</p>
+        <p class="proof-word" data-anchor-word>—</p>
+        <p class="status-guarantee" data-anchor-guarantee>CONSISTENT = live root equals the GitHub head. GREW = live tree is an RFC 9162 extension of that head. STALE = grew, prefix not proven here.</p>
+        <p class="proof-plain" data-anchor-plain></p>
+        <p class="status-caveat" data-inline-unanchored hidden>Unanchored — Local-Only Mode. A green head-log check is still not a calendar timestamp.</p>
+      </article>
+      <article class="status-card" data-card="consistency">
+        <p class="status-kicker">RFC 9162 prior root</p>
+        <p class="proof-word" data-consistency-word>—</p>
+        <p class="proof-plain" data-consistency-plain>This log's root grew consistently from the root published on the GitHub prior date — no history was rewritten. Paste an event id to fill the date and hash.</p>
+        <p class="proof-plain">Prior root <code data-consistency-hash>—</code> · <a data-consistency-proof href="/.well-known/evidence-consistency.json">evidence-consistency.json</a></p>
+        <p class="status-caveat" data-inline-unanchored hidden>Unanchored — Local-Only Mode. Prefix proof is not an OpenTimestamps or chain anchor.</p>
+      </article>
+      <article class="status-card" data-card="external">
+        <p class="status-kicker">External STH</p>
+        <p class="proof-word" data-external-word>—</p>
+        <p class="status-guarantee">MATCH = live Merkle root equals the GitHub copy this host does not serve. UNCONFIGURED = this host is the only copy. STALE = live tree grew past that copy.</p>
+        <p class="proof-plain" data-external-plain>External STH is a GitHub copy this host does not serve.</p>
+        <p class="proof-plain">External blob <a data-external-blob rel="noopener" target="_blank" href="https://github.com/jdnova0802/mishara/blob/gate-sth/sth.json">gate-sth/sth.json</a></p>
+        <p class="status-caveat" data-inline-unanchored hidden>Unanchored — Local-Only Mode. Matching GitHub is still not a public timestamp.</p>
+      </article>
+    </div>
     <p class="proof-plain">Stripe payload <code data-sign-stripe>—</code></p>
     <p class="proof-plain">Policy version <code data-sign-policy>—</code></p>
     <p class="proof-plain">Merkle root <code data-sign-merkle>—</code></p>
-    <p class="proof-word" data-external-word>—</p>
-    <p class="proof-plain" data-external-plain>External STH is a GitHub copy this host does not serve. MATCH means the live Merkle root equals that copy.</p>
-    <p class="proof-plain">External blob <a data-external-blob rel="noopener" target="_blank" href="https://github.com/jdnova0802/mishara/blob/gate-sth/sth.json">gate-sth/sth.json</a></p>
     <p class="proof-plain">Policy ruleset <code data-policy-hash>—</code> · <a data-policy-href href="/policies/">/policies/{hash}</a></p>
     <p class="proof-plain">Signing fingerprint <code data-build-fp>—</code></p>
     <p class="proof-plain">Process <a href="/.well-known/build.json">/.well-known/build.json</a> · JWKS <a href="/.well-known/prefinality-jwks.json">prefinality-jwks.json</a> · keys <a href="/.well-known/receipt-keys.json">receipt-keys.json</a> · head <a href="/.well-known/evidence-head.json">evidence-head.json</a></p>
@@ -61,6 +86,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const wordEl = document.querySelector("[data-anchor-word]");
   const plainEl = document.querySelector("[data-anchor-plain]");
   const blobEl = document.querySelector("[data-anchor-blob]");
+  function restyleStatusCards() {
+    const unanchored = !!document.querySelector("[data-unanchored-banner]");
+    document.querySelectorAll(".status-card").forEach((card) => {
+      const word = card.querySelector(".proof-word");
+      const cave = card.querySelector("[data-inline-unanchored]");
+      if (!cave || !word) return;
+      const cls = word.className || "";
+      const green = /match|authorize|holds|consistent|grew/.test(cls);
+      cave.hidden = !(unanchored && green);
+    });
+  }
+  window.gateRestyleStatusCards = restyleStatusCards;
   function setConsistency(c) {
     const w = document.querySelector("[data-consistency-word]");
     const p = document.querySelector("[data-consistency-plain]");
@@ -69,11 +106,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!c) return;
     if (w) {
       w.textContent = c.word || "—";
-      w.className = "proof-word " + (c.valid ? "authorize" : "broken");
+      let cls = "broken";
+      if (c.word === "CONSISTENT") cls = "consistent";
+      else if (c.word === "GREW") cls = "grew";
+      else if (c.valid) cls = "consistent";
+      w.className = "proof-word " + cls;
     }
     if (p) p.textContent = c.plain || "";
     if (h) h.textContent = c.prior_root_hash || "—";
     if (a && c.proof_url) a.href = c.proof_url;
+    restyleStatusCards();
   }
   function setAnchor(word, cls, plain) {
     if (wordEl) {
@@ -81,6 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
       wordEl.className = "proof-word " + (cls || "");
     }
     if (plainEl) plainEl.textContent = plain;
+    restyleStatusCards();
   }
   Promise.all([
     fetch("/.well-known/build.json").then((r) => r.json()),
@@ -92,11 +135,18 @@ document.addEventListener("DOMContentLoaded", () => {
       const extP = document.querySelector("[data-external-plain]");
       if (extW) {
         extW.textContent = ext.word || "—";
-        extW.className = "proof-word " + (ext.valid ? "authorize" : (ext.word === "UNCONFIGURED" ? "late" : "broken"));
+        let xcls = "broken";
+        if (ext.word === "MATCH") xcls = "match";
+        else if (ext.word === "CONSISTENT") xcls = "consistent";
+        else if (ext.word === "GREW" || ext.word === "STALE") xcls = ext.word === "GREW" ? "grew" : "stale";
+        else if (ext.word === "UNCONFIGURED") xcls = "unconfigured";
+        else if (ext.word === "UNCHECKED") xcls = "unchecked";
+        extW.className = "proof-word " + xcls;
       }
       if (extP) extP.textContent = ext.plain || "";
       const extA = document.querySelector("[data-external-blob]");
       if (extA && ext.blob_url) extA.href = ext.blob_url;
+      restyleStatusCards();
     }
     fetch("/v1/policy-transcript").then((r) => r.json()).then((p) => {
       const polH = document.querySelector("[data-policy-hash]");
@@ -147,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     if (live && committed && live === committed) {
-      setAnchor("CONSISTENT", "authorize", "Live evidence head matches the latest GitHub head. Log did not shrink.");
+      setAnchor("CONSISTENT", "consistent", "Live evidence head matches the latest GitHub head. Log did not shrink. This is prefix integrity, not a public timestamp.");
       return;
     }
     if (liveSize != null && liveSize > lastSize) {
@@ -157,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const cr = await fetch(cq);
         const proof = await cr.json();
         if (proof.cached_old_root_matches && proof.new_root === live && proof.valid) {
-          setAnchor("CONSISTENT", "authorize", "Live tree grew. GitHub head is still a prefix.");
+          setAnchor("GREW", "grew", "Live tree grew. GitHub head is still a proven prefix — not the same as an exact MATCH.");
           return;
         }
         if (proof.cached_old_root_matches === false || proof.valid === false) {
@@ -217,9 +267,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const extP = document.querySelector("[data-external-plain]");
         if (extW) {
           extW.textContent = ext.word || "—";
-          const ok = ext.word === "MATCH" || ext.word === "STALE";
-          const miss = ext.word === "UNCONFIGURED" || ext.word === "UNCHECKED";
-          extW.className = "proof-word " + (ok ? "authorize" : (miss ? "late" : "broken"));
+          let xcls = "broken";
+          if (ext.word === "MATCH") xcls = "match";
+          else if (ext.word === "GREW") xcls = "grew";
+          else if (ext.word === "STALE") xcls = "stale";
+          else if (ext.word === "UNCONFIGURED") xcls = "unconfigured";
+          else if (ext.word === "UNCHECKED") xcls = "unchecked";
+          extW.className = "proof-word " + xcls;
         }
         if (extP) extP.textContent = ext.plain || "";
         const extA = document.querySelector("[data-external-blob]");
@@ -236,7 +290,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         const ok = body.hash_matches && body.signature_ok;
         hashEl.textContent = ok ? "MATCH" : "MISMATCH";
-        hashEl.className = "proof-word " + (ok ? "authorize" : "broken");
+        hashEl.className = "proof-word " + (ok ? "match" : "mismatch");
+        restyleStatusCards();
       } catch (err) {
         hashEl.textContent = "BROKEN";
         hashEl.className = "proof-word broken";

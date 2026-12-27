@@ -15,9 +15,10 @@ os.environ["GATE_DB_PATH"] = os.path.join(tempfile.gettempdir(), "gate-test-corr
 os.environ["GATE_BACKUP_DIR"] = os.path.join(tempfile.gettempdir(), "gate-test-backups")
 os.environ["GATE_BACKUP_KEY"] = base64.b64encode(os.urandom(32)).decode("ascii")
 os.environ["GATE_BACKUP_STATE"] = os.path.join(tempfile.gettempdir(), "gate-test-backup-state.json")
+os.environ["GATE_BACKUP_AUTORUN"] = "0"
+os.environ["GATE_EXTERNAL_WITNESS_AUTOPUSH"] = "0"
 os.environ["GATE_POLICY_REGISTRY_DIR"] = os.path.join(tempfile.gettempdir(), "gate-test-policies")
 os.environ.pop("GATE_EXTERNAL_WITNESS_REPO", None)
-os.environ["GATE_EXTERNAL_WITNESS_AUTOPUSH"] = "0"
 os.environ.pop("GATE_SNAPSHOT_LINT_PATH", None)
 
 try:

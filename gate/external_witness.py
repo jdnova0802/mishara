@@ -91,6 +91,24 @@ def fetch() -> dict[str, Any] | None:
     return out
 
 
+def _heads_append_only(heads: list[dict[str, Any]]) -> bool:
+    prev_size = -1
+    prev_hash = None
+    for h in heads:
+        try:
+            size = int(h.get("tree_size"))
+        except (TypeError, ValueError):
+            return False
+        root = str(h.get("root_hash") or "")
+        if size < prev_size:
+            return False
+        if size == prev_size and root != prev_hash:
+            return False
+        prev_size = size
+        prev_hash = root
+    return True
+
+
 def heads_from(rec: dict[str, Any] | None) -> list[dict[str, Any]]:
     data = rec if isinstance(rec, dict) else {}
     raw = data.get("heads")
@@ -125,6 +143,16 @@ def glance(*, live_root: str, live_size: int) -> dict[str, Any]:
             "blob_url": blob_url(),
         }
     heads = heads_from(remote)
+    if not _heads_append_only(heads):
+        return {
+            "spec": SPEC,
+            "word": "REWRITE",
+            "valid": False,
+            "plain": "External STH heads are not append-only. Split view / history rewrite.",
+            "repo": r,
+            "raw_url": raw_url(),
+            "blob_url": blob_url(),
+        }
     last = heads[-1] if heads else {}
     committed = str(last.get("root_hash") or "")
     try:

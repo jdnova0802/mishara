@@ -175,6 +175,7 @@
         var result = await lookupReceipt(id);
         wordEl.textContent = result.word;
         wordEl.className = "proof-word " + String(result.word || "").toLowerCase();
+        if (typeof window.gateRestyleStatusCards === "function") window.gateRestyleStatusCards();
         var extra = result.decision ? " Decision on the receipt: " + result.decision + "." : "";
         var hopId = new URLSearchParams(window.location.search).get("hop");
         if (museumEl) museumEl.hidden = hopId !== id;

@@ -106,6 +106,22 @@ TOOLS = [
         },
     },
     {
+        "name": "attach_intent",
+        "description": (
+            "Attach the agent's stated intent and prompt hash so Issuing "
+            "injection/intent_mismatch rules have a real signal to check."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "agent_id": {"type": "string"},
+                "stated_intent": {"type": "string"},
+                "prompt": {"type": "string"},
+            },
+            "required": ["agent_id", "stated_intent"],
+        },
+    },
+    {
         "name": "verify_receipt",
         "description": "Look up a Gate bind receipt by event_id. Returns hash, signature presence, and the public verify URL. Does not treat a named key inside the receipt as the authority.",
         "inputSchema": {
