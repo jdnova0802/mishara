@@ -1,0 +1,64 @@
+"""/.well-known/build.json — process identity a stranger can GET."""
+from __future__ import annotations
+
+import os
+import sys
+import tempfile
+import unittest
+
+os.environ.setdefault("GATE_DEV_MODE", "1")
+os.environ.setdefault("GATE_SECRET_KEY", "test-secret")
+os.environ["GATE_DB_PATH"] = os.path.join(tempfile.gettempdir(), "gate-test-build-identity.db")
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import app as app_mod  # noqa: E402
+import build_identity  # noqa: E402
+
+
+class BuildIdentityTests(unittest.TestCase):
+    def setUp(self):
+        self.client = app_mod.app.test_client()
+
+    def test_well_known_build_names_binaries(self):
+        r = self.client.get("/.well-known/build.json")
+        self.assertEqual(r.status_code, 200)
+        body = r.get_json()
+        self.assertEqual(body["spec"], "gate-build-v1")
+        self.assertTrue(body["single_admin"])
+        self.assertFalse(body["hsm"])
+        self.assertIn("receipt_key_fingerprint", body)
+        self.assertIn("merkle_root", body)
+        self.assertIn("git_sha", body)
+        self.assertTrue(body["jwks"].endswith("/.well-known/prefinality-jwks.json"))
+        self.assertTrue(body["verify"].endswith("/verify"))
+        self.assertIn("does not rotate item 142", body["plain"])
+
+    def test_gate_manifest_points_at_build(self):
+        gate = self.client.get("/.well-known/gate.json").get_json()
+        self.assertTrue(str(gate.get("build") or "").endswith("/.well-known/build.json"))
+        self.assertTrue(str(gate.get("verify") or "").endswith("/verify"))
+
+    def test_verify_page_is_on_site_match_mismatch(self):
+        page = self.client.get("/verify")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"MATCH", page.data)
+        self.assertIn(b"MISMATCH", page.data)
+        self.assertIn(b"/v1/verify", page.data)
+        self.assertIn(b"proof.json", page.data)
+        self.assertNotIn(b"digital diplomatics", page.data)
+
+    def test_snapshot_does_not_claim_hsm(self):
+        snap = build_identity.snapshot(
+            public_url="https://gate.example",
+            tree_head={"root_hash": "abc", "tree_size": 0},
+        )
+        self.assertEqual(snap["merkle_root"], "abc")
+        self.assertFalse(snap["hsm"])
+        self.assertFalse(snap["their_production"])
+
+
+if __name__ == "__main__":
+    unittest.main()

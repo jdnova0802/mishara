@@ -194,10 +194,11 @@
         run();
       }
     });
-    var prefill = new URLSearchParams(window.location.search).get("hop");
+    var params = new URLSearchParams(window.location.search);
+    var prefill = params.get("hop") || params.get("event_id") || params.get("r");
     if (prefill) {
       input.value = prefill;
-      if (museumEl) museumEl.hidden = false;
+      if (museumEl && params.get("hop") === prefill) museumEl.hidden = false;
       run();
     }
   }

@@ -57,7 +57,7 @@
         <a href="{{ url_for('docs') }}" class="nav-mid">Docs</a>
         <a href="{{ url_for('liquidations_page') }}" class="nav-quiet">Liquidations</a>
         <a href="{{ url_for('verticals_page') }}" class="nav-quiet" data-cmdk-aliases="vertical verticals industry industries bind-room bind demo reinsurance fleet grid counsel clinical board">Verticals</a>
-        <a href="https://velaru.xyz/verify" target="_blank" rel="noopener">Verify</a>
+        <a href="{{ url_for('verify_redirect') }}"{% if request.path.startswith('/verify') %} aria-current="page"{% endif %}>Verify</a>
         {% if session.get('account_id') %}
           <a href="{{ url_for('logout') }}">Log out</a>
         {% endif %}
@@ -132,7 +132,8 @@
       <a href="{{ url_for('docs') }}">Docs</a> ·
       <a href="{{ url_for('privacy_page') }}">Privacy</a> ·
       <a href="{{ url_for('terms_page') }}">Terms</a> ·
-      <a href="https://velaru.xyz/verify">Verify</a>
+      <a href="{{ url_for('verify_redirect') }}">Verify</a> ·
+      <a href="https://velaru.xyz/verify">Velaru paste</a>
       {% if session.get('account_id') %}
         · <a href="{{ url_for('dashboard') }}">Drill desk</a>
       {% endif %}

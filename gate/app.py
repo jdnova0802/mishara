@@ -777,6 +777,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/seal.json",
         "/.well-known/seal-anchor.json",
         "/.well-known/evidence-head.json",
+        "/.well-known/build.json",
         "/.well-known/evidence-witness.json",
         "/.well-known/record.json",
         "/.well-known/incidents.json",
@@ -1668,11 +1669,7 @@ def bind_room_demo_domains():
 
 @app.route("/verify", strict_slashes=False)
 def verify_redirect():
-    """Bare /verify is plain English. An event id still jumps to the Velaru paste tool."""
-    qs = request.query_string.decode()
-    if qs:
-        dest = VELARU_VERIFY + "?" + qs
-        return redirect(dest, code=302)
+    """On-site stranger check. Query string prefills the form; it does not bounce off-site."""
     return render_template("verify.html", velaru_verify=VELARU_VERIFY)
 
 
@@ -2549,6 +2546,8 @@ def well_known_gate():
             "inhabitant_manifest": f"{advertised_url()}/.well-known/inhabitant.json",
             "afterward_manifest": f"{advertised_url()}/.well-known/afterward.json",
             "verify_engine": "https://velaru.xyz/verify",
+            "verify": f"{advertised_url()}/verify",
+            "build": f"{advertised_url()}/.well-known/build.json",
             "demo_hop": f"{advertised_url()}/demo/hop",
             "demo_act": f"{advertised_url()}/demo/act",
             "demo_pas": f"{advertised_url()}/demo/pas/bind-check",
@@ -5113,6 +5112,21 @@ def well_known_evidence_head():
     rows = db.with_clearance_stamps(db.list_bind_events_chronological())
     leaves = evidence_log_mod.log_from_rows(rows)
     return jsonify(evidence_log_mod.signed_tree_head(leaves))
+
+
+@app.route("/.well-known/build.json")
+def well_known_build():
+    try:
+        from gate import evidence_log as evidence_log_mod
+        from gate import build_identity as build_identity_mod
+    except ImportError:
+        import evidence_log as evidence_log_mod
+        import build_identity as build_identity_mod
+
+    rows = db.with_clearance_stamps(db.list_bind_events_chronological())
+    leaves = evidence_log_mod.log_from_rows(rows)
+    head = evidence_log_mod.signed_tree_head(leaves)
+    return jsonify(build_identity_mod.snapshot(public_url=advertised_url(), tree_head=head))
 
 
 @app.route("/.well-known/seal.json")
@@ -10198,6 +10212,9 @@ def openapi_full():
                 "/demo/prefinality/evaluate": {"post": {"summary": "Public pre-finality demo (no key)", "security": []}},
                 "/.well-known/prefinality.json": {"get": {"summary": "Pre-finality manifest (x402 + rtp rails)"}},
                 "/.well-known/prefinality-jwks.json": {"get": {"summary": "Ed25519 JWKS for receipt verification"}},
+                "/.well-known/build.json": {
+                    "get": {"summary": "Process identity: git SHA, receipt-key fingerprint, live Merkle root. Not an HSM."}
+                },
                 "/v1/pas/policycenter/pre-bind": {
                     "post": {
                         "summary": "Hop then PolicyCenter next step: bind-only ticket, or raise Manual UW issue. bind-and-issue is not granted.",

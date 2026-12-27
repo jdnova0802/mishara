@@ -16,7 +16,7 @@ Week 1 (2026-12-21) already sent: Gorgias `legal@` + Trisura `tsic.programs@` + 
 
 ## Week of 2026-12-28
 
-**Send Monday 2026-12-28 morning ET** — seven days after week 1.
+**FROZEN.** Do not send this pack. Channel was cold email + LinkedIn; six months of that is the silence. Shelf work is Stripe Apps listing for Issuing, not these four To: lines. Bodies below stay as drafts only.
 
 Thu 2026-12-25 was Christmas (already skipped). Thu 2027-01-01 is New Year’s — that is a later week, not this one.
 
