@@ -1,0 +1,7 @@
+name = "gate-issuing-webhook"
+main = "worker.mjs"
+compatibility_date = "2025-02-24"
+
+# wrangler secret put STRIPE_ISSUING_WEBHOOK_SECRET
+# wrangler secret put GATE_URL
+# Optional: GATE_POLICY_VERSION_HASH, GATE_MERKLE_ROOT, GATE_DEV_MODE

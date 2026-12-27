@@ -238,6 +238,22 @@ def _policy_version_hash() -> str:
     return policy_transcript_mod.policy_hash()
 
 
+def receipt_claims(hop: dict | None) -> dict[str, str]:
+    """environment / tenant_id / audience on the signed body when present."""
+    hop = hop if isinstance(hop, dict) else {}
+    env_name = str(hop.get("environment") or os.getenv("GATE_ENVIRONMENT") or "").strip()
+    tenant = str(hop.get("tenant_id") or os.getenv("GATE_TENANT_ID") or "").strip()
+    audience = str(hop.get("audience") or os.getenv("GATE_AUDIENCE") or "").strip()
+    out: dict[str, str] = {}
+    if env_name:
+        out["environment"] = env_name
+    if tenant:
+        out["tenant_id"] = tenant
+    if audience:
+        out["audience"] = audience
+    return out
+
+
 def bind_decision_sign(hop: dict | None) -> dict[str, str | None]:
     """Three hashes signed together on the decision receipt."""
     hop = hop if isinstance(hop, dict) else {}
@@ -289,6 +305,9 @@ def build_canonical_receipt(
         body["stripe_payload_hash"] = sign.get("stripe_payload_hash")
         body["policy_version_hash"] = sign.get("policy_version_hash")
         body["merkle_root"] = sign.get("merkle_root")
+    claims = receipt_claims(hop)
+    if claims:
+        body["claims"] = claims
     clock = hop.get("clock")
     if isinstance(clock, dict) and clock.get("spec") == "gate-clock-v1":
         body["clock"] = clock
@@ -325,6 +344,9 @@ def issue_receipt(
     """
     hop = hop if isinstance(hop, dict) else {}
     hop["decision_sign"] = bind_decision_sign(hop)
+    claims = receipt_claims(hop)
+    if claims:
+        hop["claims"] = claims
     canonical = build_canonical_receipt(
         event_id=event_id,
         fuse_id=fuse_id,

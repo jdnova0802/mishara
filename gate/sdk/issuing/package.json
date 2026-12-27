@@ -1,0 +1,15 @@
+{
+  "name": "@gate/issuing-webhook",
+  "version": "0.1.0",
+  "description": "Drop-in Stripe issuing_authorization.request webhook with Gate signed-decision-receipt hashes",
+  "type": "module",
+  "main": "worker.mjs",
+  "exports": {
+    ".": "./worker.mjs"
+  },
+  "files": ["worker.mjs", "README.md", "wrangler.toml.example"],
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18"
+  }
+}
