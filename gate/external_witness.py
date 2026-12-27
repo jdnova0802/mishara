@@ -17,10 +17,24 @@ except ImportError:
 
 SPEC = "gate-external-sth-v1"
 PATH = "sth.json"
+# Public GitHub copy a stranger fetches. Dedicated jdnova0802/gate-sth
+# needs a PAT that can create repos; until then this is an orphan branch
+# on the already-public mishara repo — GitHub, not the Gate host.
+DEFAULT_REPO = "jdnova0802/mishara"
+DEFAULT_REF = "gate-sth"
 
 
 def repo() -> str:
-    return (os.getenv("GATE_EXTERNAL_WITNESS_REPO") or "").strip()
+    if "GATE_EXTERNAL_WITNESS_REPO" in os.environ:
+        return os.environ.get("GATE_EXTERNAL_WITNESS_REPO", "").strip()
+    return DEFAULT_REPO
+
+
+def ref() -> str:
+    if "GATE_EXTERNAL_WITNESS_REF" in os.environ:
+        raw = (os.environ.get("GATE_EXTERNAL_WITNESS_REF") or "").strip()
+        return raw or DEFAULT_REF
+    return DEFAULT_REF
 
 
 def token() -> str:
@@ -36,16 +50,14 @@ def raw_url(owner_repo: str | None = None) -> str | None:
     r = owner_repo or repo()
     if not r or "/" not in r:
         return None
-    branch = (os.getenv("GATE_EXTERNAL_WITNESS_REF") or "main").strip() or "main"
-    return f"https://raw.githubusercontent.com/{r}/{branch}/{PATH}"
+    return f"https://raw.githubusercontent.com/{r}/{ref()}/{PATH}"
 
 
 def blob_url(owner_repo: str | None = None) -> str | None:
     r = owner_repo or repo()
     if not r or "/" not in r:
         return None
-    branch = (os.getenv("GATE_EXTERNAL_WITNESS_REF") or "main").strip() or "main"
-    return f"https://github.com/{r}/blob/{branch}/{PATH}"
+    return f"https://github.com/{r}/blob/{ref()}/{PATH}"
 
 
 def _iso() -> str:
@@ -96,7 +108,7 @@ def glance(*, live_root: str, live_size: int) -> dict[str, Any]:
             "spec": SPEC,
             "word": "UNCONFIGURED",
             "valid": False,
-            "plain": "No GATE_EXTERNAL_WITNESS_REPO. This host is the only STH copy.",
+            "plain": "GATE_EXTERNAL_WITNESS_REPO is empty. This host is the only STH copy.",
             "repo": None,
             "raw_url": None,
             "blob_url": None,
@@ -186,7 +198,7 @@ def push(*, tree_size: int, root_hash: str) -> dict[str, Any]:
         "content": base64.b64encode(
             json.dumps(store, indent=2, sort_keys=True).encode("utf-8")
         ).decode("ascii"),
-        "branch": (os.getenv("GATE_EXTERNAL_WITNESS_REF") or "main").strip() or "main",
+        "branch": ref(),
     }
     if sha:
         payload["sha"] = sha

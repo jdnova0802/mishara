@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 try:
@@ -16,14 +17,25 @@ except ImportError:
     import gate_rules as gate_rules_mod
 
 SPEC = "gate-policy-transcript-v1"
+LIVE_POLICY_PATH = Path(__file__).resolve().parent / "data" / "live_policy.json"
 
 
 def _iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
+def live_rules() -> list[dict[str, Any]]:
+    """Rules that actually mint GO/HOLD/NO_GO. Not the empty item-23 overlay."""
+    try:
+        data = json.loads(LIVE_POLICY_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    rows = data.get("rules") if isinstance(data, dict) else None
+    return list(rows) if isinstance(rows, list) else []
+
+
 def policy_hash(rules: list[dict[str, Any]] | None = None) -> str:
-    rows = rules if rules is not None else gate_rules_mod.load_rules()
+    rows = rules if rules is not None else live_rules()
     try:
         from gate import policy_registry as policy_registry_mod
     except ImportError:
