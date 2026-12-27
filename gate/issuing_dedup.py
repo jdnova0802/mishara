@@ -160,6 +160,10 @@ def record_leaf(
     if (os.getenv("GATE_ISSUING_FORCE_LOG_FAIL") or "").strip() in ("1", "true"):
         raise RuntimeError("forced_log_fail")
     hop = hop if isinstance(hop, dict) else {}
+    hop.setdefault("environment", (os.getenv("GATE_ENVIRONMENT") or "").strip() or None)
+    hop.setdefault("tenant_id", (os.getenv("GATE_TENANT_ID") or "").strip() or None)
+    hop.setdefault("audience", (os.getenv("GATE_AUDIENCE") or "").strip() or None)
+    hop = {k: v for k, v in hop.items() if v is not None}
     payload_hash = str(hop.get("stripe_payload_hash") or "")
     policy_hash = str(hop.get("policy_version_hash") or "")
     reason = str(hop.get("reason") or "")

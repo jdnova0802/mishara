@@ -129,7 +129,7 @@ class IssuingQueueTests(unittest.TestCase):
         try:
             rec = issuing_commit.handle(
                 auth=auth,
-                stripe_event_id="evt_dead",
+                stripe_event_id="evt_dead_" + uuid.uuid4().hex[:12],
                 etype="issuing_authorization.request",
                 evaluate_fn=lambda body: {"decision": "GO", "signals": []},
             )
@@ -189,7 +189,7 @@ class IssuingQueueTests(unittest.TestCase):
         auth["id"] = "iauth_" + uuid.uuid4().hex[:16]
         rec = issuing_commit.handle(
             auth=auth,
-            stripe_event_id="evt_shadow",
+            stripe_event_id="evt_shadow_" + uuid.uuid4().hex[:12],
             etype="issuing_authorization.request",
             evaluate_fn=lambda body: {"decision": "NO_GO", "signals": ["amount_exceeds_cap"]},
         )

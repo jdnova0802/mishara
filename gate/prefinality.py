@@ -512,6 +512,7 @@ def evaluate(
                 rail=rail,
                 since=window_start,
                 exclude_authorization_id=authorization_id,
+                currency=(transfer.get("currency") or "USD"),
             )
             if prior + amount_val > daily_cap:
                 decision = "NO_GO"

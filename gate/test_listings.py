@@ -1026,7 +1026,7 @@ class BindRoomFlaskTests(unittest.TestCase):
 
         r_page = self.client.get(f"/inhabitant/{event_id}")
         self.assertEqual(r_page.status_code, 200)
-        self.assertIn(b"did not happen", r_page.data)
+        self.assertIn(b"recorded a halt", r_page.data)
         r_json = self.client.get(f"/.well-known/inhabitant/{event_id}.json")
         self.assertEqual(r_json.status_code, 200)
         self.assertEqual(r_json.get_json()["audience"], "the someone who has to live there")

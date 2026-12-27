@@ -9,7 +9,7 @@ receipt without asking.
 This is that copy. No name. No PII. No vote. Same event.
 
 Two letters, neither crowned:
-- spared: this bind did not happen
+- spared: this instrumented path recorded a halt
 - spent: this one happened; we do not interpret it
 
 Demo hops still mint a copy, marked museum. Lying to the inhabitant
@@ -20,7 +20,7 @@ from __future__ import annotations
 SPEC = "gate-inhabitant-v1"
 AUDIENCE = "the someone who has to live there"
 LETTER_SPARED = (
-    "This bind did not happen. You did not get a vote. You did not need one. "
+    "This instrumented path recorded a halt. You did not get a vote. You did not need one. "
     "The no sat outside the actor."
 )
 LETTER_SPENT = (

@@ -666,6 +666,11 @@ def init():
     except ImportError:
         import encrypted_backup as encrypted_backup_mod
     encrypted_backup_mod.start_scheduler()
+    try:
+        from gate import issuing_bootstrap as issuing_bootstrap_mod
+    except ImportError:
+        import issuing_bootstrap as issuing_bootstrap_mod
+    issuing_bootstrap_mod.ensure()
 
 
 @app.before_request
@@ -8720,6 +8725,15 @@ def external_witness_push():
     except ImportError:
         import external_witness as external_witness_mod
     return jsonify(external_witness_mod.push_live())
+
+
+@app.route("/.well-known/issuing-bootstrap.json")
+def well_known_issuing_bootstrap():
+    try:
+        from gate import issuing_bootstrap as issuing_bootstrap_mod
+    except ImportError:
+        import issuing_bootstrap as issuing_bootstrap_mod
+    return jsonify(issuing_bootstrap_mod.glance())
 
 
 @app.route("/.well-known/backup.json")

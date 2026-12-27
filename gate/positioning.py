@@ -69,7 +69,7 @@ COSMISM_COMMON_TASK = {
     "shipped_as": [
         "License parent — children cannot outlive parent DEAD",
         "Inhabitant + afterward receipts — including later, not just the hop",
-        "Counterfactual spend proofs — what did not happen is also inherited evidence",
+        "Halt receipts — this instrumented path recorded a halt, not a proof a write did not happen",
         "Civilization default register — asset is the mouth, not a quarterly seat count",
     ],
     "not": "Transhumanism pitch. Obligation as engineering constraint: fail-closed, one write, licensed only.",

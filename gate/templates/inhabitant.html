@@ -19,7 +19,7 @@
     </div>
   {% elif letter %}
     {% if letter.spared %}
-      <h1>This bind did not happen</h1>
+      <h1>This instrumented path recorded a halt</h1>
     {% elif letter.spent %}
       <h1>This one happened</h1>
     {% else %}
@@ -56,7 +56,7 @@
 
     <div class="card" style="margin-top: 2rem;">
       <h2>Two letters. Neither is a trophy.</h2>
-      <p><strong>Spared.</strong> This bind did not happen. We are not your savior.</p>
+      <p><strong>Spared.</strong> This instrumented path recorded a halt. We are not your savior.</p>
       <p style="margin-top: 0.75rem;"><strong>Spent.</strong> This one happened. We will not make you whole.</p>
       <p style="color: var(--muted); margin-top: 1rem;">If there is no letter, we were not on that door. We will not invent a no.</p>
     </div>
