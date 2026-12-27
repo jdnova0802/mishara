@@ -12,7 +12,7 @@
 
 **This week (2026-12-21):** Sent Mon 12/21 ET — Gorgias `legal@` + Trisura `tsic.programs@` + LinkedIn Connect pending Gary Hall (`linkedin.com/in/gary-hall-7a132113`). No InMail on top. Week 1 bumps = 0.
 
-**Week 2 (2026-12-28) FROZEN — platform, not more inbox.** Do not send Soria / Jewell / Trisura bump / McConachie Connect. Same channel as the silent months (cold email + LI). Next work is a shelf the buyer already opens: Stripe App Marketplace for the live Issuing mouth (`docs.stripe.com/stripe-apps/publish-app`). Burned list still burned. Do not InMail Gary. Do not recycle ALIRT. Unfreeze only if he names a new inbox on purpose.
+**Week 2 (2026-12-28) FROZEN — platform, not more inbox.** Do not send Soria / Jewell / Trisura bump / McConachie Connect. Same channel as the silent months (cold email + LI). Issuing mouth is already live (own-business cards, Oct 2026 proof) — do not apply to Stripe again and do not spend the week on a Marketplace listing as if that wires other accounts. Burned list still burned. Do not InMail Gary. Do not recycle ALIRT. Unfreeze only if he names a new inbox on purpose.
 
 ## How to log
 
