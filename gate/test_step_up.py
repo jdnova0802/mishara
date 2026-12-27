@@ -64,6 +64,7 @@ class AssumptionTests(unittest.TestCase):
         self.assertEqual(len(out["under_assumptions"]), 2)
 
     def test_public_verify_does_not_stamp_verified_without_assumptions(self):
+        hop = {"reason": "premium_exceeds_authority", "state": "DEAD"}
         issued = receipt.issue_receipt(
             event_id="e1",
             fuse_id="fuse_x",
@@ -72,14 +73,14 @@ class AssumptionTests(unittest.TestCase):
             acted=False,
             verify_url="https://example/verify",
             created_at="2026-11-10T17:00:00+00:00",
-            hop={"reason": "premium_exceeds_authority", "state": "DEAD"},
+            hop=hop,
             prev_receipt_hash=None,
         )
         row = {
             "id": "e1",
             "decision": "BLOCK",
             "created_at": "2026-11-10T17:00:00+00:00",
-            "hop": {"reason": "premium_exceeds_authority", "state": "DEAD"},
+            "hop": hop,
             "receipt_hash": issued["receipt_hash"],
             "receipt_signature": issued["receipt_signature"],
             "fuse_id": "fuse_x",

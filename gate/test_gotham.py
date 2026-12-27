@@ -20,6 +20,7 @@ import receipt  # noqa: E402
 
 
 def _row(event_id, prev=None, **hop):
+    body = hop or {"reason": "premium_exceeds_authority", "state": "DEAD"}
     issued = receipt.issue_receipt(
         event_id=event_id,
         fuse_id="fuse_x",
@@ -28,14 +29,14 @@ def _row(event_id, prev=None, **hop):
         acted=False,
         verify_url="https://example/verify",
         created_at="2026-11-10T16:00:00+00:00",
-        hop=hop or {"reason": "premium_exceeds_authority", "state": "DEAD"},
+        hop=body,
         prev_receipt_hash=prev,
     )
     return {
         "id": event_id,
         "decision": "BLOCK",
         "created_at": "2026-11-10T16:00:00+00:00",
-        "hop": hop or {"reason": "premium_exceeds_authority", "state": "DEAD"},
+        "hop": body,
         "prev_receipt_hash": prev,
         "receipt_hash": issued["receipt_hash"],
         "fuse_id": "fuse_x",

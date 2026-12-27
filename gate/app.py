@@ -1671,7 +1671,36 @@ def bind_room_demo_domains():
 @app.route("/verify", strict_slashes=False)
 def verify_redirect():
     """On-site stranger check. Query string prefills the form; it does not bounce off-site."""
-    return render_template("verify.html", velaru_verify=VELARU_VERIFY)
+    try:
+        from gate import seal_anchor as seal_anchor_mod
+    except ImportError:
+        import seal_anchor as seal_anchor_mod
+    return render_template(
+        "verify.html",
+        velaru_verify=VELARU_VERIFY,
+        unanchored=seal_anchor_mod.unanchored_banner(),
+    )
+
+
+@app.route("/build", strict_slashes=False)
+def build_page():
+    try:
+        from gate import seal_anchor as seal_anchor_mod
+        from gate import evidence_log as evidence_log_mod
+        from gate import build_identity as build_identity_mod
+    except ImportError:
+        import seal_anchor as seal_anchor_mod
+        import evidence_log as evidence_log_mod
+        import build_identity as build_identity_mod
+    rows = db.with_clearance_stamps(db.list_bind_events_chronological())
+    leaves = evidence_log_mod.log_from_rows(rows)
+    head = evidence_log_mod.signed_tree_head(leaves)
+    snap = build_identity_mod.snapshot(public_url=advertised_url(), tree_head=head)
+    return render_template(
+        "build.html",
+        unanchored=seal_anchor_mod.unanchored_banner(),
+        snap=snap,
+    )
 
 
 @app.route("/regulator")
@@ -7852,7 +7881,27 @@ def issuing_authorization_webhook():
         def _eval_dev(evaluate_body: dict) -> dict:
             return run_prefinality_evaluate(evaluate_body, account_id=None, demo=True)
 
-        out = issuing_mouth_mod.decide(auth, evaluate_fn=_eval_dev)
+        try:
+            from gate import issuing_snapshot as issuing_snapshot_mod
+        except ImportError:
+            import issuing_snapshot as issuing_snapshot_mod
+        snap = issuing_snapshot_mod.require_signed()
+        if not snap.get("ok"):
+            return _issuing_webhook_response({"approved": False}, 200)
+        with issuing_snapshot_mod.webhook_guard():
+            out = issuing_mouth_mod.decide(auth, evaluate_fn=_eval_dev)
+        try:
+            db.record_bind_event(
+                fuse_id="issuing",
+                decision="ALLOW" if out.get("approved") else "BLOCK",
+                hop={
+                    "rail": "issuing",
+                    "stripe_payload_hash": issuing_snapshot_mod.hash_stripe_payload(auth),
+                    "policy_version_hash": snap.get("policy_version_hash"),
+                },
+            )
+        except Exception:
+            pass
         return _issuing_webhook_response(out["stripe_response"], 200)
 
     if not secret:
@@ -7871,7 +7920,27 @@ def issuing_authorization_webhook():
     def _eval(evaluate_body: dict) -> dict:
         return run_prefinality_evaluate(evaluate_body, account_id=None)
 
-    out = issuing_mouth_mod.decide(auth if isinstance(auth, dict) else {}, evaluate_fn=_eval)
+    try:
+        from gate import issuing_snapshot as issuing_snapshot_mod
+    except ImportError:
+        import issuing_snapshot as issuing_snapshot_mod
+    snap = issuing_snapshot_mod.require_signed()
+    if not snap.get("ok"):
+        return _issuing_webhook_response({"approved": False}, 200)
+    with issuing_snapshot_mod.webhook_guard():
+        out = issuing_mouth_mod.decide(auth if isinstance(auth, dict) else {}, evaluate_fn=_eval)
+    try:
+        db.record_bind_event(
+            fuse_id="issuing",
+            decision="ALLOW" if out.get("approved") else "BLOCK",
+            hop={
+                "rail": "issuing",
+                "stripe_payload_hash": issuing_snapshot_mod.hash_stripe_payload(auth),
+                "policy_version_hash": snap.get("policy_version_hash"),
+            },
+        )
+    except Exception:
+        pass
     # Stripe realtime auth expects the webhook HTTP body to be the decision,
     # plus a Stripe-Version header. Without the header the reason_message is
     # "Invalid Stripe API version: " and the charge is closed as webhook_error.

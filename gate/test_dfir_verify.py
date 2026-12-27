@@ -52,6 +52,7 @@ class DfirVerifyTests(unittest.TestCase):
         self.assertFalse(env["in_signed_canonical"])
 
     def test_public_verify_recomputes_hash(self):
+        hop = {"verdict": False, "state": "DEAD"}
         issued = receipt.issue_receipt(
             event_id="evt-verify",
             fuse_id="fuse_x",
@@ -60,7 +61,7 @@ class DfirVerifyTests(unittest.TestCase):
             acted=False,
             verify_url="https://example/verify",
             created_at="2026-11-10T16:00:00+00:00",
-            hop={"verdict": False, "state": "DEAD"},
+            hop=hop,
             prev_receipt_hash=None,
         )
         row = {
@@ -71,7 +72,7 @@ class DfirVerifyTests(unittest.TestCase):
             "acted": False,
             "verify_url": "https://example/verify",
             "created_at": "2026-11-10T16:00:00+00:00",
-            "hop": {"verdict": False, "state": "DEAD"},
+            "hop": hop,
             "prev_receipt_hash": None,
             "receipt_hash": issued["receipt_hash"],
             "receipt_signature": issued["receipt_signature"],

@@ -17,6 +17,11 @@ try:
 except ImportError:
     import sanitize as sanitize_mod
 
+try:
+    from gate import issuing_snapshot as issuing_snapshot_mod
+except ImportError:
+    import issuing_snapshot as issuing_snapshot_mod
+
 CASE_SPEC = "gate-case-file-v1"
 TRIAGE_SPEC = "gate-triage-v1"
 ACH_SPEC = "gate-competing-hypothesis-v1"
@@ -239,6 +244,7 @@ def add_osint(
     case_id: str | None = None,
     campaign_cluster_id: str | None = None,
 ) -> dict[str, Any]:
+    issuing_snapshot_mod.refuse_if_webhook("osint")
     cat = (source_category or "").strip()
     if cat not in SOURCE_CATEGORIES:
         return {
@@ -303,6 +309,7 @@ def add_osint(
 
 
 def list_osint() -> list[dict[str, Any]]:
+    issuing_snapshot_mod.refuse_if_webhook("osint")
     return list(_load().get("osint") or [])
 
 

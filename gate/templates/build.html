@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Build identity{% endblock %}
+{% block content %}
+<div class="container section">
+  <h1>Process identity</h1>
+  {% if unanchored %}
+  <p class="proof-word late" data-unanchored-banner>{{ unanchored.word }}</p>
+  <p class="proof-plain">{{ unanchored.plain }} Elapsed since root last changed: <span data-unanchored-elapsed>—</span></p>
+  {% endif %}
+  <p class="proof-plain">Git <code>{{ snap.git_sha }}</code></p>
+  <p class="proof-plain">Fingerprint <code>{{ snap.receipt_key_fingerprint or "unsigned" }}</code></p>
+  <p class="proof-plain">Merkle root <code>{{ snap.merkle_root }}</code> · size {{ snap.tree_size }}</p>
+  <p class="proof-plain"><a href="/.well-known/build.json">/.well-known/build.json</a> · <a href="/verify">/verify</a></p>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const elapsedEl = document.querySelector("[data-unanchored-elapsed]");
+  const changedAt = {{ (unanchored.root_changed_at if unanchored and unanchored.root_changed_at else "") | tojson }};
+  function tick() {
+    if (!elapsedEl || !changedAt) return;
+    const t = Date.parse(changedAt);
+    if (!t) return;
+    let s = Math.max(0, Math.floor((Date.now() - t) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600;
+    const m = Math.floor(s / 60); s %= 60;
+    elapsedEl.textContent = d + "d " + h + "h " + m + "m " + s + "s";
+  }
+  if (elapsedEl && changedAt) { tick(); setInterval(tick, 1000); }
+});
+</script>
+{% endblock %}

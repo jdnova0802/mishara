@@ -72,6 +72,7 @@ class KeyRotationTests(unittest.TestCase):
         key_rotation.record_revocation(fingerprint=fp, tree_size=2, path=self.path)
         self.assertEqual(key_rotation.trust(fingerprint=fp, leaf_index=1), "retired")
         self.assertEqual(key_rotation.trust(fingerprint=fp, leaf_index=2), "untrusted")
+        hop = {"verdict": False, "state": "DEAD"}
         issued = receipt.issue_receipt(
             event_id="evt-revoked",
             fuse_id="fuse_x",
@@ -80,7 +81,7 @@ class KeyRotationTests(unittest.TestCase):
             acted=False,
             verify_url="https://example/verify",
             created_at="2026-11-10T16:00:00+00:00",
-            hop={"verdict": False, "state": "DEAD"},
+            hop=hop,
             prev_receipt_hash=None,
         )
         row = {
@@ -91,7 +92,7 @@ class KeyRotationTests(unittest.TestCase):
             "acted": False,
             "verify_url": "https://example/verify",
             "created_at": "2026-11-10T16:00:00+00:00",
-            "hop": {"verdict": False, "state": "DEAD"},
+            "hop": hop,
             "prev_receipt_hash": None,
             "receipt_hash": issued["receipt_hash"],
             "receipt_signature": issued["receipt_signature"],

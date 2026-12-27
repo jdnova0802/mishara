@@ -9,6 +9,10 @@
   {% include "_desk_nav.html" %}
   <p class="desk-kicker">Stranger check · item 150 inclusion</p>
   <h1>Check a receipt yourself</h1>
+  {% if unanchored %}
+  <p class="proof-word late" data-unanchored-banner>{{ unanchored.word }}</p>
+  <p class="proof-plain">{{ unanchored.plain }} Elapsed since root last changed: <span data-unanchored-elapsed>—</span></p>
+  {% endif %}
   <p class="audience-sub">You do not log in. Hash match, Merkle inclusion, no leaf. Root log is append-only on GitHub: CONSISTENT, DIVERGED, or STALE. Pasting an event id also shows whether today's root is an RFC 9162-style extension of a GitHub-published prior root. A revoked receipt key after its declared tree size is UNTRUSTED, not MATCH. Fingerprint is the published receipt key — not a key named inside the receipt.</p>
   <section class="proof-widget" data-receipt-lookup data-verify-desk>
     <div class="proof-row">
@@ -24,6 +28,9 @@
     <p class="proof-word" data-consistency-word>—</p>
     <p class="proof-plain" data-consistency-plain>This log's root grew consistently from the root published on the GitHub prior date — no history was rewritten. Paste an event id to fill the date and hash.</p>
     <p class="proof-plain">Prior root <code data-consistency-hash>—</code> · <a data-consistency-proof href="/.well-known/evidence-consistency.json">evidence-consistency.json</a></p>
+    <p class="proof-plain">Stripe payload <code data-sign-stripe>—</code></p>
+    <p class="proof-plain">Policy version <code data-sign-policy>—</code></p>
+    <p class="proof-plain">Merkle root <code data-sign-merkle>—</code></p>
     <p class="proof-plain">Signing fingerprint <code data-build-fp>—</code></p>
     <p class="proof-plain">Process <a href="/.well-known/build.json">/.well-known/build.json</a> · JWKS <a href="/.well-known/prefinality-jwks.json">prefinality-jwks.json</a> · keys <a href="/.well-known/receipt-keys.json">receipt-keys.json</a> · head <a href="/.well-known/evidence-head.json">evidence-head.json</a></p>
     <p class="proof-plain">GitHub head log <a data-anchor-blob rel="noopener" target="_blank" href="https://github.com/jdnova0802/mishara/blob/HEAD/gate/anchors/merkle_root.json">gate/anchors/merkle_root.json</a></p>
@@ -34,6 +41,19 @@
 <script src="{{ url_for('static', filename='live_proof.js') }}" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
+  const elapsedEl = document.querySelector("[data-unanchored-elapsed]");
+  const changedAt = {{ (unanchored.root_changed_at if unanchored and unanchored.root_changed_at else "") | tojson }};
+  function tickUnanchored() {
+    if (!elapsedEl || !changedAt) return;
+    const t = Date.parse(changedAt);
+    if (!t) return;
+    let s = Math.max(0, Math.floor((Date.now() - t) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600;
+    const m = Math.floor(s / 60); s %= 60;
+    elapsedEl.textContent = d + "d " + h + "h " + m + "m " + s + "s";
+  }
+  if (elapsedEl && changedAt) { tickUnanchored(); setInterval(tickUnanchored, 1000); }
   const wordEl = document.querySelector("[data-anchor-word]");
   const plainEl = document.querySelector("[data-anchor-plain]");
   const blobEl = document.querySelector("[data-anchor-blob]");
@@ -163,6 +183,13 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
         if (body.consistency) setConsistency(body.consistency);
+        const sign = body.decision_sign || (body.payload && body.payload.canonical_receipt) || {};
+        const stripeEl = document.querySelector("[data-sign-stripe]");
+        const policyEl = document.querySelector("[data-sign-policy]");
+        const merkleEl = document.querySelector("[data-sign-merkle]");
+        if (stripeEl) stripeEl.textContent = sign.stripe_payload_hash || "—";
+        if (policyEl) policyEl.textContent = sign.policy_version_hash || "—";
+        if (merkleEl) merkleEl.textContent = sign.merkle_root || "—";
         if (body.untrusted) {
           hashEl.textContent = "UNTRUSTED";
           hashEl.className = "proof-word broken";

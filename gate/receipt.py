@@ -212,6 +212,48 @@ def public_key_b64() -> str | None:
     return _b64encode_raw(pub_b)
 
 
+def hash_payload(obj: Any) -> str:
+    return hashlib.sha256(_canonical_json(obj).encode("utf-8")).hexdigest()
+
+
+def _live_merkle_root() -> str:
+    try:
+        from gate import db as db_mod
+        from gate import evidence_log as evidence_log_mod
+    except ImportError:
+        import db as db_mod
+        import evidence_log as evidence_log_mod
+    try:
+        rows = db_mod.list_bind_events_chronological(limit=10000)
+        return evidence_log_mod.merkle_root(evidence_log_mod.log_from_rows(rows))
+    except Exception:
+        return evidence_log_mod.merkle_root([])
+
+
+def _policy_version_hash() -> str:
+    try:
+        from gate import policy_transcript as policy_transcript_mod
+    except ImportError:
+        import policy_transcript as policy_transcript_mod
+    return policy_transcript_mod.policy_hash()
+
+
+def bind_decision_sign(hop: dict | None) -> dict[str, str | None]:
+    """Three hashes signed together on the decision receipt."""
+    hop = hop if isinstance(hop, dict) else {}
+    existing = hop.get("decision_sign") if isinstance(hop.get("decision_sign"), dict) else {}
+    stripe_h = (existing.get("stripe_payload_hash") or hop.get("stripe_payload_hash") or "").strip() or None
+    if not stripe_h and hop.get("stripe_payload") is not None:
+        stripe_h = hash_payload(hop.get("stripe_payload"))
+    policy_h = (existing.get("policy_version_hash") or hop.get("policy_version_hash") or "").strip() or _policy_version_hash()
+    merkle_h = (existing.get("merkle_root") or hop.get("merkle_root") or "").strip() or _live_merkle_root()
+    return {
+        "stripe_payload_hash": stripe_h,
+        "policy_version_hash": policy_h,
+        "merkle_root": merkle_h,
+    }
+
+
 def build_canonical_receipt(
     *,
     event_id: str,
@@ -242,6 +284,11 @@ def build_canonical_receipt(
         "created_at_format": "iso-8601",
         "gate": "Nisaba LLC",
     }
+    sign = hop.get("decision_sign") if isinstance(hop.get("decision_sign"), dict) else None
+    if sign:
+        body["stripe_payload_hash"] = sign.get("stripe_payload_hash")
+        body["policy_version_hash"] = sign.get("policy_version_hash")
+        body["merkle_root"] = sign.get("merkle_root")
     clock = hop.get("clock")
     if isinstance(clock, dict) and clock.get("spec") == "gate-clock-v1":
         body["clock"] = clock
@@ -276,6 +323,8 @@ def issue_receipt(
         "unsigned_halt": True  # when signing required and keys missing
       }
     """
+    hop = hop if isinstance(hop, dict) else {}
+    hop["decision_sign"] = bind_decision_sign(hop)
     canonical = build_canonical_receipt(
         event_id=event_id,
         fuse_id=fuse_id,

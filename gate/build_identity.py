@@ -30,6 +30,14 @@ SPEC = "gate-build-v1"
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def _unanchored() -> dict[str, Any] | None:
+    try:
+        from gate import seal_anchor as seal_anchor_mod
+    except ImportError:
+        import seal_anchor as seal_anchor_mod
+    return seal_anchor_mod.unanchored_banner()
+
+
 def git_sha() -> str | None:
     for key in ("RENDER_GIT_COMMIT", "GATE_ENGINE_BUILD_HASH"):
         raw = (os.getenv(key) or "").strip()
@@ -76,6 +84,7 @@ def snapshot(*, public_url: str, tree_head: dict[str, Any] | None) -> dict[str, 
         "single_admin": bool(custody.get("single_admin")),
         "hsm": bool(custody.get("hsm")),
         "their_production": False,
+        "unanchored": _unanchored(),
         "plain": (
             "Process identity only. Git SHA should match GitHub. "
             "Fingerprint is the published receipt key, not a key named in the receipt. "
