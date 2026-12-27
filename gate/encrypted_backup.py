@@ -248,6 +248,33 @@ class _sigv4:
         return request
 
 
+_SCHEDULER_STARTED = False
+
+
+def start_scheduler() -> None:
+    """Daily encrypted copy. Local-only mode has no other receipt history."""
+    global _SCHEDULER_STARTED
+    if _SCHEDULER_STARTED:
+        return
+    if (os.getenv("GATE_BACKUP_AUTORUN") or "1").strip().lower() in ("0", "false", "no"):
+        return
+    if not _key():
+        return
+    import threading
+    import time as _time
+
+    def _loop() -> None:
+        while True:
+            try:
+                run(force=False)
+            except Exception:
+                pass
+            _time.sleep(3600)
+
+    threading.Thread(target=_loop, daemon=True, name="gate-backup-daily").start()
+    _SCHEDULER_STARTED = True
+
+
 def run(*, force: bool = False) -> dict[str, Any]:
     st = status()
     if not st["key_configured"]:

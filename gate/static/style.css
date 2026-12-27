@@ -708,10 +708,70 @@ footer a { color: var(--muted); }
   min-height: 1.4em;
 }
 .proof-word.holds, .proof-word.authorize, .proof-word.match { color: var(--success); }
-.proof-word.decline, .proof-word.broken, .proof-word.block, .proof-word.mismatch, .proof-word.diverged { color: var(--danger); }
-.proof-word.late, .proof-word.stale { color: #fbbf24; }
-.proof-word.missing { color: var(--muted); }
+.proof-word.consistent { color: #86efac; }
+.proof-word.grew { color: #38bdf8; }
+.proof-word.decline, .proof-word.broken, .proof-word.block, .proof-word.mismatch, .proof-word.diverged, .proof-word.untrusted { color: var(--danger); }
+.proof-word.late, .proof-word.stale, .proof-word.unconfigured { color: #fbbf24; }
+.proof-word.missing, .proof-word.unchecked { color: var(--muted); }
+.proof-word.decline, .proof-word.block, .proof-word.no_go {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
 .proof-plain { color: var(--muted); font-size: 0.9rem; }
+.status-stack { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.status-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.85rem 1rem;
+}
+.status-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.2rem;
+}
+.status-guarantee { color: var(--muted); font-size: 0.82rem; margin: 0.15rem 0 0.4rem; }
+.status-caveat { color: #fbbf24; font-size: 0.85rem; margin: 0.35rem 0 0; }
+.status-card:has(.proof-word.decline),
+.status-card:has(.proof-word.broken),
+.status-card:has(.proof-word.mismatch),
+.status-card:has(.proof-word.untrusted),
+.status-card:has(.proof-word.block) {
+  border-color: #7f1d1d;
+  background: #1a0b0b;
+}
+.status-card:has(.proof-word.match),
+.status-card:has(.proof-word.authorize),
+.status-card:has(.proof-word.holds) {
+  border-color: #14532d;
+}
+.status-card:has(.proof-word.consistent) {
+  border-color: #3f6212;
+}
+.status-card:has(.proof-word.grew) {
+  border-color: #075985;
+}
+.status-card:has(.proof-word.late),
+.status-card:has(.proof-word.stale),
+.status-card:has(.proof-word.unconfigured) {
+  border-color: #854d0e;
+}
+.status-card.is-caveat {
+  border-color: #854d0e;
+  background: #1a1408;
+}
+.policy-rule {
+  border: 1px solid var(--border);
+  padding: 0.75rem 0.9rem;
+  margin: 0.6rem 0;
+  background: var(--surface);
+}
+.policy-rule-id { font-family: var(--mono); color: var(--accent); }
+.policy-rule-action { font-family: var(--mono); font-weight: 700; }
+.policy-rule-action.is-halt { color: var(--danger); }
+.policy-rule-action.is-hold { color: #fbbf24; }
 .proof-empty { color: var(--muted); font-size: 0.85rem; }
 .merkle-chain {
   display: flex;

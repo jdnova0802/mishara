@@ -77,6 +77,8 @@ class ThreeSignTests(unittest.TestCase):
         self.assertIn(b"Unanchored", v.data)
         self.assertIn(b"Local-Only Mode", v.data)
         self.assertIn(b"data-unanchored-elapsed", v.data)
+        self.assertIn(b"status-card", v.data)
+        self.assertIn(b"not a public timestamp", v.data.lower())
         b = self.client.get("/build")
         self.assertEqual(b.status_code, 200)
         self.assertIn(b"Unanchored", b.data)

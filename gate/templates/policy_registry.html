@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Policy {{ rec.policy_version_hash[:12] }}…{% endblock %}
+{% block meta %}
+<meta name="description" content="Ruleset that produced this policy_version_hash. RFC 8785 canonical JSON. Not a certificate.">
+{% endblock %}
+{% block body_attrs %} class="desk"{% endblock %}
+{% block content %}
+<div class="container section">
+  {% include "_desk_nav.html" %}
+  <p class="desk-kicker">Policy registry · RFC 8785</p>
+  <h1>Ruleset for this hash</h1>
+  <p class="audience-sub">This page is the human render. The same body is JSON at <a href="{{ json_href }}">?format=json</a>. Check that <code>policy_version_hash</code> equals the hash in the URL.</p>
+  <article class="status-card">
+    <p class="status-kicker">policy_version_hash</p>
+    <p class="proof-word match" style="font-size:1rem; word-break:break-all;">{{ rec.policy_version_hash }}</p>
+    <p class="status-guarantee">spec {{ rec.spec }} · canonical {{ rec.canonical or "RFC8785" }}{% if rec.engine %} · engine {{ rec.engine }}{% endif %}</p>
+    {% if rec.plain %}<p class="proof-plain">{{ rec.plain }}</p>{% endif %}
+  </article>
+  {% for rule in rec.rules %}
+  <article class="policy-rule">
+    <p class="policy-rule-id">{{ rule.id }}</p>
+    <p class="policy-rule-action {% if rule.action in ('NO_GO', 'BLOCK', 'DECLINE', 'HALT') %}is-halt{% elif rule.action == 'HOLD' %}is-hold{% endif %}">{{ rule.action }}</p>
+    {% if rule.when %}<p class="proof-plain">{{ rule.when }}</p>{% endif %}
+    {% if rule.plain %}<p class="proof-plain">{{ rule.plain }}</p>{% endif %}
+  </article>
+  {% endfor %}
+  {% if not rec.rules %}
+  <p class="proof-plain">No rules in this object. An empty list is not the live engine.</p>
+  {% endif %}
+</div>
+{% endblock %}
