@@ -190,6 +190,14 @@ def public_verify(
     }
     if consistency is not None:
         out["consistency"] = consistency
+        try:
+            from gate import external_witness as external_witness_mod
+        except ImportError:
+            import external_witness as external_witness_mod
+        out["external_witness"] = external_witness_mod.glance(
+            live_root=str(live_root or ""),
+            live_size=int(live_size or 0),
+        )
     sign = None
     if isinstance(canonical, dict) and canonical.get("policy_version_hash"):
         sign = {

@@ -7,5 +7,6 @@ gate/.venv/
 gate/.env
 .venv/
 venv/
+gate/data/policies/*.json
 nisaba-132-133/node_modules/
 nisaba-132-133/dist/

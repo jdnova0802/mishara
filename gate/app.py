@@ -2717,6 +2717,9 @@ def well_known_gate():
             "audit_pack": f"{advertised_url()}/v1/export/audit-pack",
             "stripe_dispute_bundle": f"{advertised_url()}/v1/export/stripe-dispute",
             "snapshot_lint": f"{advertised_url()}/.well-known/snapshot-lint.json",
+            "external_sth": f"{advertised_url()}/.well-known/external-sth.json",
+            "encrypted_backup": f"{advertised_url()}/.well-known/backup.json",
+            "policies": f"{advertised_url()}/policies/{{hash}}",
             "spend_mandate": f"{advertised_url()}/.well-known/spend-mandate.json",
             "spend_mandate_demo_bind": f"{advertised_url()}/demo/mandate/bind",
             "regulator": f"{advertised_url()}/regulator",
@@ -7881,6 +7884,16 @@ def issuing_authorization_webhook():
         auth = body.get("data", {}).get("object") if isinstance(body.get("data"), dict) else body
         if not isinstance(auth, dict):
             return _issuing_webhook_response({"error": "authorization object required"}, 400)
+        try:
+            from gate import issuing_dedup as issuing_dedup_mod
+        except ImportError:
+            import issuing_dedup as issuing_dedup_mod
+        etype = str(body.get("type") or "")
+        if etype and (
+            issuing_dedup_mod.skip_event_type(etype)
+            or etype != issuing_dedup_mod.REQUEST_TYPE
+        ):
+            return _issuing_webhook_response({"received": True, "ignored": etype}, 200)
 
         def _eval_dev(evaluate_body: dict) -> dict:
             return run_prefinality_evaluate(evaluate_body, account_id=None, demo=True)
@@ -7898,15 +7911,28 @@ def issuing_authorization_webhook():
             import snapshot_lint as snapshot_lint_mod
         if snapshot_lint_mod.evaluate().get("open"):
             return _issuing_webhook_response({"approved": False}, 200)
+        try:
+            from gate import issuing_dedup as issuing_dedup_mod
+        except ImportError:
+            import issuing_dedup as issuing_dedup_mod
+        stripe_event_id = str(body.get("id") or "") if isinstance(body, dict) else ""
+        prior = issuing_dedup_mod.find(
+            auth_id=issuing_dedup_mod.authorization_id(auth),
+            stripe_event_id=stripe_event_id,
+        )
+        if prior:
+            return _issuing_webhook_response({"approved": bool(prior.get("approved"))}, 200)
         with issuing_snapshot_mod.webhook_guard():
             out = issuing_mouth_mod.decide(auth, evaluate_fn=_eval_dev)
         try:
-            db.record_bind_event(
-                fuse_id="issuing",
-                decision="ALLOW" if out.get("approved") else "BLOCK",
+            issuing_dedup_mod.record_leaf(
+                auth=auth if isinstance(auth, dict) else {},
+                stripe_event_id=stripe_event_id,
+                approved=bool(out.get("approved")),
                 hop={
                     "rail": "issuing",
                     "authorization_id": auth.get("id") if isinstance(auth, dict) else None,
+                    "stripe_event_id": stripe_event_id or None,
                     "stripe_payload_hash": issuing_snapshot_mod.hash_stripe_payload(auth),
                     "policy_version_hash": snap.get("policy_version_hash"),
                 },
@@ -7923,7 +7949,11 @@ def issuing_authorization_webhook():
         return _issuing_webhook_response({"error": "invalid signature"}, 400)
 
     etype = event.get("type") or ""
-    if etype != "issuing_authorization.request":
+    try:
+        from gate import issuing_dedup as issuing_dedup_mod
+    except ImportError:
+        import issuing_dedup as issuing_dedup_mod
+    if issuing_dedup_mod.skip_event_type(etype) or etype != "issuing_authorization.request":
         return _issuing_webhook_response({"received": True, "ignored": etype}, 200)
 
     auth = event["data"]["object"]
@@ -7944,15 +7974,24 @@ def issuing_authorization_webhook():
         import snapshot_lint as snapshot_lint_mod
     if snapshot_lint_mod.evaluate().get("open"):
         return _issuing_webhook_response({"approved": False}, 200)
+    stripe_event_id = str(event.get("id") or "")
+    prior = issuing_dedup_mod.find(
+        auth_id=issuing_dedup_mod.authorization_id(auth),
+        stripe_event_id=stripe_event_id,
+    )
+    if prior:
+        return _issuing_webhook_response({"approved": bool(prior.get("approved"))}, 200)
     with issuing_snapshot_mod.webhook_guard():
         out = issuing_mouth_mod.decide(auth if isinstance(auth, dict) else {}, evaluate_fn=_eval)
     try:
-        db.record_bind_event(
-            fuse_id="issuing",
-            decision="ALLOW" if out.get("approved") else "BLOCK",
+        issuing_dedup_mod.record_leaf(
+            auth=auth if isinstance(auth, dict) else {},
+            stripe_event_id=stripe_event_id,
+            approved=bool(out.get("approved")),
             hop={
                 "rail": "issuing",
                 "authorization_id": auth.get("id") if isinstance(auth, dict) else None,
+                "stripe_event_id": stripe_event_id or None,
                 "stripe_payload_hash": issuing_snapshot_mod.hash_stripe_payload(auth),
                 "policy_version_hash": snap.get("policy_version_hash"),
             },
@@ -8678,6 +8717,68 @@ def well_known_snapshot_lint():
     except ImportError:
         import snapshot_lint as snapshot_lint_mod
     return jsonify(snapshot_lint_mod.evaluate())
+
+
+@app.route("/.well-known/external-sth.json")
+def well_known_external_sth():
+    try:
+        from gate import evidence_log as evidence_log_mod
+        from gate import external_witness as external_witness_mod
+    except ImportError:
+        import evidence_log as evidence_log_mod
+        import external_witness as external_witness_mod
+    rows = db.list_bind_events_chronological(limit=10000)
+    leaves = evidence_log_mod.log_from_rows(rows)
+    return jsonify(
+        external_witness_mod.glance(
+            live_root=evidence_log_mod.merkle_root(leaves),
+            live_size=len(leaves),
+        )
+    )
+
+
+@app.route("/v1/external-witness/push", methods=["POST"])
+def external_witness_push():
+    try:
+        from gate import external_witness as external_witness_mod
+    except ImportError:
+        import external_witness as external_witness_mod
+    return jsonify(external_witness_mod.push_live())
+
+
+@app.route("/.well-known/backup.json")
+def well_known_backup():
+    try:
+        from gate import encrypted_backup as encrypted_backup_mod
+    except ImportError:
+        import encrypted_backup as encrypted_backup_mod
+    return jsonify(encrypted_backup_mod.status())
+
+
+@app.route("/v1/backup/run", methods=["POST"])
+def backup_run():
+    try:
+        from gate import encrypted_backup as encrypted_backup_mod
+    except ImportError:
+        import encrypted_backup as encrypted_backup_mod
+    token = (os.getenv("GATE_BACKUP_TOKEN") or "").strip()
+    got = (request.headers.get("Authorization") or "").replace("Bearer ", "", 1).strip()
+    if token and got != token:
+        return jsonify({"error": "unauthorized"}), 401
+    return jsonify(encrypted_backup_mod.run(force=True))
+
+
+@app.route("/policies/<digest>")
+@app.route("/v1/policies/<digest>")
+def policy_by_hash(digest: str):
+    try:
+        from gate import policy_registry as policy_registry_mod
+    except ImportError:
+        import policy_registry as policy_registry_mod
+    rec = policy_registry_mod.get(digest)
+    if not rec:
+        return jsonify({"spec": policy_registry_mod.SPEC, "error": "unknown_policy"}), 404
+    return jsonify(rec)
 
 
 @app.route("/scanner")
@@ -11216,6 +11317,15 @@ def openapi_full():
                         "summary": "Drop-in Cloudflare Worker for issuing_authorization.request.",
                         "security": [],
                     }
+                },
+                "/v1/backup/run": {
+                    "post": {"summary": "Encrypted DB+Merkle snapshot to S3/R2 or GATE_BACKUP_DIR.", "security": []}
+                },
+                "/policies/{hash}": {
+                    "get": {"summary": "Read-only ruleset for policy_version_hash (RFC 8785).", "security": []}
+                },
+                "/.well-known/external-sth.json": {
+                    "get": {"summary": "Live root vs external GitHub STH. Not this host.", "security": []}
                 },
                 "/v1/campaigns": {
                     "get": {"summary": "Clusters + causal reviews. hard_binding false.", "security": []},

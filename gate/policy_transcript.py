@@ -24,8 +24,16 @@ def _iso() -> str:
 
 def policy_hash(rules: list[dict[str, Any]] | None = None) -> str:
     rows = rules if rules is not None else gate_rules_mod.load_rules()
-    blob = json.dumps(rows, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(blob.encode()).hexdigest()
+    try:
+        from gate import policy_registry as policy_registry_mod
+    except ImportError:
+        import policy_registry as policy_registry_mod
+    digest = policy_registry_mod.hash_rules(rows)
+    try:
+        policy_registry_mod.put(rows, digest)
+    except OSError:
+        pass
+    return digest
 
 
 def evaluate(*, public_inputs: dict[str, Any], rules: list[dict[str, Any]] | None = None) -> dict[str, Any]:

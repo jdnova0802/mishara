@@ -6,7 +6,6 @@ are forbidden while GATE_ISSUING_WEBHOOK_ACTIVE=1.
 from __future__ import annotations
 
 import hashlib
-import json
 import os
 from contextlib import contextmanager
 from typing import Any, Iterator
@@ -30,7 +29,11 @@ FORBIDDEN = (
 
 
 def _canonical(obj: Any) -> str:
-    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    try:
+        from gate import jcs as jcs_mod
+    except ImportError:
+        import jcs as jcs_mod
+    return jcs_mod.dumps(obj)
 
 
 def hash_stripe_payload(auth: Any) -> str:

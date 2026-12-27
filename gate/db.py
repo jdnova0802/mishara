@@ -115,6 +115,11 @@ def init_db():
             CREATE INDEX IF NOT EXISTS idx_bind_events_job ON bind_events(job_id, created_at);
             """
         )
+        try:
+            from gate import issuing_dedup as issuing_dedup_mod
+        except ImportError:
+            import issuing_dedup as issuing_dedup_mod
+        issuing_dedup_mod.ensure_schema(conn)
         ticket_cols = {row[1] for row in conn.execute("PRAGMA table_info(bind_tickets)").fetchall()}
         if "spend_fingerprint" not in ticket_cols:
             conn.execute("ALTER TABLE bind_tickets ADD COLUMN spend_fingerprint TEXT")
