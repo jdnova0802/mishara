@@ -1,13 +1,12 @@
-"""Counterfactual Spend Receipt — cryptographic proof of non-spend.
+"""Counterfactual Spend Receipt — this instrumented path recorded a halt.
 
-Not global absence. Scoped negative attestation:
+Not global absence. Not a proof that a write did not happen elsewhere.
 
-  Within observation boundary B, forbidden transition T did not execute
-  at the moment Gate evaluated the hop.
+  Within observation boundary B, Gate recorded HALT/BLOCK on this hop.
 
 Lineage (public, not invented here):
 - Haber–Stornetta linked timestamping (1991) — hash-chained commitments
-- Certificate Transparency (RFC 9162) — Merkle inclusion + consistency proofs
+- RFC 9162 Merkle inclusion + consistency (shape; one GitHub witness is not a CT monitor ecosystem)
 - Proof-of-Behavior (IETF draft) — DENIED recorded before execution
 - Counterfactual receipts / evidentiary absence (2025–2026 regulatory filings)
 - MA-Commit / monotonic accountability (2026) — permission to spend cannot be
@@ -59,13 +58,13 @@ def build_claim(
     receipt_hash: str | None,
     boundary: dict | None = None,
 ) -> dict:
-    """Type I counterfactual: proof of inaction on forbidden spend transitions."""
+    """Type I: this instrumented path recorded a halt — not that a write did not happen."""
     b = boundary or {}
     return {
         "spec": SPEC,
         "type": "INACTION",
         "types": ["INACTION", "PATH"],
-        "claim": "forbidden_spend_did_not_execute_within_boundary",
+        "claim": "instrumented_path_recorded_a_halt",
         "event_id": event_id,
         "fuse_id": fuse_id,
         "job_id": job_id,
@@ -86,7 +85,7 @@ def build_claim(
         "verify_url": verify_url,
         "receipt_hash": receipt_hash,
         "created_at": created_at,
-        "not_global": "Proves absence within Gate's boundary B, not metaphysical non-occurrence.",
+        "not_global": "Proves this instrumented path recorded a halt within Gate's boundary B, not that a write did not happen.",
         "winner": None,
         "crown_the_miss": False,
     }
@@ -122,13 +121,13 @@ def manifest(public_url: str) -> dict:
     return {
         "spec": SPEC,
         "name": "Counterfactual Spend Receipt",
-        "problem": "Logs prove what happened. Courts and carriers need proof of what did not happen.",
+        "problem": "Logs prove what happened. A halt receipt proves this instrumented path recorded a halt — not that a write did not happen off-path.",
         "solution": (
             "Pre-execution hop mints a signed receipt that forbidden bind/issue transitions "
             "were evaluated and not permitted within boundary B."
         ),
         "types": {
-            "INACTION": "forbidden spend transition did not execute (HALT/BLOCK on bind path)",
+            "INACTION": "this instrumented path recorded HALT/BLOCK (not a proof a write did not happen elsewhere)",
             "PATH": "bind-only / bind-and-issue / issue were represented in the plan and not selected",
             "CONSTRAINT": "authority/premium/line/state boundary was not crossed — bind blocked",
         },
@@ -142,7 +141,7 @@ def manifest(public_url: str) -> dict:
         "inclusion_proof": f"{public_url}/.well-known/receipt/{{event_id}}/proof.json",
         "lineage": [
             "Haber–Stornetta linked timestamping (1991)",
-            "RFC 9162 Certificate Transparency Merkle proofs",
+            "RFC 9162 Merkle proofs (shape only — one GitHub witness, not a CT monitor ecosystem)",
             "IETF draft Proof-of-Behavior (pre-execution DENIED)",
             "Counterfactual receipts / proving what didn't happen (2025–2026)",
             "MA-Commit monotonic accountability for irreversible execution (2026)",

@@ -22,15 +22,26 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
             authorization_id TEXT,
             kind TEXT NOT NULL,
             amount REAL NOT NULL,
+            currency TEXT,
             created_at TEXT NOT NULL
         );
         CREATE INDEX IF NOT EXISTS idx_issuing_settle_auth
             ON issuing_settlements(authorization_id);
         """
     )
+    cols = {str(r[1]) for r in conn.execute("PRAGMA table_info(issuing_settlements)").fetchall()}
+    if "currency" not in cols:
+        conn.execute("ALTER TABLE issuing_settlements ADD COLUMN currency TEXT")
 
 
 def _amount(obj: dict[str, Any]) -> float:
+    """Billing-currency amount. Never merchant_amount."""
+    try:
+        from gate import issuing_fx as issuing_fx_mod
+    except ImportError:
+        issuing_fx_mod = None
+    if issuing_fx_mod is not None:
+        return abs(issuing_fx_mod.billing_cents(obj)) / 100.0
     cents = obj.get("amount")
     try:
         n = int(cents)
@@ -39,12 +50,23 @@ def _amount(obj: dict[str, Any]) -> float:
     return abs(n) / 100.0
 
 
+def _currency(obj: dict[str, Any]) -> str:
+    try:
+        from gate import issuing_fx as issuing_fx_mod
+    except ImportError:
+        issuing_fx_mod = None
+    if issuing_fx_mod is not None:
+        return issuing_fx_mod.billing_currency(obj)
+    return str(obj.get("currency") or "USD").strip().upper() or "USD"
+
+
 def apply_event(*, etype: str, obj: dict[str, Any], event_id: str = "") -> dict[str, Any]:
     body = obj if isinstance(obj, dict) else {}
     etype = (etype or "").strip()
     kind = None
     auth_id = ""
     amount = _amount(body)
+    currency = _currency(body)
     if etype == UPDATED:
         auth_id = str(body.get("id") or "").strip()
         status = str(body.get("status") or "").lower()
@@ -80,9 +102,9 @@ def apply_event(*, etype: str, obj: dict[str, Any], event_id: str = "") -> dict[
         ensure_schema(conn)
         conn.execute(
             """INSERT OR REPLACE INTO issuing_settlements
-               (id, authorization_id, kind, amount, created_at)
-               VALUES (?, ?, ?, ?, ?)""",
-            (row_id, auth_id or None, kind, amount, db_mod.utc_now()),
+               (id, authorization_id, kind, amount, currency, created_at)
+               VALUES (?, ?, ?, ?, ?, ?)""",
+            (row_id, auth_id or None, kind, amount, currency, db_mod.utc_now()),
         )
     return {
         "spec": SPEC,
@@ -91,6 +113,7 @@ def apply_event(*, etype: str, obj: dict[str, Any], event_id: str = "") -> dict[
         "authorization_id": auth_id or None,
         "kind": kind,
         "amount": amount,
+        "currency": currency,
     }
 
 

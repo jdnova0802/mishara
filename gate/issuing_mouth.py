@@ -206,7 +206,6 @@ def authorization_to_evaluate_body(auth: dict) -> dict[str, Any]:
     merchant = auth.get("merchant_data") if isinstance(auth.get("merchant_data"), dict) else {}
     card = auth.get("card") if isinstance(auth.get("card"), dict) else {}
     meta = card.get("metadata") if isinstance(card.get("metadata"), dict) else {}
-    pending = auth.get("pending_request") if isinstance(auth.get("pending_request"), dict) else {}
 
     merchant_name = (merchant.get("name") or "").strip()
     network_id = (merchant.get("network_id") or merchant.get("category_code") or "").strip()
@@ -240,14 +239,21 @@ def authorization_to_evaluate_body(auth: dict) -> dict[str, Any]:
     if allowed_cats:
         mandate["allowed_categories"] = allowed_cats
 
-    currency = (pending.get("currency") or auth.get("currency") or "usd").strip().upper()
-    if currency == "USD":
-        currency = "USD"
+    try:
+        from gate import issuing_fx as issuing_fx_mod
+    except ImportError:
+        import issuing_fx as issuing_fx_mod
+
+    fx = issuing_fx_mod.cap_view(auth)
+    currency = fx["currency"]
+    amount = fx["amount"]
+    if fx.get("signal"):
+        mandate["fx_signal"] = fx["signal"]
 
     return {
         "rail": RAIL,
         "transfer": {
-            "amount": _cents_to_amount(authorization_amount_cents(auth)),
+            "amount": amount,
             "currency": currency or "USD",
             "counterparty": counterparty,
             "merchant_category": (merchant.get("category") or merchant.get("category_code") or ""),
@@ -262,6 +268,14 @@ def authorization_to_evaluate_body(auth: dict) -> dict[str, Any]:
             "network_risk_score": auth.get("network_risk_score"),
             "workflow_lock": WORKFLOW_SPEC,
             "platform_allowed_categories": platform_allowed_categories(auth),
+            "fx": {
+                "spec": fx["spec"],
+                "fx_buffered": fx["fx_buffered"],
+                "merchant_amount": fx["merchant_amount"],
+                "merchant_currency": fx["merchant_currency"],
+                "hold_cents": fx["hold_cents"],
+                "signal": fx.get("signal"),
+            },
         },
         "ttl_seconds": 120,
     }

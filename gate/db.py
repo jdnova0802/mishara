@@ -1111,31 +1111,30 @@ def approved_amount_in_window(
     rail: str,
     since: str,
     exclude_authorization_id: str | None = None,
+    currency: str | None = None,
 ) -> float:
     """Sum of GO decision amounts for an agent on a rail since `since` (ISO ts).
 
     Used for the rolling Issuing/OCT daily cap. Excludes the current authorization
-    so a Stripe retry recomputes the same window total."""
+    so a Stripe retry recomputes the same window total. Same-currency only —
+    merchant_amount in another book is not in this sum."""
     aid = (agent_id or "").strip()
     if not aid:
         return 0.0
+    ccy = (currency or "").strip().upper()
     with db() as conn:
         _ensure_prefinality_table(conn)
+        sql = """SELECT authorization_id, amount, currency FROM prefinality_evaluations
+                   WHERE agent_id = ? AND rail = ? AND decision = 'GO'
+                     AND amount IS NOT NULL AND created_at >= ?"""
+        args: list = [aid, rail, since]
         if exclude_authorization_id:
-            rows = conn.execute(
-                """SELECT authorization_id, amount FROM prefinality_evaluations
-                   WHERE agent_id = ? AND rail = ? AND decision = 'GO'
-                     AND amount IS NOT NULL AND created_at >= ?
-                     AND (authorization_id IS NULL OR authorization_id != ?)""",
-                (aid, rail, since, exclude_authorization_id),
-            ).fetchall()
-        else:
-            rows = conn.execute(
-                """SELECT authorization_id, amount FROM prefinality_evaluations
-                   WHERE agent_id = ? AND rail = ? AND decision = 'GO'
-                     AND amount IS NOT NULL AND created_at >= ?""",
-                (aid, rail, since),
-            ).fetchall()
+            sql += " AND (authorization_id IS NULL OR authorization_id != ?)"
+            args.append(exclude_authorization_id)
+        if ccy:
+            sql += " AND UPPER(COALESCE(currency, 'USD')) = ?"
+            args.append(ccy)
+        rows = conn.execute(sql, args).fetchall()
     total = 0.0
     try:
         from gate import issuing_settle as issuing_settle_mod

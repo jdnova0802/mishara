@@ -107,10 +107,13 @@ def status() -> dict[str, Any]:
         "last_ok_at": st.get("last_ok_at"),
         "last_locator": st.get("last_locator"),
         "plain": (
-            "Encrypted daily copy of bind_events + Merkle head. "
-            "Unanchored hosts have no other copy."
+            "Encrypted daily copy of bind_events + Merkle head to GATE_BACKUP_DIR or S3/R2 "
+            "(GATE_BACKUP_BUCKET + GATE_BACKUP_ENDPOINT). Unanchored hosts have no other copy."
             if configured()
-            else "Backup key and destination unset. Local-only history can die with this volume."
+            else (
+                "Backup key and S3/R2 destination unset (GATE_BACKUP_KEY + "
+                "GATE_BACKUP_BUCKET/GATE_BACKUP_DIR). Local-only history can die with this volume."
+            )
         ),
     }
 
