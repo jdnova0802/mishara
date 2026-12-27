@@ -79,7 +79,7 @@ def snapshot(*, public_url: str, tree_head: dict[str, Any] | None) -> dict[str, 
             "Process identity only. Git SHA should match GitHub. "
             "Fingerprint is the published receipt key, not a key named in the receipt. "
             "Merkle root is the live evidence head. "
-            "root_anchor.github_raw is the last committed snapshot — fetch it from GitHub. "
+            "root_anchor.github_raw is an append-only GitHub log of Merkle heads — fetch it from GitHub. "
             "This JSON does not rotate item 142. "
             "Third-party production weld is not claimed."
         ),

@@ -1,8 +1,12 @@
 {
-  "spec": "gate-merkle-root-anchor-v1",
-  "root_hash": "8fa9dc80ca24ccd61bc7715c7d20ff000644fb07179db9eb28a7af55052512cf",
-  "tree_size": 0,
-  "as_of": "2026-12-27T12:30:00+00:00",
-  "preimage": "sha256(ascii gate-evidence-empty)",
-  "plain": "Committed snapshot of the evidence Merkle root. Fetch this file from GitHub. Do not treat a copy served by Gate as independent time. Not a Base transaction. Not an HSM. Does not rotate item 142."
+  "spec": "gate-merkle-root-log-v1",
+  "plain": "Append-only log of evidence Merkle heads. Fetch from GitHub. Never delete a head. A later root must be a consistent append of an earlier one. Not a Base transaction. Not an HSM. Does not rotate item 142.",
+  "heads": [
+    {
+      "tree_size": 0,
+      "root_hash": "8fa9dc80ca24ccd61bc7715c7d20ff000644fb07179db9eb28a7af55052512cf",
+      "as_of": "2026-12-27T12:30:00+00:00",
+      "preimage": "sha256(ascii gate-evidence-empty)"
+    }
+  ]
 }
