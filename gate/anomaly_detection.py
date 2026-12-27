@@ -11,6 +11,11 @@ from datetime import datetime, timezone
 from typing import Any
 
 try:
+    from gate import issuing_snapshot as issuing_snapshot_mod
+except ImportError:
+    import issuing_snapshot as issuing_snapshot_mod
+
+try:
     from gate.link_graph import ReceiptRecord
 except ImportError:
     from link_graph import ReceiptRecord
@@ -47,6 +52,7 @@ def compute_baseline(
     period_start: str = "",
     period_end: str = "",
 ) -> dict[str, Any] | None:
+    issuing_snapshot_mod.refuse_if_webhook("anomaly_detection")
     if metric not in METRICS:
         raise ValueError("unknown_metric")
     windowed = [
@@ -76,6 +82,7 @@ def compute_baseline(
 
 
 def flag_anomalies(records: list[ReceiptRecord], baseline: dict[str, Any]) -> list[dict[str, Any]]:
+    issuing_snapshot_mod.refuse_if_webhook("anomaly_detection")
     if int(baseline.get("sample_size") or 0) < MIN_SAMPLE_SIZE:
         return []
     if float(baseline.get("stddev") or 0) == 0:

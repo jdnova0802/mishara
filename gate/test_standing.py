@@ -21,6 +21,7 @@ import standing  # noqa: E402
 
 
 def _issued_row(event_id: str, prev: str | None = None, **hop):
+    body = {"reason": "premium_exceeds_authority", **hop}
     issued = receipt.issue_receipt(
         event_id=event_id,
         fuse_id="fuse_x",
@@ -29,7 +30,7 @@ def _issued_row(event_id: str, prev: str | None = None, **hop):
         acted=False,
         verify_url="https://example/verify",
         created_at="2026-11-10T16:00:00+00:00",
-        hop={"reason": "premium_exceeds_authority", **hop},
+        hop=body,
         prev_receipt_hash=prev,
     )
     return {
@@ -40,7 +41,7 @@ def _issued_row(event_id: str, prev: str | None = None, **hop):
         "acted": False,
         "verify_url": "https://example/verify",
         "created_at": "2026-11-10T16:00:00+00:00",
-        "hop": {"reason": "premium_exceeds_authority", **hop},
+        "hop": body,
         "prev_receipt_hash": prev,
         "receipt_hash": issued["receipt_hash"],
         "receipt_signature": issued["receipt_signature"],

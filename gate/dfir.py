@@ -190,4 +190,21 @@ def public_verify(
     }
     if consistency is not None:
         out["consistency"] = consistency
+    sign = None
+    if isinstance(canonical, dict) and canonical.get("policy_version_hash"):
+        sign = {
+            "stripe_payload_hash": canonical.get("stripe_payload_hash"),
+            "policy_version_hash": canonical.get("policy_version_hash"),
+            "merkle_root": canonical.get("merkle_root"),
+        }
+    elif isinstance(payload.get("canonical_receipt"), dict):
+        cr = payload["canonical_receipt"]
+        if cr.get("policy_version_hash"):
+            sign = {
+                "stripe_payload_hash": cr.get("stripe_payload_hash"),
+                "policy_version_hash": cr.get("policy_version_hash"),
+                "merkle_root": cr.get("merkle_root"),
+            }
+    if sign:
+        out["decision_sign"] = sign
     return out

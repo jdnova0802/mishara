@@ -97,6 +97,40 @@ def ensure_schema() -> None:
         )
 
 
+def local_only() -> bool:
+    mode = (os.getenv("GATE_SEAL_ANCHOR_MODE") or "off").strip().lower()
+    return mode in ("", "off", "0", "false")
+
+
+def root_changed_at() -> str | None:
+    try:
+        from gate import db as db_mod
+        from gate import root_anchor as root_anchor_mod
+    except ImportError:
+        import db as db_mod
+        import root_anchor as root_anchor_mod
+    try:
+        rows = db_mod.list_bind_events(None, limit=1)
+        if rows and rows[0].get("created_at"):
+            return str(rows[0]["created_at"])
+    except Exception:
+        pass
+    last = root_anchor_mod.latest()
+    return str(last.get("as_of") or "") or None
+
+
+def unanchored_banner() -> dict[str, Any] | None:
+    if not local_only():
+        return None
+    changed = root_changed_at()
+    return {
+        "word": "Unanchored — Local-Only Mode",
+        "seal_anchor": "off",
+        "root_changed_at": changed,
+        "plain": "Seal-anchor spend is off. This host has not published the root to Base or OpenTimestamps.",
+    }
+
+
 def canonical_statement(*, tree_size: int, root_hash: str, prev_tree_size: int, prev_root_hash: str) -> tuple[str, str]:
     body = {
         "prev_root_hash": prev_root_hash,

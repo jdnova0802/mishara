@@ -9,6 +9,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Iterable
 
+try:
+    from gate import issuing_snapshot as issuing_snapshot_mod
+except ImportError:
+    import issuing_snapshot as issuing_snapshot_mod
+
 SPEC = "gate-link-graph-v1"
 ENTITY_TYPES = ("actor", "org", "receipt_id")
 EDGE_TYPES = ("ingredient", "co_signer", "shared_cohort", "shared_counterparty")
@@ -77,6 +82,7 @@ def _properties(hop: dict[str, Any]) -> dict[str, str]:
 
 
 def records_from_bind_events(rows: Iterable[dict[str, Any]]) -> list[ReceiptRecord]:
+    issuing_snapshot_mod.refuse_if_webhook("link_graph")
     out: list[ReceiptRecord] = []
     for row in rows:
         rid = (row.get("receipt_hash") or row.get("id") or "").strip()
