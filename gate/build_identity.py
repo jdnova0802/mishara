@@ -64,6 +64,7 @@ def snapshot(*, public_url: str, tree_head: dict[str, Any] | None) -> dict[str, 
         "as_of": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "receipt_key_fingerprint": receipt_mod.receipt_public_key_fingerprint(),
         "jwks": f"{base}/.well-known/prefinality-jwks.json",
+        "receipt_keys": f"{base}/.well-known/receipt-keys.json",
         "evidence_head": f"{base}/.well-known/evidence-head.json",
         "verify": f"{base}/verify",
         "merkle_root": head.get("root_hash"),
@@ -80,6 +81,7 @@ def snapshot(*, public_url: str, tree_head: dict[str, Any] | None) -> dict[str, 
             "Fingerprint is the published receipt key, not a key named in the receipt. "
             "Merkle root is the live evidence head. "
             "root_anchor.github_raw is an append-only GitHub log of Merkle heads — fetch it from GitHub. "
+            "receipt_keys is the rotation/revocation log for GATE_RECEIPT_PRIVATE_KEY. "
             "This JSON does not rotate item 142. "
             "Third-party production weld is not claimed."
         ),

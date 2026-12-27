@@ -1,0 +1,7 @@
+{
+  "spec": "gate-receipt-key-log-v1",
+  "schedule": "quarterly",
+  "schedule_days": 90,
+  "plain": "Rotation and revocation of GATE_RECEIPT_PRIVATE_KEY. Old receipts verify under a retired key. A revoked key is UNTRUSTED on /verify after the declared tree size. Not multi-party custody. Does not rotate item 142. Not an HSM.",
+  "keys": []
+}

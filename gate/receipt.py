@@ -156,11 +156,15 @@ def sign_receipt_hash(receipt_hash_hex: str) -> str | None:
     return _b64encode_raw(sig)
 
 
-def verify_receipt_signature(*, receipt_hash: str, signature_b64: str | None) -> bool:
-    """True when Ed25519 signature over receipt_hash verifies with published key."""
-    if not receipt_hash or not signature_b64:
+def verify_receipt_signature_with_public(
+    *,
+    receipt_hash: str,
+    signature_b64: str | None,
+    public_key_b64: str | None,
+) -> bool:
+    if not receipt_hash or not signature_b64 or not public_key_b64:
         return False
-    pub_b = _ed25519_public_key_bytes()
+    pub_b = _b64decode_raw(public_key_b64)
     sig_b = _b64decode_raw(signature_b64)
     if not pub_b or not sig_b:
         return False
@@ -173,6 +177,32 @@ def verify_receipt_signature(*, receipt_hash: str, signature_b64: str | None) ->
         return True
     except Exception:
         return False
+
+
+def verify_receipt_signature(*, receipt_hash: str, signature_b64: str | None) -> bool:
+    """True when Ed25519 signature over receipt_hash verifies with published key."""
+    if not receipt_hash or not signature_b64:
+        return False
+    pub = public_key_b64()
+    if pub and verify_receipt_signature_with_public(
+        receipt_hash=receipt_hash, signature_b64=signature_b64, public_key_b64=pub
+    ):
+        return True
+    try:
+        from gate import key_rotation as key_rotation_mod
+    except ImportError:
+        try:
+            import key_rotation as key_rotation_mod
+        except ImportError:
+            return False
+    for extra in key_rotation_mod.verifier_public_keys():
+        if extra == pub:
+            continue
+        if verify_receipt_signature_with_public(
+            receipt_hash=receipt_hash, signature_b64=signature_b64, public_key_b64=extra
+        ):
+            return True
+    return False
 
 
 def public_key_b64() -> str | None:

@@ -778,6 +778,7 @@ PUBLIC_WELLKNOWN = frozenset(
         "/.well-known/seal-anchor.json",
         "/.well-known/evidence-head.json",
         "/.well-known/build.json",
+        "/.well-known/receipt-keys.json",
         "/.well-known/evidence-witness.json",
         "/.well-known/record.json",
         "/.well-known/incidents.json",
@@ -2548,6 +2549,7 @@ def well_known_gate():
             "verify_engine": "https://velaru.xyz/verify",
             "verify": f"{advertised_url()}/verify",
             "build": f"{advertised_url()}/.well-known/build.json",
+            "receipt_keys": f"{advertised_url()}/.well-known/receipt-keys.json",
             "demo_hop": f"{advertised_url()}/demo/hop",
             "demo_act": f"{advertised_url()}/demo/act",
             "demo_pas": f"{advertised_url()}/demo/pas/bind-check",
@@ -4883,7 +4885,8 @@ def public_verify_api():
         from gate import dfir as dfir_mod
     except ImportError:
         import dfir as dfir_mod
-    return jsonify(dfir_mod.public_verify(row, public_url=advertised_url()))
+    rows = db.with_clearance_stamps(db.list_bind_events_chronological())
+    return jsonify(dfir_mod.public_verify(row, public_url=advertised_url(), rows=rows))
 
 
 @app.route("/.well-known/particular.json")
@@ -5126,7 +5129,27 @@ def well_known_build():
     rows = db.with_clearance_stamps(db.list_bind_events_chronological())
     leaves = evidence_log_mod.log_from_rows(rows)
     head = evidence_log_mod.signed_tree_head(leaves)
-    return jsonify(build_identity_mod.snapshot(public_url=advertised_url(), tree_head=head))
+    try:
+        from gate import root_anchor as root_anchor_mod
+    except ImportError:
+        import root_anchor as root_anchor_mod
+    snap = build_identity_mod.snapshot(public_url=advertised_url(), tree_head=head)
+    snap["consistency"] = root_anchor_mod.consistency_glance(
+        live_root=head.get("root_hash"),
+        live_size=head.get("tree_size"),
+        leaves=leaves,
+        public_url=advertised_url(),
+    )
+    return jsonify(snap)
+
+
+@app.route("/.well-known/receipt-keys.json")
+def well_known_receipt_keys():
+    try:
+        from gate import key_rotation as key_rotation_mod
+    except ImportError:
+        import key_rotation as key_rotation_mod
+    return jsonify(key_rotation_mod.catalog(public_url=advertised_url()))
 
 
 @app.route("/.well-known/seal.json")

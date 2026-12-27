@@ -81,6 +81,8 @@ class DfirVerifyTests(unittest.TestCase):
         self.assertTrue(out["hash_matches"])
         self.assertTrue(out["receipt_does_not_name_the_key"])
         self.assertEqual(out["key_source"], "gate_published_env")
+        self.assertIn("key_status", out)
+        self.assertFalse(out["untrusted"])
 
 
 class DfirVerifyFlaskTests(unittest.TestCase):
