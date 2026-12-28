@@ -2,7 +2,7 @@
 
 **Do not send from this repo.** Paste is for Zoho. Search Sent for the domain before To:.
 
-Verified 2026-12-27 ET. Monday 28 Dec is **Zyter 11:00 AM ET + Virtix 12:15 PM ET only**. These four are the next wave (Tue/Wed), not a third Monday send.
+Verified 2026-12-27 ET; contact re-check 2026-12-27 night. Monday 28 Dec is **Zyter 11:00 AM ET + Virtix 12:15 PM ET only**. Tuesday UR: **CorVel only**. Genex/Enlyte is held.
 
 Contacts below are on the target’s own site or own UR plan / FDIC order. Pattern-guessed names (Amber Deramus, Paula Flowers, Christina Hall, steve.chariyasatit@) are **not** To: lines.
 
@@ -14,7 +14,7 @@ No sign-off block. No bump fill.
 
 | Vertical | Highest-conversion To: | Ready? |
 |---|---|---|
-| CA WC UR + Cigna PxDx hook | Enlyte/Genex `urclientservices@genexservices.com`; CorVel `urorange@corvel.com` | **Yes — next wave, not Monday AM** |
+| CA WC UR + Cigna PxDx hook | **CorVel only:** `audrey_klotz@corvel.com` (DWC plan-approval letter in CorVel’s own April 2026 UR plan). `urorange@corvel.com` is also on that plan (Southern CA intake) — use Klotz for Bind Room. **Genex/Enlyte: HOLD.** June 18 2026 CA UR plan (enlyte.com/media/68851) has phone/fax, no email. `urclientservices@` is a Jan 12 2026 marketing alert, not the DWC plan. `urcompliance@` is on the Kentucky vendor list, not in the CA plan PDF. | **CorVel yes. Genex no until a CA-plan or Enlyte-owned CA correspondence page is the To:** |
 | Bank AML alert lookback | Covington `info@covcobank.com`; Regent `support@regent.bank` (address David Wright, CRO, named on their leadership page) | **Yes — next wave** |
 | CA SB 947 “No Robo Bosses” | — | **No.** Law is real (signed 30 Sep 2026, operative 1 Jul 2027). Meta *Doe 1–26 v. Meta*, 3:26-cv-07122 (N.D. Cal.) is individual arbitration + TRO, not a class. No comparable employer mailbox on that employer’s own site this pass. Do not mail Meta. Do not use 2019 Instacart WARN or CalBar scrape. |
 | AVM / HELOC | — | **No.** 89 FR 64538 effective 1 Oct 2025 is QC systems, not a named human-review-before-adverse-decision duty. No enforcement action. No mid-size IMB CRO email on their own site this pass. |
@@ -25,55 +25,39 @@ Sedgwick `Monica.Rice@sedgwick.com` appears on the **Kentucky** DWC UR/MBA vendo
 
 ---
 
-## 1 — Enlyte / Genex (CA UR + PxDx)
+## 1 — Enlyte / Genex — HOLD (do not send Tuesday)
 
-To: `urclientservices@genexservices.com`  
-Source of To:: https://www.enlyte.com/insights/news-release/utilization-management/california-utilization-review-regulation-updates-effective-2026 (live; “contact our Utilization Review Client Services team at urclientservices@genexservices.com”). Same desk is on https://www.enlyte.com/contact as `urreferrals@genexservices.com` — use **Client Services**, not referrals intake.
+June 18 2026 California UR plan, downloaded from https://www.enlyte.com/media/68851 (pdftotext, no `@` in the file):
 
-Subject: Bind Room — physician-only CA UR after Cigna PxDx
+- Medical Director: Stacy Ostler, M.D., CA license A 68685
+- Address: P.O. Box 4379, Westlake Village, CA 91359
+- Phone: 800.844.4235 Option 2 (director); UR intake 800-407-0704; fax 855-287-4028
+- **No email address anywhere in the plan**
 
-Body:
-```
-For California utilization-review operations at Enlyte / Genex
+`urclientservices@genexservices.com` is only on Enlyte’s **12 Jan 2026 marketing alert**, not on the DWC-filed plan. That is a client-services box, not the DWC-facing contact.
 
-Your 12 Jan 2026 alert already names the 1 Apr 2026 DWC rewrite: 8 CCR §§ 9792.6–9792.12, non-physician reviewers may not modify or deny, and you point providers to urclientservices@genexservices.com. 8 CCR § 9792.12(b)(1)(A) is $25,000 per violation when anyone other than a physician reviewer modifies or denies medical necessity. Labor Code § 4610 is the statute. DWC filed those regs 30 Dec 2025.
+`urcompliance@genexservices.com` / `URCompliance@genexservices.com` appears on the **Kentucky** DWC UR/MBA vendor list (Bobbie Doyle), not in media/68851. If you already have it on Enlyte’s own California UR correspondence, that is a better To: than client-services — this pass did not find that CA page. Did not call 800-407-0704 from this environment.
 
-The reconstruct problem is not unique to Medicare WISeR. In Kisting-Leung v. Cigna, No. 2:23-cv-01477 (E.D. Cal.), the court on 31 Mar 2025 let a fiduciary-duty claim proceed on the allegation that PxDx matched codes and medical directors batch-signed denials without opening the record (780 F. Supp. 3d 985). Class-certification briefing is live: plaintiffs moved 30 Oct 2026; Cigna’s opposition is due 1 Feb 2027. Genex is URO 005 on the DWC plan list dated 29 Jul 2026.
-
-A $25,000 line item is not a reconstructable file for the next CA modify/deny. Bind Room is $1,750: name the next California UR denial treated as live before the physician corroboration, the reviewer identity, and the 9792.9.5 decision clock. Invoice on BIND. Not a free memo.
-
-Reply BIND, forward once if this should not sit with you, or ignore.
-https://gate.velaru.xyz/bind-room
-
-This is the only note. No bump.
-```
-
-Cites (counsel, 5 minutes):
-- Enlyte own CA UR alert, **12 Jan 2026**: 1 Apr 2026 effective; non-physician may not modify/deny; `urclientservices@genexservices.com`. https://www.enlyte.com/insights/news-release/utilization-management/california-utilization-review-regulation-updates-effective-2026
-- DWC rulemaking index: filed **30 Dec 2025**, effective **1 Apr 2026**. https://www.dir.ca.gov/dwc/DWCPropRegs/2024/Utilization-Review/Index.htm
-- 8 CCR § 9792.12(b)(1)(A): $25,000, physician-only modify/deny. https://www.law.cornell.edu/regulations/california/8-CCR-9792.12
-- Kisting-Leung, **31 Mar 2025**, 780 F. Supp. 3d 985 (MTD granted in part, denied in part; fiduciary claim proceeds). https://www.courtlistener.com/opinion/11240600/suzanne-kisting-leung-v-cigna-corporation/
-- Class cert motion, **30 Oct 2026**, ECF 108. Opposition due **1 Feb 2027** (minute order 4 Dec 2026).
-- DWC UR plan list, **29 Jul 2026**, URO 005 Genex Services, LLC. https://dir.ca.gov/dwc/urplans.pdf
-
-Do not say the class is certified. Do not say Cigna lost on the merits. Do not mail Cigna.
+Do not send to a guessed Genex inbox. Body stays parked until To: is a CA-plan or Enlyte-owned CA correspondence address.
 
 ---
 
-## 2 — CorVel (CA UR + PxDx)
+## 2 — CorVel (CA UR + PxDx) — Tuesday send
 
-To: `urorange@corvel.com`  
-Source of To:: CorVel Healthcare UR Plan (April 2026), hosted on CorVel’s site, Southern California UR email `urorange@corvel.com` / Northern `sacramento_ur@corvel.com`. Use **Southern** (Irvine plan address on the DWC list). Plan linked from https://www.corvel.com/utilization-review-accreditation-commission/ and PDF https://wp.corvel.corvel-marketing.com/app/uploads/2026/05/CorVel-Healthcare-UR-Plan-5-7-26.pdf
+To: `audrey_klotz@corvel.com`  
+Source of To:: same PDF as the filed plan — DWC Medical Unit letter **7 May 2026**, “Via electronic e mail, sent on 5/7/2026 to: audrey_klotz@corvel.com”, Audrey Klotz, UR Review Manager So Cal, URO 028. https://wp.corvel.corvel-marketing.com/app/uploads/2026/05/CorVel-Healthcare-UR-Plan-5-7-26.pdf
+
+Also in that PDF (operational, not the To: for Bind Room): Southern CA `urorange@corvel.com` / `URORANGE@CORVEL.COM` on the sample cover sheet; Northern `sacramento_ur@corvel.com`. Those are intake. Bind Room goes to the DWC-facing manager.
 
 Subject: Bind Room — $25,000 CA UR modify/deny without a physician file
 
 Body:
 ```
-For California utilization-review operations at CorVel
+For Audrey Klotz, UR Review Manager, Southern California, CorVel URO 028
 
-Your own April 2026 California UR plan still names urorange@corvel.com as the Southern California utilization-review mailbox and says only physician reviewers issue modify/deny. DWC’s 1 Apr 2026 rewrite made that a $25,000 per-violation line: 8 CCR § 9792.12(b)(1)(A), Labor Code § 4610. Your California compliance page already treats 1 Apr 2026 as “strict, transaction-level UR compliance.” CorVel is URO 028 on the DWC plan list dated 29 Jul 2026.
+DWC wrote you on 7 May 2026 at audrey_klotz@corvel.com to approve CorVel’s California utilization-review plan. That plan still says only a physician reviewer issues a modify/deny. The 1 Apr 2026 rewrite made a non-physician modify/deny a $25,000 line: 8 CCR § 9792.12(b)(1)(A), Labor Code § 4610. Your California compliance page already calls 1 Apr 2026 “strict, transaction-level UR compliance.”
 
-The same reconstruct hole is in federal court on the health-plan side. Kisting-Leung v. Cigna, No. 2:23-cv-01477 (E.D. Cal.): 31 Mar 2025 order lets a fiduciary-duty claim proceed on batch-signed PxDx denials; class-certification motion filed 30 Oct 2026, opposition due 1 Feb 2027. That is not CorVel’s case. It is the file a California UR modify/deny now has to survive.
+The reconstruct hole is the same shape as Kisting-Leung v. Cigna, No. 2:23-cv-01477 (E.D. Cal.): 31 Mar 2025 order lets a fiduciary-duty claim proceed on batch-signed PxDx denials; class-certification motion filed 30 Oct 2026, opposition due 1 Feb 2027. That is not CorVel’s case. It is the file a California UR modify/deny now has to survive.
 
 Bind Room is $1,750: name the next California UR denial treated as live before the physician corroboration and the 9792.9.5 written decision. Invoice on BIND. Not a free memo.
 
@@ -83,10 +67,16 @@ https://gate.velaru.xyz/bind-room
 This is the only note. No bump.
 ```
 
-Cites: same DWC / Kisting cites as Enlyte, plus:
-- CorVel CA UR plan, April 2026, `urorange@corvel.com`. https://wp.corvel.corvel-marketing.com/app/uploads/2026/05/CorVel-Healthcare-UR-Plan-5-7-26.pdf
+Cites:
+- CorVel CA UR plan PDF, April 2026 / DWC letter 7 May 2026 to `audrey_klotz@corvel.com`; `urorange@corvel.com` on the same file. https://wp.corvel.corvel-marketing.com/app/uploads/2026/05/CorVel-Healthcare-UR-Plan-5-7-26.pdf
 - CorVel CA compliance page, 1 Apr 2026 UR rewrite. https://www.corvel.com/regulatory-compliance/california/
-- DWC UR plan list: URO 028 CorVel; contact Audrey Klotz (name only — not used as To:). https://dir.ca.gov/dwc/urplans.pdf
+- 8 CCR § 9792.12(b)(1)(A). https://www.law.cornell.edu/regulations/california/8-CCR-9792.12
+- DWC rulemaking: filed 30 Dec 2025, effective 1 Apr 2026. https://www.dir.ca.gov/dwc/DWCPropRegs/2024/Utilization-Review/Index.htm
+- Kisting-Leung, 31 Mar 2025, 780 F. Supp. 3d 985. https://www.courtlistener.com/opinion/11240600/suzanne-kisting-leung-v-cigna-corporation/
+- Class cert motion 30 Oct 2026; opposition due 1 Feb 2027 (minute order 4 Dec 2026).
+- DWC UR plan list: URO 028, Audrey Klotz. https://dir.ca.gov/dwc/urplans.pdf
+
+Do not say the class is certified. Do not mail Cigna.
 
 ---
 
