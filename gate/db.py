@@ -113,6 +113,12 @@ def init_db():
             );
             CREATE INDEX IF NOT EXISTS idx_bind_tickets_job ON bind_tickets(job_id);
             CREATE INDEX IF NOT EXISTS idx_bind_events_job ON bind_events(job_id, created_at);
+            CREATE TABLE IF NOT EXISTS officer_attests (
+                receipt_hash TEXT PRIMARY KEY,
+                officer_key_fingerprint TEXT NOT NULL,
+                body_json TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
             """
         )
         try:
@@ -2099,6 +2105,46 @@ def list_spend_mandates(*, agent_id: str | None = None, card_id: str | None = No
             args,
         ).fetchall()
     return [r for r in (_spend_mandate_row(row) for row in rows) if r]
+
+
+def put_officer_attest(row: dict) -> None:
+    import json
+
+    receipt_hash = (row.get("receipt_hash") or "").strip().lower()
+    fp = row.get("officer_key_fingerprint") or ""
+    created = row.get("created_at") or utc_now()
+    with db() as conn:
+        conn.execute(
+            """
+            INSERT INTO officer_attests (receipt_hash, officer_key_fingerprint, body_json, created_at)
+            VALUES (?, ?, ?, ?)
+            ON CONFLICT(receipt_hash) DO UPDATE SET
+                officer_key_fingerprint = excluded.officer_key_fingerprint,
+                body_json = excluded.body_json,
+                created_at = excluded.created_at
+            """,
+            (receipt_hash, fp, json.dumps(row, separators=(",", ":")), created),
+        )
+
+
+def get_officer_attest(receipt_hash: str) -> dict | None:
+    import json
+
+    key = (receipt_hash or "").strip().lower()
+    if not key:
+        return None
+    with db() as conn:
+        row = conn.execute(
+            "SELECT body_json FROM officer_attests WHERE receipt_hash = ?",
+            (key,),
+        ).fetchone()
+    if not row:
+        return None
+    try:
+        body = json.loads(row["body_json"])
+    except (TypeError, json.JSONDecodeError):
+        return None
+    return body if isinstance(body, dict) else None
 
 
 def latch_spend_mandate_card(mandate_id: str, card_id: str) -> dict | None:

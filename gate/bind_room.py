@@ -56,6 +56,7 @@ def officer_pack(public_url: str, contact_email: str) -> dict:
             "contact": contact_email,
             "demo": f"POST {public_url}/demo/pas/bind-check",
             "weld": f"POST {public_url}/v1/pas/policycenter/pre-bind",
+            "officer_attest": f"{public_url}/.well-known/officer-attest.json",
         },
         "refuse": [
             "Do not lead with FRE 707 to a CUO.",
