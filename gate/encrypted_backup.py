@@ -99,6 +99,7 @@ def status() -> dict[str, Any]:
     st = _load_state()
     last = _parse(str(st.get("last_ok_at") or ""))
     due = last is None or datetime.now(timezone.utc) - last >= CADENCE
+    sqlite = db_mod.sqlite_health()
     return {
         "spec": SPEC,
         "configured": configured(),
@@ -106,9 +107,12 @@ def status() -> dict[str, Any]:
         "due": due,
         "last_ok_at": st.get("last_ok_at"),
         "last_locator": st.get("last_locator"),
+        "sqlite": sqlite,
+        "streaming_wal_replica": False,
         "plain": (
             "Encrypted daily copy of bind_events + Merkle head to GATE_BACKUP_DIR or S3/R2 "
-            "(GATE_BACKUP_BUCKET + GATE_BACKUP_ENDPOINT). Unanchored hosts have no other copy."
+            "(GATE_BACKUP_BUCKET + GATE_BACKUP_ENDPOINT). Not Litestream. "
+            "Unanchored hosts have no other copy."
             if configured()
             else (
                 "Backup key and S3/R2 destination unset (GATE_BACKUP_KEY + "
@@ -288,6 +292,11 @@ def run(*, force: bool = False) -> dict[str, Any]:
         blob = snapshot()
         payload = encrypt(blob)
         name = f"gate-backup-{blob['as_of'].replace(':', '')}.bin"
+        try:
+            with db_mod.db() as conn:
+                conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        except sqlite3.Error:
+            pass
         if (os.getenv("GATE_BACKUP_DIR") or "").strip():
             loc = _put_local(payload, name)
         else:

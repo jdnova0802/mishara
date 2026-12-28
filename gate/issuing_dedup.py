@@ -177,6 +177,7 @@ def record_leaf(
 
     with db_mod.db() as conn:
         ensure_schema(conn)
+        db_mod.begin_immediate(conn)
         conn.execute("PRAGMA synchronous=FULL")
         row = conn.execute(
             "SELECT COALESCE(MAX(leaf_index), 0) AS m FROM issuing_leaves"
@@ -206,8 +207,9 @@ def record_leaf(
 
     if sign_after_persist:
         with db_mod.db() as conn:
+            db_mod.begin_immediate(conn)
             prev = conn.execute(
-                "SELECT receipt_hash FROM bind_events ORDER BY created_at DESC LIMIT 1"
+                "SELECT receipt_hash FROM bind_events ORDER BY rowid DESC LIMIT 1"
             ).fetchone()
             prev_receipt_hash = prev["receipt_hash"] if prev and prev["receipt_hash"] else None
             hop = clock_mod.attach(
