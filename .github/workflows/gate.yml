@@ -83,4 +83,5 @@ jobs:
           python3 test_issuing_queue.py -v
           python3 test_atlas.py -v
           python3 test_link_graph.py -v
+          python3 test_officer_attest.py -v
           python3 -m unittest test_listings.X402FacilitatorUnlockTests test_listings.RedTeamHardeningTests test_listings.X402AuditWireTests test_listings.BuyerCredibilityTests test_listings.TrackRecordTests -v

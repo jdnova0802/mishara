@@ -133,6 +133,7 @@ def listings_manifest(public_url: str, contact_email: str) -> dict:
             "epoch": "Latest HALT/BLOCK for a job stays HALT until charge_id.",
             "license_fuse": f"{public_url}/.well-known/license-fuse.json",
             "restraint": f"{public_url}/.well-known/restraint.json",
+            "officer_attest": f"{public_url}/.well-known/officer-attest.json",
         },
         "spend_protocol": {
             "page": f"{public_url}/scanner",
@@ -164,6 +165,7 @@ def listings_manifest(public_url: str, contact_email: str) -> dict:
         "restraint": {
             "manifest": f"{public_url}/.well-known/restraint.json",
             "what": "Nos this mouth printed. Production HALT/BLOCK. No PII. Not demo.",
+            "officer_attest": f"{public_url}/.well-known/officer-attest.json",
         },
         "bind_room": {
             "url": f"{public_url}/bind-room",

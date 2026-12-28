@@ -255,6 +255,11 @@ except ImportError:
     import restraint as restraint_mod
 
 try:
+    from gate import officer_attest as officer_attest_mod
+except ImportError:
+    import officer_attest as officer_attest_mod
+
+try:
     from gate import link_graph as link_graph_mod
 except ImportError:
     import link_graph as link_graph_mod
@@ -1553,6 +1558,11 @@ def mandate_registry():
             "href": f"{base}/.well-known/restraint.json",
         },
         {
+            "title": "Officer attest",
+            "plain": "They hold the key. Gate verifies the receipt hash. Not a Gate-held officer key.",
+            "href": f"{base}/.well-known/officer-attest.json",
+        },
+        {
             "title": "License fuse",
             "plain": "Fuse lookup contract for LIVE / ARMED / DEAD.",
             "href": f"{base}/.well-known/license-fuse.json",
@@ -2705,6 +2715,7 @@ def well_known_gate():
             "command_radiation": f"{advertised_url()}/.well-known/command-radiation.json",
             "license_fuse": f"{advertised_url()}/.well-known/license-fuse.json",
             "restraint": f"{advertised_url()}/.well-known/restraint.json",
+            "officer_attest": f"{advertised_url()}/.well-known/officer-attest.json",
             "prefinality": f"{advertised_url()}/.well-known/prefinality.json",
             "prefinality_evaluate": f"{advertised_url()}/v1/prefinality/evaluate",
             "prefinality_demo": f"{advertised_url()}/demo/prefinality/evaluate",
@@ -5368,6 +5379,7 @@ def well_known_commit_auth():
             "license_fuse": license_fuse_mod.spec(advertised_url()),
             "counterpart": counterpart_mod.spec(advertised_url()),
             "restraint": f"{advertised_url()}/.well-known/restraint.json",
+            "officer_attest": f"{advertised_url()}/.well-known/officer-attest.json",
             "exclusion": exclusion_mod.manifest(advertised_url()),
             "ttl_seconds": ticket_mod.ttl_seconds(),
             "stale_hop_cannot_spend": True,
@@ -5396,6 +5408,24 @@ def well_known_license_fuse():
 @app.route("/.well-known/restraint.json")
 def well_known_restraint():
     return jsonify(restraint_mod.inventory(advertised_url()))
+
+
+@app.route("/.well-known/officer-attest.json")
+def well_known_officer_attest():
+    return jsonify(officer_attest_mod.spec(advertised_url()))
+
+
+@app.route("/v1/restraint/officer-attest", methods=["GET", "POST"])
+def restraint_officer_attest():
+    if request.method == "GET":
+        receipt_hash = (request.args.get("receipt_hash") or "").strip().lower()
+        row = officer_attest_mod.get(receipt_hash)
+        if not row:
+            return jsonify({"ok": False, "error": "not_found"}), 404
+        return jsonify({"ok": True, "attest": row})
+    body = request.get_json(silent=True) or {}
+    payload, status = officer_attest_mod.accept(body if isinstance(body, dict) else {})
+    return jsonify(payload), status
 
 
 @app.route("/.well-known/link-graph.json")
@@ -11132,6 +11162,11 @@ def openapi_full():
                 "/.well-known/command-radiation.json": {"get": {"summary": "Public command-radiation spec. Redeem must present UTC now."}},
                 "/.well-known/license-fuse.json": {"get": {"summary": "License Fuse. Parent must be LIVE. Children cannot outlive it. CHARGE-only resurrection."}},
                 "/.well-known/restraint.json": {"get": {"summary": "Inventory of production nos. HALT/BLOCK, no PII, not demo."}},
+                "/.well-known/officer-attest.json": {"get": {"summary": "Officer-held receipt attest. Gate verifies; does not custody the key."}},
+                "/v1/restraint/officer-attest": {
+                    "get": {"summary": "Fetch officer attest by receipt_hash"},
+                    "post": {"summary": "Verify officer Ed25519 over receipt_hash. Optional liveness digest. Optional Rekor."},
+                },
                 "/.well-known/link-graph.json": {"get": {"summary": "Item 132 — cross-receipt link graph spec"}},
                 "/v1/link-graph": {"get": {"summary": "Expand ingredient/co-signer graph from a receipt, actor, or org"}},
                 "/.well-known/anomaly.json": {"get": {"summary": "Item 133 — population anomaly spec. Never auto-acted."}},

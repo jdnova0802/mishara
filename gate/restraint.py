@@ -65,6 +65,7 @@ def inventory(public_url: str, *, limit: int = 200) -> dict:
         "license_fuse": f"{base}/.well-known/license-fuse.json",
         "listings": f"{base}/.well-known/listings.json",
         "commit_auth": f"{base}/.well-known/commit-auth.json",
+        "officer_attest": f"{base}/.well-known/officer-attest.json",
         "standing": [
             {
                 "id": "occupied-egress",
