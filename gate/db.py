@@ -28,6 +28,8 @@ def begin_immediate(conn: sqlite3.Connection) -> None:
     WAL + BEGIN IMMEDIATE does not block other writers until the first write.
     EXCLUSIVE does, so two workers cannot SELECT the same prev_receipt_hash.
     """
+    if conn.in_transaction:
+        conn.execute("COMMIT")
     conn.execute("BEGIN EXCLUSIVE")
 
 
