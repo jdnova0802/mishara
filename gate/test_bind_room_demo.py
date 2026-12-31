@@ -106,11 +106,11 @@ class BindRoomDemoTests(unittest.TestCase):
         self.assertEqual(actions["insurance"], "policy_bind")
         self.assertEqual(len(set(actions.values())), len(actions))
 
-    def test_corrections_names_verra_retired(self):
+    def test_corrections_names_bind_room(self):
         res = self.client.get("/trust/corrections")
         self.assertEqual(res.status_code, 200)
-        self.assertIn(b"Verra is retired", res.data)
         self.assertIn(b"Bind Room", res.data)
+        self.assertNotIn(b"Verra is retired", res.data)
 
     def test_mandate_registry_is_not_insurance(self):
         res = self.client.get("/compliance/mandate-registry", follow_redirects=False)

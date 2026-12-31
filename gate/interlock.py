@@ -28,7 +28,7 @@ PROOF_SPEC = "gate-block-proof-test-v1"
 FUSE = "gate-interlock"
 
 # IEC 61511 names. These are role labels, not a claimed SIL rating.
-SENSOR = "Erra"
+SENSOR = "signal"
 LOGIC_SOLVER = "Gate"
 FINAL_ELEMENT = "write-block"
 

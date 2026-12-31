@@ -73,42 +73,6 @@ FAMILY_BITES: dict[str, dict[str, Any]] = {
             "Pre-rev maxed — Series A distribution still open",
         ],
     },
-    "erra": {
-        "name": "Erra",
-        "role": "signal rail",
-        "question": "Should we act?",
-        "market_problem": (
-            "Reinsurance / UW: carriers price on patterns; platforms prove on logs. "
-            "Independent fusion + actuarial ACT/HOLD before bind is the unclaimed rail."
-        ),
-        "buyer": "Reinsurance · UW diligence · claims AI · public-sector signal",
-        "url": "https://velaru.xyz/erra",
-        "voice_line": "Show me the cluster before you bind",
-        "live": True,
-        "scores": _maxed(),
-        "gaps_honest": [
-            "Paste /family/erra into live chrome when convenient — Gate-hosted voice is canonical",
-            "Auto post-outcome re-score remains SOW (surfaces + doctrine maxed)",
-        ],
-    },
-    "verra": {
-        "name": "Verra",
-        "role": "action session",
-        "question": "Did both rails clear before bind?",
-        "market_problem": (
-            "PolicyCenter bind-only is irreversible. Counsel needs Erra + Velaru in one "
-            "export before capital/coverage/force — not two demos and Slack."
-        ),
-        "buyer": "Carrier ops · counsel · PAS implementors",
-        "url": "https://velaru.xyz/verra",
-        "voice_line": "The room where both rails must clear",
-        "live": True,
-        "scores": _maxed(),
-        "gaps_honest": [
-            "Paste /family/verra hero when live TOC is replaced — doctrine maxed here",
-            "Post-ALLOW ops queue remains production SOW",
-        ],
-    },
     "gate": {
         "name": "Gate",
         "role": "Action OS mouth",

@@ -100,16 +100,10 @@ class StepUpFlaskTests(unittest.TestCase):
         self.client = app_mod.app.test_client()
 
     def test_pages_and_apis(self):
-        self.assertEqual(self.client.get("/step-up").status_code, 200)
+        self.assertEqual(self.client.get("/step-up").status_code, 404)
         self.assertEqual(self.client.get("/assumptions").status_code, 200)
         bad = self.client.post("/v1/step-up", json={"tier": "exact_match", "acs_score": 0.9})
-        self.assertEqual(bad.status_code, 409)
-        good = self.client.post(
-            "/v1/step-up",
-            json={"tier": "exact_match", "match_hash": "h", "match_strength": "HIGH"},
-        )
-        self.assertEqual(good.status_code, 200)
-        self.assertEqual(good.get_json()["flow"], "FRICTIONLESS")
+        self.assertEqual(bad.status_code, 404)
         bare = self.client.post("/v1/assumptions", json={"verified": True})
         self.assertEqual(bare.status_code, 409)
         named = self.client.post(

@@ -92,38 +92,42 @@ class VerticalFlaskTests(unittest.TestCase):
 
     def test_pages_200(self):
         for path in (
-            "/ticker",
-            "/legit",
-            "/worker",
-            "/wati",
             "/radar",
-            "/shifts",
-            "/shadow",
             "/research/liveness",
             "/research/reverse-image",
             "/research/cv-auth",
-            "/listing-anomaly",
-            "/parametric",
         ):
             r = self.client.get(path)
             self.assertEqual(r.status_code, 200, path)
 
+    def test_attic_sku_pages_404(self):
+        for path in (
+            "/ticker",
+            "/legit",
+            "/worker",
+            "/wati",
+            "/shifts",
+            "/shadow",
+            "/listing-anomaly",
+            "/parametric",
+        ):
+            r = self.client.get(path)
+            self.assertEqual(r.status_code, 404, path)
+
     def test_parametric_json(self):
-        r = self.client.get("/.well-known/parametric.json")
-        self.assertFalse(r.get_json()["product"])
+        self.assertEqual(self.client.get("/.well-known/parametric.json").status_code, 404)
 
     def test_research_json(self):
         body = self.client.get("/.well-known/research.json").get_json()
         self.assertFalse(body["45"]["built"])
 
     def test_shadow_api(self):
-        bad = self.client.post("/v1/shadow", json={"employer_hash": "x", "feature": "nights", "outcome": "BLOCK"})
-        self.assertEqual(bad.status_code, 400)
-        ok = self.client.post(
-            "/v1/shadow",
-            json={"employer_hash": "ab" * 8, "feature": "weekend", "outcome": "HOLD"},
+        self.assertEqual(
+            self.client.post(
+                "/v1/shadow", json={"employer_hash": "x", "feature": "nights", "outcome": "BLOCK"}
+            ).status_code,
+            404,
         )
-        self.assertEqual(ok.status_code, 201)
 
 
 if __name__ == "__main__":

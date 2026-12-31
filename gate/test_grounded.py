@@ -64,16 +64,11 @@ class GroundedFlaskTests(unittest.TestCase):
     def setUp(self):
         self.client = app_mod.app.test_client()
 
-    def test_curve_page_and_refuse_post(self):
-        page = self.client.get("/erra-curve")
-        self.assertEqual(page.status_code, 200)
-        self.assertIn(b"live_labels", page.data)
-        self.assertNotIn(b"0.868", page.data)
-        js = self.client.get("/v1/erra-curve?vertical=insurance")
-        self.assertIsNone(js.get_json()["operating_point"])
+    def test_curve_page_gone(self):
+        self.assertEqual(self.client.get("/erra-curve").status_code, 404)
+        self.assertEqual(self.client.get("/v1/erra-curve?vertical=insurance").status_code, 404)
         posted = self.client.post("/v1/erra-curve", json={"precision": 0.868, "vertical": "insurance"})
-        self.assertEqual(posted.status_code, 409)
-        self.assertEqual(posted.get_json()["error"], "live_labels_required")
+        self.assertEqual(posted.status_code, 404)
 
     def test_harm_tiers_page_and_classifier_post(self):
         page = self.client.get("/harm-tiers")
