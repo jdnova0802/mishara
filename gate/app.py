@@ -663,11 +663,61 @@ def init():
     issuing_bootstrap_mod.ensure()
 
 
+# Public SKUs we are not selling. Routes stay in the tree so receipts
+# and tests can name them; the live site 404s the mouth.
+UNPUBLISHED_MOUTHS = frozenset(
+    {
+        "/sports",
+        "/v1/sports-feed",
+        "/companion",
+        "/v1/companion",
+        "/dating",
+        "/v1/dating",
+        "/ticker",
+        "/v1/ticker",
+        "/legit",
+        "/v1/legit",
+        "/v1/legit-board",
+        "/worker",
+        "/v1/worker",
+        "/wati",
+        "/v1/wati",
+        "/parametric",
+        "/.well-known/parametric.json",
+        "/listing-anomaly",
+        "/v1/listing-anomaly",
+        "/shifts",
+        "/shadow",
+        "/v1/shadow",
+        "/sandbox",
+        "/v1/sandbox/twin",
+        "/exposure",
+        "/v1/exposure",
+        "/operator",
+        "/for/operators",
+        "/export/operator-one-pager.txt",
+    }
+)
+
+
+def unpublished_mouth(path: str) -> bool:
+    p = path or ""
+    if p in UNPUBLISHED_MOUTHS:
+        return True
+    return p.startswith("/operator/")
+
+
 @app.before_request
 def _ensure_db():
     if not getattr(app, "_db_ready", False):
         init()
         app._db_ready = True
+
+
+@app.before_request
+def _unpublished_attic_mouths():
+    if unpublished_mouth(request.path or ""):
+        abort(404)
 
 
 def advertised_url() -> str:
@@ -10220,6 +10270,7 @@ def sitemap():
         "/custody",
         "/openapi.json",
     ]
+    paths = [p for p in paths if not unpublished_mouth(p)]
     urls = "".join(
         f"<url><loc>{advertised_url()}{p}</loc><changefreq>weekly</changefreq></url>" for p in paths
     )

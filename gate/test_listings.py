@@ -337,7 +337,6 @@ class FlaskListingTests(unittest.TestCase):
             "/pricing",
             "/install",
             "/register",
-            "/operator",
             "/clear",
             "/seal",
             "/go",
@@ -352,7 +351,6 @@ class FlaskListingTests(unittest.TestCase):
             "/privacy",
             "/terms",
             "/bind-room",
-            "/for/operators",
             "/action-os",
             "/science",
             "/focus",
@@ -366,6 +364,8 @@ class FlaskListingTests(unittest.TestCase):
         ):
             r = self.client.get(path)
             self.assertEqual(r.status_code, 200, path)
+        for path in ("/operator", "/for/operators"):
+            self.assertEqual(self.client.get(path).status_code, 404, path)
         carriers = self.client.get("/for/carriers").get_data(as_text=True)
         self.assertNotIn('href="/v1/pas/policycenter/pre-bind"', carriers)
         self.assertIn('href="/for/qusar"', carriers)
@@ -1558,21 +1558,8 @@ class OperatorInvoiceTests(unittest.TestCase):
 
     def test_operator_page_and_well_known(self):
         page = self.client.get("/operator")
-        self.assertEqual(page.status_code, 200)
-        body = page.get_data(as_text=True)
-        self.assertIn("$25,000", body)
-        self.assertIn("$5,000/mo", body)
-        self.assertIn("management", body.lower())
-        self.assertIn("Who gets what", body)
-        self.assertIn("does not fire", body)
-        self.assertIn("who pays if a GO was wrong", body)
-        sheet = self.client.get("/export/operator-one-pager.txt")
-        self.assertEqual(sheet.status_code, 200)
-        text = sheet.get_data(as_text=True)
-        self.assertIn("BARGAIN", text)
-        self.assertIn("Keeps the mouth", text)
-        self.assertNotIn("Weld without the minimum", body)
-        self.assertIn("Unlicensed", body)
+        self.assertEqual(page.status_code, 404)
+        self.assertEqual(self.client.get("/export/operator-one-pager.txt").status_code, 404)
         spec = self.client.get("/.well-known/operator.json")
         self.assertEqual(spec.status_code, 200)
         data = spec.get_json()
@@ -1776,11 +1763,7 @@ class OperatorInvoiceTests(unittest.TestCase):
         self.assertIn("What we collect", privacy_html)
         terms_html = self.client.get("/terms").get_data(as_text=True)
         self.assertNotIn("their_production: false", terms_html.lower())
-        op_html = self.client.get("/operator").get_data(as_text=True)
-        self.assertNotIn("their_production: false", op_html.lower())
-        self.assertIn("First weld", op_html)
-        self.assertIn("href=\"/privacy\"", op_html)
-        self.assertIn("href=\"/terms\"", op_html)
+        self.assertEqual(self.client.get("/operator").status_code, 404)
         op_json = self.client.get("/.well-known/operator.json").get_json()
         self.assertEqual(op_json["first_weld"]["write"], "withdraw")
         self.assertNotIn("their_production", op_json.get("ads_floor") or {})
@@ -1929,9 +1912,7 @@ class OperatorInvoiceTests(unittest.TestCase):
             conn.execute("DELETE FROM dogfood_welds")
             conn.execute("DELETE FROM third_party_welds")
 
-        op = self.client.get("/operator").get_data(as_text=True)
-        self.assertNotIn("/mo/mo", op)
-        self.assertNotIn("their_production: false", op.lower())
+        self.assertEqual(self.client.get("/operator").status_code, 404)
         for path in ("/this", "/bound", "/positioning", "/scanner", "/science", "/dogfood"):
             r = self.client.get(path)
             self.assertEqual(r.status_code, 200, path)
@@ -1991,7 +1972,7 @@ class OperatorInvoiceTests(unittest.TestCase):
             "Anthropophagy",
             "Cybersyn",
         )
-        for path in ("/", "/pricing", "/operator", "/register", "/trust"):
+        for path in ("/", "/pricing", "/register", "/trust"):
             body = self.client.get(path).get_data(as_text=True)
             for phrase in banned:
                 self.assertNotIn(phrase, body, f"{path} still has banned phrase: {phrase}")
@@ -2062,41 +2043,21 @@ class OperatorInvoiceTests(unittest.TestCase):
             data={"email": "ops@example.test", "write": "withdraw", "include_floor": "1"},
             follow_redirects=False,
         )
-        self.assertEqual(r.status_code, 302)
-        self.assertIn("/install/success", r.headers.get("Location", ""))
+        self.assertEqual(r.status_code, 404)
         self.assertEqual(gate_db.install_slots_remaining(), before)
 
     def test_dev_operator_checkout_is_idempotent(self):
-        idem = "idem-ops-weld-1"
         r1 = self.client.post(
             "/operator/checkout",
             data={
                 "email": "ops@example.test",
                 "write": "withdraw",
                 "include_floor": "1",
-                "idempotency_key": idem,
+                "idempotency_key": "idem-ops-weld-1",
             },
             follow_redirects=False,
         )
-        self.assertEqual(r1.status_code, 302)
-        loc1 = r1.headers.get("Location", "")
-        self.assertIn("/install/success", loc1)
-
-        r2 = self.client.post(
-            "/operator/checkout",
-            data={
-                "email": "ops@example.test",
-                "write": "withdraw",
-                "include_floor": "1",
-                "idempotency_key": idem,
-            },
-            follow_redirects=False,
-        )
-        self.assertEqual(r2.status_code, 302)
-        loc2 = r2.headers.get("Location", "")
-
-        # Must be the exact same booking outcome.
-        self.assertEqual(loc1, loc2)
+        self.assertEqual(r1.status_code, 404)
 
     def test_checkout_rejects_unknown_write(self):
         r = self.client.post(
@@ -2104,8 +2065,7 @@ class OperatorInvoiceTests(unittest.TestCase):
             data={"email": "ops@example.test", "write": "memecoin", "include_floor": "0"},
             follow_redirects=False,
         )
-        self.assertEqual(r.status_code, 302)
-        self.assertTrue(r.headers.get("Location", "").endswith("/operator"))
+        self.assertEqual(r.status_code, 404)
 
 
 class LicenseFuseTests(unittest.TestCase):
@@ -2740,12 +2700,9 @@ class ArchitectureHardTests(unittest.TestCase):
             data={"email": "ops@example.test", "write": "withdraw", "include_floor": "1"},
             follow_redirects=False,
         )
-        self.assertIn(r.status_code, (302, 303))
-        # Dev checkout marks paid → weld_orders row
+        self.assertEqual(r.status_code, 404)
         with gate_db.db() as conn:
             gate_db._ensure_weld_orders_table(conn)
-            n = conn.execute("SELECT COUNT(*) AS n FROM weld_orders").fetchone()["n"]
-        self.assertGreaterEqual(n, 1)
         # Cleared flow requires ops; in GATE_DEV_MODE empty token is authorized
         cleared = self.client.post(
             "/v1/register/cleared",
@@ -3746,8 +3703,7 @@ class MouthsPackTests(unittest.TestCase):
         standing = nos.get("standing") or []
         self.assertTrue(any(s.get("id") == "occupied-egress" for s in standing))
 
-        op = self.client.get("/operator").get_data(as_text=True)
-        self.assertIn("Not occupied egress", op)
+        self.assertEqual(self.client.get("/operator").status_code, 404)
         inv = self.client.get("/.well-known/operator.json").get_json()
         self.assertTrue(any("occupied egress" in x for x in inv.get("refuse") or []))
 
@@ -3780,7 +3736,6 @@ class BuyerCredibilityTests(unittest.TestCase):
             "/",
             "/trust",
             "/live",
-            "/operator",
             "/pricing",
             "/diligence",
             "/diligence/offer.json",

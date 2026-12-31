@@ -88,19 +88,21 @@ class FlaskSurfaceTests(unittest.TestCase):
         self.client = app_mod.app.test_client()
 
     def test_pages_200(self):
-        for path in ("/map", "/board", "/sports", "/exposure", "/sandbox", "/companion", "/dating"):
+        for path in ("/map", "/board"):
             r = self.client.get(path)
             self.assertEqual(r.status_code, 200, path)
+
+    def test_attic_sku_pages_404(self):
+        for path in ("/sports", "/exposure", "/sandbox", "/companion", "/dating"):
+            r = self.client.get(path)
+            self.assertEqual(r.status_code, 404, path)
 
     def test_twin_api(self):
         r = self.client.post(
             "/v1/sandbox/twin",
             json={"premium": 10, "authority_limit": 100, "hop": {"verdict": True, "state": "LIVE"}},
         )
-        self.assertEqual(r.status_code, 200)
-        body = r.get_json()
-        self.assertTrue(body["dry_run"])
-        self.assertEqual(body["plan"]["result"], "ALLOW")
+        self.assertEqual(r.status_code, 404)
 
     def test_skin_dev_save_and_404(self):
         missing = self.client.get("/trust/skin/nope")
@@ -116,10 +118,8 @@ class FlaskSurfaceTests(unittest.TestCase):
         self.assertIn(b"DNS: not_edited", page.data)
 
     def test_companion_and_dating_api_missing(self):
-        c = self.client.get("/v1/companion?event_id=nope")
-        self.assertFalse(c.get_json()["ok"])
-        d = self.client.get("/v1/dating?event_id=nope")
-        self.assertFalse(d.get_json()["catfish_model"])
+        self.assertEqual(self.client.get("/v1/companion?event_id=nope").status_code, 404)
+        self.assertEqual(self.client.get("/v1/dating?event_id=nope").status_code, 404)
 
 
 if __name__ == "__main__":
