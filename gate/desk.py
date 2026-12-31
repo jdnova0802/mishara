@@ -188,6 +188,79 @@ def _row_halt(word: str) -> bool:
     return word in {"HALT", "OFF LIST", "MISMATCH", "CONFLICT", "STALE", "OPEN", "LAPSED", "EXCEPTION"}
 
 
+def _as_dict(value: Any) -> dict[str, Any]:
+    return value if isinstance(value, dict) else {}
+
+
+def _row_exhibit(key: str, found: dict[str, Any], word: str) -> dict[str, Any]:
+    """Identifier, matched label, deciding PDF, and QUSFI drop — so a stranger can check the row."""
+    inst = _as_dict(found.get("institution"))
+    name_res = _as_dict(found.get("name_resolve"))
+    current = _as_dict(found.get("current"))
+    prior = _as_dict(found.get("prior"))
+    curr_inst = _as_dict(current.get("institution"))
+    prior_inst = _as_dict(prior.get("institution"))
+    sources = _as_dict(found.get("sources"))
+    ident = found.get("id") or inst.get("id") or curr_inst.get("id") or prior_inst.get("id")
+    matched = (
+        inst.get("name")
+        or inst.get("label")
+        or curr_inst.get("label")
+        or curr_inst.get("name")
+        or prior_inst.get("label")
+        or prior_inst.get("name")
+        or (name_res.get("id") if name_res.get("match") == "unique" else None)
+    )
+    source = (
+        found.get("source_url")
+        or current.get("source_url")
+        or sources.get("pdf")
+    )
+    if key == "qusfi" and word == "OFF LIST":
+        source = current.get("source_url") or source
+        ident = found.get("id") or ident
+        matched = prior_inst.get("label") or curr_inst.get("label") or matched
+    as_of = found.get("as_of") or found.get("current_as_of")
+    if not as_of and current.get("as_of"):
+        as_of = current.get("as_of")
+    out: dict[str, Any] = {
+        "id": ident,
+        "matched": matched,
+        "source_url": source,
+        "as_of": as_of,
+    }
+    if key == "qusfi" and prior.get("on_list") and not current.get("on_list"):
+        try:
+            from gate import qusfi as qusfi_mod
+        except ImportError:
+            import qusfi as qusfi_mod
+        out["change"] = {
+            "kind": "dropped",
+            "from": prior.get("as_of"),
+            "to": current.get("as_of"),
+            "id": ident,
+            "label": prior_inst.get("label") or matched,
+            "note": found.get("not_a_claim") or qusfi_mod.NOT_A_CLAIM,
+            "statute": found.get("grandfather") or qusfi_mod.GRANDFATHER,
+        }
+    return out
+
+
+def _lead_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Halt rows first (QUSFI if present), then G-SIB still on list — not the whole grid."""
+    halt = [r for r in rows if r.get("halt")]
+    halt.sort(key=lambda r: 0 if r.get("book") == "qusfi" else 1)
+    if not halt:
+        return []
+    seen = {r.get("book") for r in halt}
+    extra = [
+        r
+        for r in rows
+        if r.get("book") == "gsib" and r.get("word") == "ON LIST" and r.get("book") not in seen
+    ]
+    return halt + extra
+
+
 def lookup(ident: str) -> dict[str, Any]:
     q = (ident or "").strip()
     body: dict[str, Any] = {
@@ -212,20 +285,23 @@ def lookup(ident: str) -> dict[str, Any]:
             halt_n += 1
         if word in {"ON LIST", "ON TREE", "ON PARENT", "MATCH", "CLEAR", "CURRENT", "UNPROBED", "ISSUED", "NAMED"}:
             on_n += 1
-        inst = found.get("institution") or {}
-        body["rows"].append(
-            {
-                "book": key,
-                "label": label,
-                "path": path,
-                "word": word,
-                "halt": halt,
-                "as_of": found.get("as_of") or found.get("current_as_of"),
-                "id": found.get("id"),
-                "name": inst.get("name") if isinstance(inst, dict) else None,
-                "claim": found.get("claim") or found.get("reason"),
-            }
-        )
+        exhibit = _row_exhibit(key, found, word)
+        row: dict[str, Any] = {
+            "book": key,
+            "label": label,
+            "path": path,
+            "word": word,
+            "halt": halt,
+            "as_of": exhibit.get("as_of"),
+            "id": exhibit.get("id"),
+            "matched": exhibit.get("matched"),
+            "source_url": exhibit.get("source_url"),
+            "name": exhibit.get("matched"),
+            "claim": found.get("claim") or found.get("reason"),
+        }
+        if exhibit.get("change"):
+            row["change"] = exhibit["change"]
+        body["rows"].append(row)
     if halt_n:
         body["word"] = "HALT"
         body["halt"] = True
@@ -236,6 +312,7 @@ def lookup(ident: str) -> dict[str, Any]:
         body["claim"] = CLAIM_FILE
     body["halt_rows"] = halt_n
     body["on_list_rows"] = on_n
+    body["lead"] = _lead_rows(body["rows"])
     body["reason"] = body["claim"]
     return body
 
@@ -251,6 +328,7 @@ def public_box(q: str) -> dict[str, Any]:
         "scope": SCOPE,
         "result": {},
         "rows": [],
+        "lead": [],
     }
     if not text:
         return out
@@ -260,6 +338,7 @@ def public_box(q: str) -> dict[str, Any]:
     out["halt"] = found.get("halt")
     out["claim"] = found.get("claim")
     out["rows"] = found.get("rows") or []
+    out["lead"] = found.get("lead") or []
     return out
 
 
@@ -311,8 +390,19 @@ def stamp_receipt(body: dict[str, Any], *, public_url: str) -> dict[str, Any]:
             "halt": word == "HALT" or bool(body.get("halt")),
             "verdict": word,
             "rows": [
-                {"book": r.get("book"), "word": r.get("word"), "as_of": r.get("as_of")}
+                {
+                    "book": r.get("book"),
+                    "word": r.get("word"),
+                    "as_of": r.get("as_of"),
+                    "id": r.get("id"),
+                    "matched": r.get("matched"),
+                    "source_url": r.get("source_url"),
+                }
                 for r in rows
+            ],
+            "lead": [
+                {"book": r.get("book"), "word": r.get("word"), "id": r.get("id")}
+                for r in (body.get("lead") or (body.get("result") or {}).get("lead") or [])
             ],
         },
     )

@@ -19,10 +19,39 @@
   <div class="card" style="margin: 1.25rem 0;">
     <p class="museum-flag">{{ box.word }}{% if box.result.halt_rows is defined %} · {{ box.result.halt_rows }} halt rows · {{ box.result.on_list_rows }} on list{% endif %}</p>
     <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.result.claim or box.claim }}</p>
+    {% if box.lead %}
+    <div class="desk-file-lead">
+      {% for row in box.lead %}
+      <p>
+        <strong>{{ row.word }}</strong>
+        {% if row.as_of %} · {{ row.as_of }}{% endif %}
+        · <a href="{{ row.path }}?q={{ box.q|urlencode }}">{{ row.label }}</a>
+        {% if row.matched %} · {{ row.matched }}{% endif %}
+        {% if row.id and row.id != row.matched %} · {{ row.id }}{% endif %}
+        {% if row.source_url %} · <a href="{{ row.source_url }}">source</a>{% endif %}
+      </p>
+      {% if row.change and row.change.kind == "dropped" %}
+      <p class="desk-file-meta">Dropped {{ row.change.from }} → {{ row.change.to }}{% if row.change.label %} · {{ row.change.label }}{% endif %}. {{ row.change.note }}</p>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
     <table class="desk-file">
       {% for row in box.rows %}
-      <tr>
-        <td><a href="{{ row.path }}?q={{ box.q|urlencode }}">{{ row.label }}</a></td>
+      <tr{% if row.halt %} class="is-halt"{% endif %}>
+        <td>
+          <a href="{{ row.path }}?q={{ box.q|urlencode }}">{{ row.label }}</a>
+          {% if row.matched or row.id or row.source_url %}
+          <div class="desk-file-meta">
+            {% if row.matched %}{{ row.matched }}{% endif %}
+            {% if row.id and row.id != row.matched %}{% if row.matched %} · {% endif %}{{ row.id }}{% endif %}
+            {% if row.source_url %} · <a href="{{ row.source_url }}">source</a>{% endif %}
+          </div>
+          {% endif %}
+          {% if row.change and row.change.kind == "dropped" %}
+          <div class="desk-file-meta">Dropped {{ row.change.from }} → {{ row.change.to }}. {{ row.change.note }}</div>
+          {% endif %}
+        </td>
         <td>{{ row.word }}{% if row.as_of %} · {{ row.as_of }}{% endif %}</td>
       </tr>
       {% endfor %}

@@ -125,6 +125,38 @@ class DeskTests(unittest.TestCase):
         self.assertTrue(body.get("receipt_hash"))
         self.assertEqual(len(body["rows"]), 22)
 
+    def test_ccb_halt_leads_with_identifier_source_and_qusfi_drop(self):
+        body = desk.lookup("China Construction Bank")
+        self.assertEqual(body["word"], "HALT")
+        qusfi = _row(body, "qusfi")
+        self.assertEqual(qusfi["word"], "OFF LIST")
+        self.assertTrue(qusfi["halt"])
+        self.assertEqual(qusfi["id"], "26014685")
+        self.assertIn("China Construction Bank", qusfi["matched"] or "")
+        self.assertTrue((qusfi.get("source_url") or "").endswith(".pdf"))
+        self.assertEqual(qusfi["as_of"], "2026-11-30")
+        change = qusfi["change"]
+        self.assertEqual(change["kind"], "dropped")
+        self.assertEqual(change["from"], "2025-12-31")
+        self.assertEqual(change["to"], "2026-11-30")
+        self.assertIn("not automatically dead", change["note"].lower())
+        gsib = _row(body, "gsib")
+        self.assertEqual(gsib["word"], "ON LIST")
+        self.assertIn("P251126.pdf", gsib.get("source_url") or "")
+        lead_books = [r["book"] for r in body["lead"]]
+        self.assertEqual(lead_books[0], "qusfi")
+        self.assertIn("gsib", lead_books)
+        html = self.client.get("/file?q=China+Construction+Bank").get_data(as_text=True)
+        lead_at = html.find("desk-file-lead")
+        grid_at = html.find('class="desk-file"')
+        self.assertGreater(lead_at, 0)
+        self.assertGreater(grid_at, lead_at)
+        self.assertIn("26014685", html)
+        self.assertIn("Dropped 2025-12-31", html)
+        self.assertIn("not automatically dead", html.lower())
+        self.assertIn("svo_qusfi_list.pdf", html)
+        self.assertIn("P251126.pdf", html)
+
 
 if __name__ == "__main__":
     unittest.main()
