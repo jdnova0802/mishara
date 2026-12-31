@@ -114,6 +114,7 @@ def lookup(ident: str) -> dict[str, Any]:
     body["halt"] = False
     body["bucket"] = inst["bucket"]
     body["hla_pct"] = inst["hla_pct"]
+    body["source_url"] = (data.get("sources") or {}).get("pdf")
     body["institution"] = {
         "name": inst["name"],
         "bucket": inst["bucket"],

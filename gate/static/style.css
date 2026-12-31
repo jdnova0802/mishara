@@ -906,6 +906,21 @@ body.cmdk-open { overflow: hidden; }
   vertical-align: top;
 }
 .desk-file td:last-child { text-align: right; width: 42%; }
+.desk-file tr.is-halt td { font-weight: 600; }
+.desk-file-lead {
+  margin: 0.85rem 0 1rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.desk-file-lead p { margin: 0.35rem 0; line-height: 1.45; }
+.desk-file-meta {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+  margin-top: 0.2rem;
+  line-height: 1.4;
+}
 .cmdk-item-hint {
   font-size: 0.72rem;
   color: var(--muted);
