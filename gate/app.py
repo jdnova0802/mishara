@@ -355,19 +355,9 @@ except ImportError:
     import interlock as interlock_mod
 
 try:
-    from gate import erra_curve as erra_curve_mod
-except ImportError:
-    import erra_curve as erra_curve_mod
-
-try:
     from gate import harm_tiers as harm_tiers_mod
 except ImportError:
     import harm_tiers as harm_tiers_mod
-
-try:
-    from gate import step_up as step_up_mod
-except ImportError:
-    import step_up as step_up_mod
 
 try:
     from gate import assumptions as assumptions_mod
@@ -388,11 +378,6 @@ try:
     from gate import tns as tns_mod
 except ImportError:
     import tns as tns_mod
-
-try:
-    from gate import kudurru as kudurru_mod
-except ImportError:
-    import kudurru as kudurru_mod
 
 try:
     from gate import case_file as case_file_mod
@@ -6133,7 +6118,7 @@ def v1_undo_api():
 def counter_case_page():
     return render_template(
         "challenge.html",
-        title="Erra counter-case",
+        title="Counter-case",
         tag="Item 109",
         heading="Steelman the opposite verdict",
         subtitle="A strawman or low engagement flags review even if the verdict was right.",
@@ -6156,60 +6141,6 @@ def counter_case_api():
         decision_id=body.get("decision_id"),
     )
     return jsonify(rec), 201
-
-
-@app.route("/erra-curve")
-def erra_curve_page():
-    return render_template("erra_curve.html", catalog=erra_curve_mod.catalog())
-
-
-@app.route("/v1/erra-curve", methods=["GET", "POST"])
-def erra_curve_api():
-    if request.method == "POST":
-        body = request.get_json(silent=True) or {}
-        refused = erra_curve_mod.reject_numeric_cutoff(body)
-        if refused:
-            return jsonify(refused), 409
-        return jsonify(erra_curve_mod.curve(body.get("vertical"))), 200
-    vertical = (request.args.get("vertical") or "").strip() or None
-    if vertical:
-        return jsonify(erra_curve_mod.curve(vertical))
-    return jsonify(erra_curve_mod.catalog())
-
-
-@app.route("/step-up")
-def step_up_page():
-    result = None
-    if request.args.get("tier"):
-        result = step_up_mod.evaluate(
-            tier=request.args.get("tier"),
-            match_hash=request.args.get("match_hash"),
-            match_strength=request.args.get("match_strength"),
-        )
-    return render_template("step_up.html", result=result)
-
-
-@app.route("/v1/step-up", methods=["GET", "POST"])
-def step_up_api():
-    if request.method == "GET":
-        return jsonify(
-            {
-                "spec": step_up_mod.SPEC,
-                "flows": [step_up_mod.FRICTIONLESS, step_up_mod.CHALLENGE, step_up_mod.NONE],
-                "strengths": list(step_up_mod.STRENGTHS),
-                "acs": False,
-                "legal_advice": False,
-                "plain": "High-confidence exact-match may clear. Classifier-only always challenges.",
-            }
-        )
-    body = request.get_json(silent=True) or {}
-    rec = step_up_mod.evaluate(
-        tier=body.get("tier"),
-        match_hash=body.get("match_hash"),
-        match_strength=body.get("match_strength"),
-        extra=body,
-    )
-    return jsonify(rec), (200 if rec.get("ok") else 409)
 
 
 @app.route("/assumptions")
@@ -6320,53 +6251,6 @@ def tns_api():
         verified=bool(body.get("verified")),
         under_assumptions=body.get("under_assumptions"),
         extra=body,
-    )
-    return jsonify(rec), (200 if rec.get("ok") else 409)
-
-
-@app.route("/kudurru")
-def kudurru_page():
-    return render_template("kudurru.html", card=None, glyph=None)
-
-
-@app.route("/v1/kudurru", methods=["POST"])
-def kudurru_card_api():
-    body = request.get_json(silent=True) or {}
-    rec = kudurru_mod.card(
-        operator_id=body.get("operator_id") or "",
-        org_id=body.get("org_id") or "",
-        cohort_vertical=body.get("cohort_vertical") or "",
-        period_start=body.get("period_start") or "",
-        period_end=body.get("period_end") or "",
-        underlying_receipt_ids=body.get("underlying_receipt_ids") if isinstance(body.get("underlying_receipt_ids"), list) else [],
-        days=body.get("days"),
-        composite_score=body.get("composite_score"),
-        peer_composites=body.get("peer_composites") if isinstance(body.get("peer_composites"), list) else None,
-        extra=body,
-    )
-    return jsonify(rec), (201 if rec.get("ok") else 409)
-
-
-@app.route("/v1/kudurru/watch", methods=["POST"])
-def kudurru_watch_api():
-    body = request.get_json(silent=True) or {}
-    rec = kudurru_mod.watch(
-        card_id=body.get("card_id") or "",
-        status=body.get("status"),
-        follower_count=body.get("follower_count"),
-        extra=body,
-    )
-    return jsonify(rec), (200 if rec.get("ok") else 409)
-
-
-@app.route("/v1/kudurru/glyph", methods=["POST"])
-def kudurru_glyph_api():
-    body = request.get_json(silent=True) or {}
-    rec = kudurru_mod.glyph(
-        card_id=body.get("card_id") or "",
-        days=body.get("days"),
-        period_start=body.get("period_start"),
-        period_end=body.get("period_end"),
     )
     return jsonify(rec), (200 if rec.get("ok") else 409)
 
@@ -11232,23 +11116,13 @@ def openapi_full():
                 "/disputes": {"get": {"summary": "FCRA-style dispute log. History is never erased."}},
                 "/zk": {"get": {"summary": "Item 51 ZK linkage stub. built:false"}},
                 "/agent-registration": {"get": {"summary": "Item 55 registration spec. Adopters empty."}},
-                "/erra-curve": {"get": {"summary": "Item 118 — empty per-vertical P/R curve. Operating point null."}},
-                "/v1/erra-curve": {
-                    "get": {"summary": "Empty Erra curve JSON. Not ORES numbers.", "security": []},
-                    "post": {"summary": "Refuses numeric precision/recall until live labels exist.", "security": []},
-                },
-                "/step-up": {"get": {"summary": "Item 121 — frictionless vs challenge. No ACS score."}},
-                "/v1/step-up": {
-                    "get": {"summary": "Step-up schema. acs is false.", "security": []},
-                    "post": {"summary": "Evaluate bind step-up. Numeric ACS scores 409.", "security": []},
-                },
                 "/assumptions": {"get": {"summary": "Item 122 — verified receipts name their assumption set."}},
                 "/ledger": {"get": {"summary": "Item 125 — per-action ledger. Points at a receipt. No rate card."}},
                 "/v1/ledger": {
                     "get": {"summary": "Ledger entries", "security": []},
                     "post": {"summary": "Post a line. Same idempotency_key replays. 126–128 are 409.", "security": []},
                 },
-                "/calibration": {"get": {"summary": "Item 130 — Brier calibration. sample_size gates Kudurru."}},
+                "/calibration": {"get": {"summary": "Item 130 — Brier calibration. sample_size gates the named floor."}},
                 "/v1/calibration": {
                     "get": {"summary": "Score for ?operator_id=. feeds_kudurru false below the named floor.", "security": []},
                     "post": {"summary": "Resolve a stated_confidence against CORRECT/INCORRECT.", "security": []},
@@ -11257,7 +11131,6 @@ def openapi_full():
                     "post": {"summary": "Refuse verified:true without under_assumptions.", "security": []}
                 },
                 "/tns": {"get": {"summary": "Item 104 — T&S vertical. Provenance is not abuse. No CV."}},
-                "/kudurru": {"get": {"summary": "Items 129/129b/131 — card hashes receipts. Streak policy unset."}},
                 "/cases": {"get": {"summary": "Items 134–135 / 143 / 146 — workspace, OSINT corroboration, ACH gate."}},
                 "/campaigns": {"get": {"summary": "Items 137/144/149 — DISARM cluster. FIMI tier waits on confounders."}},
                 "/opsec": {"get": {"summary": "Items 138/145 — OPSEC reviews and canary receipts. Never scored."}},
@@ -11406,9 +11279,6 @@ def openapi_full():
                     "get": {"summary": "Triage queue. Severity is null until enrich.", "security": []},
                     "post": {"summary": "Ingest. Severity in the body is 409.", "security": []},
                 },
-                "/v1/kudurru": {"post": {"summary": "Mint a Kudurru card. streak_policy in the body is 409.", "security": []}},
-                "/v1/kudurru/watch": {"post": {"summary": "CreditWatch status. Stakes 409.", "security": []}},
-                "/v1/kudurru/glyph": {"post": {"summary": "Spoiler-safe glyph. No operator, no cause id.", "security": []}},
                 "/v1/tns": {
                     "get": {"summary": "T&S schema. cv_model is false.", "security": []},
                     "post": {"summary": "Evaluate abuse vs generated. Flat harm_detected is 409.", "security": []},

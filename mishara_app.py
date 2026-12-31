@@ -1,6 +1,6 @@
 """
 Mishara — consumer AI rights door (Nisaba LLC).
-Powered by Velaru. Not Gate. Not Erra.
+Powered by Velaru. Not Gate.
 
 Products:
   1. Harm Receipt (free)

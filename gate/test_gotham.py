@@ -57,8 +57,8 @@ class GothamLogicTests(unittest.TestCase):
         self.assertIn("ingredient", kinds)
         roles = {n["role"] for n in payload["nodes"]}
         self.assertIn("gate", roles)
-        self.assertIn("erra", roles)
-        self.assertIn("verra", roles)
+        self.assertIn("signal", roles)
+        self.assertIn("bind", roles)
 
 
 class GothamFlaskTests(unittest.TestCase):

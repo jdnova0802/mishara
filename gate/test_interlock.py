@@ -34,7 +34,7 @@ class InterlockLogicTests(unittest.TestCase):
         self.assertIsNone(arch["sil"])
         self.assertFalse(arch["sil_named"])
         self.assertFalse(arch["hazard_analysis"])
-        self.assertEqual(arch["sensor"]["name"], "Erra")
+        self.assertEqual(arch["sensor"]["name"], "signal")
         self.assertEqual(arch["logic_solver"]["name"], "Gate")
         self.assertEqual(arch["final_element"]["name"], "write-block")
         self.assertEqual(arch["sensor"]["vote_spec"], triple_vote.SPEC)
