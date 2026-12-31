@@ -12,7 +12,7 @@
 
 **This week (2026-12-21):** Sent Mon 12/21 ET — Gorgias `legal@` + Trisura `tsic.programs@` + LinkedIn Connect pending Gary Hall (`linkedin.com/in/gary-hall-7a132113`). No InMail on top. Week 1 bumps = 0.
 
-**Week 2 (2026-12-28) FROZEN — platform, not more inbox.** Do not send Soria / Jewell / Trisura bump / McConachie Connect. Same channel as the silent months (cold email + LI). Issuing mouth is already live (own-business cards, Oct 2026 proof) — do not apply to Stripe again and do not spend the week on a Marketplace listing as if that wires other accounts. Burned list still burned. Do not InMail Gary. Do not recycle ALIRT. Unfreeze only if he names a new inbox on purpose.
+**Week 2 (2026-12-28):** 2-2-1 carrier pack (Soria / Jewell / Trisura bump / McConachie) stays **frozen**. Send is `PASTE_KEEP_BIG.md` — Taylor, CHWCA, CorVel, FDIC lookbacks, then CA UR plan desks. Medicaid ownership-tie held. Buckeye/Centene held. Burned list still burned. Do not InMail Gary. Do not recycle ALIRT.
 
 ## How to log
 
@@ -26,6 +26,7 @@ One row per calendar day you touch desks.
 | 2026-09-29 | Send (Mon) | 4 | 6 | 0 | **planned 10** | Plan A 4 + Plan B 6 (named desks) | SEND — PASTE 10/10 · Fri bump 2026-10-03 |
 | 2026-10-03 | Bump (Fri) | 0 | 0 | _TBD_ | _TBD_ | silent desks from Mon | Short bump template in PASTE |
 | 2026-12-21 | Send (Mon) | 2 | 0 | 0 | **2 + LI** | Gorgias legal@, Trisura tsic.programs@, Gary Hall Connect | BIND $1,750. Connect pending — do not InMail. Week 1 no bumps. |
+| 2026-12-28 | Send (Mon) | KEEP | 0 | 0 | **planned** | Taylor, CHWCA, then `PASTE_KEEP_BIG.md` | 2-2-1 frozen. Log Count after Zoho. Medicaid hold. |
 
 ## Running check (update weekly)
 
@@ -34,7 +35,7 @@ One row per calendar day you touch desks.
 | 2026-09-22 | 10 (Tue) | 4 | YES (−6) — old 10-pack |
 | 2026-09-29 | 10 (Mon) | _TBD_ | old 10-pack |
 | 2026-12-22 | 2+0+1 (Mon 12/21) | 2 emails + Connect pending | no bumps week 1; no InMail |
-| 2026-12-28 | 2+1+1 (Mon 12/28) | **FROZEN 0** | Same channel as the silent months. See `PLATFORM.md`. Stripe Apps shelf, not Soria/Jewell. |
+| 2026-12-28 | KEEP UR/muni (not 2-2-1) | **planned** | `PASTE_KEEP_BIG.md`. Log Count the day Zoho sends. 2-2-1 still frozen. |
 
 ## Cadence reminder (retired 10-pack)
 

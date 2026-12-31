@@ -8,17 +8,88 @@ DB_PATH = os.getenv("GATE_DB_PATH", os.path.join(os.path.dirname(__file__), "gat
 
 FREE_HOPS_PER_MONTH = int(os.getenv("GATE_FREE_HOPS", "1000"))
 PRO_HOPS_PER_MONTH = int(os.getenv("GATE_PRO_HOPS", "1000000"))
+# Issuing webhook budget is 2s. 30s busy wait would eat the Stripe timeout.
+DEFAULT_BUSY_MS = 2000
+WAL_AUTOCHECKPOINT_PAGES = 1000
+
+
+def sqlite_busy_ms() -> int:
+    raw = (os.getenv("GATE_SQLITE_BUSY_MS") or str(DEFAULT_BUSY_MS)).strip()
+    try:
+        n = int(raw)
+    except ValueError:
+        n = DEFAULT_BUSY_MS
+    return max(50, min(n, 30_000))
+
+
+def begin_immediate(conn: sqlite3.Connection) -> None:
+    """Take the WAL write lock before SELECT-then-INSERT on the receipt tail.
+
+    WAL + BEGIN IMMEDIATE does not block other writers until the first write.
+    EXCLUSIVE does, so two workers cannot SELECT the same prev_receipt_hash.
+    """
+    if conn.in_transaction:
+        conn.execute("COMMIT")
+    conn.execute("BEGIN EXCLUSIVE")
 
 
 def _connect():
     db_dir = os.path.dirname(os.path.abspath(DB_PATH))
     if db_dir:
         os.makedirs(db_dir, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH, timeout=30)
+    busy_ms = sqlite_busy_ms()
+    # isolation_level=None (autocommit) so BEGIN IMMEDIATE is the real lock.
+    # Default DEFERRED would let two workers SELECT the same prev_receipt_hash.
+    conn = sqlite3.connect(DB_PATH, timeout=busy_ms / 1000.0, isolation_level=None)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute(f"PRAGMA busy_timeout={busy_ms}")
+    conn.execute(f"PRAGMA wal_autocheckpoint={WAL_AUTOCHECKPOINT_PAGES}")
     conn.execute("PRAGMA foreign_keys=ON")
+    conn.execute("PRAGMA synchronous=NORMAL")
     return conn
+
+
+def sqlite_health() -> dict:
+    """Lock + disk facts. Not a promise the volume cannot fill."""
+    busy_ms = sqlite_busy_ms()
+    path = os.path.abspath(DB_PATH)
+    wal = path + "-wal"
+    shm = path + "-shm"
+    disk = None
+    try:
+        usage = os.statvfs(os.path.dirname(path) or ".")
+        free = usage.f_bavail * usage.f_frsize
+        total = usage.f_blocks * usage.f_frsize
+        disk = {
+            "free_bytes": free,
+            "total_bytes": total,
+            "halt_if_free_below_bytes": 32 * 1024 * 1024,
+            "tight": free < 32 * 1024 * 1024,
+        }
+    except OSError:
+        disk = None
+    wal_bytes = os.path.getsize(wal) if os.path.exists(wal) else 0
+    db_bytes = os.path.getsize(path) if os.path.exists(path) else 0
+    return {
+        "journal_mode": "WAL",
+        "busy_timeout_ms": busy_ms,
+        "connect_timeout_s": busy_ms / 1000.0,
+        "wal_autocheckpoint_pages": WAL_AUTOCHECKPOINT_PAGES,
+        "begin_exclusive_on_receipt_tail": True,
+        "begin_exclusive_on_ticket_consume": True,
+        "post_fork_connections": True,
+        "db_bytes": db_bytes,
+        "wal_bytes": wal_bytes,
+        "shm_exists": os.path.exists(shm),
+        "disk": disk,
+        "streaming_wal_replica": False,
+        "encrypted_daily_backup": True,
+        "plain": (
+            "Per-request connections. Receipt tail and ticket consume take "
+            "BEGIN EXCLUSIVE. Daily encrypted snapshot is not Litestream."
+        ),
+    }
 
 
 def init_db():
@@ -113,6 +184,17 @@ def init_db():
             );
             CREATE INDEX IF NOT EXISTS idx_bind_tickets_job ON bind_tickets(job_id);
             CREATE INDEX IF NOT EXISTS idx_bind_events_job ON bind_events(job_id, created_at);
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_bind_events_prev_hash
+                ON bind_events(prev_receipt_hash)
+                WHERE prev_receipt_hash IS NOT NULL;
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_bind_events_receipt_hash
+                ON bind_events(receipt_hash)
+                WHERE receipt_hash IS NOT NULL;
+            CREATE TABLE IF NOT EXISTS gate_chain_lock (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                n INTEGER NOT NULL DEFAULT 0
+            );
+            INSERT OR IGNORE INTO gate_chain_lock (id, n) VALUES (1, 0);
             CREATE TABLE IF NOT EXISTS officer_attests (
                 receipt_hash TEXT PRIMARY KEY,
                 officer_key_fingerprint TEXT NOT NULL,
@@ -442,70 +524,86 @@ def record_bind_event(
     import json
 
     event_id = event_id or str(uuid.uuid4())
-    created_at = utc_now()
 
-    with db() as conn:
-        # Append-only chain: the previous receipt_hash becomes the pointer.
-        prev = conn.execute(
-            "SELECT receipt_hash FROM bind_events ORDER BY created_at DESC LIMIT 1"
-        ).fetchone()
-        prev_receipt_hash = prev["receipt_hash"] if prev and prev["receipt_hash"] else None
+    try:
+        from gate import receipt as receipt_mod
+    except ImportError:
+        import receipt as receipt_mod
 
-        # Mint signed receipt (hash-chained, no PII).
-        try:
-            from gate import receipt as receipt_mod
-        except ImportError:
-            import receipt as receipt_mod
+    try:
+        from gate import clock as clock_mod
+    except ImportError:
+        import clock as clock_mod
 
-        try:
-            from gate import clock as clock_mod
-        except ImportError:
-            import clock as clock_mod
+    hop = hop if isinstance(hop, dict) else {}
+    # Hash Merkle off-lock so issue_receipt does not open a second SQLite
+    # connection while this worker holds BEGIN EXCLUSIVE.
+    hop["decision_sign"] = receipt_mod.bind_decision_sign(hop)
 
-        hop = clock_mod.attach(
-            hop, started_at=created_at, decision=decision, acted=acted
-        )
-        receipt_issue = receipt_mod.issue_receipt(
-            event_id=event_id,
-            fuse_id=fuse_id,
-            job_id=job_id,
-            decision=decision,
-            acted=acted,
-            verify_url=verify_url,
-            created_at=created_at,
-            hop=hop,
-            prev_receipt_hash=prev_receipt_hash,
-        )
-        if receipt_issue.get("unsigned_halt"):
-            raise RuntimeError(
-                "receipt_unsigned_halt: GATE_RECEIPT_PRIVATE_KEY required outside GATE_DEV_MODE"
+    last_err: sqlite3.IntegrityError | None = None
+    for _attempt in range(16):
+        with db() as conn:
+            # Append-only chain: the previous receipt_hash becomes the pointer.
+            begin_immediate(conn)
+            # First write under EXCLUSIVE so WAL actually serializes (SELECT is not enough).
+            conn.execute("UPDATE gate_chain_lock SET n = n + 1 WHERE id = 1")
+            prev = conn.execute(
+                "SELECT receipt_hash FROM bind_events ORDER BY rowid DESC LIMIT 1"
+            ).fetchone()
+            prev_receipt_hash = prev["receipt_hash"] if prev and prev["receipt_hash"] else None
+            created_at = utc_now()
+            hop = clock_mod.attach(
+                hop, started_at=created_at, decision=decision, acted=acted
             )
 
-        conn.execute(
-            """INSERT INTO bind_events
-               (id, account_id, fuse_id, job_id, decision, acted, verify_url, hop_json,
-                prev_receipt_hash, receipt_hash, receipt_signature, receipt_public_key_fingerprint,
-                created_at, charge_id, receipt_signature_ml_dsa)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            (
-                event_id,
-                account_id,
-                fuse_id,
-                job_id,
-                decision,
-                None if acted is None else (1 if acted else 0),
-                verify_url,
-                json.dumps(hop) if hop is not None else None,
-                prev_receipt_hash,
-                receipt_issue.get("receipt_hash"),
-                receipt_issue.get("receipt_signature"),
-                receipt_issue.get("receipt_public_key_fingerprint"),
-                created_at,
-                charge_id,
-                receipt_issue.get("receipt_signature_ml_dsa"),
-            ),
-        )
-    return event_id
+            receipt_issue = receipt_mod.issue_receipt(
+                event_id=event_id,
+                fuse_id=fuse_id,
+                job_id=job_id,
+                decision=decision,
+                acted=acted,
+                verify_url=verify_url,
+                created_at=created_at,
+                hop=hop,
+                prev_receipt_hash=prev_receipt_hash,
+            )
+            if receipt_issue.get("unsigned_halt"):
+                raise RuntimeError(
+                    "receipt_unsigned_halt: GATE_RECEIPT_PRIVATE_KEY required outside GATE_DEV_MODE"
+                )
+
+            try:
+                conn.execute(
+                    """INSERT INTO bind_events
+                       (id, account_id, fuse_id, job_id, decision, acted, verify_url, hop_json,
+                        prev_receipt_hash, receipt_hash, receipt_signature, receipt_public_key_fingerprint,
+                        created_at, charge_id, receipt_signature_ml_dsa)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        event_id,
+                        account_id,
+                        fuse_id,
+                        job_id,
+                        decision,
+                        None if acted is None else (1 if acted else 0),
+                        verify_url,
+                        json.dumps(hop) if hop is not None else None,
+                        prev_receipt_hash,
+                        receipt_issue.get("receipt_hash"),
+                        receipt_issue.get("receipt_signature"),
+                        receipt_issue.get("receipt_public_key_fingerprint"),
+                        created_at,
+                        charge_id,
+                        receipt_issue.get("receipt_signature_ml_dsa"),
+                    ),
+                )
+            except sqlite3.IntegrityError as exc:
+                last_err = exc
+                conn.execute("ROLLBACK")
+                continue
+            conn.commit()
+            return event_id
+    raise last_err or sqlite3.IntegrityError("bind_events chain insert failed")
 
 
 def list_bind_events(account_id: str | None, limit: int = 50) -> list:
@@ -812,7 +910,7 @@ def consume_bind_ticket(
 ) -> dict:
     with db() as conn:
         # Serialize spend races: one job_id, one consumed ticket, ever.
-        conn.execute("BEGIN IMMEDIATE")
+        begin_immediate(conn)
         row = conn.execute("SELECT * FROM bind_tickets WHERE id = ?", (ticket_id,)).fetchone()
         if not row:
             return {"ok": False, "reason": "ticket_not_found"}
@@ -859,8 +957,9 @@ def consume_bind_ticket(
             return {"ok": False, "reason": "ticket_not_yet_valid"}
         cur = conn.execute(
             """UPDATE bind_tickets SET consumed_at = ?
-               WHERE id = ? AND consumed_at IS NULL AND token_hash = ?""",
-            (now, ticket_id, token_hash),
+               WHERE id = ? AND consumed_at IS NULL AND token_hash = ?
+                 AND not_after >= ? AND not_before <= ?""",
+            (now, ticket_id, token_hash, now, now),
         )
         if cur.rowcount != 1:
             return {"ok": False, "reason": "ticket_replay"}

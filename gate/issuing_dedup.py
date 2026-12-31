@@ -175,9 +175,13 @@ def record_leaf(
         import clock as clock_mod
         import receipt as receipt_mod
 
+    hop["decision_sign"] = receipt_mod.bind_decision_sign(hop)
+
+    duplicate = False
     with db_mod.db() as conn:
         ensure_schema(conn)
         conn.execute("PRAGMA synchronous=FULL")
+        db_mod.begin_immediate(conn)
         row = conn.execute(
             "SELECT COALESCE(MAX(leaf_index), 0) AS m FROM issuing_leaves"
         ).fetchone()
@@ -201,13 +205,20 @@ def record_leaf(
                 ),
             )
         except sqlite3.IntegrityError:
-            existing = find(auth_id=auth_id, stripe_event_id=stripe_event_id or "")
-            return existing or {"ok": False, "replay": True, "spec": SPEC}
+            duplicate = True
+    if duplicate:
+        existing = find(auth_id=auth_id, stripe_event_id=stripe_event_id or "")
+        return existing or {"ok": False, "replay": True, "spec": SPEC}
 
     if sign_after_persist:
         with db_mod.db() as conn:
+            db_mod.begin_immediate(conn)
+            try:
+                conn.execute("UPDATE gate_chain_lock SET n = n + 1 WHERE id = 1")
+            except sqlite3.OperationalError:
+                pass
             prev = conn.execute(
-                "SELECT receipt_hash FROM bind_events ORDER BY created_at DESC LIMIT 1"
+                "SELECT receipt_hash FROM bind_events ORDER BY rowid DESC LIMIT 1"
             ).fetchone()
             prev_receipt_hash = prev["receipt_hash"] if prev and prev["receipt_hash"] else None
             hop = clock_mod.attach(

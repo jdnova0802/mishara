@@ -1366,6 +1366,7 @@ def health():
     https_ok = public_url_mod.public_ok(pub)
     db_path = os.getenv("GATE_DB_PATH", "./gate.db")
     ephemeral_db = public_url_mod.db_path_is_ephemeral(db_path)
+    sqlite = db.sqlite_health()
     payload = {
         "status": "ok",
         "service": "gate-api",
@@ -1376,6 +1377,7 @@ def health():
         "https": https_ok,
         "ephemeral_db": ephemeral_db,
         "dev_mode": GATE_DEV_MODE,
+        "sqlite": sqlite,
         "listings": f"{pub}/.well-known/listings.json",
         "keep": _keep().catalog(),
         "mcp": f"{pub}/mcp",

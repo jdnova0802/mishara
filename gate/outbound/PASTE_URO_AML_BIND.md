@@ -2,7 +2,7 @@
 
 **Do not send from this repo.** Paste is for Zoho. Search Sent for the domain before To:.
 
-Verified 2026-12-27 ET; contact re-check 2026-12-27 night. Monday 28 Dec is **Zyter 11:00 AM ET + Virtix 12:15 PM ET only**. Tuesday UR: **CorVel only**. Genex/Enlyte is held.
+Verified 2026-12-27 ET; contact re-check 2026-12-28 morning. **Send pack is `PASTE_KEEP_BIG.md`.** Taylor is in. Monday calls remain Zyter 11:00 AM ET + Virtix 12:15 PM ET. Medicaid ownership-tie stays held. Genex/Enlyte is held. Buckeye/Centene is held.
 
 Contacts below are on the target’s own site or own UR plan / FDIC order. Pattern-guessed names (Amber Deramus, Paula Flowers, Christina Hall, steve.chariyasatit@) are **not** To: lines.
 

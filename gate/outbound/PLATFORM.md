@@ -12,7 +12,7 @@ Silence is the channel. Cold email + LinkedIn Connect to carrier/MGA inboxes is 
 
 **Do this week**
 
-1. Do not send the 2026-12-28 2-2-1 pack.
+1. Do not send the 2026-12-28 2-2-1 pack (Soria / Jewell / Trisura / McConachie). The send this week is `PASTE_KEEP_BIG.md` (Taylor / CHWCA / CorVel / FDIC / CA UR plans). Medicaid ownership-tie stays held.
 2. Do not spend the week shipping a Stripe App as if install puts third-party auths through Gate. That claim is false. Listing would be discoverability/credibility only; the buyer still pastes the Issuing settings URL themselves.
 3. Do not fill the tally with new carrier emails so the week looks full.
 
