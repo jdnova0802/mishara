@@ -84,15 +84,15 @@ class HearbackTests(unittest.TestCase):
 
 
 class CorrectionsTests(unittest.TestCase):
-    def test_verra_retired_keeps_history(self):
+    def test_bind_room_keeps_history(self):
         ledger = trust_corrections.ledger()
-        verra = ledger["verra_retired"]
-        self.assertIsNotNone(verra)
-        self.assertFalse(verra["history_erased"])
+        bind = ledger["bind_room"]
+        self.assertIsNotNone(bind)
+        self.assertFalse(bind["history_erased"])
         rec = trust_corrections.append_version(
-            "verra-name-retired",
-            status="open_until_demo_copy_clears",
-            note="still live on velaru.xyz",
+            "bind-room-name",
+            status="resolved_on_gate",
+            note="Bind Room is the live name",
         )
         self.assertGreaterEqual(len(rec["versions"]), 2)
         self.assertFalse(rec["history_erased"])
@@ -112,7 +112,7 @@ class FlaskSurfaceTests(unittest.TestCase):
 
     def test_corrections_page_versions(self):
         page = self.client.get("/trust/corrections")
-        self.assertIn(b"verra-name-retired", page.data)
+        self.assertIn(b"bind-room-name", page.data)
         self.assertIn(b"history is never erased", page.data)
 
     def test_xss_does_not_land_in_html(self):

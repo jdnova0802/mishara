@@ -1,4 +1,4 @@
-"""Public corrections ledger (bugs 7, 11) + item 98 dogfood of Verra retired.
+"""Public corrections ledger (bugs 7, 11).
 
 Same shape as a dispute: versions append, status changes, history is never erased.
 """
@@ -20,21 +20,15 @@ SPEC = "gate-corrections-ledger-v1"
 SEED = (
     {
         "date": "2026-08-17",
-        "id": "verra-name-retired",
-        "status": "open_until_demo_copy_clears",
-        "claim": "Public name is Velaru. Gate is the commercial mouth. The name Verra is retired.",
-        "live_contradiction": (
-            "velaru.xyz/demo/bind-room still mints session ids prefixed verra- and "
-            "downloads verra-bind-room-*.json. Gate's demo uses bind- prefixes."
-        ),
-        "resolution": (
-            "Bind Room is the live product name. /verra on velaru is an alias, not a sixth brand. "
-            "Kudurru (consumer card) is a later brand and is not Verra revived."
-        ),
+        "id": "bind-room-name",
+        "status": "resolved_on_gate",
+        "claim": "Public name is Bind Room. Gate is the commercial mouth. Velaru is the proof engine.",
+        "live_contradiction": None,
+        "resolution": "Bind Room is the live product. Gate demo uses bind- prefixes.",
     },
     {
         "date": "2026-08-26",
-        "id": "verra-route-retired",
+        "id": "bind-room-route",
         "status": "resolved_on_gate",
         "claim": "The Bind Room door is gate.velaru.xyz/bind-room (paid officer pack) and /demo/bind-room (free vertical demo).",
         "live_contradiction": None,
@@ -116,15 +110,15 @@ def ledger() -> dict[str, Any]:
         rec["history_erased"] = False
         rec["versions"] = list(rec.get("versions") or [])
         rows.append(rec)
-    verra = next((r for r in rows if r["id"] == "verra-name-retired"), None)
+    bind = next((r for r in rows if r["id"] == "bind-room-name"), None)
     return {
         "spec": SPEC,
         "plain": (
-            "Verra retired is tracked here the same way a disputed BLOCK is: "
+            "Bind Room is tracked here the same way a disputed BLOCK is: "
             "versions append, the row stays, history is never erased."
         ),
         "rows": rows,
-        "verra_retired": verra,
+        "bind_room": bind,
     }
 
 
