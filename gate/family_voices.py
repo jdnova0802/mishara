@@ -1,8 +1,6 @@
-"""Nisaba family voices — research-backed, Velaru-engine, own gravity.
+"""Nisaba family voices — Velaru, Gate, Mishara.
 
-Erra / Verra / Mishara were under-voiced relative to Velaru and Gate.
-This module is the rigorous pass: real market bites, buyers, scarcity,
-citations, paste packs for sibling deploys. Reflect Velaru as engine;
+Erra, Verra, and Kudurru are dropped as brands. Reflect Velaru as engine;
 do not clone Velaru's voice.
 """
 from __future__ import annotations
@@ -77,132 +75,6 @@ VOICES: dict[str, dict[str, Any]] = {
         "paste_hero": (
             "Can this agent still act right now?\n"
             "Signed public existence. If the fuse is DEAD, capability fails closed."
-        ),
-    },
-    "erra": {
-        "name": "Erra",
-        "role": "signal rail",
-        "question": "Should we act?",
-        "voice_line": "Show me the cluster before you bind",
-        "scarcity": "Independent ACT/HOLD pattern grade before capital moves — not a Velaru twin skin",
-        "reflects_engine": True,
-        "url": "https://velaru.xyz/erra",
-        "market_problem": (
-            "Reinsurance and UW are adopting agentic AI under Solvency II / EIOPA AI opinion "
-            "and EU AI Act high-risk rules. Carriers price on patterns; platforms prove on logs. "
-            "Nobody ships independent fusion + actuarial-grade asymmetry before bind — "
-            "HITL checkpoints without a stranger-auditable signal snapshot are theater."
-        ),
-        "buyer": "Reinsurance · treaty UW · claims AI · public-sector signal desks",
-        "enemy": [
-            "Opaque model scores with no exportable snapshot",
-            "Proof-only demos that never answer 'should we act?'",
-            "Actuarial grade as a slide, not a threshold-gate",
-        ],
-        "one_liner_ads": (
-            "Before you bind: ACT or HOLD on the cluster. "
-            "Independent signal snapshot — not the platform's score."
-        ),
-        "citations": [
-            {
-                "title": "EIOPA Opinion on AI governance and risk management (insurance)",
-                "why": "Undertakings remain responsible; third-party AI needs complementary diligence artifacts",
-                "url": "https://www.eiopa.europa.eu/",
-            },
-            {
-                "title": "arXiv 2511.08082 — Prudential reliability of LLMs in reinsurance",
-                "why": "Retrieval grounding + structured logging + HITL before prudential adoption",
-                "url": "https://arxiv.org/pdf/2511.08082",
-            },
-            {
-                "title": "ITC / industry 2026 — 'AI that can't be explained is AI that can't be adopted'",
-                "why": "Auditability of UW AI is the adoption gate for capacity",
-            },
-            {
-                "title": "Defensible data set / governed semantic layer for reinsurance AI",
-                "why": "Context gap: outputs must trace to authorized definitions before bind",
-            },
-        ],
-        "shipped": [
-            "Threshold-gate demo ACT/HOLD",
-            "Asymmetry grade A–D",
-            "Signal verify (8 checks)",
-            "Separate X-Erra-API-Key custody",
-            "420 signal SKUs",
-        ],
-        "gaps": [
-            "Live site still reads as Velaru inverse chrome — paste this voice",
-            "Auto re-score post-outcome still SOW",
-        ],
-        "paste_hero": (
-            "Should we act?\n"
-            "Independent pattern fusion before bind. ACT or HOLD. "
-            "Signal snapshot a stranger can audit — Velaru proves the commit after."
-        ),
-        "paste_nav": "Start · Demo · Signal verify · SKUs · Integrate · Health · Velaru proof →",
-        "paste_not": (
-            "Not a Velaru reskin. Not a classifier dashboard. "
-            "Not proof of what happened — that is Velaru. Erra is whether to move."
-        ),
-    },
-    "verra": {
-        "name": "Verra",
-        "role": "action session",
-        "question": "Did both rails clear before bind?",
-        "voice_line": "The room where both rails must clear",
-        "scarcity": "One export pack (signal + proof) that leaves before capital/coverage/force — not a fourth deploy",
-        "reflects_engine": True,
-        "url": "https://velaru.xyz/verra",
-        "market_problem": (
-            "PolicyCenter bind-only is an irreversible PAS write "
-            "(POST /job/v1/jobs/{id}/bind-only). Counsel and ops need Erra ACT/HOLD + "
-            "Velaru ALLOW/BLOCK in one session export before that write — not two demos, "
-            "a Slack thread, and a hope. Ops queue after ALLOW is SOW; the room before ALLOW is live."
-        ),
-        "buyer": "Carrier ops · counsel · PAS / PolicyCenter implementors · MGA authority desks",
-        "enemy": [
-            "Fourth-deploy marketing",
-            "Action OS splash before a pilot weld",
-            "Proof-only when the buyer asked for the package",
-            "Hidden rail / separate Render cosplay",
-        ],
-        "one_liner_ads": (
-            "Both rails clear before bind. One export. One verify URL. Then capital may move."
-        ),
-        "citations": [
-            {
-                "title": "Guidewire PolicyCenter — bind-only without issue",
-                "why": "Irreversible commit exists as a first-class Cloud API write",
-                "url": "https://docs.guidewire.com/cloud/is/202603/cloudapibf/cloudAPI/PolicyCenter/job-types/submissions/c_binding_a_submission_without_issuing.html",
-            },
-            {
-                "title": "NAIC / state examination posture — human oversight structural on insurance AI",
-                "why": "Pre-bind packet must be inspectable, not tribal knowledge",
-            },
-            {
-                "title": "Agentic insurance ops — cancel risk when controls missing (Gartner-class warning)",
-                "why": "Session that forces both rails before money/coverage is the control",
-            },
-        ],
-        "shipped": [
-            "Bind Room ~30s session",
-            "Chokepoint packs (insurance, hiring, mortgage, court, …)",
-            "JSON/TXT export for counsel / PAS",
-            "Stranger verify URL",
-        ],
-        "gaps": [
-            "Weakest family voice — must stop sounding like a table of contents",
-            "Post-ALLOW ops queue explicitly SOW — do not pretend it's live",
-        ],
-        "paste_hero": (
-            "Did both rails clear before bind?\n"
-            "Erra reads the cluster. Velaru proves the gate. "
-            "Verra is the room — one export leaves before capital, coverage, or force moves."
-        ),
-        "paste_nav": "Bind Room · Chokepoints · Verify · Twin SKU · Gate mouth →",
-        "paste_not": (
-            "Not a fourth deploy. Not Action OS marketing before pilot. "
-            "Not Mishara. When they only need proof, lead Velaru — say Verra on call 2."
         ),
     },
     "gate": {
@@ -327,7 +199,7 @@ def voice(slug: str, public_url: str = "") -> dict[str, Any]:
 
 def manifest(public_url: str) -> dict[str, Any]:
     base = (public_url or "").rstrip("/")
-    family = [voice(k, base) for k in ("velaru", "erra", "verra", "gate", "mishara")]
+    family = [voice(k, base) for k in ("velaru", "gate", "mishara")]
     return {
         "spec": SPEC,
         "name": "Nisaba family voices",
@@ -340,12 +212,10 @@ def manifest(public_url: str) -> dict[str, Any]:
         "engine": ENGINE,
         "family": family,
         "weakest_voice_fix": {
-            "priority": ["verra", "erra", "mishara"],
-            "action": "Paste hero/nav/not blocks into sibling deploys; keep Gate as Action OS money door",
+            "priority": ["mishara"],
+            "action": "Keep Gate as Action OS money door. Bind Room occupancy is the 2027 grind.",
         },
         "research_pass": {
-            "erra": "Reinsurance / EIOPA / prudential LLM assurance / explainable UW AI",
-            "verra": "PolicyCenter bind-only irreversibility / pre-bind counsel packet",
             "mishara": "FCRA/ECOA adverse action / LL144 gap / EU Art 12 individual artifact",
         },
         "links": {

@@ -82,12 +82,6 @@ SERVE = (
 
 FAMILY = (
     {
-        "name": "Erra",
-        "question": "Should we act?",
-        "rail": "signal · ACT / HOLD",
-        "url": "https://velaru.xyz/erra",
-    },
-    {
         "name": "Velaru",
         "question": "Did we commit correctly?",
         "rail": "proof · ALLOW / BLOCK",
@@ -98,12 +92,6 @@ FAMILY = (
         "question": "Does the irreversible write complete?",
         "rail": "mouth · /v1/act · CHARGE · weld",
         "url": None,  # filled with public_url
-    },
-    {
-        "name": "Verra",
-        "question": "Did both rails clear before bind?",
-        "rail": "action session",
-        "url": "https://velaru.xyz/verra",
     },
     {
         "name": "Mishara",

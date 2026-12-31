@@ -95,8 +95,8 @@ class KudurruFlaskTests(unittest.TestCase):
     def setUp(self):
         self.client = app_mod.app.test_client()
 
-    def test_page_and_apis(self):
-        self.assertEqual(self.client.get("/kudurru").status_code, 200)
+    def test_page_and_apis_gone(self):
+        self.assertEqual(self.client.get("/kudurru").status_code, 404)
         posted = self.client.post(
             "/v1/kudurru",
             json={
@@ -108,17 +108,9 @@ class KudurruFlaskTests(unittest.TestCase):
                 "underlying_receipt_ids": ["a", "b"],
             },
         )
-        self.assertEqual(posted.status_code, 201)
-        body = posted.get_json()
-        self.assertTrue(body["receipt_root_hash"])
-        self.assertIsNone(body["streak_policy"])
-        glyph = self.client.post(
-            "/v1/kudurru/glyph",
-            json={"card_id": body["card_id"], "days": [{"mark": "CLEAN"}, {"mark": "CLEAN"}]},
-        )
-        self.assertEqual(glyph.get_json()["glyph_string"], "🟩🟩")
-        watch = self.client.post("/v1/kudurru/watch", json={"card_id": body["card_id"], "wager": 1})
-        self.assertEqual(watch.status_code, 409)
+        self.assertEqual(posted.status_code, 404)
+        self.assertEqual(self.client.post("/v1/kudurru/glyph", json={"card_id": "x"}).status_code, 404)
+        self.assertEqual(self.client.post("/v1/kudurru/watch", json={"card_id": "x", "wager": 1}).status_code, 404)
 
 
 if __name__ == "__main__":

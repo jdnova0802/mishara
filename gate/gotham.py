@@ -9,12 +9,12 @@ except ImportError:
     import standing as standing_mod
 
 SPEC = "gate-custody-graph-v1"
-ROLES = ("erra", "gate", "verra", "mishara")
-ROLE_Y = {"erra": 56, "gate": 140, "verra": 224, "mishara": 308}
+ROLES = ("signal", "gate", "bind", "mishara")
+ROLE_Y = {"signal": 56, "gate": 140, "bind": 224, "mishara": 308}
 ROLE_LABEL = {
-    "erra": "Erra signal",
+    "signal": "Signal",
     "gate": "Gate decision",
-    "verra": "Verra bind",
+    "bind": "Bind",
     "mishara": "Mishara outcome",
 }
 
@@ -23,9 +23,9 @@ def _roles(row: dict[str, Any]) -> list[str]:
     hop = row.get("hop") if isinstance(row.get("hop"), dict) else {}
     roles = ["gate"]
     if hop.get("erra") or hop.get("pattern_grade") is not None or hop.get("reason"):
-        roles.insert(0, "erra")
+        roles.insert(0, "signal")
     if hop.get("state") is not None or hop.get("verdict") is not None or hop.get("velaru"):
-        roles.append("verra")
+        roles.append("bind")
     if hop.get("mishara") or hop.get("outcome") or hop.get("harm"):
         roles.append("mishara")
     # Unique, keep order
@@ -110,7 +110,7 @@ def view(rows: list[dict[str, Any]], *, event_id: str | None = None) -> dict[str
     return {
         "spec": SPEC,
         "plain": (
-            "Erra → Gate → Verra → Mishara as nodes. Horizontal edges are item 114 "
+            "Signal → Gate → Bind → Mishara as nodes. Horizontal edges are item 114 "
             "ingredient links. Near-black plate, one accent, machine-truth on IDs."
         ),
         "nodes": nodes,
