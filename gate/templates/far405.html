@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}FAR 9.405 ownership-tie check — not GAO same-UEI{% endblock %}
+{% block meta %}
+<meta name="description" content="Paste a UEI or name. Shared virtual-office suite with a DLA exclusion versus an NIH contract is HALT, not UNPAID. GAO already published same-UEI. Not a fraud finding. No login.">
+{% endblock %}
+{% block content %}
+<section class="container section" style="max-width: 40rem;">
+  <p class="museum-flag">Public check · FAR 9.405 ownership-tie · not GAO-26-107466 same-UEI · Demond Davis, Nisaba LLC · no login</p>
+  <h1 style="font-size: 1.6rem; line-height: 1.25;">Paste the UEI, firm, person, or award ID</h1>
+  <p style="margin: 1rem 0; line-height: 1.5;">{{ box.scope }}</p>
+
+  <form method="get" action="{{ url_for('far405_page') }}" style="margin: 1.5rem 0;">
+    <label for="q" style="display:block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.35rem;">UEI, legal name, person, or PIID</label>
+    <input id="q" name="q" value="{{ box.q }}" required autocomplete="off" placeholder="WADZBN1EZ4S6 or 75N98027C00002" style="width:100%; padding:0.65rem 0.75rem; margin-bottom:1rem; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius:6px; font-size:1rem;">
+    <button type="submit" class="btn btn-primary">Check the join</button>
+  </form>
+
+  {% if box.ran and box.word %}
+  <div class="card" style="margin: 1.25rem 0;">
+    <p class="museum-flag">{{ box.word }}{% if box.result.institution and box.result.institution.uei %} · {{ box.result.institution.uei }}{% endif %} · list dated {{ box.current_as_of }}</p>
+    <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.claim }}</p>
+    {% if box.verify_url %}
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Receipt <code>{{ box.receipt_hash }}</code> · <a href="{{ box.verify_url }}">stranger verify</a>{% if box.receipt_json %} · <a href="{{ box.receipt_json }}">receipt.json</a>{% endif %}.</p>
+    {% endif %}
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Book Bind Room · {{ bind_room_price }}</a>
+    </p>
+  </div>
+  {% endif %}
+
+  <h2 style="font-size: 1.1rem;">Worked extract (HALT, not UNPAID)</h2>
+  <ul class="check-list">
+    <li>Excluded firm: <a href="{{ box.receipt.excluded_firm.sam_url }}">{{ box.receipt.excluded_firm.name }}</a>, UEI {{ box.receipt.excluded_firm.uei }}, {{ box.receipt.excluded_firm.type }}, {{ box.receipt.excluded_firm.agency }}, {{ box.receipt.excluded_firm.activation }}. Address {{ box.receipt.excluded_firm.address }}. Aka {{ box.receipt.excluded_firm.aka }}. SAM comment: {{ box.receipt.excluded_firm.sdo_comment }}</li>
+    <li>Excluded person, same day: {{ box.receipt.excluded_person.name }}, {{ box.receipt.excluded_person.agency }}, {{ box.receipt.excluded_person.activation }}, {{ box.receipt.excluded_person.city }}. Sunbiz managers on the firm: {{ box.receipt.excluded_firm.sunbiz_managers }}.</li>
+    <li>Paid other UEI: <a href="{{ box.receipt.paid_entity.recipient_url }}">{{ box.receipt.paid_entity.name }}</a>, UEI {{ box.receipt.paid_entity.uei }}. Not on SAM Exclusions. Address {{ box.receipt.paid_entity.address }}.</li>
+    <li>Award: <a href="{{ box.receipt.paid_entity.award_url }}">{{ box.receipt.paid_entity.award_id }}</a>, {{ box.receipt.paid_entity.amount_display }}, start {{ box.receipt.paid_entity.start }}, {{ box.receipt.paid_entity.agency }}. New contract after the exclusion date.</li>
+    <li>Why HALT: <a href="{{ box.receipt.virtual_office.url }}">{{ box.receipt.virtual_office.label }}</a>. <a href="{{ box.receipt.paid_entity.sunbiz_url }}">MRC officers</a> {{ box.receipt.paid_entity.sunbiz_officers }}. They are not the Aero Technical managers. A mail-drop is not 2 CFR 180.405 principal.</li>
+  </ul>
+
+  <h2 style="font-size: 1.1rem;">What this is not</h2>
+  <ul class="check-list">
+    <li><a href="{{ box.receipt.gao.url }}">GAO-26-107466</a> (June 2026): {{ box.receipt.gao.same_uei_awards }} awards, {{ box.receipt.gao.exclusions_without_uei }} exclusion records with no UEI, {{ box.receipt.gao.obligations }} on the same-UEI slice. {{ box.receipt.gao.limit }} This desk does not rebuild that pitch.</li>
+    <li><a href="{{ box.receipt.duty.far_9405 }}">FAR 9.405</a>. <a href="{{ box.receipt.duty.cfr_180405 }}">2 CFR 180.405</a> principal. <a href="{{ box.receipt.duty.cfr_180625 }}">2 CFR 180.625</a> scope. {{ box.receipt.duty.note_180615 }}</li>
+    <li>{{ box.name_rule }}</li>
+    {% for item in box.receipt.limits %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2 style="font-size: 1.1rem;">Who owns the next decision</h2>
+  <ul class="check-list">
+    <li>Agency SDO: {{ box.receipt.buyer.agency_sdo }}.</li>
+    <li>Procurement: {{ box.receipt.buyer.agency_spe }}. Awarding CO: {{ box.receipt.buyer.awarding_co }}.</li>
+    <li>Disbursements: {{ box.receipt.buyer.awarding_ap }}.</li>
+    <li>Reporting / external: {{ box.receipt.buyer.reporting }}.</li>
+    <li>Contractor compliance: {{ box.receipt.buyer.contractor }}.</li>
+    <li>{{ box.receipt.buyer.decision }}</li>
+  </ul>
+
+  <h2 style="font-size: 1.1rem;">Price shape (no number)</h2>
+  <p style="margin: 0.75rem 0; line-height: 1.5;">{{ box.receipt.pricing_shape }}</p>
+
+  <p style="margin: 1.25rem 0; line-height: 1.5;">
+    <a href="/.well-known/far405.json">Signed join head</a>.
+  </p>
+  <p><a href="{{ url_for('bind_room') }}" class="btn btn-ghost">Bind Room — named check, billed</a></p>
+</section>
+{% endblock %}

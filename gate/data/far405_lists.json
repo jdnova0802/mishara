@@ -1,0 +1,71 @@
+{
+  "as_of": "2026-12-26",
+  "spec": "gate-far405-v1",
+  "shared_halt_aliases": [
+    "1200 N Federal",
+    "1200 North Federal",
+    "1200 N. Federal Hwy",
+    "Boca Raton",
+    "33432",
+    "Suite 200",
+    "Ste. 200",
+    "Quest Workspaces",
+    "Boca Office Center",
+    "Davinci Virtual"
+  ],
+  "nodes": [
+    {
+      "id": "aero",
+      "word": "HALT",
+      "label": "Aero Technical LLC",
+      "uei": "WADZBN1EZ4S6",
+      "aliases": [
+        "Aero Technical",
+        "Aero Technical LLC",
+        "Aero Technical, LLC",
+        "WADZBN1EZ4S6",
+        "Demak Savunma",
+        "Demak Savunma Makina Yedek Parca Ticaret Limited Sirketi",
+        "f5b3e01b-9925-41db-a30c-e2f3dc91e684"
+      ]
+    },
+    {
+      "id": "mrc",
+      "word": "HALT",
+      "label": "Medical Records Corp. of Maryland",
+      "uei": "CNZYHF5Y3M53",
+      "aliases": [
+        "Medical Records Corp of Maryland",
+        "Medical Records Corp. of Maryland",
+        "Medical Records Corporation of Maryland",
+        "MRC of Maryland",
+        "CNZYHF5Y3M53",
+        "75N98027C00002",
+        "783954613"
+      ]
+    },
+    {
+      "id": "serif",
+      "word": "HALT",
+      "label": "Erdem Serif",
+      "uei": null,
+      "aliases": [
+        "Erdem Serif",
+        "Serif, Erdem"
+      ]
+    }
+  ],
+  "sources": {
+    "gao": "https://www.gao.gov/products/gao-26-107466",
+    "gao_pdf": "https://www.gao.gov/assets/gao-26-107466.pdf",
+    "sam_sgs": "https://sam.gov/api/prod/sgs/v1/search/?index=ex",
+    "usaspending_award": "https://www.usaspending.gov/award/CONT_AWD_75N98027C00002_7529_-NONE-_-NONE-",
+    "usaspending_recipient": "https://www.usaspending.gov/recipient/73dbb684-094c-e085-9f52-6b72ffecf245-C/latest",
+    "virtual_office": "https://www.davincivirtual.com/loc/us/florida/boca-raton-virtual-offices/facility-422",
+    "far_9405": "https://www.acquisition.gov/far/9.405",
+    "far_9404": "https://www.acquisition.gov/far/9.404",
+    "far_91046": "https://www.acquisition.gov/far/9.104-6",
+    "cfr_180405": "https://www.ecfr.gov/current/title-2/subtitle-A/chapter-I/part-180/subpart-D/section-180.405",
+    "cfr_180625": "https://www.ecfr.gov/current/title-2/subtitle-A/chapter-I/part-180/subpart-F/section-180.625"
+  }
+}
