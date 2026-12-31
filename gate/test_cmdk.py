@@ -49,6 +49,10 @@ class CmdkTests(unittest.TestCase):
         self.assertIn('group: "findings"', js)
         self.assertIn('group: "more"', js)
         self.assertNotIn("try \u201cvertical\u201d", js)
+        self.assertNotIn("/kudurru", js)
+        self.assertNotIn("/dating", js)
+        self.assertNotIn("/operator", js)
+        self.assertNotIn("/erra-curve", js)
 
     def test_file_page_still_checks(self):
         r = self.client.get("/file")

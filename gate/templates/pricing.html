@@ -1,50 +1,22 @@
 {% extends "base.html" %}
 {% block title %}Pricing{% endblock %}
 {% block meta %}
-<meta name="description" content="Install one stop on a live payout or bind. Monthly management plus 10 bps on what clears. Licensed operators.">
+<meta name="description" content="Bind Room officer pack {{ bind_room_price }}. Occupancy cash for a named desk. Not an operator weld.">
 {% endblock %}
 {% block content %}
 <div class="container">
   <div class="entry entry-first">
     <h1>Pricing</h1>
-    <p>This is Gate: clearance before withdraw, payout, or bind. Install one stop on a live write. It is not Velaru's self-serve ladder.</p>
+    <p>This is Gate occupancy: a named Bind Room pack for a desk that cannot reconstruct the next modify/deny. It is not Velaru's self-serve ladder, and it is not a licensed operator weld.</p>
     <p>Velaru (GAM $25 · <strong>fuse {{ fuse_sku.price_label }}</strong> · HOLD $149 · monitor $249/mo) is a different product, same company: <a href="https://velaru.xyz/pricing">velaru.xyz/pricing</a>.</p>
     <p class="audience-sub">The $49 item has one canonical name: <strong>{{ fuse_sku.canonical }}</strong>. Instant receipt, Payout gate, fuse, and Paper Check are aliases for that same SKU — not four products.</p>
-    <a href="{{ url_for('operator_page') }}" class="btn btn-primary">Install the stop</a>
+    <a href="{{ url_for('bind_room') }}" class="btn btn-primary">Open Bind Room</a>
   </div>
 
   <div class="card" style="margin: 2.5rem 0 1.5rem;">
-    <p class="audience-tag">Production path</p>
-    <h2>Install the stop — {{ weld_price }}</h2>
-    <p>One write that cannot be undone (a withdrawal, a payout, or a bind). If the check is unsure, the write does not run. Delivered in 48 hours. Then <strong>10 bps of what clears</strong>. A quiet path still pays <strong>{{ floor_price }}</strong> management. Each extra write is another {{ weld_price }}.</p>
-    <ul class="check-list" style="margin: 0.75rem 0;">
-      <li>Checkout does not claim third-party production status</li>
-      <li>If uncertain, the write does not run</li>
-      <li>Unlicensed gambling voids the path</li>
-    </ul>
-    <p style="margin-top: 0.75rem;"><a href="{{ url_for('register_page') }}">Fee schedule</a></p>
-  </div>
-
-  <div class="grid-2" style="margin-bottom: 1.5rem;">
-    <div class="card">
-      <h3>Management</h3>
-      <p>{{ floor_price }} per installed stop + {{ floor_price }} per active parent license.</p>
-    </div>
-    <div class="card">
-      <h3>Flow</h3>
-      <p>10 bps on cleared + carry above hurdle. Stacks with management.</p>
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom: 1.5rem;">
     <h2>Bind Room — {{ bind_room_price }}</h2>
-    <p>Officer pack and the ticket shape for bind workflows. A live system still needs the stop installed in the operator’s software.</p>
+    <p>Officer pack and the ticket shape for bind workflows. One named desk, one invoice. Repeating occupancy is the job this year.</p>
     <p style="margin-top: 0.75rem;"><a href="{{ url_for('bind_room') }}" class="btn btn-primary">Open Bind Room</a></p>
-  </div>
-
-  <div class="card">
-    <h2>Program embeds</h2>
-    <p>Same fees: how many stops are installed, monthly management, and bps on what clears. Email <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.</p>
   </div>
 </div>
 {% endblock %}

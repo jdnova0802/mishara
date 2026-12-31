@@ -200,9 +200,9 @@ def run_invariants() -> list[dict[str, Any]]:
 
     fam = fv.manifest("https://gate.local")
     add(
-        "family_voices_five",
-        "Family voice pack covers five siblings with citations",
-        len(fam.get("family") or []) == 5
+        "family_voices_three",
+        "Family voice pack covers Velaru, Gate, Mishara with citations",
+        len(fam.get("family") or []) == 3
         and all((v.get("citations") or v.get("id") == "gate") for v in fam.get("family") or []),
         {"count": len(fam.get("family") or [])},
     )
