@@ -5,6 +5,7 @@ mishara.db
 gate/gate.db
 gate/.venv/
 gate/.env
+clock/data/
 .venv/
 venv/
 nisaba-132-133/node_modules/
